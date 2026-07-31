@@ -3,13 +3,15 @@
 
 # Group Information
 
-## Group-PX-XX
+## Group-P6-07
 
 ## Members
 * Student Name 1 (sXXXXX)
 * Student Name 2 (sXXXXX)
 * Student Name 3 (sXXXXX)
 * Student Name 4 (sXXXXX)
+* Student Name 5 (sXXXXX)
+* Student Name 6 (sXXXXX)
 
 ## Records
 
