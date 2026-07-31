@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "sept-2026"
+assignment: "group-project"
+owner:
+  username: "hannahhpham"
+  id: 205916164
+  accepted_at: "2026-07-31T09:44:02Z"
+source:
+  owner: "rmit-cosc2299"
+  owner_id: 300341096
+  repo: "webapp-springboot-base"
+  branch: "main"
