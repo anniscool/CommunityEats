@@ -4,15 +4,18 @@
 ## Meeting No: X
 
 ### Meeting Details
-| Date: | ... |
-| Venue: | ... |
-| Attendees: | ... |
-| Apologies: | ... |
+| Date: | ...                                                                                              |
+| ------|--------------------------------------------------------------------------------------------------|
+| Venue: | ...                                                                                              |
+| Attendees: | Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale |
+| Apologies: | ...                                                                                              |
 
 ### Information / Decisions
 | No. | Item |
+| ----| ---- |
 | ... | ... |
 
 ### Action Items
-| No. | Item | Who | By |
-| ... | ... | ... | ... |
+| No.  | Item | Who | By |
+|------|------| ---- | ---- |
+| ...  | ...  | ... | ... |
