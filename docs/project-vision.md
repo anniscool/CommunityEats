@@ -6,11 +6,11 @@ CommunityEats
 [One paragraph: what problem does this solve, and for whom?]
 
 ## User Roles
-| Role  | Description |
-|-------|-------------|
-| Cook  | This user   |
-| Buyer | ...         |
-| Admin | ...         |
+| Role  | Description                                                                                                                                                                          |
+|-------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Cook  | This user cooks the food and sells the food to the customers (Buyers). They handle their menus, pickup locations, communication, etc.                                                |
+| Buyer | Local community members looking to get food from local areas and probably have a desire to support local business. They place orders and can explore the menus of Cooks around them. |
+| Admin | Official moderator who can remove inappropriate listings and monitor accounts.                                                                                                       |
 
 ## Core Features
 [Bullet list of the main feature areas — name and one-liner each]
