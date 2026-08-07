@@ -3,7 +3,7 @@
 CommunityEats
 
 ## Problem Statement
-[One paragraph: what problem does this solve, and for whom?]
+Many local communities have limited takeaway options, with most choices consisting of fast food or packaged meals, making it difficult for residents to enjoy authentic and culturally diverse cuisine without travelling outside their suburb. While online food delivery platforms offer greater variety, additional service and delivery fees make these meals more expensive, even for customers who are willing to pick up their own orders. At the same time, many talented home cooks are unable to share their food with the wider community due to the high costs and financial risks of opening a restaurant. As a result, communities miss out on diverse, home-cooked meals, and local cooks lose opportunities to showcase their culinary skills and earn an income. CommunityEats aims to bridge this gap by connecting home cooks with nearby food lovers through a pickup-based platform, making authentic local cuisine more accessible while reducing costs for customers and lowering the barriers for aspiring food entrepreneurs.
 
 ## User Roles
 | Role  | Description                                                                                                                                                                          |
