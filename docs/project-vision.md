@@ -5,7 +5,6 @@ CommunityEats
 ## Problem Statement
 [One paragraph: what problem does this solve, and for whom?]
 
-
 ## User Roles
 | Role  | Description |
 |-------|-------------|
@@ -29,6 +28,10 @@ CommunityEats
 
 ## Assumptions and Constraints
 [What have you assumed? What are you not building? What are the technical constraints?]
+- An online transaction system will not be built, and all payments will take place in cash in person, at order pickup.
+- It is assumed that there is no delivery option, and that all orders are pickup only.
+- A technical constraint is that the system will need to be built with Java and Spring Boot. 
+- It is assumed that 'local' means the time taken to reach the cook's house from the buyer's house should not exceed 10 minutes
 
 ## Dependencies
 [External libraries, APIs, or services beyond the mandatory tech stack]
@@ -43,7 +46,6 @@ CommunityEats
 #### Address Validation
 * Addresses API (AusPost)
 
-
 ### Extension (Subject to change)
 #### Geolocation
 1. Google Maps
@@ -56,7 +58,7 @@ CommunityEats
 1. spring-boot-starter-test (incl. JUnit Jupiter, Hamcrest and Mockito)
 
 ## Change Log
-| Date | Change        | Author | 
-|------|---------------|--------| 
-| 3/8  | Initial Setup | Hannah |
-| ...  | ...           |        |
+| Date | Change                | Author | 
+|------|-----------------------|--------| 
+| 3/8  | Initial Setup         | Hannah |
+| 7/8  | Adding vision details | All    |
