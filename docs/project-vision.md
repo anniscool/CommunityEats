@@ -15,6 +15,10 @@ CommunityEats
 
 ## Core Features
 [Bullet list of the main feature areas — name and one-liner each]
+- Registration - Members in the local community can choose to register as home cooks or as customers who want to find home cooked meals available close to their home
+- Meals - Cooks can list their meals with complete meals details and cook details. This allows customers to understand the exact ingredients that are in meals and since the meals are home cooked they are much cleaner then the fast food available on other food delivery apps
+- Pick Up - Once a customer places their order they can go to pick up their meal which means that they can pickup their food at their convenience and eliminates the delivery and service costs of typical food delivery apps that are available in the current market
+- Reviews - Customers are able to view top reviews and star rating of the cooks when they view their profile and they are able to leave reviews after they have placed and received their order
 
 ## Non-Functional Requirements
 - Security: All users should be authenticated before accessing the system.
