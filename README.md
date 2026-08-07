@@ -16,6 +16,6 @@
 ## Records
 
 * Github repository: https://github.com/rmit-cosc2299/sept-2026-group-project-hannahhpham 
-* Github Project Board: https://github.com/orgs/rmit-cosc2299/projects/98
+* Github Project Board: https://github.com/orgs/rmit-cosc2299/projects/105/views/1
 
 See [Instructions](INSTRUCTIONS.md)
