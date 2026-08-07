@@ -6,16 +6,16 @@
 ## Group-P6-07
 
 ## Members
-* Student Name 1 (sXXXXX)
-* Student Name 2 (sXXXXX)
-* Student Name 3 (sXXXXX)
-* Student Name 4 (sXXXXX)
-* Student Name 5 (sXXXXX)
-* Student Name 6 (sXXXXX)
+* Hannah Pham (s4164624)
+* Ananya Venkatesh Babu (s4164413)
+* Annabell Jong (s4169487)
+* Bhargavi Patil (s4167033)
+* Shravani Bhosale (s4171592)
+* Fevie Mariam Llave (s4168573)
 
 ## Records
 
-* Github repository: https://github.com/xxx
+* Github repository: https://github.com/rmit-cosc2299/sept-2026-group-project-hannahhpham 
 * Github Project Board : https://xxxx
 
 See [Instructions](INSTRUCTIONS.md)
