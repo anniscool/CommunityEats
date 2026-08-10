@@ -40,9 +40,6 @@ Many local communities have limited takeaway options, with most choices consisti
 * spring-boot-starter-web (Api includes Tomcat)
 * spring-boot-starter-security (User Authentication)
 
-#### Payments 
-* Stripe (Online transactions)
-
 #### Address Validation
 * Addresses API (AusPost)
 
