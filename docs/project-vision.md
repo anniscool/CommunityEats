@@ -1,4 +1,4 @@
-# Project Vision — [Project Name]
+# Project Vision — CommunityEats
 ## Project Option
 CommunityEats
 
