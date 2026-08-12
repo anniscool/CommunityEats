@@ -1,6 +1,6 @@
 # Definition of Done
 - All test cases passed
-- All acceptance criteria have been accepted
+- All acceptance criteria in user stories have been accepted
 - Solution has been reviewed by product owner
-- Non-functional and functional requirements have been met
+- Non-functional requirements have been addressed in the solution
 - No remaining bugs and issues
