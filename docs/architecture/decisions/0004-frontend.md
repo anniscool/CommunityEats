@@ -1,6 +1,6 @@
 # 0004 — Frontend Rendering Approach
 
-**Date:** 2026-08-11
+**Date:** 2026-08-12
 **Status:** Accepted
 
 ## Context
