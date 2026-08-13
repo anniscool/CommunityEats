@@ -4,9 +4,9 @@
 ## Meeting No: 1
 
 ### Meeting Details
-| Date: | Monday, 03/08/26                                                                                                     |
-| ------|----------------------------------------------------------------------------------------------------------------------|
-| Venue: | Teams                                                                                                                |
+| Date:      | Monday, 03/08/26                                                                                                     |
+|------------|----------------------------------------------------------------------------------------------------------------------|
+| Venue:     | Teams                                                                                                                |
 | Attendees: | Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale |
 | Apologies: | N/A                                                                                                                  |
 
@@ -20,8 +20,8 @@
 
 
 ### Action Items
-| No. | Item                          | Who | By         |
-|-----|-------------------------------|-----|------------|
-| 1   | Finalise Project Vision Draft | Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale | 10/08/2026 |
-| 2 | Update README file to include name and student number | Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale | 10/08/2026|
-| 3 | Create GitHub Projects Board | Ananya Venkatesh Babu | 07/07/2026 |
+| No. | Item                                                  | Who                                                                                                                  | By         |
+|-----|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|------------|
+| 1   | Finalise Project Vision Draft                         | Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale | 10/08/2026 |
+| 2   | Update README file to include name and student number | Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale | 10/08/2026 |
+| 3   | Create GitHub Projects Board                          | Ananya Venkatesh Babu                                                                                                | 07/07/2026 |
