@@ -18,6 +18,7 @@ Many local communities have limited takeaway options, with most choices consisti
 - Meals - Cooks can list their meals with complete meals details and cook details. This allows customers to understand the exact ingredients that are in meals and since the meals are home cooked they are much cleaner then the fast food available on other food delivery apps
 - Pick Up - Once a customer places their order they can go to pick up their meal which means that they can pickup their food at their convenience and eliminates the delivery and service costs of typical food delivery apps that are available in the current market
 - Reviews - Customers are able to view top reviews and star rating of the cooks when they view their profile and they are able to leave reviews after they have placed and received their order
+- Admin Tools - Admins of the platform are able to view all users and manage their access rights on the platform. They will monitor for any inappropriate activities and will have the authorities to remove users from the platform if they deem necessary.
 
 ## Non-Functional Requirements
 - Security: All users should be authenticated before accessing the system.
