@@ -1,12 +1,12 @@
 # 0004 — Frontend Rendering Approach
 
-**Date:** 2026-08-11
+**Date:** 2026-08-12
 **Status:** Accepted
 
 ## Context
 [What problem or question triggered this decision?]
-- The suggested frontend rendering approach is Thymeleaf. However, the developing team is much more familiar with React in comparison to Thymeleaf.
-- Additionally, it may disadvantage the team to use React (eg: within other SEPT assessments).
+- The suggested frontend rendering approach is Thymeleaf. However, the developing team has much more experience developing with React in comparison to Thymeleaf.
+- However, it may disadvantage the team to use React (eg: within other SEPT assessments).
 
 ## Options Considered
 - Option A: React

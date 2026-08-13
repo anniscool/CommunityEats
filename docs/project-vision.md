@@ -6,11 +6,13 @@ CommunityEats
 Many local communities have limited takeaway options, with most choices consisting of fast food or packaged meals, making it difficult for residents to enjoy authentic and culturally diverse cuisine without travelling outside their suburb. While online food delivery platforms offer greater variety, additional service and delivery fees make these meals more expensive, even for customers who are willing to pick up their own orders. At the same time, many talented home cooks are unable to share their food with the wider community due to the high costs and financial risks of opening a restaurant. As a result, communities miss out on diverse, home-cooked meals, and local cooks lose opportunities to showcase their culinary skills and earn an income. CommunityEats aims to bridge this gap by connecting home cooks with nearby food lovers through a pickup-based platform, making authentic local cuisine more accessible while reducing costs for customers and lowering the barriers for aspiring food entrepreneurs.
 
 ## User Roles
-| Role  | Description                                                                                                                                                                          |
-|-------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Cook  | This user cooks the food and sells the food to the customers (Buyers). They handle their menus, pickup locations, communication, etc.                                                |
-| Buyer | Local community members looking to get food from local areas and probably have a desire to support local business. They place orders and can explore the menus of Cooks around them. |
-| Admin | Official moderator who can remove inappropriate listings and monitor accounts.                                                                                                       |
+| Role           | Description                                                                                                                                                                          |
+|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| New Cook       | A new user who is registering as a cook. They would typically wish to start a business on a small scale or pursue their cooking passion by selling food from their homes.            |
+| Returning Cook | Cooks who have already started selling food. Potentially established small businesses wanting to expand their reach.                                                                 |
+| Cook           | This user cooks the food and sells the food to the customers (Buyers). They handle their menus, pickup locations, communication, etc.                                                |
+| Buyer          | Local community members looking to get food from local areas and probably have a desire to support local business. They place orders and can explore the menus of Cooks around them. |
+| Admin          | Official moderator who can remove inappropriate listings and monitor accounts.                                                                                                       |
 
 ## Core Features
 [Bullet list of the main feature areas — name and one-liner each]
@@ -18,6 +20,7 @@ Many local communities have limited takeaway options, with most choices consisti
 - Meals - Cooks can list their meals with complete meals details and cook details. This allows customers to understand the exact ingredients that are in meals and since the meals are home cooked they are much cleaner then the fast food available on other food delivery apps
 - Pick Up - Once a customer places their order they can go to pick up their meal which means that they can pickup their food at their convenience and eliminates the delivery and service costs of typical food delivery apps that are available in the current market
 - Reviews - Customers are able to view top reviews and star rating of the cooks when they view their profile and they are able to leave reviews after they have placed and received their order
+- Admin Tools - Admins of the platform are able to view all users and manage their access rights on the platform. They will monitor for any inappropriate activities and will have the authorities to remove users from the platform if they deem necessary.
 
 ## Non-Functional Requirements
 - Security: All users should be authenticated before accessing the system.
