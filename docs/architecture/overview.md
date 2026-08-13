@@ -1,5 +1,5 @@
 # System Architecture
-[Diagram goes here]
+![Architecture Diagram of CommunityEats application](../images/SEPT_architecture_diagram.png)
 
 # Component Descriptions
 - Frontend
