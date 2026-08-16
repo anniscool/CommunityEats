@@ -1,7 +1,7 @@
 # Meeting Minutes
 ## Weekly Meeting with Team
 
-## Meeting No: X
+## Meeting No: 6
 
 ### Meeting Details
 | Date: | 14/08/2026                                                                                                           |
@@ -12,11 +12,13 @@
 
 ### Information / Decisions
 | No. | Item |
+|-----|-----------------------------------------------------------------------------------------------------------------------------------------|
 | 1. | Scenarios for user stories should be named based on Dale's feedback  |
 | 2. | Confirmation from Dale that extension user stories do not need to be done until halfway through sprint 1 |
 
 ### Action Items
-| No. | Item | Who | By |
+| No. | Item                                                       | Who                 | By         |
+|-----|------------------------------------------------------------|---------------------|------------|
 | 1. |Retrospective| All | 21/08/2026 |
 | 2. | Convert user stories into tasks and move tasks into backlog | All | 21/08/2026 |
 | 3. | Finalize Draft Docs  | All | 17/08/2026 |
