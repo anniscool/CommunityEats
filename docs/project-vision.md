@@ -27,7 +27,7 @@ Many local communities have limited takeaway options, with most choices consisti
 - Performance: After a buyer places an order from a cook, the system should alert the cook via the user interface within 5 seconds.
 - Usability: Cooks should be able to accept buyer orders with a maximum of 2 interactions with the system.
 - Usability: Buyers should be able to complete core tasks (such as searching for meal listings, placing an order, and pickup) after 5 minutes of training.
-- Performance/Accuracy: The locations of meal listings on the map interface should be within 50m of the actual location.
+- Accuracy: After buyers input specific search and filter parameters, the system should display the correct meal listings that accurately reflect the inputted parameters.
 
 ## Assumptions and Constraints
 [What have you assumed? What are you not building? What are the technical constraints?]
