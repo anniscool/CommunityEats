@@ -42,9 +42,15 @@ Many local communities have limited takeaway options, with most choices consisti
 * ThymeLeaf (Front-end)
 * spring-boot-starter-web (Api includes Tomcat)
 * spring-boot-starter-security (User Authentication)
+* spring-boot-starter-data-jpa (JPA - MySQL database connector that maps database rows to java objects)
+* Lombok (Removes boilerplate code)
+* spring-boot-starter-webflux (Webclient for external API calls)
 
 #### Address Validation
 * Addresses API (AusPost)
+
+#### Testing
+1. spring-boot-starter-test (incl. JUnit Jupiter, Hamcrest and Mockito)
 
 ### Extension (Subject to change)
 #### Geolocation
@@ -54,11 +60,9 @@ Many local communities have limited takeaway options, with most choices consisti
 #### Notification and Messaging
 1. spring-boot-starter-websocket
 
-#### Testing
-1. spring-boot-starter-test (incl. JUnit Jupiter, Hamcrest and Mockito)
-
 ## Change Log
-| Date | Change                | Author | 
-|------|-----------------------|--------| 
-| 3/8  | Initial Setup         | Hannah |
-| 7/8  | Adding vision details | All    |
+| Date | Change                      | Author   | 
+|------|-----------------------------|----------| 
+| 3/8  | Initial Setup               | Hannah   |
+| 7/8  | Adding vision details       | All      |
+| 17/8 | Adding dependencies details | Annabell |
