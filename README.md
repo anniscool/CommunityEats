@@ -13,6 +13,13 @@
 * Shravani Bhosale (s4171592)
 * Fevie Mariam Llave (s4168573)
 
+## Run Using
+```bash
+mvn spring-boot:run     # run the application
+```
+Or use the play button
+Access on: http://localhost:8080/
+
 ## Records
 
 * Github repository: https://github.com/rmit-cosc2299/sept-2026-group-project-hannahhpham 
