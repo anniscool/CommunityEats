@@ -5,7 +5,7 @@
 ## Date: 21/08/2026
 
 ## Attended:
-Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale
+Ananya_ `Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale
 ## Scrum Master:
 Hannah Pham
 ## Product Owner:

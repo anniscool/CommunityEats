@@ -2,8 +2,7 @@
 # RMIT COSC2299 SEPT Major Project
 
 # Group Information
-
-## Group-P6-07
+Group-P6-07
 
 ## Members
 * Hannah Pham (s4164624)
@@ -17,11 +16,9 @@
 ```bash
 mvn spring-boot:run     # run the application
 ```
-Or use the play button
-Access on: http://localhost:8080/
+Alternatively, run via play button. Access on: http://localhost:8080/
 
 ## Records
-
 * Github repository: https://github.com/rmit-cosc2299/sept-2026-group-project-hannahhpham 
 * Github Project Board: https://github.com/orgs/rmit-cosc2299/projects/105/views/1
 
