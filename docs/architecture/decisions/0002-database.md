@@ -7,13 +7,14 @@
 [What problem or question triggered this decision?]
 - The suggested database to use is MySQL in this course. This is also something that everyone in the team is familiar with.
 - However, our Product Owner (Dale) mentioned that PostgreSQL is very good. But, no one in the group is familiar with this.
-- 
 
 ## Options Considered
 - Option A: MySQL
     + good for small numbers of users
     + better when updates are infrequent and rare
+      + better for reads than writes
     + smaller learning curve
+    + simple to set up
 - Option B: PostgreSQL
     + "more flexibility in data types, scalability, concurrency and data integrity"
     + supports ACID principles
