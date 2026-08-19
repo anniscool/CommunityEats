@@ -1,10 +1,12 @@
 # Contribution Statement — Kickoff
 
-| Member    | Contribution (%) | Items Contributed                                                            |
-|-----------|------------------|------------------------------------------------------------------------------|
-| Full Name | 25%              | Project vision draft, user stories #12–#17 ([link]()), sprint planning notes |
-| Full Name | 25%              | Architecture overview, ADRs 0001–0003, GitHub board setup                    |
-| ...       | ...              | ...                                                                          |
-| ...       | ...              | ...                                                                          |
-| ...       | ...              | ...                                                                          |
-| ...       | ...              | ...                                                                          |
+NOTE (delete this): i've only added what i remember everyone has done so far
+
+| Member                | Contribution (%) | Items Contributed                                      |
+|-----------------------|------------------|--------------------------------------------------------|
+| Hannah Pham           | 16.67%           | Project vision NFRs, ADR 04-05, user stories #id - #id |
+| Fevie Llave           | 16.67%           | ADR 0003, user stories #id - #id                       |
+| Annabell Jong         | 16.67%           | Project vision dependencies, user stories #id - #id    |
+| Shravani Bhosale      | 16.67%           | Architecture Diagram, user stories #id - #id           |
+| Ananya Venkatesh Babu | 16.67%           | user stories #id - #id                                 |
+| Bhargavi Patil        | 16.67%           | Architecture Diagram, user stories #id - #id           |
