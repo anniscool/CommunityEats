@@ -2,7 +2,7 @@
 
 | Member                | Contribution (%) | Items Contributed                                                                                      |
 |-----------------------|------------------|--------------------------------------------------------------------------------------------------------|
-| Hannah Pham           | 16.67%           | Project vision NFRs, ADR 04-05, Admin tools user stories                                               |
+| Hannah Pham           | 16.67%           | Project vision NFRs, ADRs 04-05, admin tools user stories, ordering and pickup tasks                   |
 | Fevie Llave           | 16.67%           | ADR 0003, user stories #id - #id                                                                       |
 | Annabell Jong         | 16.67%           | Project vision dependencies, user stories #13 - #16 & #46 - #48, Base application w/ main dependencies |
 | Shravani Bhosale      | 16.67%           | Architecture Diagram, user stories #id - #id                                                           |
