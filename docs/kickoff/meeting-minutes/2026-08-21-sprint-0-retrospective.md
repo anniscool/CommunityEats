@@ -22,6 +22,7 @@ Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <b
 [What went well? What was the team happy about?]
 - Communication: whole team communicated any issues/concerns as well as feedback on each other's work ahead of time; making it easier to implement changes & coordinate activities.
 - Committment: whole team committed to the tasks they said they would do & put a lot of effort into their work 
+- Discussion: The team were able to talk through points to reach a conclusion agreed upon by everyone. Which included bringing up pros, cons, and tradeoffs to facilitate a forum of discussion.
 
 ## 2. Things That Could Have Gone Better
 [What could have gone better? What could the team improve?]
@@ -36,7 +37,8 @@ Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <b
 ## 4. Lessons Learned
 [What you learned from the above points?]
 - Clarifying scope and requirements early on saves time and rework later
-- 
+- Working within a SCRUM environment 
+
 
 ## 5. Final Thoughts
 [Things to keep. Things to change.]
