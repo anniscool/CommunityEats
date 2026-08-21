@@ -11,12 +11,12 @@
 | Apologies: | N/A                                                                                                                  |
 
 ### Information / Decisions
-| No. | Item                                                   |
-|-----|--------------------------------------------------------|
-| 1   | Planning website design (UI, database setup, asignees) |
-|     |                                                        |
-|     |                                                        |
-|     |                                                        |
+| No. | Item                                                                                                                   |
+|-----|------------------------------------------------------------------------------------------------------------------------|
+| 1   | Planning website design (UI, database setup, asignees)<br/>Can we use Figma Make to generate a UI, which we then code? |
+|     |                                                                                                                        |
+|     |                                                                                                                        |
+|     |                                                                                                                        |
 
 ### Action Items
 | No. | Item                                                     | Who      | By         |
