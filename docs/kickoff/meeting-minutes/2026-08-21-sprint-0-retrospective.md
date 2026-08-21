@@ -20,6 +20,7 @@ Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <b
 - Communication: whole team communicated any issues/concerns as well as feedback on each other's work ahead of time; making it easier to implement changes & coordinate activities.
 - Commitment: whole team committed to the tasks they said they would do & put a lot of effort into their work 
 - Discussion: The team was able to talk through points to reach a conclusion agreed upon by everyone. Which included bringing up pros, cons, and tradeoffs to facilitate a forum of discussion.
+- Collaboration: The team was able to collaborate effectively on tasks that were shared among team members.
 
 ## 2. Things That Could Have Gone Better
 [What could have gone better? What could the team improve?]
@@ -31,6 +32,7 @@ Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <b
 - How much pre-work/groundwork goes into Sprint 0 before any coding even happens
 - How useful it is to have clear documentation outlining requirements/user stories etc.; this should help make development easier and faster
 - How useful meeting minutes are. Keeping minutes allowed for individuals who missed a meeting to reliably catch up, instead of relying on word of mouth.
+- How important it is to decide on an architectural style used for the project so that we understand how components in the system will interact.
 
 ## 4. Lessons Learned
 [What you learned from the above points?]
@@ -44,3 +46,4 @@ Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <b
 - Keep: Notion board - has been very helpful as our oracle/point of truth; all information can be found in one place which was very helpful
 - Keep: Scheduled messages to group chat - this has allowed us to schedule reminders, ensuring everyone is reminded to get their assigned tasks completed
 - Change: Change/update/fix up the Notion. As pages are being added and added over time, it is starting to get cluttered.
+- Change: Schedule more team meetings/standups - we currently have been doing 3 meeting a week, but including a fourth one can ensure stronger communication within the team so that everyone knows what they are upto and what is expected of them in coming future.
