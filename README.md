@@ -20,6 +20,6 @@ Alternatively, run via play button. Access on: http://localhost:8080/
 
 ## Records
 * Github repository: https://github.com/rmit-cosc2299/sept-2026-group-project-hannahhpham 
-* Github Project Board: https://github.com/orgs/rmit-cosc2299/projects/105/views/1
+* Github Project Board: https://github.com/orgs/rmit-cosc2299/projects/105
 
 See [Instructions](INSTRUCTIONS.md)
