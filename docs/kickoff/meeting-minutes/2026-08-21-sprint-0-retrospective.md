@@ -45,5 +45,5 @@ Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <b
 [Things to keep. Things to change.]
 - Keep: Notion board - has been very helpful as our oracle/point of truth; all information can be found in one place which was very helpful
 - Keep: Scheduled messages to group chat - this has allowed us to schedule reminders, ensuring everyone is reminded to get their assigned tasks completed
-- Change: Change/update/fix up the Notion. As pages are being added and added over time, it is starting to get cluttered.
+- Change: Change/update/fix up the Notion. As pages are being added and added over time, it is starting to get cluttered. Would love to have a dedicated to-do space for what we discuss in the standups.
 - Change: Schedule more team meetings/standups - we currently have been doing 3 meeting a week, but including a fourth one can ensure stronger communication within the team so that everyone knows what they are upto and what is expected of them in coming future.
