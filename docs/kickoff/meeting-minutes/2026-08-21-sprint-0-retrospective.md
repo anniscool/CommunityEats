@@ -5,7 +5,7 @@
 ## Date: 21/08/2026
 
 ## Attended:
-Ananya_ `Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale
+Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale
 ## Scrum Master:
 Hannah Pham
 ## Product Owner:
@@ -14,9 +14,6 @@ Dale Stanbrough
 Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Shravani Bhosale
 
 -----------------------------------
-
-# REMOVE ME: NO MORE THAN 2 PAGES
-
 
 ## 1. Things That Went Well
 [What went well? What was the team happy about?]
