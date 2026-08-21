@@ -21,5 +21,6 @@ Alternatively, run via play button. Access on: http://localhost:8080/
 ## Records
 * Github repository: https://github.com/rmit-cosc2299/sept-2026-group-project-hannahhpham 
 * Github Project Board: https://github.com/orgs/rmit-cosc2299/projects/105
+* Notion Board (for calendar, misc links, notes, and things that aren't able to be done on Project Board): https://app.notion.com/p/SEPT-Group-Project-P06-07-3ad281c6814b80bca646e8ffc4e78f31?source=copy_link
 
 See [Instructions](INSTRUCTIONS.md)
