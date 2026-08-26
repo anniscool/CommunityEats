@@ -1,0 +1,16 @@
+package au.edu.rmit.sept.webapp.controllers;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.ui.Model;
+
+import java.util.Arrays;
+
+@Controller
+public class OrderController {
+    @GetMapping("/order")
+    public String home(Model model){
+        return "order/order.html";
+    }
+
+}
