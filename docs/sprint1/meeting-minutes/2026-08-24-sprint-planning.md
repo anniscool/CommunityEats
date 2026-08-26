@@ -4,11 +4,11 @@
 ## Meeting No: 10
 
 ### Meeting Details
-| Date:      | ...                                                                                                             |
-|------------|-----------------------------------------------------------------------------------------------------------------|
-| Venue:     | ...                                                                                                             |
+| Date:      | 24/08/2026                                                                                          |
+|------------|-----------------------------------------------------------------------------------------------------|
+| Venue:     | Temas (online)                                                                                      |
 | Attendees: | Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Hannah Pham <br> Shravani Bhosale |
-| Apologies: | Fevie Llave                                                                                                                |
+| Apologies: | Fevie Llave                                                                                         |
 
 ### Information / Decisions
 | No. | Item                                                                                                                                                                                                                                    |
