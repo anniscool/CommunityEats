@@ -7,10 +7,10 @@ import org.springframework.ui.Model;
 import java.util.Arrays;
 
 @Controller
-public class SignInController {
-    @GetMapping("/signin")
+public class SignUpController {
+    @GetMapping("/signup")
     public String home(Model model){
-        return "user/signIn.html";
+        return "user/signUp.html";
     }
 
 }
