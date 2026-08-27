@@ -23,3 +23,4 @@
 | 1   | Continue going through web app coding notes | Everyone | 28/08/2026 |
 | 2   | Populate frontend of our base pages         | Everyone | 28/08/2026 |
 | 3   | Basic footer                                | Hannah   | 28/08/2026 |
+| 4   | Create global css                           | Ananya   | 28/08/2026 |
