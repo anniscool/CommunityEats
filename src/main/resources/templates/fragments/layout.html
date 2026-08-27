@@ -1,0 +1,38 @@
+<!--code taken from Sebastian's web app tutorial -->
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="utf-8">
+    <title>Layout page</title>
+    <!-- Layout -->
+    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet" />
+    <link th:href="@{/css/app.css}" rel="stylesheet" />
+    <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}" defer></script>
+    <script th:src="@{/js/app.js}" defer></script>
+    <!-- / Layout -->
+</head>
+
+
+<body>
+
+<nav>
+    <img class="logo" src="/logo.png" alt="logo">
+</nav>
+
+<!-- container class tells child classes to override the content. everything in the main tag
+     will contain the child page's content-->
+<main class="container">
+    <div layout:fragment="content">
+        <p>This content will be overridden with child page content</p>
+    </div>
+</main>
+
+<footer>
+    <p th:class="light-text">CommunityEats 2026</p>
+</footer>
+
+
+</body>
+
+</html>

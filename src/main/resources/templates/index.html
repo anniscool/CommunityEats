@@ -1,27 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
     <title>CommunityEats</title>
 </head>
-<body>
-    <header>
-        <img th:class="logo" src="/logo.png">
-    </header>
-    <section>
-        <h2>Welcome to CommunityEats</h2>
-        <p>this is temporary directory to work on frontend code</p>
-        <a href="http://localhost:8080/listing">Listing</a>
-        <a href="http://localhost:8080/pickup">Pickup</a>
-        <a href="http://localhost:8080/order">Order</a>
-        <a href="http://localhost:8080/signup">Sign Up</a>
-        <a href="http://localhost:8080/login">Log in</a>
 
-    </section>
+<body>
+
+    <main>
+        <div layout:fragment="content">
+            <section>
+                <h2>Welcome to CommunityEats</h2>
+                <p>this is temporary directory to work on frontend code</p>
+                <a href="http://localhost:8080/listing">Listing</a>
+                <a href="http://localhost:8080/pickup">Pickup</a>
+                <a href="http://localhost:8080/order">Order</a>
+                <a href="http://localhost:8080/signin">Sign in</a>
+                <a href="http://localhost:8080/login">Log in</a>
+
+            </section>
+        </div>
+    </main>
+
 </body>
 
-<footer>
-    <p th:class="light-text">CommunityEats 2026</p>
-</footer>
 </html>
