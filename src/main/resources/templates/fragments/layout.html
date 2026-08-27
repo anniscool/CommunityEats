@@ -6,6 +6,8 @@
     <meta charset="utf-8">
     <title>Layout page</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/logo.png"/>
+
+    <!-- this gives us access to bootstrap stuff -->
     <!-- Layout -->
     <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet" />
     <link th:href="@{/css/app.css}" rel="stylesheet" />
@@ -14,23 +16,59 @@
     <!-- / Layout -->
 </head>
 
+<body class="d-flex flex-column min-vh-100">
 
-<body>
+<div>
+    <nav class="navbar navbar-expand-lg px-5 py-2">
+        <a href="/">
+            <img class="logo" src="/logo.png" alt="logo" style="width:50px">
+        </a>
 
-<nav>
-    <img class="logo" src="/logo.png" alt="logo">
-</nav>
+<!--        links -->
+        <div class='text-white'>
+            <a href="/listing">Listing</a>
+            <a href="/pickup">Pickup</a>
+            <a href="/order">Order</a>
+            <a href="/signup">Sign Up</a>
+            <a href="/login">Log in</a>
+        </div>
+    </nav>
+</div>
+
 
 <!-- container class tells child classes to override the content. everything in the main tag
      will contain the child page's content-->
+<!--for this to work, the layout:fragment="content tag needs to be in a div tag that is within the main body-->
 <main class="container">
     <div layout:fragment="content">
-        <p>This content will be overridden with child page content</p>
+<!--       this is the child class content-->
     </div>
 </main>
 
-<footer>
-    <p th:class="light-text">CommunityEats 2026</p>
+<footer class="p-5 mt-auto d-flex justify-content-between">
+    <div class="ps-5">
+        <p class="fs-5 fw-bold text-white ">CommunityEats</p>
+        <p class="small fst-italic">Connecting our food with our community.</p>
+    </div>
+
+<!--    links -->
+    <div class="d-flex ">
+        <div class="pe-5">
+            <p class="text-white fw-bolder">Platform</p>
+            <a href="/listing">Meal Listings</a><br/>
+            <a href="/pickup">Pickups</a><br/>
+            <a href="/order">Your Orders</a><br/>
+        </div>
+
+        <div class="ps-5 pe-5">
+            <p class="text-white fw-bolder">User Management</p>
+            <a href="/signup">Sign Up</a><br/>
+            <a href="/login">Log in</a><br/>
+        </div>
+
+
+    </div>
+
 </footer>
 
 

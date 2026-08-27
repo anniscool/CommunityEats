@@ -11,6 +11,8 @@
     --peach: #e39168;                   /* peachy pink */
     --mandarin: #df802c;                /* mandarin orange */
     --dark-green: #696e21;              /* dark green */
+    --dark-brown: #2C1A0E;               /* dark brown */
+    --links: #8e44ad;                     /* light brown for links*/
 
     --mandarin-dark: #975820;                /* mandarin orange */
 }
@@ -55,6 +57,11 @@ nav {
 
 a {
     text-decoration: none;
+    color: #FAF7F2;
+}
+
+a:hover {
+    text-decoration: underline;
 }
 
 button {
@@ -71,8 +78,22 @@ section {
 }
 
 footer {
-    background-color: var(--dark-green);
+    background-color: var(--dark-brown);
+    padding: 20px;
+
 }
+
+footer a {
+    color: #D1C6C5;
+    font-size: 13px;
+}
+
+
+footer p {
+    color: #D1C6C5;
+    font-size: 16px;
+}
+
 
 * {
     font-family: 'Verdana', sans-serif;

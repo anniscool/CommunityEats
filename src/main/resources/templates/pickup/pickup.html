@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
     <title>CommunityEats</title>
 </head>
 <body>
-<header>
-    <img th:class="logo" src="/logo.png">
-</header>
-<section>
-    <h2>Pickup</h2>
-</section>
+
+    <main>
+        <div layout:fragment="content">
+            <section>
+                <h2>Pickup</h2>
+            </section>
+        </div>
+    </main>
+
 </body>
 
 <footer>
