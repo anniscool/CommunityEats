@@ -1,4 +1,3 @@
-
 # RMIT COSC2299 SEPT Major Project
 
 # Group Information
@@ -14,7 +13,7 @@ Group-P6-07
 
 ## Run Using
 ```bash
-mvn spring-boot:run     # run the application
+mvn clean spring-boot:run     # run the application
 ```
 Alternatively, run via play button. Access on: http://localhost:8080/
 

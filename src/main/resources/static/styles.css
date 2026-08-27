@@ -1,5 +1,22 @@
+/* fonts */
+@import url(https://fonts.googleapis.com/css?family=Raleway);
+@import url(https://fonts.googleapis.com/css?family=Verdana);
+@import url(https://fonts.googleapis.com/css?family=Open+Sans);
+@import url(https://fonts.googleapis.com/css?family=Playfair+Display);
+
+/* global colours */
+:root {
+    --primary-bg: #f1dcc4;              /* peach flesh */
+    --secondary-bg: #c9b965;            /* lemon yellow */
+    --peach: #e39168;                   /* peachy pink */
+    --mandarin: #df802c;                /* mandarin orange */
+    --dark-green: #696e21;              /* dark green */
+
+    --mandarin-dark: #975820;                /* mandarin orange */
+}
+
 .logo{
-    width:5%;
+    width:10%;
 
 }
 
@@ -15,4 +32,48 @@
 
 section, footer {
     padding-left: 200px;
+}
+
+body {
+    background-color: var(--primary-bg);
+}
+
+h1 {
+    color: var(--dark-green);
+    font-family: 'Playfair Display', serif;
+    font-weight: bolder;
+}
+
+h2 {
+    color: var(--mandarin);
+    font-family: 'Raleway', Arial, sans-serif;
+}
+
+nav {
+    background-color: var(--peach);
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    background-color: var(--mandarin);
+}
+
+button:hover {
+    background-color: var(--mandarin-dark);
+}
+
+section {
+    background-color: var(--secondary-bg);
+    padding: 30px;
+}
+
+footer {
+    background-color: var(--dark-green);
+}
+
+* {
+    font-family: 'Verdana', sans-serif;
 }
