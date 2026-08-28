@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class pickupController {
     @GetMapping("/pickup")
     public String home(Model model){
-        return "pickup/pickup.html";
+        return "orderPickup/pickup.html";
     }
 
 }
