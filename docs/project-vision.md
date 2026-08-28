@@ -6,13 +6,13 @@ CommunityEats
 Many local communities have limited takeaway options, with most choices consisting of fast food or packaged meals, making it difficult for residents to enjoy authentic and culturally diverse cuisine without travelling outside their suburb. While online food delivery platforms offer greater variety, additional service and delivery fees make these meals more expensive, even for customers who are willing to pick up their own orders. At the same time, many talented home cooks are unable to share their food with the wider community due to the high costs and financial risks of opening a restaurant. As a result, communities miss out on diverse, home-cooked meals, and local cooks lose opportunities to showcase their culinary skills and earn an income. CommunityEats aims to bridge this gap by connecting home cooks with nearby food lovers through a pickup-based platform, making authentic local cuisine more accessible while reducing costs for customers and lowering the barriers for aspiring food entrepreneurs.
 
 ## User Roles
-| Role            | Description                                                                                                                                                               |
-|-----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| New Cook        | A new user who is registering as a cook. They would typically wish to start a business on a small scale or pursue their cooking passion by selling food from their homes. |
-| Returning Cook  | Cooks who have already started selling food. Potentially established small businesses wanting to expand their reach.                                                      |
-| New Buyer       | A new user who is looking to buy local food and support local business. They can place orders and can explore the menus of local Cooks around them.                       |
-| Returning Buyer | Buyers who have already registered for an account. They would be wanting to continue to support local business.                                                           |
-| Admin           | Official moderator who can remove inappropriate listings and monitor accounts.                                                                                            |
+| Role              | Description                                                                                                                                                                 |
+|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Unsigned in Buyer | A buyer who is not signed in who is simply searching for meals through the search functions. They will not be able to order without logging in / signing up.                |
+| Signed in Buyer   | A buyer who is signed into their buyer account. They can search for meals and place an order which will be reflected in the dashboard.                                      |
+| Unsigned in Cook  | A cook who can browse meal listings but cannot place an order without a buyer account and cannot access their pending orders, menu and bio without logging in / signing up. |
+| Signed in Cook    | A cook who is logged in. They can edit their bio, manage their menu and orders received but cannot order any meals without a separate buyer account.                        |
+| Admin             | Official moderator who can remove inappropriate listings and monitor accounts.                                                                                              |
 
 ## Core Features
 [Bullet list of the main feature areas — name and one-liner each]
@@ -61,8 +61,9 @@ Many local communities have limited takeaway options, with most choices consisti
 1. spring-boot-starter-websocket
 
 ## Change Log
-| Date | Change                      | Author   | 
-|------|-----------------------------|----------| 
-| 3/8  | Initial Setup               | Hannah   |
-| 7/8  | Adding vision details       | All      |
-| 17/8 | Adding dependencies details | Annabell |
+| Date | Change                                         | Author   | 
+|------|------------------------------------------------|----------| 
+| 3/8  | Initial Setup                                  | Hannah   |
+| 7/8  | Adding vision details                          | All      |
+| 17/8 | Adding dependencies details                    | Annabell |
+| 28/8 | Revised User Roles to reflect signed-in status | Ananya   |

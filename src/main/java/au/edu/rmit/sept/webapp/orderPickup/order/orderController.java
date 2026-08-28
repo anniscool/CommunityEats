@@ -8,6 +8,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class orderController {
     @GetMapping("/order")
     public String home(Model model){
-        return "order/order.html";
+        return "orderPickup/order.html";
     }
 }
