@@ -35,6 +35,22 @@ p {
     color: var(--dark-green);
     font-family: 'Raleway', Arial, sans-serif;
     font-weight: bold;
+    font-size: 14px;
+    margin: 0;
+}
+
+.mealLabel {
+    color: var(--dark-green);
+    font-family: 'Raleway', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0;
+}
+
+.p2 {
+    color: var(--dark-brown);
+    font-family: 'Raleway', Arial, sans-serif;
+    font-weight: bold;
     font-size: 12px;
     margin: 0;
 }
@@ -115,4 +131,27 @@ p {
 .rightAlign{
     justify-content: flex-end;
     display: flex;
+}
+
+.row{
+    display: grid;
+    gap:20px;
+    /*splits into two parts*/
+    grid-template-columns: 1fr 1fr;
+}
+
+.uploadZone {
+    margin-top: 12px;
+    border: 1px dashed var(--mandarin);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--offwhite);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.uploadZone:hover {
+    background: #ffebcd;
+    border-color: var(--mandarin-dark);
 }

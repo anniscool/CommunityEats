@@ -4,58 +4,129 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/mealListing/listing.css">
     <title>CommunityEats</title>
 </head>
 <body>
 
 <main>
-    
     <div layout:fragment="content">
-        <section>
-            <h1>Meal Listings</h1>
-            <h2>List a new meal</h2>
-            <p>Fill in the details of your new listing</p>
-            <h3>Meal Details</h3>
+        <div class="parent">
+            <h1>List a new meal</h1>
+            <h2>Fill in the details of your new listing</h2>
             <form>
                 <div>
-                    <p>Meal name</p>
-                    <input name="mealName" type="text">
+                    <label class="mealLabel">Meal name <span style="color:darkred">
+                        *
+                    </span></label>
+                    <input placeholder="e.g Pasta" class="inputShortText" name="mealName" type="text">
                 </div>
                 <div>
-                    <p>Photo</p>
-                    <input name="photo" type="file">
+                    <label class="mealLabel">Images <span style="color:darkred">
+                        *
+                    </span></label>
+                    <div class="uploadZone">
+                        <img height="50" width="50" src="https://uxwing.com/wp-content/themes/uxwing/download/video-photography-multimedia/photo-icon.png">
+                    </div>
                 </div>
                 <div>
-                    <p>Description</p>
-                    <input name="description" type="text">
+                    <label class="mealLabel">Description <span style="color:darkred">
+                        *
+                    </span></label>
+                    <textarea placeholder="e.g Creamy pasta with sauce" class="inputLongText" name="description" type="text"></textarea>
                 </div>
                 <div>
-                    <p>Cuisine type</p>
-                    <input name="cusineType" type="text">
+                    <label class="mealLabel">Cuisine Type <span style="color:darkred">
+                        *
+                    </span></label>
+                    <select class="inputShortText" id="cuisineType" name="cuisineType">
+                        <option disabled>Select a cuisine type</option>
+                        <option value="aus">Australian</option>
+                        <option value="chn">Chinese</option>
+                        <option value="ita">Italian</option>
+                        <option value="ind">Indian</option>
+                        <option value="grc">Greek</option>
+                        <option value="tha">Thai</option>
+                        <option value="mex">Mexican</option>
+                        <option value="usa">American</option>
+                        <option value="gbr">British</option>
+                        <option value="jpn">Japanese</option>
+                        <option value="nga">Nigerian</option>
+                        <option value="bal">Balkans</option>
+                        <option value="mea">Middle Eastern</option>
+                        <option value="sam">South American</option>
+                        <option value="eas">East Asian</option>
+                        <option value="sea">South East Asian</option>
+                        <option value="soa">South Asian</option>
+                        <option value="eur">European</option>
+                        <option value="afr">African</option>
+                        <option value="fus">Fusion</option>
+                        <option value="dst">Desert</option>
+                        <option value="oth">Other</option>
+                    </select>
+
                 </div>
                 <div>
-                    <p>Ingredients</p>
-                    <input name="ingredients" type="text">
+                    <label class="mealLabel">Dietary</label>
+                    <p class="p2">Select all that apply</p>
+                    <div class="row">
+                        <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" name="vegetarian" value="vegetarian">
+                            Vegetarian
+                        </label>
+
+                        <label class="p2"  for="vegan"><input type="checkbox" id="vegan" name="vegan" value="vegan">
+                            Vegan
+                        </label>
+
+                        <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" name="glutenfree" value="glutenfree">
+                            Gluten Free
+                        </label>
+
+                        <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" name="dairyfree" value="dairyfree">
+                            Dairy Free
+                        </label>
+
+                        <label class="p2"  for="halal"><input type="checkbox" id="halal" name="halal" value="halal">
+                            Halal
+                        </label>
+
+                        <label class="p2" for="kosher"><input type="checkbox" id="kosher" name="kosher" value="kosher">
+                            Kosher
+                        </label>
+                    </div>
                 </div>
                 <div>
-                    <p>Pricing</p>
-                    <input name="pricing" type="number">
+                    <label class="mealLabel">Ingredients <span style="color:darkred">
+                        *
+                    </span></label>
+                    <textarea placeholder="e.g flour, eggs, cream" class="inputLongText" name="ingredients" type="text"></textarea>
                 </div>
+                <div class="row">
+                    <div>
+                        <label class="mealLabel">Pricing per serve ($) <span style="color:darkred">
+                        *
+                    </span></label>
+                        <input placeholder="0.00" class="inputShortText"  name="pricing" type="number">
+                    </div>
+                    <div>
+                        <label class="mealLabel">Portions <span style="color:darkred">
+                        *
+                        </span></label>
+                        <input placeholder="e.g 4" class="inputShortText" name="portions" type="number">
+                    </div>
+                </div>
+
                 <div>
-                    <p>Portions</p>
-                    <input name="portions" type="number">
+                    <label class="mealLabel">Pickup address <span style="color:darkred">
+                        *
+                    </span></label>
+                    <input class="inputShortText" name ="address" type="text">
                 </div>
-                <div>
-                    <p>Pick up address</p>
-                    <input name ="address" type="text">
+                <div class="rightAlign">
+                    <button class="submitBtn" type="submit">Publish</button>
                 </div>
-                <button type="submit">Publish</button>
             </form>
-
-
-
-
-        </section>
+        </div>
     </div>
 
 </main>
