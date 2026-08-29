@@ -13,8 +13,9 @@
     --dark-green: #696e21;              /* dark green */
     --dark-brown: #2C1A0E;               /* dark brown */
     --links: #8e44ad;                     /* light brown for links*/
-
     --mandarin-dark: #975820;                /* mandarin orange */
+    --offwhite: #fffff4;                    /* can use for pages */
+    --offwhite-yellow: #fffaf0;             /* can use for inputs */
 }
 
 .logo{
@@ -73,7 +74,7 @@ button:hover {
 }
 
 section {
-    background-color: var(--secondary-bg);
+    background-color: var(--primary-bg);
     padding: 30px;
 }
 
@@ -97,4 +98,51 @@ footer p {
 
 * {
     font-family: 'Verdana', sans-serif;
+}
+
+/* some custom input boxes */
+.inputShortText {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 10px 13px;
+    border: 1px solid #e0ddd4;
+    border-radius: 8px;
+    background: var(--offwhite-yellow);
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    justify-content: center;
+    display: flex;
+    margin-bottom: 8px;
+}
+
+.inputShortText:focus {
+    border-color: var(--dark-brown);
+    background: #fff;
+}
+
+.inputLongText {
+    width: 100%;
+    min-height: 100px;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 10px 13px;
+    border: 1px solid #e0ddd4;
+    border-radius: 8px;
+    background: var(--offwhite-yellow);
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    justify-content: center;
+    resize: vertical;
+    display: flex;
+    overflow: scroll;
+    margin-bottom: 8px;
+
+}
+
+.inputLongText:focus {
+    border-color: var(--dark-brown);
+    background: #fff;
 }

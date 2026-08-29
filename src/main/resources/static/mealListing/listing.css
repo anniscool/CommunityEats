@@ -1,0 +1,118 @@
+/* fonts */
+@import url(https://fonts.googleapis.com/css?family=Raleway);
+@import url(https://fonts.googleapis.com/css?family=Verdana);
+@import url(https://fonts.googleapis.com/css?family=Open+Sans);
+@import url(https://fonts.googleapis.com/css?family=Playfair+Display);
+
+:root {
+    --primary-bg: #f1dcc4;              /* peach flesh */
+    --secondary-bg: #c9b965;            /* lemon yellow */
+    --peach: #e39168;                   /* peachy pink */
+    --mandarin: #df802c;                /* mandarin orange */
+    --dark-green: #696e21;              /* dark green */
+    --dark-brown: #2C1A0E;               /* dark brown */
+    --links: #8e44ad;                     /* light brown for links*/
+    --mandarin-dark: #975820;                /* mandarin orange */
+    --offwhite: #fffff4;                    /* can use for pages */
+    --offwhite-yellow: #fffaf0;             /* can use for inputs */
+}
+
+body{
+    background-color: var(--offwhite);
+}
+
+h1 {
+    color: var(--dark-brown);
+    padding-top: 50px;
+}
+
+h2 {
+    color: var(--dark-brown);
+    font-size: 16px;
+}
+
+p {
+    color: var(--dark-green);
+    font-family: 'Raleway', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    margin: 0;
+}
+
+.parent {
+    width: 50%;
+    margin: 0 auto;
+    text-align: left;
+}
+.centerInput {
+    justify-content: center;
+    display: flex;
+}
+
+.inputShortText {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 10px 13px;
+    border: 1px solid #e0ddd4;
+    border-radius: 8px;
+    background: var(--offwhite-yellow);
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    justify-content: center;
+    display: flex;
+    margin-bottom: 8px;
+}
+
+.inputShortText:focus {
+    border-color: var(--dark-brown);
+    background: #fff;
+}
+
+.inputLongText {
+    width: 100%;
+    min-height: 100px;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 10px 13px;
+    border: 1px solid #e0ddd4;
+    border-radius: 8px;
+    background: var(--offwhite-yellow);
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    justify-content: center;
+    resize: vertical;
+    display: flex;
+    overflow: scroll;
+    margin-bottom: 8px;
+
+}
+
+.inputLongText:focus {
+    border-color: var(--dark-brown);
+    background: #fff;
+}
+
+.submitBtn {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    background-color: var(--mandarin);
+    width: 80px;
+    height: 50px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-family: 'Raleway', Arial, sans-serif;
+    border: #975820;
+}
+
+.submitBtn:hover{
+    background-color: #975820;
+}
+
+.rightAlign{
+    justify-content: flex-end;
+    display: flex;
+}
