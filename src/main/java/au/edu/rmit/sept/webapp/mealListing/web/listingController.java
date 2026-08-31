@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.mealListing;
+package au.edu.rmit.sept.webapp.mealListing.web;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
