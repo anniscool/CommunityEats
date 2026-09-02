@@ -7,9 +7,9 @@
 /* global colours */
 :root {
     --primary-bg: #f1dcc4;              /* peach flesh */
-    --secondary-bg: #c9b965;            /* lemon yellow */
+    --secondary-bg: #c98b65;            /* lemon yellow */
     --peach: #e39168;                   /* peachy pink */
-    --mandarin: #df802c;                /* mandarin orange */
+    --mandarin: #f4a45e;                /* mandarin orange */
     --dark-green: #696e21;              /* dark green */
     --dark-brown: #2C1A0E;               /* dark brown */
     --links: #8e44ad;                     /* light brown for links*/
@@ -47,7 +47,7 @@ section, footer {
 }
 
 body {
-    background-color: var(--primary-bg);
+    background-color: var(--offwhite);
 }
 
 h1 {
@@ -70,10 +70,6 @@ a {
     color: #FAF7F2;
 }
 
-a:hover {
-    text-decoration: underline;
-}
-
 button {
     background-color: var(--mandarin);
 }
@@ -82,7 +78,7 @@ button:hover {
     background-color: var(--mandarin-dark);
 }
 
-section {
+section, header {
     background-color: var(--primary-bg);
     padding: 30px;
 }
