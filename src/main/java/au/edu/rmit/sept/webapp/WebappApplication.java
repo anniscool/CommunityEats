@@ -18,7 +18,7 @@ public class WebappApplication {
 		try {
 			Connection connection = H2DatabaseConnection.getConnection();
 			// Create a table and insert data
-			String createTableSQL = "CREATE TABLE IF NOT EXISTS users (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(255), email VARCHAR(255), password VARCHAR(255), userType VARCHAR(255))";
+			String createTableSQL = "CREATE TABLE IF NOT EXISTS users (id INT AUTO_INCREMENT PRIMARY KEY, firstName VARCHAR(255), lastName VARCHAR(255), email VARCHAR(255), password VARCHAR(255), userType VARCHAR(255))";
 			PreparedStatement createTableStatement = connection.prepareStatement(createTableSQL);
 			createTableStatement.executeUpdate();
 		} catch (SQLException e) {
@@ -27,24 +27,26 @@ public class WebappApplication {
 		try {
 			// The database exists, so insert some data into it
 			Connection connection = H2DatabaseConnection.getConnection();
-			String insertDataSQL = "INSERT INTO users (name, email, password, userType) VALUES (?, ?, ?, ?)";
+			String insertDataSQL = "INSERT INTO users (firstName, lastName, email, password, userType) VALUES (?, ?, ?, ?, ?)";
 
 			try (PreparedStatement insertDataStatement = connection.prepareStatement(insertDataSQL)) {
 				//insert data
 
 				//cook data
-				insertDataStatement.setString(1, "John Doe");
-				insertDataStatement.setString(2, "johndoe@gmail.com");
-				insertDataStatement.setString(3, "123");
-				insertDataStatement.setString(4, "cook");
+				insertDataStatement.setString(1, "John");
+				insertDataStatement.setString(2, "Doe");
+				insertDataStatement.setString(3, "johndoe@gmail.com");
+				insertDataStatement.setString(4, "123");
+				insertDataStatement.setString(5, "cook");
 
 				insertDataStatement.executeUpdate();
 
 				//buyer data
-				insertDataStatement.setString(1, "Jane Doe");
-				insertDataStatement.setString(2, "janedoe@gmail.com");
-				insertDataStatement.setString(3, "123");
-				insertDataStatement.setString(4, "buyer");
+				insertDataStatement.setString(1, "Jane");
+				insertDataStatement.setString(2, "Doe");
+				insertDataStatement.setString(3, "janedoe@gmail.com");
+				insertDataStatement.setString(4, "123");
+				insertDataStatement.setString(5, "buyer");
 				insertDataStatement.executeUpdate();
 
 				// Now get the data back out again
@@ -54,7 +56,7 @@ public class WebappApplication {
 					while (resultSet.next()) {
 						// There may be multiple selected rows from the table; this loop iterates over each of them
 						int id = resultSet.getInt("id");
-						String name = resultSet.getString("name");
+						String name = resultSet.getString("firstName");
 						System.out.println("ID: " + id + ", Name: " + name);
 					}
 				}
