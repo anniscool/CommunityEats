@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class signupController {
     @GetMapping("/signup")
     public String home(Model model){
+        model.addAttribute("user", new User());
         return "user/signUp.html";
     }
 
