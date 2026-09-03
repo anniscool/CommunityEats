@@ -10,12 +10,33 @@
 <main>
     <div layout:fragment="content">
         <div class="row min-vh-100 full-bleed">
-            <div class="col-6 p-0" style="background-color: lightblue;">
-                <p>will replace this with proper styling soon</p>
+            <div class="col-6 p-0 hero-image">
+                <div class="hero-overlay">
+                <div class="hero-content">
+                    <p class="hero-tag">Local. Homemade. Yours.</p>
+                    <h1 class="hero-heading">Where home cooking finds <br><span class="hero-accent">its community.</span></h1>
+                    <p class="hero-subtext">Connecting passionate home cooks with food lovers who crave something real. Made with care, shared with heart.</p>
+
+                    <ul class="hero-features">
+                        <li>List your meals and set your own pickup times</li>
+                        <li>Browse local food and order from your neighbours</li>
+                        <li>Build your reputation through community reviews</li>
+                    </ul>
+                </div>
+
+                <div class="hero-review">
+                    <div class="hero-stars">★★★★★</div>
+                    <p class="hero-quote">"a fantasic quote here"</p>
+                    <p class="hero-author">name of cook here <span>· Home Cook, Melbourne</span></p>
+                </div>
         </div>
+
+            </div>
 
             <div class="col-6 d-flex align-items-center">
                 <form th:action="@{/signup}" th:object="${user}" method="post" class="w-100 px-5">
+                    <h1 class="text-center mb-4">Join the table.</h1>
+                    <p class="text-center text-muted mb-4 small">Already have an account? <a th:href="@{/login}" class="fw-semibold text-decoration-underline text-primary">Sign in</a></p>
                     <div class="row mb-3">
                         <div class="col-6">
                             <label class="form-label">First name</label>
