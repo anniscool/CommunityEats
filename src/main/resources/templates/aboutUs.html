@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/userManagement/aboutUs.css">
+    <title>About Us</title>
+</head>
+<body>
+
+<main>
+    <div layout:fragment="content">
+        <div class="container-xl">
+            <div class="topContainer">
+                <h1>Food made <span style="color: var(--peach)">at home,</span></h1>
+                <h1>shared with</h1>
+                <h1 style="color: var(--dark-green)"><u>neighbours.</u></h1>
+                <p>Community Eats is designed to bring together your local community through food.</p>
+                <p>So whether you are a home cook, or someone looking for a home cooked meal,</p>
+                <p>Community Eats is for you!</p>
+                <button>Join Today!</button> <a href="/login">Already a member? Login Now!</a>
+            </div>
+            <div class="quoteContainer">
+                <div>
+                    <hr/>
+                </div>
+                <div>
+                    <h2>"Food is the way to the heart."</h2>
+                </div>
+                <div>
+                    <hr/>
+                </div>
+            </div>
+            <div>
+                <h5>What We Stand For</h5>
+                <h1>Values baked into</h1>
+                <h1>everything we do</h1>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
