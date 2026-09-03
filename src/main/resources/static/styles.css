@@ -27,6 +27,16 @@
     margin-right: -50vw;
 }
 
+.form-label {
+    font-family: 'Raleway', Arial, sans-serif;
+    font-weight: bold;
+}
+
+label,
+.text-muted {
+    font-family: 'Raleway', Arial, sans-serif;
+}
+
 .logo{
     width:10%;
 
