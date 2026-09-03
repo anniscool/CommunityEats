@@ -24,9 +24,9 @@ public class WebappApplication {
 //		} catch (SQLException e) {
 //			e.printStackTrace();
 //		}
-//		try {
-//			// The database exists, so insert some data into it
-//			Connection connection = H2DatabaseConnection.getConnection();
+		try {
+			// The database exists, so insert some data into it
+			Connection connection = MySQLDatabaseConnection.getConnection();
 //			String insertDataSQL = "INSERT INTO users (firstName, lastName, email, password, userType) VALUES (?, ?, ?, ?, ?)";
 //
 //			try (PreparedStatement insertDataStatement = connection.prepareStatement(insertDataSQL)) {
@@ -50,20 +50,21 @@ public class WebappApplication {
 //				insertDataStatement.executeUpdate();
 //
 //				// Now get the data back out again
-//				String selectDataSQL = "SELECT * FROM users";
-//				try (PreparedStatement selectDataStatement = connection.prepareStatement(selectDataSQL)) {
-//					ResultSet resultSet = selectDataStatement.executeQuery();
-//					while (resultSet.next()) {
-//						// There may be multiple selected rows from the table; this loop iterates over each of them
-//						int id = resultSet.getInt("id");
-//						String name = resultSet.getString("firstName");
-//						System.out.println("ID: " + id + ", Name: " + name);
-//					}
-//				}
+				String selectDataSQL = "SELECT * FROM users";
+				try (PreparedStatement selectDataStatement = connection.prepareStatement(selectDataSQL)) {
+					ResultSet resultSet = selectDataStatement.executeQuery();
+					while (resultSet.next()) {
+						// There may be multiple selected rows from the table; this loop iterates over each of them
+						int id = resultSet.getInt("id");
+						String name = resultSet.getString("firstName");
+						String phNum = resultSet.getString("phoneNum");
+						System.out.println("ID: " + id + ", Name: " + name + ", Phone Number: " + phNum);
+					}
+				}
 //			}
-//		} catch (SQLException e) {
-//			e.printStackTrace();
-//		}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 
 		//run the application
 		SpringApplication.run(WebappApplication.class, args);
