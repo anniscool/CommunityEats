@@ -7,18 +7,38 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.BindingResult;
+import jakarta.validation.Valid;
+
 @Controller
 public class signupController {
+
+    @Autowired
+    private UserRepository userRepository;
+
+
+    //when /signup is visited,
     @GetMapping("/signup")
     public String home(Model model){
-        model.addAttribute("user", new User());
-        return "user/signUp.html";
+        model.addAttribute("user", new User());     //creates a blank User object and attatches it to page
+        return "user/signUp.html";              //upon visiting /signup, the empty signup form is shown
     }
 
-    @PostMapping("/signup")
-    public String submitSignup(@ModelAttribute("user") User user) {
-        System.out.println("Received signup: " + user.getFirstName() + " " + user.getLastName() + " (" + user.getEmail() + ") as " + user.getUserType());
-        return "user/signUp.html"; //currently doesn't redirect to the login page; just reloads the empty signup page. will fix routing once decided on which page to redirect user to
+    @PostMapping("/signup")     //runs when user hits 'submit', ie a POST request
+    public String submitSignup(@Valid @ModelAttribute("user") User user, BindingResult result) {
+
+        if (!user.getPassword().equals(user.getConfirmPassword())) {
+            result.rejectValue("confirmPassword", "error.user", "Passwords do not match.");
+        }
+
+        if (result.hasErrors()) {
+            return "user/signUp.html";
+        }
+
+        userRepository.insertUser(user);
+
+        return "redirect:/login";
     }
 
 }

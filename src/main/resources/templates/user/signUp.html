@@ -41,27 +41,38 @@
                         <div class="col-6">
                             <label class="form-label">First name</label>
                             <input type="text" class="form-control" th:field="*{firstName}" placeholder="Enter your first name here">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
 
                         </div>
                         <div class="col-6">
                             <label class="form-label">Last name</label>
                             <input type="text" class="form-control" th:field="*{lastName}" placeholder="Enter your last name here">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
                         </div>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Email address</label>
                         <input type="email" class="form-control" th:field="*{email}" placeholder="email@example.com">
+                        <div class="text-danger small" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone number</label>
+                        <input type="tel" class="form-control" th:field="*{phoneNum}" placeholder="04XX XXX XXX">
+                        <div class="text-danger small" th:if="${#fields.hasErrors('phoneNum')}" th:errors="*{phoneNum}"></div>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Password</label>
                         <input type="password" class="form-control" th:field="*{password}" placeholder="Min. 8 characters">
+                        <div class="text-danger small" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Confirm Password</label>
                         <input type="password" class="form-control" th:field="*{confirmPassword}" placeholder="Re-enter your password">
+                        <div class="text-danger small" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
                     </div>
 
 
@@ -84,6 +95,7 @@
                                         <small>Browse, order & collect local homemade food</small>
                                     </label>
                                 </div>
+                            <div class="text-danger small" th:if="${#fields.hasErrors('userType')}" th:errors="*{userType}"></div>
 
                         </div>
 
