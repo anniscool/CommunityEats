@@ -1,0 +1,20 @@
+-- if necessary
+
+-- DROP TABLE IF EXISTS BUSINESS;
+-- CREATE TABLE BUSINESS(
+--     busID INT PRIMARY KEY AUTO_INCREMENT,
+--     name VARCHAR(255) NOT NULL,
+--     bio TEXT,
+--     cuisines JSON NOT NULL,                         -- add an array of their cuisines
+--     rating FLOAT NOT NULL DEFAULT 0,
+--     street VARCHAR(255) NOT NULL,
+--     postcode INT NOT NULL,
+--     state VARCHAR(3) NOT NULL,                      -- only the short form (e.g. VIC)
+-- --     phoneNum VARCHAR(15),                           -- optionally different from the user's
+-- --     email VARCHAR(255),                             -- optionally different from the user's
+--     ownerID VARCHAR(255),
+--     CONSTRAINT fk_Users
+--     FOREIGN KEY (ownerID)
+--     REFERENCES Users(email)
+--     ON DELETE CASCADE
+-- );

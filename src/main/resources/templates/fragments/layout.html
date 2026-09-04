@@ -14,6 +14,19 @@
     <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}" defer></script>
     <script th:src="@{/js/app.js}" defer></script>
     <!-- / Layout -->
+
+
+    <style>
+        .navbar > a {
+            padding: 10px;
+            margin: 2px;
+            border-radius: 15px;
+        }
+
+        .navbar > a:hover {
+            background-color: #c66335;
+        }
+    </style>
 </head>
 
 <body class="d-flex flex-column min-vh-100">
@@ -25,12 +38,12 @@
         </a>
 
 <!--        links -->
-        <div class='text-white'>
+        <div class='navbar sticky-md-top text-white'>
             <a href="/listing">Listing</a>
             <a href="/pickup">Pickup</a>
-            <a href="/order">Order</a>
             <a href="/signup">Sign Up</a>
             <a href="/login">Log in</a>
+            <a href="/buyerDashboard">Buyer Dashboard</a>
             <a href="/aboutUs">About Us</a>
         </div>
     </nav>
@@ -40,7 +53,7 @@
 <!-- container class tells child classes to override the content. everything in the main tag
      will contain the child page's content-->
 <!--for this to work, the layout:fragment="content tag needs to be in a div tag that is within the main body-->
-<main class="container">
+<main class="container-fluid">
     <div layout:fragment="content">
 <!--       this is the child class content-->
     </div>
