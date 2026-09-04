@@ -26,7 +26,7 @@ public class WebappApplication {
 //		}
 		try {
 			// The database exists, so insert some data into it
-			Connection connection = MySQLDatabaseConnection.getConnection();
+			Connection connection = H2DatabaseConnection.getConnection();
 //			String insertDataSQL = "INSERT INTO users (firstName, lastName, email, password, userType) VALUES (?, ?, ?, ?, ?)";
 //
 //			try (PreparedStatement insertDataStatement = connection.prepareStatement(insertDataSQL)) {
@@ -50,17 +50,17 @@ public class WebappApplication {
 //				insertDataStatement.executeUpdate();
 //
 //				// Now get the data back out again
-				String selectDataSQL = "SELECT * FROM users";
-				try (PreparedStatement selectDataStatement = connection.prepareStatement(selectDataSQL)) {
-					ResultSet resultSet = selectDataStatement.executeQuery();
-					while (resultSet.next()) {
-						// There may be multiple selected rows from the table; this loop iterates over each of them
-						int id = resultSet.getInt("id");
-						String name = resultSet.getString("firstName");
-						String phNum = resultSet.getString("phoneNum");
-						System.out.println("ID: " + id + ", Name: " + name + ", Phone Number: " + phNum);
-					}
-				}
+//				String selectDataSQL = "SELECT * FROM users";
+//				try (PreparedStatement selectDataStatement = connection.prepareStatement(selectDataSQL)) {
+//					ResultSet resultSet = selectDataStatement.executeQuery();
+//					while (resultSet.next()) {
+//						// There may be multiple selected rows from the table; this loop iterates over each of them
+//						int id = resultSet.getInt("id");
+//						String name = resultSet.getString("firstName");
+//						String phNum = resultSet.getString("phoneNum");
+//						System.out.println("ID: " + id + ", Name: " + name + ", Phone Number: " + phNum);
+//					}
+//				}
 //			}
 		} catch (SQLException e) {
 			e.printStackTrace();
