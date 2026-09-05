@@ -10,28 +10,30 @@
 <body>
 <main>
     <div layout:fragment="content">
-        <div class="loginFormat">
-            <section>
-                <h1>Welcome Back!</h1>
-                <h5>Log In to connect with your local community.</h5>
-                <hr class="border-black" />
-                <form action="#" th:action="@{/login}" th:object="${user}">
-                    <div class="elementFormatting">
-                        <label for="email">Email Address</label>
-                        <input class="inputShortText" type="email" id="email" placeholder="Please enter your email address here."/>
+        <div style="background-color: var(--primary-bg)">
+            <div class="loginFormat">
+                <div>
+                    <h1>Welcome Back!</h1>
+                    <h5>Log In to connect with your local community.</h5>
+                    <hr class="border-black" />
+                    <form>
+                        <div class="elementFormatting">
+                            <label for="email">Email Address</label>
+                            <input class="inputShortText" type="email" id="email" placeholder="Please enter your email address here."/>
+                        </div>
+                        <div class="elementFormatting">
+                            <label for="password">Password</label>
+                            <input class="inputShortText" type="password" id="password" placeholder="Please enter your password here."/>
+                        </div>
+                        <div class="loginButtonFormat">
+                            <button class="loginButton">Log In</button>
+                        </div>
+                    </form>
+                    <div class="redirect">
+                        <p>New to Community Eats? <a href="/signup">Create an Account Now!</a></p>
                     </div>
-                    <div class="elementFormatting">
-                        <label for="password">Password</label>
-                        <input class="inputShortText" type="password" id="password" placeholder="Please enter your password here."/>
-                    </div>
-                    <div class="loginButtonFormat">
-                        <button class="loginButton">Log In</button>
-                    </div>
-                </form>
-                <div class="redirect">
-                    <p>New to Community Eats? <a href="/signup">Create an Account Now!</a></p>
                 </div>
-            </section>
+            </div>
         </div>
     </div>
 </main>
