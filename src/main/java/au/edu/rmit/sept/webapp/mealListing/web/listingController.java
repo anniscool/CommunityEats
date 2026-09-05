@@ -1,19 +1,17 @@
 package au.edu.rmit.sept.webapp.mealListing.web;
 
-import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 
 @Controller
 public class listingController {
+
+    //routes cooks to their profile page which has their listings
+
+    //routes cooks to 'create meal listing' page
     @GetMapping("/listing")
     public String home(Model model){
-        Listing listing = new Listing();
-        model.addAttribute("listing", listing);
-
         return "mealListing/listing.html";
     }
 
@@ -22,5 +20,12 @@ public class listingController {
         return "mealListing/success.html";
     }
 
+    //routes buyers to the search page containing listings
+    @GetMapping("/search")
+    public String search(Model model) {
+        return "mealListing/search.html";
+    }
+
+    //route buyers to specific meal listing
 
 }

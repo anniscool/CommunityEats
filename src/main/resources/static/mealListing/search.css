@@ -1,0 +1,23 @@
+/* fonts */
+@import url(https://fonts.googleapis.com/css?family=Raleway);
+@import url(https://fonts.googleapis.com/css?family=Verdana);
+@import url(https://fonts.googleapis.com/css?family=Open+Sans);
+@import url(https://fonts.googleapis.com/css?family=Playfair+Display);
+
+:root {
+    --primary-bg: #f1dcc4;              /* peach flesh */
+    --secondary-bg: #c9b965;            /* lemon yellow */
+    --peach: #e39168;                   /* peachy pink */
+    --mandarin: #df802c;                /* mandarin orange */
+    --dark-green: #696e21;              /* dark green */
+    --dark-brown: #2C1A0E;               /* dark brown */
+    --links: #8e44ad;                     /* light brown for links*/
+    --mandarin-dark: #975820;                /* mandarin orange */
+    --offwhite: #fffff4;                    /* can use for pages */
+    --offwhite-yellow: #fffaf0;             /* can use for inputs */
+}
+
+.filterSection {
+    padding: 10px;
+    border: 1px solid;
+}

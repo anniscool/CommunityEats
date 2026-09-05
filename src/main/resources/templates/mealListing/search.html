@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="mealListing/search.css">
+    <title>CommunityEats | Search </title>
+
+    <style>
+        h6 {
+            color: var(--dark-green);
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<main>
+    <div layout:fragment="content">
+
+        <!--  header containing the searchbar  -->
+        <search>
+            <form class="searchbar mt-2 d-flex bg-white p-2 rounded-1">
+                <input class="form-control search-input" type="search" placeholder="Search meal listings..." required>
+                <button type="submit" class="mx-2 rounded-1 border-0 rounded-pill">Search</button>
+            </form>
+        </search>
+
+        <!--  filtering and sorting area  -->
+        <section class="bg-white">
+            <div class="d-flex justify-content-between">
+                <p><b>X</b> results found</p>
+
+                <!-- Filtering and sorting buttons -->
+                <div>
+                    <button>Filters</button>
+
+                    <select>
+                        <option value="">Sort</option>
+                        <option value="newest">Date Posted</option>
+                        <option value="price">Price</option>
+                        <option value="distance">Distance</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- filtering popup -->
+            <div class="border border-1">
+                <form class="container-fluid">
+
+                    <div class="row">
+                        <!-- cuisine filtering -->
+                        <div class="col filterSection">
+                            <h6>Cuisine</h6>
+
+                            <div class="row">
+                                <div class="col">
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="western" id="western">
+                                        <label for="western">Western</label>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="african" id="african">
+                                        <label for="african">African</label>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="southamerican" id="southamerican">
+                                        <label for="southamerican">South American</label>
+                                    </div>
+                                </div>
+
+                                <div class="col">
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="asian" id="asian">
+                                        <label for="asian">Asian</label>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="oceanic" id="oceanic">
+                                        <label for="oceanic">Oceanic</label>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="middleastern" id="middleastern">
+                                        <label for="middleastern">Middle Eastern</label>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- dietary restrictions filtering -->
+                        <div class="col filterSection">
+                            <h6>Dietary</h6>
+
+                            <!-- display dietary options-->
+                            <div class="row">
+                                <div class="col">
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="vegetarian" id="vegetarian">
+                                        <label for="vegetarian">Vegetarian</label>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="glutenfree" id="glutenfree">
+                                        <label for="glutenfree">Gluten-Free</label>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="nutfree" id="nutfree">
+                                        <label for="nutfree">Nut-Free</label>
+                                    </div>
+                                </div>
+
+                                <div class="col">
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="vegan" id="vegan">
+                                        <label for="vegan">Vegan</label>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="dairyfree" id="dairyfree">
+                                        <label for="dairyfree">Dairy-Free</label>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <input type="checkbox" value="halal" id="halal">
+                                        <label for="halal">Halal</label>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- price filtering -->
+                        <div class="col filterSection">
+                            <h6>Price</h6>
+                        </div>
+
+                        <!-- distance filtering -->
+                        <div class="col filterSection">
+                            <h6>Distance</h6>
+                        </div>
+                    </div>
+
+                    <button type="submit">Filter</button>
+                </form>
+            </div>
+
+        </section>
+
+        <!--  main search result content  -->
+        <div class="bg-body-secondary">
+            <p>this will be an area of results</p>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+</body>
+
+
+</html>
