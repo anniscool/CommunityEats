@@ -10,4 +10,9 @@ public class orderController {
     public String home(Model model){
         return "orderPickup/buyerDashboard.html";
     }
+
+    @GetMapping("/order")
+    public String order() {
+        return "orderPickup/order.html";
+    }
 }
