@@ -12,9 +12,9 @@
             background: #ffb6a1;
         }
 
-        .card-header:hover {
-            background: #ff8d6c;
-        }
+        /*.card-header:hover {*/
+        /*    background: #ff8d6c;*/
+        /*}*/
 
         .header {
             background: #ecd9b7;
@@ -26,7 +26,7 @@
         .nav-tabs {
             margin-top: 10px;
             margin-bottom: 10px;
-            background-color: #C98B65FF;
+            /*background-color: #C98B65FF;*/
         }
 
         .nav-link {
@@ -36,6 +36,15 @@
         .nav-link:active {
             color: black;
         }
+
+        .nav-link:hover {
+            background-color: #d88a64;
+            color: white;
+        }
+
+        .total {
+            background-color: var(--primary-bg);
+        }
     </style>
 </head>
 <body>
@@ -44,7 +53,7 @@
     <div layout:fragment="content">
 
         <div class="header">
-            <h1>Welcome back, [name]</h1>
+            <h1>Welcome back, Jane</h1>
             <h4>Check out your orders today!</h4>
         </div>
 
@@ -88,7 +97,7 @@
 
 
         <nav>
-            <div class="nav nav-tabs rounded-5" id="nav-tab" role="tablist">
+            <div class="nav nav-tabs" id="nav-tab" role="tablist">
                 <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#currentOrders"
                         type="button" role="tab" aria-controls="nav-home" aria-selected="true">Current Orders</button>
                 <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#orderHistory"
@@ -98,9 +107,9 @@
         <div class="tab-content" id="nav-tabContent">
             <div class="tab-pane fade show active" id="currentOrders" role="tabpanel" aria-labelledby="nav-home-tab">
 
-                <div class="card">
+                <div class="card mb-3">
                     <div class="card-header align-items-center">
-                        <div class="hstack gap-5 justify-content-between">
+                        <div class="hstack justify-content-between">
                             <p>ORDER ID</p>
                             <div class="status px-3 py-2 bg-success-subtle rounded-4 me-auto">
                                 <div class="spinner-grow spinner-grow-sm text-success" role="status">
@@ -112,7 +121,7 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <div class="hstack gap-5 justify-content-between mb-3">
+                        <div class="hstack gap-5 justify-content-between">
                             <div class="vstack me-auto">
                                 <p>COOK</p>
                                 <h5>Suzy Cooks</h5>
@@ -121,7 +130,7 @@
                             <div class="vstack">
                                 <p>PICKUP TIME</p>
                                 <h5>12:30 PM</h5>
-                                <h6 class=""><u>Change Time</u></h6>
+                                <h6><u>Change Time</u></h6>
                             </div>
                         </div>
                         <div>
@@ -138,7 +147,7 @@
                                         <p>$8.00</p>
                                     </div>
                                 </li>
-                                <li class="list-group-item" style="background-color: var(--primary-bg)">
+                                <li class="list-group-item total">
                                     <div class="hstack justify-content-between">
                                         <h6>TOTAL</h6>
                                         <h6>$40.00</h6>
@@ -150,8 +159,87 @@
                 </div>
 
             </div>
+
             <div class="tab-pane fade" id="orderHistory" role="tabpanel" aria-labelledby="nav-profile-tab">
-                THESE ARE YOUR PAST ORDERS
+
+                <div class="card mb-3">
+                    <div class="card-header align-items-center">
+                        <div class="hstack justify-content-between">
+                            <p>ORDER ID</p>
+                            <p>31/12/2025, 5:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="hstack gap-5 justify-content-between me-auto">
+                            <div class="vstack me-auto">
+                                <h5>Alice Smith</h5>
+
+                                <div>
+                                    <ul class="list-group">
+                                        <li class="list-group-item">
+                                            <div class="hstack justify-content-between">
+                                                <p>2 x Cali Burrito</p>
+                                                <p>$30.00</p>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="hstack justify-content-between">
+                                                <p>1 x Large Fries</p>
+                                                <p>$10.00</p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                            <div class="vstack">
+                                <p>TOTAL</p>
+                                <h5>$40.00</h5>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header align-items-center">
+                        <div class="hstack justify-content-between">
+                            <p>ORDER ID</p>
+                            <p>3/12/2025, 12:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="hstack gap-5 justify-content-between me-auto">
+                            <div class="vstack me-auto">
+                                <h5>Alice Smith</h5>
+
+                                <div>
+                                    <ul class="list-group">
+                                        <li class="list-group-item">
+                                            <div class="hstack justify-content-between">
+                                                <p>2 x Cali Burrito</p>
+                                                <p>$30.00</p>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="hstack justify-content-between">
+                                                <p>1 x Large Fries</p>
+                                                <p>$10.00</p>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                            <div class="vstack">
+                                <p>TOTAL</p>
+                                <h5>$40.00</h5>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
         </div>
 
