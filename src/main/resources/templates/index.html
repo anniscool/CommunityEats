@@ -12,9 +12,52 @@
 
 <main>
     <div layout:fragment="content">
-        <section>
-            <h1>Welcome to CommunityEats</h1>
-            <p>this is temporary directory to work on frontend code</p>
+        <div class="hero-image">
+            <div class="hero-text">
+                <h1>Real food, made at home, <br>shared with your community.</h1>
+                <p>Connect with home cooks near you. Order authentic, lovingly prepared meals and pick them up fresh.</p>
+
+                <form class="search-bar">
+                    <input type="text" placeholder="Your area or postcode">
+                    <select>
+                        <option selected>Any cuisine</option>
+                        <option>Italian</option>
+                        <option>Indian</option>
+                        <option>Middle Eastern</option>
+                        <option>Vietnamese</option>
+                    </select>
+                    <button type="submit">Find meals</button>
+                </form>
+
+                <div class="filter-chips">
+                    <span class="chip">Gluten-free</span>
+                    <span class="chip">Vegetarian</span>
+                    <span class="chip">Halal</span>
+                    <span class="chip">Vegan</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="stats-bar">
+            <div class="stat">
+                <p class="stat-number">500+</p>
+                <p class="stat-label">Home Cooks</p>
+            </div>
+
+            <div class="stat">
+                <p class="stat-number">2,400+</p>
+                <p class="stat-label">Meals Listed</p>
+            </div>
+
+            <div class="stat">
+                <p class="stat-number">18</p>
+                <p class="stat-label">Neighbourhoods</p>
+            </div>
+
+            <div class="stat">
+                <p class="stat-number">4.8</p>
+                <p class="stat-label">Average Rating</p>
+            </div>
 
         </section>
     </div>
