@@ -20,6 +20,21 @@
             background: #ecd9b7;
             padding: 16px;
             margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .nav-tabs {
+            margin-top: 10px;
+            margin-bottom: 10px;
+            background-color: #C98B65FF;
+        }
+
+        .nav-link {
+            color: white;
+        }
+
+        .nav-link:active {
+            color: black;
         }
     </style>
 </head>
@@ -71,68 +86,72 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-7">
-                <h2 class="p">Current Orders</h2>
 
+        <nav>
+            <div class="nav nav-tabs rounded-5" id="nav-tab" role="tablist">
+                <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#currentOrders"
+                        type="button" role="tab" aria-controls="nav-home" aria-selected="true">Current Orders</button>
+                <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#orderHistory"
+                        type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Order History</button>
+            </div>
+        </nav>
+        <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane fade show active" id="currentOrders" role="tabpanel" aria-labelledby="nav-home-tab">
 
-                <div class="hstack">
-                    <div class="card">
-                        <div class="card-header">
-                            <h5>Spaghetti Bolognese</h5>
-                            <p class="status">Confirmed</p>
-                        </div>
-                        <div class="card-body">some body text here!</div>
-                    </div>
-                    <div>
-                        <img src="logo.png" style="width:10%; border: 1px solid black;">
-                    </div>
-                </div>
-
-
-
-                <hr>
-
-
-                <div class="accordion" id="accordionExample">
-                    <div class="accordion-item">
-                        <h2 class="accordion-header">
-                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                Accordion Item #1
-                            </button>
-                        </h2>
-                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
-                            <div class="accordion-body">
-                                <strong>This is the first item’s accordion body.</strong> It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+                <div class="card">
+                    <div class="card-header align-items-center">
+                        <div class="hstack gap-5 justify-content-between">
+                            <p>ORDER ID</p>
+                            <div class="status px-3 py-2 bg-success-subtle rounded-4 me-auto">
+                                <div class="spinner-grow spinner-grow-sm text-success" role="status">
+                                    <span class="visually-hidden">hello</span>
+                                </div>
+                                <p class="d-inline">Confirmed</p>
                             </div>
+                            <p>Placed 9:14 AM</p>
                         </div>
                     </div>
-                </div>
-
-
-                <hr>
-
-
-                <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#exampleModal">press me</button>
-
-                <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div class="card-body">
+                        <div class="hstack gap-5 justify-content-between mb-3">
+                            <div class="vstack me-auto">
+                                <p>COOK</p>
+                                <h5>Suzy Cooks</h5>
+                                <h6><i>34 Toorak Rd, Melbourne, VIC 3000</i></h6>
                             </div>
+                            <div class="vstack">
+                                <p>PICKUP TIME</p>
+                                <h5>12:30 PM</h5>
+                                <h6 class=""><u>Change Time</u></h6>
+                            </div>
+                        </div>
+                        <div>
+                            <ul class="list-group">
+                                <li class="list-group-item">
+                                    <div class="hstack justify-content-between">
+                                        <p>2 x Jerk Chicken Plate</p>
+                                        <p>$32.00</p>
+                                    </div>
+                                </li>
+                                <li class="list-group-item">
+                                    <div class="hstack justify-content-between">
+                                        <p>2 x Rice & Peas</p>
+                                        <p>$8.00</p>
+                                    </div>
+                                </li>
+                                <li class="list-group-item" style="background-color: var(--primary-bg)">
+                                    <div class="hstack justify-content-between">
+                                        <h6>TOTAL</h6>
+                                        <h6>$40.00</h6>
+                                    </div>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
 
             </div>
-
-
-            <div class="col bg-body-secondary">
-                <aside>
-                    <h4>Order here</h4>
-                </aside>
+            <div class="tab-pane fade" id="orderHistory" role="tabpanel" aria-labelledby="nav-profile-tab">
+                THESE ARE YOUR PAST ORDERS
             </div>
         </div>
 
