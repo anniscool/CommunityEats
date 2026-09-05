@@ -24,9 +24,9 @@ public class WebappApplication {
 //		} catch (SQLException e) {
 //			e.printStackTrace();
 //		}
-//		try {
-//			// The database exists, so insert some data into it
-//			Connection connection = H2DatabaseConnection.getConnection();
+		try {
+			// The database exists, so insert some data into it
+			Connection connection = H2DatabaseConnection.getConnection();
 //			String insertDataSQL = "INSERT INTO users (firstName, lastName, email, password, userType) VALUES (?, ?, ?, ?, ?)";
 //
 //			try (PreparedStatement insertDataStatement = connection.prepareStatement(insertDataSQL)) {
@@ -57,13 +57,14 @@ public class WebappApplication {
 //						// There may be multiple selected rows from the table; this loop iterates over each of them
 //						int id = resultSet.getInt("id");
 //						String name = resultSet.getString("firstName");
-//						System.out.println("ID: " + id + ", Name: " + name);
+//						String phNum = resultSet.getString("phoneNum");
+//						System.out.println("ID: " + id + ", Name: " + name + ", Phone Number: " + phNum);
 //					}
 //				}
 //			}
-//		} catch (SQLException e) {
-//			e.printStackTrace();
-//		}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 
 		//run the application
 		SpringApplication.run(WebappApplication.class, args);

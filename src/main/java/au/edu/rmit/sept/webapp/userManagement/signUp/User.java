@@ -2,14 +2,34 @@ package au.edu.rmit.sept.webapp.userManagement.signUp;
 
 import lombok.Getter;
 import lombok.Setter;
+import jakarta.validation.constraints.*; //imports the validation rules
 
 @Getter
 @Setter
 public class User {
+
+    @NotBlank(message = "First name is required.")
     private String firstName;
+
+    @NotBlank(message = "Last name is required.")
     private String lastName;
+
+    @NotBlank(message = "Email is required.")
+    @Email(message = "Must be a valid email.")
     private String email;
+
+    @NotBlank(message = "Password is required.")
+    @Size(min = 8, message = "Password must be at least 8 characters.")
     private String password;
+
+
+    @NotBlank(message = "Please confirm your password.")
     private String confirmPassword;
+
+    @NotBlank(message = "Please select an account type.")
     private String userType;
+
+    @NotBlank(message = "Phone number is required")
+    @Pattern(regexp = "^0[0-9]{9}$", message = "Enter a valid 10-digit Australian phone number")
+    private String phoneNum;
 }
