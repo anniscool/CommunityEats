@@ -4,13 +4,218 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
-    <title>CommunityEats</title>
+    <link rel="stylesheet" href="/orderPickup/cookDashboard.css">
+    <title>Cook Dashboard | CommunityEats</title>
 </head>
 <body>
 <main>
     <div layout:fragment="content">
-        <section>
-            <h2>Order</h2>
+
+        <!-- cook's dashboard header -->
+        <section class="cookDashboardHeader">
+            <!-- TODO: finalise what you want the header to look like -->
+        </section>
+
+        <!-- cook's dashboard tabs -->
+        <div class="dashboardMainTabs mb-4">
+            <button type="button" class="dashboardMainTab active">
+                Current Orders
+            </button>
+
+            <button type="button" class="dashboardMainTab">
+                Order History
+            </button>
+        </div>
+
+        <!-- current orders tab -->
+        <section id="currentOrders">
+
+            <!-- current orders' filter buttons -->
+            <div class="d-flex flex-wrap gap-2 mb-4">
+
+                <!-- TODO: all the filter counts are currently placeholders; PLEASE CHANGE IT WHEN DB IS CONNECTED -->
+                <!-- also keep in mind order status + -->
+
+                <button type="button" class="orderFilter active">
+                    All Active
+                    <span class="filterCount">3</span>
+                </button>
+
+                <button type="button" class="orderFilter">
+                    New
+                    <span class="filterCount">1</span>
+                </button>
+
+                <button type="button" class="orderFilter">
+                    Preparing
+                    <span class="filterCount">1</span>
+                </button>
+
+                <button type="button" class="orderFilter">
+                    Ready
+                    <span class="filterCount">1</span>
+                </button>
+
+            </div>
+
+            <!-- placeholders for order cards -->
+            <!-- TODO: add preparing + ready order card components -->
+
+            <!-- new order -->
+            <article class="orderCard mb-4">
+                <div class="orderStatusHeader orderStatusNew">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="orderStatusBadge">
+                            <span class="statusDot statusDotNew"></span>
+                            New Order
+                        </span>
+                        <span class="orderID">
+                            <!-- TODO: order ID is unique for each data -->
+                            ORD-4821
+                        </span>
+                    </div>
+
+                    <div class="orderTime">
+                        <!-- TODO: placed is static but data between strong is changing live -->
+                        Placed 9:14AM . <strong>6m ago</strong>
+                    </div>
+                </div>
+
+                <div class="orderCardBody">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div>
+                            <h2 class="orderCustomer mb-1">
+                                <!-- TODO: customer name is different for every data -->
+                                Justin Nguyen
+                            </h2>
+
+                            <p class="orderDescription mb-0">
+                                <!-- TODO: total dishes + items are also different (APPLY LOGIC) -->
+                                2 dishes . 4 items total
+                            </p>
+                        </div>
+
+                        <h3 class="orderTotal mb-0">
+                            <!-- TODO: total price calculated by item prices (APPLY LOGIC) -->
+                            $38.00
+                        </h3>
+                    </div>
+
+                    <hr class="dashboardDivider">
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-3">
+                            <p class="dashboardSectionLabel mb-0">
+                                Order Items
+                            </p>
+
+                            <small class="text-muted prepCounter">
+                                <!-- TODO: depends on how many checkboxes are checked -->
+                                0 / 2 prepped
+                            </small>
+                        </div>
+
+                        <!-- TODO: orderItem class should duplicate depending on how many UNIQUE items are ordered -->
+                        <div class="orderItem">
+                            <input class="form-check-input prepCheckbox" type="checkbox">
+                            <strong class="orderQuantity">
+                                2x
+                            </strong>
+                            <span class="orderItemName">
+                                Jerk Chicken Plate
+                            </span>
+                        </div>
+
+                        <div class="orderItem">
+                            <input class="form-check-input prepCheckbox" type="checkbox">
+                            <strong class="orderQuantity">
+                                2x
+                            </strong>
+                            <span class="orderItemName">
+                                Rice and Peas
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="priceBreakdown mb-4"> <!-- TODO: this is where the open/close condition should be -->
+                        <button type="button" class="priceBreakdownToggle">
+                            <span>
+                                Price Breakdown
+                            </span>
+                            <span class="breakdownArrow">
+                                ▼
+                            </span>
+                        </button>
+
+                        <div class="priceBreakdownContent">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>
+                                    <strong>2x</strong> Jerk Chicken Plate
+                                </span>
+                                <span>$28.00</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>
+                                    <strong>2x</strong> Rice and Peas
+                                </span>
+                                <span>
+                                    $10.00
+                                </span>
+                            </div>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between fw-semibold">
+                                <span>Order Total</span>
+                                <span class="dashboardOrange">
+                                    $38.00
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="customerNote mv-4">
+                        <p class="dashboardSectionLabel mb-1">
+                            Customer Note
+                        </p>
+
+                        <p class="mb-0">
+                            "Extra hot sauce on the side please"
+                        </p>
+                    </div>
+
+                    <div class="d-flex align-items center flex-wrap gap-3 mb-4 mt-4">
+                        <span class="allergenBadge">
+                            Dairy-free
+                        </span>
+
+                        <span class="pickupEstimate ms-auto">
+                            Pickup est.
+                            <strong>9:45 AM</strong>
+                        </span>
+                    </div>
+
+                    <hr class="dashboardDivider">
+
+                    <div class="d-flex gap-3">
+                        <button type="button" class="btn dashboardPrimaryBtn flex-grow-1">
+                            Start Preparing →
+                        </button>
+
+                        <button type="button" class="btn dashboardCancelBtn">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- preparing order -->
+
+            <!-- ready order -->
+
+            <!-- order history -->
+
         </section>
 
     </div>

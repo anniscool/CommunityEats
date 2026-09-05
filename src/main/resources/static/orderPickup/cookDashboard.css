@@ -1,0 +1,311 @@
+/* COOK DASHBOARD STYLING
+ *
+ * this styling page is specific to the cook's dashboard and there are
+ * NO. of distinct sections
+ *
+ * 1. MAIN TABS
+ * 2. ORDER FILTERS
+ * 3. ORDER CARD
+ *      3.1. order items
+ *      3.2. price breakdowns
+ *      3.3. customer notes
+ *      3.4. allergens
+ * 4. ACTION BUTTONS
+ * 5. HISTORY
+ */
+
+/* dashboard header*/
+.cookDashboardHeader {
+    background-color: #f1dcc4;
+    border-bottom: 1px solid #cdb08a;
+}
+
+.dashboardFont {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* main tabs */
+.dashboardMainTabs {
+    display: inline-flex;
+    padding: 4px;
+    background-color: #b8c464;
+    border-radius: 12px;
+}
+
+.dashboardMainTab {
+    border: 0;
+    padding: 10px 22px;
+    background: transparent;
+    border-radius: 10px;
+    color: #3d4113;
+    font-weight: 600;
+}
+
+.dashboardMainTab.active {
+    background-color: #fef4e2;
+    color: #2C1A0E;
+    box-shadow: 0 1px 5px rgba(44, 26, 14, 0.15);
+}
+
+.dashboardMainTab:not(.active):hover {
+    background-color: #b8c464;
+    color: #fef4e2;
+}
+
+/* order filters (including all types of cards) */
+.orderFilter {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    background-color: #fef4e2;
+    color: #6b4a2a;
+    border: 1px solid #cdb08a;
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.orderFilter.active {
+    background-color: #df802c;
+    color: #fef4e2;
+    border-color: #df802c;
+}
+
+.orderFilter:not(.active):hover {
+    color: #fef4e2;
+}
+
+.filterCount {
+    padding: 1px 6px;
+    background-color: #e2cba8;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+}
+
+.orderFilter.active .filterCount {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* order card */
+.orderCard {
+    background-color: #fef4e2;
+    border: 1px solid #cdb08a;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.orderCard:hover {
+    box-shadow: 0 8px 24px rgba(44, 26, 14, 0.12);
+}
+
+.orderCardBody {
+    padding: 24px;
+}
+
+.orderStatusHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 20px;
+}
+
+.orderStatusNew {
+    background-color: #fdecd7;
+    color: #975820;
+}
+
+.orderStatusPreparing {
+    background-color: #f5f0cc;
+    color: #5a5215;
+}
+
+.orderStatusReady {
+    background-color: #dce8b0;
+    color: #3d4113;
+}
+
+.orderStatusBadge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    background-color: rgba(255, 255, 255, 0.55);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.statusDot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.statusDotNew {
+    background-color: #df802c;
+}
+
+.statusDotPreparing {
+    background-color: #b5a240;
+}
+
+.statusDotReady {
+    background-color: #696e21;
+}
+
+.orderID {
+    color: #6b4a2a;
+    font-size: 0.75rem;
+}
+
+.orderTime {
+    font-size: 0.75rem;
+}
+
+.orderCustomer {
+    font-size: 1.5rem;
+}
+
+.orderDescription {
+    color: #6b4a2a;
+    font-size: 0.8rem;
+}
+
+.orderTotal {
+    font-family: 'JetBrains Mono', monospace;
+    color: #2C1A0E;
+    font-size: 1.5rem;
+}
+
+.dashboardDivider {
+    border-color: #e2cba8;
+    opacity: 1;
+}
+
+/* order items (should be same for all cards) */
+
+.dashboardSectionLabel {
+    color: #696e21;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+}
+
+.orderItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: #3d4113;
+}
+
+.orderQuantity {
+    min-width: 28px;
+    color: #df802c;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+}
+
+.prepCheckbox {
+    border: 2px solid #cdb08a;
+}
+
+.prepCheckbox:checked {
+    background-color: #696e21;
+    border-color: #696e21;
+}
+
+/* price breakdown */
+.priceBreakdown {
+    border: 1px solid #e2cba8;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.priceBreakdownToggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 15px;
+    background-color: #dce8b0;
+    border: 0;
+    color: #3d4113;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.priceBreakdownToggle:hover {
+    background-color: #696e21;
+    color: #fef4e2;
+}
+
+.priceBreakdownContent {
+    display: none;
+    padding: 15px;
+    background: #fef4e2;
+}
+
+.priceBreakdown.open .priceBreakdownContent {
+    display: block;
+}
+
+/* customer notes */
+.customerNote {
+    padding: 14px 16px;
+    background-color: #fdecd7;
+    border-left: 3px solid #df802c;
+    border-radius: 8px;
+    color: #2C1A0E;
+}
+
+/* allergens */
+.allergenBadge {
+    padding: 5px 10px;
+    background-color: #f5f0cc;
+    border: 1px solid #c9b965;
+    border-radius: 100px;
+    color: #5a5215;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.pickupEstimate {
+    color: #6b4a2a;
+    font-size: 0.8rem;
+}
+
+.pickupEstimate strong {
+    font-family: 'JetBrains Mono', monospace;
+    color: #2C1A0E;
+}
+
+/* action buttons */
+.dashboardPrimaryBtn {
+    background-color: #df802c;
+    color: #fef4e2;
+}
+
+.dashboardPrimaryBtn:hover {
+    background-color: #c96e20;
+    color: #fffaf0;
+}
+
+.dashboardCancelBtn {
+    color: #8b2b1a;
+    border: 1px solid #c05040;
+    background-color: transparent;
+}
+
+.dashboardCancelBtn:hover {
+    background-color: #f5dfd7;
+    color: #8b2b1a;
+}
