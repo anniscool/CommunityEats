@@ -15,7 +15,7 @@
                 <h1>Welcome Back!</h1>
                 <h5>Log In to connect with your local community.</h5>
                 <hr class="border-black" />
-                <form>
+                <form action="#" th:action="@{/login}" th:object="${user}">
                     <div class="elementFormatting">
                         <label for="email">Email Address</label>
                         <input class="inputShortText" type="email" id="email" placeholder="Please enter your email address here."/>
