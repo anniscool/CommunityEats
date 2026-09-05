@@ -2,6 +2,7 @@ package au.edu.rmit.sept.webapp.mealListing.internal;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Date;
 
@@ -13,17 +14,16 @@ public class Listing {
     //private String userId;
     private String name;
     private String description;
-    private byte[] imgByte;
+    private String img;
+
     private CuisineType cuisineType;
-    private DietaryTypes dietaryType;
+    private DietaryType dietaryType;
     //change in sprint 2
     private String ingredients;
     private double price;
     private int portions;
     private String address;
     private Date dateReleased;
-    //dates
-    //private String date;
 
     /* not necessary due to lombok
     public Listing(int id, String name, String description, CuisineType cuisineType, DietaryTypes dietaryType, String ingredients, float price, int portions, String address){
