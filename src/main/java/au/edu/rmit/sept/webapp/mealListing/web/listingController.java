@@ -15,6 +15,11 @@ public class listingController {
         return "mealListing/listing.html";
     }
 
+    @GetMapping("listing/success")
+    public String success(){
+        return "mealListing/success.html";
+    }
+
     //routes buyers to the search page containing listings
     @GetMapping("/search")
     public String search(Model model) {
