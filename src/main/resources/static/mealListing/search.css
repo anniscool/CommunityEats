@@ -19,5 +19,16 @@
 
 .filterSection {
     padding: 10px;
-    border: 1px solid;
+    /*border: 1px solid;*/
+}
+
+/*stealing fevs styling*/
+.dashboardPrimaryBtn {
+    background-color: #df802c;
+    color: #fef4e2;
+}
+
+.dashboardPrimaryBtn:hover {
+    background-color: #c96e20;
+    color: #fffaf0;
 }

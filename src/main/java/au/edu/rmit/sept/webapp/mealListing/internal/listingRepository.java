@@ -9,6 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.List;
 
+//declare all the operations to the database
 public interface listingRepository {
     int addListing(Listing listing);
     List<Listing> getAllListings();

@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import org.springframework.jdbc.datasource.init.UncategorizedScriptException;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
@@ -14,6 +15,14 @@ import java.io.IOException;
 import java.util.Date;
 import java.util.List;
 
+//sebs stuff
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+
+//function: implement all the operations to the database.
 @Repository
 public class listingRepositoryImpl implements listingRepository{
     private int id;
@@ -31,6 +40,13 @@ public class listingRepositoryImpl implements listingRepository{
     @Autowired
     JdbcTemplate jdbcTemplate;
 
+    //stuff from sebastian's web app coding notes - i think this differs from what u have anna
+    private final DataSource source;
+
+    public listingRepositoryImpl(DataSource source) {
+        this.source = source;
+    }
+
     @Override
     public int addListing(Listing listing){
         String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryType, ingredients, price, portions, address) values (?,?,?,?,?,?,?,?,?)";
@@ -44,11 +60,26 @@ public class listingRepositoryImpl implements listingRepository{
         return allListingsList;
     }
 
+    //overwriting anna's stuff with seb's web app stuff.
     @Override
     public Listing getListingById(int id) {
         String selectByIdQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, dateReleased from listings where id = ?";
         Listing listing = jdbcTemplate.queryForObject(selectByIdQuery, BeanPropertyRowMapper.newInstance(Listing.class), id);
         return listing;
+//        try {
+//            Connection connection = this.source.getConnection();
+//            PreparedStatement stm = connection.prepareStatement("SELECT * FROM listings;");
+//            List<Listing> listings = new ArrayList<>();
+//            ResultSet rs = stm.executeQuery();
+//            while (rs.next()) {
+//                Listing l = new Listing(rs.getLong(1), rs.getString(2), rs.getInt(3));
+//                listings.add(l);
+//            }
+//            connection.close();
+//            return listings;
+//        } catch (SQLException e) {
+//            throw new UncategorizedScriptException("Error in findAll", e);
+//        }
     }
 
     @Override
@@ -62,6 +93,5 @@ public class listingRepositoryImpl implements listingRepository{
         String deleteByIdQuery = "delete from listings where id = ?";
         return jdbcTemplate.update(deleteByIdQuery, id);
     }
-
 
 }

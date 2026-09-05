@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="mealListing/search.css">
+    <script th:src="@{/js/main.js}" defer></script>
     <title>CommunityEats | Search </title>
 
     <style>
@@ -13,6 +14,15 @@
             font-weight: bold;
         }
 
+        .hidden {
+            display: none;
+        }
+
+        section {
+            background-color: var(--offwhite-yellow);
+            padding: 0px;
+            margin: 0px;
+        }
     </style>
 </head>
 <body>
@@ -22,70 +32,71 @@
 
         <!--  header containing the searchbar  -->
         <search>
-            <form class="searchbar mt-2 d-flex bg-white p-2 rounded-1">
+            <form class="searchbar mt-2 d-flex p-2 rounded-1">
                 <input class="form-control search-input" type="search" placeholder="Search meal listings..." required>
-                <button type="submit" class="mx-2 rounded-1 border-0 rounded-pill">Search</button>
+                <button type="submit" class="dashboardPrimaryBtn mx-2 btn">Search</button>
             </form>
         </search>
 
         <!--  filtering and sorting area  -->
-        <section class="bg-white">
-            <div class="d-flex justify-content-between">
+        <section class="">
+            <div class="p-2 d-flex justify-content-between">
                 <p><b>X</b> results found</p>
 
                 <!-- Filtering and sorting buttons -->
-                <div>
-                    <button>Filters</button>
+                <div class="d-flex">
+                    <button class="btn dashboardPrimaryBtn" onclick="hideFilter()">Filters</button>
 
-                    <select>
-                        <option value="">Sort</option>
+                    <select class="form-select mx-2" id="sort">
+                        <option value="" selected disabled hidden>Sort</option>
                         <option value="newest">Date Posted</option>
                         <option value="price">Price</option>
                         <option value="distance">Distance</option>
+                        <option value="removeSort">Remove Sort</option>
                     </select>
                 </div>
             </div>
 
             <!-- filtering popup -->
-            <div class="border border-1">
-                <form class="container-fluid">
+            <div class="m-3 p-2 border border-1 rounded-2 hidden" id="filter" >
+                <form class="container-fluid ">
 
                     <div class="row">
                         <!-- cuisine filtering -->
-                        <div class="col filterSection">
+                        <div class="col filterSection border-end border-1">
                             <h6>Cuisine</h6>
 
                             <div class="row">
-                                <div class="col">
+                                <div class="col ">
                                     <div class="d-flex">
-                                        <input type="checkbox" value="western" id="western">
+                                        <input type="checkbox" value="western" id="western" class="me-2">
                                         <label for="western">Western</label>
                                     </div>
 
                                     <div class="d-flex">
-                                        <input type="checkbox" value="african" id="african">
+                                        <input type="checkbox" value="african" id="african" class="me-2">
                                         <label for="african">African</label>
                                     </div>
 
                                     <div class="d-flex">
-                                        <input type="checkbox" value="southamerican" id="southamerican">
+                                        <input type="checkbox" value="southamerican" id="southamerican" class="me-2">
                                         <label for="southamerican">South American</label>
                                     </div>
                                 </div>
 
                                 <div class="col">
                                     <div class="d-flex">
-                                        <input type="checkbox" value="asian" id="asian">
+                                        <input type="checkbox" value="asian" id="asian" class="me-2">
                                         <label for="asian">Asian</label>
                                     </div>
 
                                     <div class="d-flex">
-                                        <input type="checkbox" value="oceanic" id="oceanic">
+                                        <input type="checkbox" value="oceanic" id="oceanic" class="me-2">
                                         <label for="oceanic">Oceanic</label>
                                     </div>
 
                                     <div class="d-flex">
-                                        <input type="checkbox" value="middleastern" id="middleastern">
+                                        <input type="checkbox" value="middleastern" id="middleastern" class="me-2">
                                         <label for="middleastern">Middle Eastern</label>
                                     </div>
 
@@ -94,41 +105,41 @@
                         </div>
 
                         <!-- dietary restrictions filtering -->
-                        <div class="col filterSection">
+                        <div class="col filterSection border-end border-1">
                             <h6>Dietary</h6>
 
                             <!-- display dietary options-->
                             <div class="row">
                                 <div class="col">
                                     <div class="d-flex">
-                                        <input type="checkbox" value="vegetarian" id="vegetarian">
+                                        <input type="checkbox" value="vegetarian" id="vegetarian" class="me-2">
                                         <label for="vegetarian">Vegetarian</label>
                                     </div>
 
                                     <div class="d-flex">
-                                        <input type="checkbox" value="glutenfree" id="glutenfree">
+                                        <input type="checkbox" value="glutenfree" id="glutenfree" class="me-2">
                                         <label for="glutenfree">Gluten-Free</label>
                                     </div>
 
                                     <div class="d-flex">
-                                        <input type="checkbox" value="nutfree" id="nutfree">
+                                        <input type="checkbox" value="nutfree" id="nutfree" class="me-2">
                                         <label for="nutfree">Nut-Free</label>
                                     </div>
                                 </div>
 
                                 <div class="col">
                                     <div class="d-flex">
-                                        <input type="checkbox" value="vegan" id="vegan">
+                                        <input type="checkbox" value="vegan" id="vegan" class="me-2">
                                         <label for="vegan">Vegan</label>
                                     </div>
 
                                     <div class="d-flex">
-                                        <input type="checkbox" value="dairyfree" id="dairyfree">
+                                        <input type="checkbox" value="dairyfree" id="dairyfree" class="me-2">
                                         <label for="dairyfree">Dairy-Free</label>
                                     </div>
 
                                     <div class="d-flex">
-                                        <input type="checkbox" value="halal" id="halal">
+                                        <input type="checkbox" value="halal" id="halal" class="me-2">
                                         <label for="halal">Halal</label>
                                     </div>
 
@@ -137,27 +148,146 @@
                         </div>
 
                         <!-- price filtering -->
-                        <div class="col filterSection">
+                        <div class="col filterSection border-end border-1">
                             <h6>Price</h6>
+
+                            <div class="row align-items-center">
+                                <div class="col d-flex flex-column">
+                                    <label for='minprice'>Min</label>
+                                    <input class='form-control w-100' type="number" id="minprice">
+                                </div>
+
+                                <p class="col text-center m-0"> to </p>
+
+                                <div class="col">
+                                    <label for="maxprice">Max</label>
+                                    <input class='form-control w-100 d-flex flex-column' type="number" id="maxprice">
+                                </div>
+
+                            </div>
                         </div>
 
                         <!-- distance filtering -->
                         <div class="col filterSection">
                             <h6>Distance</h6>
+                            <p>Show listings with pickup distance under:</p>
+                            <select class="form-select" id="distance" name="distance">
+                                <option value="" hidden selected disabled>Select distance...</option>
+                                <option value="1">1 kilometre</option>
+                                <option value="5">5 kilometres</option>
+                                <option value="10">10 kilometres</option>
+                                <option value="15">15 kilometres</option>
+                                <option value="20">20 kilometres</option>
+                            </select>
                         </div>
                     </div>
 
-                    <button type="submit">Filter</button>
+                    <div class="container-fluid d-flex border-top border-1 p-2">
+                        <button type="submit" class="btn dashboardPrimaryBtn">Filter</button>
+                        <button type="reset" class="btn mx-2 dashboardPrimaryBtn">Reset</button>
+                    </div>
+
                 </form>
             </div>
 
         </section>
 
-        <!--  main search result content  -->
-        <div class="bg-body-secondary">
-            <p>this will be an area of results</p>
+        <!--  BIG meal listing container  -->
+        <div class="">
 
+            <!-- results will appear here. need to have pagination. -->
+            <div class="row">
+
+                <div class="col border border-3">
+                    <a>
+                        <!-- image -->
+                        <div class="overflow-hidden ratio ratio-16x9">
+                            <img th:src="@{images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                        </div>
+
+
+                        <!-- details div -->
+                        <div>
+                            <p>Meal name</p>
+                            <p>Cook name</p>
+
+                            <div class="d-flex justify-content-between">
+                                <p>Location: </p>
+                                <p>Price: $</p>
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <!-- test meal 2 -->
+                <div class="col border border-3">
+                    <a>
+                        <!-- image -->
+                        <div class="overflow-hidden ratio ratio-16x9">
+                            <img th:src="@{images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                        </div>
+
+
+                        <!-- details div -->
+                        <div>
+                            <p>Meal name</p>
+                            <p>Cook name</p>
+
+                            <div class="d-flex justify-content-between">
+                                <p>Location: </p>
+                                <p>Price: $</p>
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <!-- column 3 meal listing 3-->
+                <div class="col border border-3">
+                    <a>
+                        <!-- image -->
+                        <div class="overflow-hidden ratio ratio-16x9">
+                            <img th:src="@{images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                        </div>
+
+
+                        <!-- details div -->
+                        <div>
+                            <p>Meal name</p>
+                            <p>Cook name</p>
+
+                            <div class="d-flex justify-content-between">
+                                <p>Location: </p>
+                                <p>Price: $</p>
+                            </div>
+
+                        </div>
+
+                    </a>
+                </div>
+
+            </div>
         </div>
+
+        <!-- pagination from bootstrap -->
+        <nav class="bg-transparent" aria-label="Meal Listing Pagination">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                </li>
+                <li class="page-item"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Next</a>
+                </li>
+            </ul>
+        </nav>
 
 
     </div>
