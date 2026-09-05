@@ -15,12 +15,12 @@
             <h1>List a new meal</h1>
             <h2>Fill in the details of your new listing</h2>
 
-            <form method="post" th:action="@{/api/listing}" th:object="${listing}" enctype="multipart/form-data">
+            <form method="post" th:action="@{/api/listing}" th:object="${Listing}" enctype="multipart/form-data">
                 <div>
                     <label class="mealLabel">Meal name <span style="color:darkred">
                         *
                     </span></label>
-                    <input th:field="*{name}" placeholder="e.g Pasta" class="inputShortText" type="text">
+                    <input name="name" id="name" placeholder="e.g Pasta" class="inputShortText" type="text">
                 </div>
                 <label class="mealLabel">Images <span style="color:darkred">
                         *
@@ -35,13 +35,13 @@
                     <label class="mealLabel">Description <span style="color:darkred">
                         *
                     </span></label>
-                    <textarea placeholder="e.g Creamy pasta with sauce" class="inputLongText" th:field="*{description}" type="text"></textarea>
+                    <textarea placeholder="e.g Creamy pasta with sauce" class="inputLongText" name="description" id="description" type="text"></textarea>
                 </div>
                 <div>
                     <label class="mealLabel">Cuisine Type <span style="color:darkred">
                         *
                     </span></label>
-                    <select class="inputShortText" id="cuisineType" th:field="*{cuisineType}">
+                    <select class="inputShortText" id="cuisineType" name="cuisineType">
                         <option value="" disabled>Select a cuisine type</option>
                         <option value="AUSTRALIAN">Australian</option>
                         <option value="CHINESE">Chinese</option>
@@ -71,7 +71,7 @@
                 <div>
                     <label class="mealLabel">Dietary</label>
                     <p class="p2">Select all that apply</p>
-                    <select class="inputShortText" th:field="*{DietaryType}">
+                    <select class="inputShortText" name="dietaryType" id="dietaryType">
                         <option value="VEGETARIAN">Vegetarian</option>
                         <option value="VEGAN">Vegan</option>
                         <option value="DAIRYFREE">Dairy Free</option>
@@ -110,20 +110,20 @@
                     <label class="mealLabel">Ingredients <span style="color:darkred">
                         *
                     </span></label>
-                    <textarea th:field="*{ingredients}" placeholder="e.g flour, eggs, cream" class="inputLongText" type="text"></textarea>
+                    <textarea name="ingredients" id="ingredients" placeholder="e.g flour, eggs, cream" class="inputLongText" type="text"></textarea>
                 </div>
                 <div class="row">
                     <div>
                         <label class="mealLabel">Pricing per serve ($) <span style="color:darkred">
                         *
                     </span></label>
-                        <input th:field="*{price}" placeholder="0.00" class="inputShortText" type="number">
+                        <input name="price" id="price" placeholder="0.00" class="inputShortText" type="number">
                     </div>
                     <div>
                         <label class="mealLabel">Portions <span style="color:darkred">
                         *
                         </span></label>
-                        <input th:field="*{portions}"  placeholder="e.g 4" class="inputShortText" type="number">
+                        <input name="portions" id="portions"  placeholder="e.g 4" class="inputShortText" type="number">
                     </div>
                 </div>
 
@@ -131,7 +131,7 @@
                     <label class="mealLabel">Pickup address <span style="color:darkred">
                         *
                     </span></label>
-                    <input class="inputShortText" th:field ="*{address}" type="text">
+                    <input class="inputShortText" name="address" id="address" type="text">
                 </div>
                 <div class="rightAlign">
                     <button class="submitBtn" type="submit">Publish</button>
