@@ -22,6 +22,37 @@
     /*border: 1px solid;*/
 }
 
+/*text styling*/
+.label {
+    color: var(--dark-green);
+    font-family: 'Raleway', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0;
+}
+
+/*meal listing item*/
+.mealCard {
+    padding-left: 0px;
+    padding-right: 0px;
+    min-width: 0;
+    background-color: white;
+    transition: box-shadow 0.1s ease-in-out;
+}
+
+.mealCard:hover {
+    box-shadow: 1px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.mealCard img {
+    border-radius: 4px 4px 0px 0px;
+}
+
+.mealCard p {
+    padding: 0px;
+    margin: 0px;
+}
+
 /*stealing fevs styling*/
 .dashboardPrimaryBtn {
     background-color: #df802c;

@@ -27,7 +27,7 @@
 </head>
 <body>
 
-<main>
+<main >
     <div layout:fragment="content">
 
         <!--  header containing the searchbar  -->
@@ -40,8 +40,8 @@
 
         <!--  filtering and sorting area  -->
         <section class="">
-            <div class="p-2 d-flex justify-content-between">
-                <p><b>X</b> results found</p>
+            <div class="p-2 d-flex justify-content-between align-content-center">
+                <p class="m-0 p-0"><b>4</b> results found</p>
 
                 <!-- Filtering and sorting buttons -->
                 <div class="d-flex">
@@ -58,7 +58,7 @@
             </div>
 
             <!-- filtering popup -->
-            <div class="m-3 p-2 border border-1 rounded-2 hidden" id="filter" >
+            <div class="bg-white m-3 p-2 border border-1 rounded-2 hidden" id="filter" >
                 <form class="container-fluid ">
 
                     <div class="row">
@@ -153,14 +153,14 @@
 
                             <div class="row align-items-center">
                                 <div class="col d-flex flex-column">
-                                    <label for='minprice'>Min</label>
+                                    <label for='minprice' class="label">Min</label>
                                     <input class='form-control w-100' type="number" id="minprice">
                                 </div>
 
                                 <p class="col text-center m-0"> to </p>
 
                                 <div class="col">
-                                    <label for="maxprice">Max</label>
+                                    <label for="maxprice" class="label">Max</label>
                                     <input class='form-control w-100 d-flex flex-column' type="number" id="maxprice">
                                 </div>
 
@@ -170,7 +170,7 @@
                         <!-- distance filtering -->
                         <div class="col filterSection">
                             <h6>Distance</h6>
-                            <p>Show listings with pickup distance under:</p>
+                            <p class="label">Show listings with pickup distance under:</p>
                             <select class="form-select" id="distance" name="distance">
                                 <option value="" hidden selected disabled>Select distance...</option>
                                 <option value="1">1 kilometre</option>
@@ -193,27 +193,30 @@
         </section>
 
         <!--  BIG meal listing container  -->
-        <div class="">
+        <div class="pb-3">
 
             <!-- results will appear here. need to have pagination. -->
             <div class="row">
 
-                <div class="col border border-3">
+                <div class="col mealCard border border-1 rounded-2 m-2">
                     <a>
                         <!-- image -->
                         <div class="overflow-hidden ratio ratio-16x9">
-                            <img th:src="@{images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                            <img th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
                         </div>
 
 
                         <!-- details div -->
-                        <div>
-                            <p>Meal name</p>
-                            <p>Cook name</p>
+                        <div class="p-3">
+                            <div>
+                                <p class="fw-bold text-truncate" style="font-family: 'Playfair Display';">Lamb Shoulder Ragu Rigatoni with Basil</p>
+                                <p class="label">Kaprica Jones</p>
+                            </div>
 
-                            <div class="d-flex justify-content-between">
-                                <p>Location: </p>
-                                <p>Price: $</p>
+
+                            <div class="pt-3 d-flex justify-content-between">
+                                <p class="label">Pickup: Carlton</p>
+                                <p class="label">$15</p>
                             </div>
 
                         </div>
@@ -223,11 +226,11 @@
                 </div>
 
                 <!-- test meal 2 -->
-                <div class="col border border-3">
+                <div class="col mealCard border border-1 rounded-2 m-2">
                     <a>
                         <!-- image -->
                         <div class="overflow-hidden ratio ratio-16x9">
-                            <img th:src="@{images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                            <img th:src="@{/images/hero-cooking.jpg}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
                         </div>
 
 
@@ -248,11 +251,34 @@
                 </div>
 
                 <!-- column 3 meal listing 3-->
-                <div class="col border border-3">
+                <div class="col mealCard border border-1 rounded-2 m-2">
                     <a>
                         <!-- image -->
                         <div class="overflow-hidden ratio ratio-16x9">
-                            <img th:src="@{images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                            <img th:src="@{/images/hero-kitchen.jpg}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                        </div>
+
+                        <!-- details div -->
+                        <div class="p-2">
+                            <p>Meal name</p>
+                            <p>Cook name</p>
+
+                            <div class="d-flex justify-content-between">
+                                <p>Location: </p>
+                                <p>Price: $</p>
+                            </div>
+
+                        </div>
+
+                    </a>
+                </div>
+
+                <!-- column 4 meal listing 4-->
+                <div class="col mealCard border border-1 rounded-2 m-2">
+                    <a>
+                        <!-- image -->
+                        <div class="overflow-hidden ratio ratio-16x9">
+                            <img th:src="@{images/hero-kitchen.jpg}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
                         </div>
 
 
@@ -275,16 +301,16 @@
         </div>
 
         <!-- pagination from bootstrap -->
-        <nav class="bg-transparent" aria-label="Meal Listing Pagination">
-            <ul class="pagination justify-content-center">
+        <nav class="bg-transparent p-2" aria-label="Meal Listing Pagination">
+            <ul class="pagination justify-content-center ">
                 <li class="page-item disabled">
                     <a class="page-link" href="#" tabindex="-1">Previous</a>
                 </li>
-                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a class="page-link text-dark" href="#">1</a></li>
+                <li class="page-item"><a class="page-link text-dark" href="#">2</a></li>
+                <li class="page-item"><a class="page-link text-dark" href="#">3</a></li>
                 <li class="page-item">
-                    <a class="page-link" href="#">Next</a>
+                    <a class="page-link text-dark" href="#">Next</a>
                 </li>
             </ul>
         </nav>
