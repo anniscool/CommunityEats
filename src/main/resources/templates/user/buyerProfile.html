@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/userManagement/buyerProfile.css">
+    <title>Buyer Profile</title>
+</head>
+<body>
+
+<main>
+    <div layout:fragment="content">
+        <div class="primaryContainer">
+            <div class="mainContent">
+                <div class="col-3">
+                    <div class="sidebar">
+                        <div class="content">
+                            <h5>Amara Osei</h5>
+                            <p>Melbourne, Australia</p>
+                            <hr/>
+                            <div class="secondaryContent">
+                                <div class="content">
+                                    <h5 style="color: var(--mandarin)">47</h5>
+                                    <p>Orders</p>
+                                </div>
+                                <div class="content">
+                                    <h5 style="color: var(--mandarin)">12</h5>
+                                    <p>Reviews</p>
+                                </div>
+                                <div class="content">
+                                    <h5 style="color: var(--mandarin)">9</h5>
+                                    <p>Saved</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-9">
+                    <div class="editProfile">
+                        <div class="content">
+                            <h3>Profile</h3>
+                            <h5>How you appear to cooks across Community Eats.</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
