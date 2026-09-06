@@ -41,7 +41,7 @@
 }
 
 .mealCard:hover {
-    box-shadow: 1px 2px 8px rgba(0, 0, 0, 0.2);
+    box-shadow: 1px 0px 8px rgba(0, 0, 0, 0.2);
 }
 
 .mealCard img {
@@ -62,4 +62,16 @@
 .dashboardPrimaryBtn:hover {
     background-color: #c96e20;
     color: #fffaf0;
+}
+
+.tag {
+    margin-right: 2px;
+    margin-top: 2px;
+    padding: 3px 10px;
+    background-color: #f5f0cc;
+    border: 1px solid #c9b965;
+    border-radius: 100px;
+    color: #5a5215;
+    font-size: 0.75rem;
+    font-weight: 600;
 }
