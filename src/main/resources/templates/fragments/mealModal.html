@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <link rel="stylesheet" href="mealListing/search.css">
+
+    <style>
+        h6 {
+
+        }
+    </style>
+</head>
+<body>
+
+<!--reference: https://o7planning.org/11975/bootstrap-modal-->
+    <div th:fragment="mealModal">
+
+        <div class="modal" id="mealModal" tabindex="-1">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+<!--                content actually viewable?-->
+                <div class="modal-content">
+
+<!--                header -->
+                    <div class="modal-header d-flex justify-content between">
+
+                        <div>
+                            <h4 class="p-0 m-0 fw-bold" style="font-family: 'Playfair Display';">Lamb Shoulder Ragu Rigatoni</h4>
+                            <div class="d-flex">
+                                <p class="tag">Italian</p>
+                                <p class="p-0 m-0">★★★★★  <span class="fw-bold small">4.9</span> <span class="small">(28)</span></p>
+                            </div>
+                        </div>
+
+                        <p type="button" class="fs-1 close ms-auto p-0 m-0" data-bs-dismiss="modal">&times;</p>
+                    </div>
+
+<!--                body-->
+                    <div class="modal-body row">
+                        <div class="col-4 p-2">
+                            <!-- image will go here. cook info in LHS column too? -->
+                            <div class="overflow-hidden ratio ratio-16x9">
+                                <img th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                            </div>
+
+                            <div class="pt-2">
+                                <h6 class="label">Dietary</h6>
+                                <div class="d-flex">
+                                    <p class="tag">Gluten-free</p>
+                                    <p class="tag">Halal</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-8 p-2">
+                            <div>
+                                <h6 class="label">About This Meal</h6>
+                                <p>Tender spiced lamb kofta grilled over charcoal, served with saffron basmati rice and house-made tahini. this desc is from figma make</p>
+                            </div>
+
+                            <div>
+                                <h6 class="label">Ingredients</h6>
+                                <p>no list? just paragraph. lorem ipsum capsicum, lamb shoulder, wheat noodles, eggs, tomatoes</p>
+                            </div>
+
+                            <!-- pickup/availability details -->
+                            <div>
+
+                                <!-- 3 different columns-->
+                                <div class="row">
+                                    <div class="col border-end border-1">
+                                        <p class="label">Pickup</p>
+                                        <p>6/10/2026, 6:00PM</p>
+                                    </div>
+
+                                    <div class="col border-end border-1">
+                                        <p class="label">Location</p>
+                                        <p>Doncaster, VIC</p>
+                                    </div>
+
+                                    <div class="col">
+                                        <p class="label">Portions Left</p>
+                                        <p>6</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h6 class="label">About the Cook</h6>
+                                <div>
+                                    <!--image of cook on LHS, name on RHS + ratings+reviews -->
+
+                                    <p>this is cook description. above this will be 2-col layout w cook image on LHS, then cook name+rating+rewiew num on RHS. check figma</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer d-flex justify-content-between">
+<!--                        cost per serve + order now button-->
+                        <div>
+                            <p>Cost per serve: $16</p>
+                        </div>
+
+                        <button class="btn dashboardPrimaryBtn" type="button">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
