@@ -12,6 +12,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.io.File;
 import java.io.IOException;
@@ -32,7 +33,7 @@ public class ListingApiController {
     listingRepository listingRepository;
 
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})
-    public int addListing(@ModelAttribute Listing listing, @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response){
+    public int addListing(@ModelAttribute Listing listing, @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response) {
 
         //checks if file was posted
         if (imageFile != null && !imageFile.isEmpty()){
@@ -57,7 +58,6 @@ public class ListingApiController {
 
             } catch (IOException e) {
                 e.printStackTrace();
-
             }
         }
 

@@ -12,12 +12,13 @@ public class listingController {
     //routes cooks to 'create meal listing' page
     @GetMapping("/listing")
     public String home(Model model){
+
         return "mealListing/listing.html";
     }
 
     @GetMapping("listing/success")
-    public String success(){
-        return "mealListing/success.html";
+    public String status(Model model){
+        return "mealListing/postStatus/success.html";
     }
 
     //routes buyers to the search page containing listings

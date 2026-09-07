@@ -37,6 +37,7 @@ public class listingRepositoryImpl implements listingRepository{
     private int portions;
     private String address;
     private Date dateReleased;
+
     @Autowired
     JdbcTemplate jdbcTemplate;
 
