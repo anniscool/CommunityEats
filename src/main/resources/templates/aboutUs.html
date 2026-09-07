@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/userManagement/aboutUs.css">
+    <title>About Us</title>
+</head>
+<body>
+
+<main>
+    <div layout:fragment="content">
+        <div>
+            <div class="primaryContainer">
+                <div class="primaryContent">
+                    <h1>Food made </h1>
+                    <h1 style ="color: var(--peach)">at home,</h1>
+                    <h1>shared with</h1>
+                    <h1 style="color: var(--dark-green)">neighbours.</h1>
+                    <p>Community Eats is designed to bring together your local community through food.</p>
+                    <p>So whether you are a home cook, or someone looking for a home cooked meal,</p>
+                    <p>Community Eats is for you!</p>
+                    <a href="/signup" class="joinButton">Join Today!</a> <a href="/login"><u>Already a member? Login Now!</u></a>
+                </div>
+            </div>
+            <div class="quoteContainer">
+                <div>
+                    <hr/>
+                </div>
+                <div>
+                    <h2>"Food is the way to the heart."</h2>
+                </div>
+                <div>
+                    <hr/>
+                </div>
+            </div>
+            <div class="secondaryContainer">
+                <div class="primaryContent">
+                    <h5 style="color: var(--mandarin)">How it Works</h5>
+                    <h1>From kitchen to doorstep</h1>
+                    <h1>in three steps</h1>
+                </div>
+                <div class="secondaryContent">
+                <div class="card" style="width: 18rem; background-color: yellow">
+                    <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="card-img-top" alt="fresh food image">
+                    <div class="card-body">
+                        <h1 class="card-title">01</h1>
+                        <h3 class="card-text">Cooks list their meals</h3>
+                        <p>Home cooks create profiles, describe their dishes, set their prices, and share their weekly menus - all in under 10 minutes.</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 18rem; background-color: var(--mandarin)">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="card-img-top" alt="meal image">
+                    <div class="card-body">
+                        <h1 class="card-title">02</h1>
+                        <h3 class="card-text">Neighbours browse and order</h3>
+                        <p>Customers explore real meals from real people nearby. Filter by cuisine, dietary needs, or distance. Order ahead or find same-day listings.</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 18rem; background-color: var(--dark-green)">
+                    <img src="https://images.unsplash.com/photo-1667499745120-f9bcef8f584e?q=80&w=761&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="card-img-top" alt="packed meal image">
+                    <div class="card-body">
+                        <h1 class="card-title">03</h1>
+                        <h3 class="card-text">Pick up your order</h3>
+                        <p>Conveniently pick up your meal at a time that suits you. Meals are fresh and packed with care by cooks.</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+            <div class="primaryContainer">
+                <div class="primaryContent">
+                    <h5 style="color: var(--mandarin)">What We Stand For</h5>
+                    <h1>Values baked into</h1>
+                    <h1>everything we do</h1>
+                    <div class="card" style="background-color: var(--mandarin)">
+                        <div class="card-header">
+                            Made with Love
+                        </div>
+                        <div class="card-body">
+                            Every meal made and sold is prepared by hand by a human who wants to spread their love through the food they make.
+                        </div>
+                    </div>
+                    <div class="card" style="background-color: var(--dark-green)">
+                        <div class="card-header">
+                            Built for Community
+                        </div>
+                        <div class="card-body">
+                            Community Eats is built so that you can connect with your local community.
+                        </div>
+                    </div>
+                    <div class="card" style="background-color: var(--dark-green)">
+                        <div class="card-header">
+                            Less Waste More Taste
+                        </div>
+                        <div class="card-body">
+                            Meals come prepared in proper containers reducing single-use plastic waste.
+                        </div>
+                    </div>
+                    <div class="card" style="background-color: var(--mandarin)">
+                        <div class="card-header">
+                            Less Waste More Taste
+                        </div>
+                        <div class="card-body">
+                            All meals are homemade using whole food ingredients so you can enjoy your meals stress-free.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="thirdContainer">
+                <div class="primaryContent">
+                    <div class="secondaryContent">
+                        <h5 style="color: var(--offwhite-yellow)">BY THE NUMBERS</h5>
+                    </div>
+                    <div class="secondaryContent">
+                        <div class="primaryContent">
+                            <h1 style="color: var(--offwhite-yellow)">2,400+</h1>
+                            <h5 style="color: var(--primary-bg)">Home Cooks</h5>
+                        </div>
+                        <div class="primaryContent">
+                            <h1 style="color: var(--peach)">18,000+</h1>
+                            <h5 style="color: var(--primary-bg)">Meals Listed</h5>
+                        </div>
+                        <div class="primaryContent">
+                            <h1 style="color: var(--offwhite-yellow)">47</h1>
+                            <h5 style="color: var(--primary-bg)">Cities Covered</h5>
+                        </div>
+                        <div class="primaryContent">
+                            <h1 style="color: var(--peach)">94%</h1>
+                            <h5 style="color: var(--primary-bg)">5-Star Reviews</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="greenContainer">
+                <div class="primaryContent">
+                    <div class="secondaryContent">
+                        <h1 style="color: var(--primary-bg)">
+                            Your kitchen is already a
+                        </h1>
+                    </div>
+                    <div class="secondaryContent">
+                        <h1 style="color: var(--primary-bg)">
+                            restaurant. We just built the front
+                        </h1>
+                    </div>
+                    <div class="secondaryContent">
+                        <h1 style="color: var(--primary-bg)">
+                            door.
+                        </h1>
+                    </div>
+                    <div class="secondaryContent">
+                        <h5 style="color: var(--primary-bg)">
+                            Join thousands of home cooks and food lovers building something real, one meal at a time.
+                        </h5>
+                    </div>
+                    <div class="secondaryContent">
+                        <a href="/signup" class="joinButton2">Join Today!</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
