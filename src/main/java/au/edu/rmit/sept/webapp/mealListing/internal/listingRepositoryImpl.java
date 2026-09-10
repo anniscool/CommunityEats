@@ -1,5 +1,7 @@
 package au.edu.rmit.sept.webapp.mealListing.internal;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
@@ -49,9 +51,23 @@ public class listingRepositoryImpl implements listingRepository{
     }
 
     @Override
-    public int addListing(Listing listing){
+    public int addListing(Listing listing)  {
         String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryType, ingredients, price, portions, address) values (?,?,?,?,?,?,?,?,?)";
-         return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType().name(), listing.getIngredients(), listing.getPrice(), listing.getPortions(), listing.getAddress());
+
+        //Ingredients input is empty
+        if (listing.getIngredients().isEmpty()){
+            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType().name(), null, listing.getPrice(), listing.getPortions(), listing.getAddress());
+        }
+        else {
+            try {
+                ObjectMapper objectMapper = new ObjectMapper();
+                String jsonIngredients = objectMapper.writeValueAsString(listing.getIngredients());
+                System.out.println("JSON: " + jsonIngredients);
+                return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType().name(), jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getAddress());
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
     @Override

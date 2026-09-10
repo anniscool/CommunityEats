@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS listings(
     img TEXT,
     cuisineType VARCHAR(255) not null,
     dietaryType VARCHAR(255) not null,                                  -- store as array
-    ingredients VARCHAR(255) not null,                                  -- store as array
+    ingredients  JSON ,                                  -- store as array
     price DOUBLE not null,
     portions INT not null,
     isActive BOOLEAN NOT NULL DEFAULT TRUE,                     -- is it part of their active menu

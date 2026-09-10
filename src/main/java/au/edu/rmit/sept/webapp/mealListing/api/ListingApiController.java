@@ -2,6 +2,8 @@ package au.edu.rmit.sept.webapp.mealListing.api;
 
 import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
 import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletResponse;
@@ -33,7 +35,12 @@ public class ListingApiController {
     listingRepository listingRepository;
 
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})
-    public int addListing(@ModelAttribute Listing listing, @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response) {
+    public int addListing(@ModelAttribute Listing listing, @RequestParam ("ingredients") String inputIngredients, @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response) throws JsonProcessingException {
+
+        //Convert HTML Param into list to set listing
+        List<String> ingredientsList = List.of(inputIngredients.split(","));
+        System.out.println(ingredientsList);
+        listing.setIngredients(ingredientsList);
 
         //checks if file was posted
         if (imageFile != null && !imageFile.isEmpty()){
