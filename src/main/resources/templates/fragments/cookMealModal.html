@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <link rel="stylesheet" href="mealListing/search.css">
+    <link rel="stylesheet" href="mealListing/cookListing.css">
+
+</head>
+<body>
+
+<!--reference: https://o7planning.org/11975/bootstrap-modal-->
+<div th:fragment="cookMealModal">
+
+    <div class="modal" id="mealModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <!--                content actually viewable?-->
+            <div class="modal-content">
+
+                <!--                header -->
+                <div class="modal-header d-flex justify-content between">
+
+                    <div>
+                        <input type="text"  class="inputShortText" style="font-family: 'Playfair Display';" value="Twin Peaks Cherry Pie">
+                        <div class="d-flex">
+                            <p class="tag">American</p>
+                            <p class="p-0 m-0">★★★★★  <span class="fw-bold small">4.9</span> <span class="small">(28)</span></p>
+                        </div>
+                    </div>
+
+                    <p type="button" class="fs-1 close ms-auto p-0 m-0" data-bs-dismiss="modal">&times;</p>
+                </div>
+
+                <!--                body-->
+                <div class="modal-body row">
+                    <div class="col-4 p-2">
+                        <!-- image will go here. cook info in LHS column too? -->
+                        <div class="overflow-hidden ratio ratio-16x9">
+                            <img th:src="@{https://plus.unsplash.com/premium_photo-1700072294825-f8d75b6fddbc?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D}" class="img-fluid object-fit-cover zoom-effect" alt="Pie">
+                        </div>
+
+                        <div class="pt-2">
+                            <h6 class="label">Dietary</h6>
+                            <div class="d-flex">
+                                <p class="tag">Gluten-free</p>
+                                <p class="tag">Halal</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-8 p-2">
+                        <div>
+                            <h6 class="label">About This Meal</h6>
+
+                            <textarea class="inputLongText" placeholder="Description">e world to the Double R Diner's cherry pies. The acclaimed Special Agent enamored by the establishment's pies, ordered several more throughout his stay in Twin Peaks alongside a cup of dark coffee.
+                            </textarea>
+
+                        </div>
+
+                        <div>
+                            <h6 class="label">Ingredients</h6>
+                            <textarea class="inputShortText" placeholder="Ingredients...">flour, sugar, butter, cherry, vanila</textarea>
+                        </div>
+
+                        <!-- pickup/availability details -->
+                        <div>
+
+                            <!-- 3 different columns-->
+                            <div class="row">
+                                <div class="col border-end border-1">
+                                    <p class="label">Pickup</p>
+                                    <input placeholder="31/12/2026 12pm">
+                                </div>
+
+                                <div class="col border-end border-1">
+                                    <p class="label">Location</p>
+                                    <input placeholder="Brunswick, VIC">
+                                </div>
+
+                                <div class="col">
+                                    <p class="label">Portions Left</p>
+                                    <input placeholder="8">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h6 class="label">About the Cook</h6>
+                            <div>
+                                <!--image of cook on LHS, name on RHS + ratings+reviews -->
+
+                                <p>this is cook description. above this will be 2-col layout w cook image on LHS, then cook name+rating+rewiew num on RHS. check figma</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer d-flex justify-content-between">
+                    <!--                        cost per serve + order now button-->
+                    <div>
+                        <p class="label">Cost per serve</p>
+                        <input placeholder="$15">
+                    </div>
+
+                    <button class="btn dashboardPrimaryBtn" type="button">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

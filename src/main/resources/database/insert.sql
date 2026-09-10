@@ -1,6 +1,59 @@
-ALTER TABLE USERS MODIFY COLUMN middleName VARCHAR(255) NULL;       -- comment out after one run
+-- NOTE: this data has been generated via an LLM. this data is automaticaly inserted into the H2 database upon running the app
 
-INSERT INTO users (email,password, firstName, lastName, phoneNum, userType)
-VALUES ("john.doe@gmail.com", "rootUser123!", "John", "Doe",
-        "0420890567", 'buyer'
+-- Cook
+INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned, bio, cuisines, rating, street, postcode, state)
+VALUES (
+           'cook@test.com',
+           'password',
+           'Maria', NULL, 'Santos',
+           '0412345678',
+           'cook',
+           0, FALSE,
+           'Home cook specialising in Filipino and Southeast Asian comfort food. Cooking for 10+ years, love sharing family recipes.',
+           '["Filipino", "Thai", "Vietnamese"]',
+           4.7,
+           '22 Rosewood Street',
+           3072,
+           'VIC'
        );
+
+-- Buyer
+INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned)
+VALUES (
+           'buyer@test.com',
+           'password',
+           'Jack', NULL, 'Nguyen',
+           '0498765432',
+           'buyer',
+           0, FALSE
+       );
+
+-- ===== LISTINGS (all belonging to cookID = 1, Maria) =====
+
+INSERT INTO listings (name, description, img, cuisineType, dietaryType, ingredients, price, portions, isActive, address, cookID)
+    VALUES
+         ('Chicken Adobo', 'Classic Filipino braised chicken in soy sauce, vinegar and garlic, served with steamed rice.', NULL, 'Filipino', 'Gluten-Free', '["Chicken thigh", "Soy sauce", "Vinegar", "Garlic", "Bay leaves", "Rice"]', 14.50, 2, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Pork Sinigang', 'Sour tamarind soup with pork, vegetables and rice on the side.', NULL, 'Filipino', 'Gluten-Free', '["Pork ribs", "Tamarind", "Kangkong", "Radish", "Tomato", "Rice"]', 15.00, 2, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Pancit Bihon', 'Stir-fried rice noodles with vegetables and chicken.', NULL, 'Filipino', 'Dairy-Free', '["Rice noodles", "Chicken", "Carrot", "Cabbage", "Soy sauce"]', 13.00, 3, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Lumpia Shanghai', 'Crispy Filipino spring rolls filled with seasoned pork and vegetables, 10 pieces.', NULL, 'Filipino', 'Dairy-Free', '["Pork mince", "Carrot", "Spring onion", "Spring roll wrapper"]', 10.00, 4, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Beef Kare-Kare', 'Oxtail and vegetable stew in rich peanut sauce, served with bagoong.', NULL, 'Filipino', 'Gluten-Free', '["Oxtail", "Peanut butter", "Eggplant", "Green beans", "Bok choy"]', 17.50, 2, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Sisig', 'Sizzling chopped pork face and liver with onions, chili and calamansi.', NULL, 'Filipino', 'Gluten-Free', '["Pork", "Onion", "Chili", "Calamansi", "Mayonnaise"]', 16.00, 2, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Pad Thai', 'Stir-fried rice noodles with tamarind sauce, tofu, egg, bean sprouts and peanuts.', NULL, 'Thai', 'Vegetarian', '["Rice noodles", "Tofu", "Egg", "Bean sprouts", "Peanuts", "Tamarind sauce"]', 13.50, 2, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Green Curry Chicken', 'Thai green curry with chicken, eggplant and Thai basil, served with jasmine rice.', NULL, 'Thai', 'Gluten-Free', '["Chicken", "Green curry paste", "Coconut milk", "Eggplant", "Thai basil", "Rice"]', 15.50, 2, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Tom Yum Soup', 'Hot and sour Thai soup with prawns, mushrooms and lemongrass.', NULL, 'Thai', 'Dairy-Free', '["Prawns", "Lemongrass", "Mushroom", "Lime leaves", "Chili", "Fish sauce"]', 12.00, 2, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Mango Sticky Rice', 'Sweet coconut sticky rice with fresh mango slices.', NULL, 'Thai', 'Vegetarian', '["Glutinous rice", "Coconut milk", "Mango", "Sugar"]', 9.00, 2, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Pho Bo', 'Vietnamese beef noodle soup with fresh herbs and bean sprouts.', NULL, 'Vietnamese', 'Dairy-Free', '["Rice noodles", "Beef", "Beef broth", "Bean sprouts", "Basil", "Lime"]', 14.00, 2, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Banh Mi', 'Vietnamese baguette with grilled pork, pate, pickled vegetables and coriander.', NULL, 'Vietnamese', 'Dairy-Free', '["Baguette", "Pork", "Pate", "Carrot", "Daikon", "Coriander"]', 10.50, 1, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Vietnamese Spring Rolls', 'Fresh rice paper rolls with prawn, vermicelli and herbs, served with peanut dipping sauce.', NULL, 'Vietnamese', 'Gluten-Free', '["Rice paper", "Prawn", "Vermicelli noodles", "Lettuce", "Mint", "Peanut sauce"]', 11.00, 3, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Bun Cha', 'Grilled pork patties with rice vermicelli, herbs and dipping sauce.', NULL, 'Vietnamese', 'Dairy-Free', '["Pork mince", "Rice vermicelli", "Lettuce", "Herbs", "Fish sauce"]', 14.50, 2, TRUE, '22 Rosewood Street, Preston VIC', 1),
+         ('Vietnamese Iced Coffee Flan', 'Silky egg custard flan topped with condensed milk and coffee.', NULL, 'Vietnamese', 'Vegetarian', '["Eggs", "Condensed milk", "Coffee", "Sugar"]', 8.00, 4, TRUE, '22 Rosewood Street, Preston VIC', 1);
+
+-- ===== ORDERS (all placed by buyerID = 2, Jack) =====
+
+INSERT INTO ORDERS (orderStatus, quantity, pickupDate, pickupTime, mealID, buyerID)
+    VALUES
+        ('accepted', 2, CURRENT_DATE(), '18:30:00', 1, 2),
+        ('unconfirmed', 1, CURRENT_DATE() + 1, '12:00:00', 4, 2),
+        ('accepted', 3, CURRENT_DATE() + 2, '19:00:00', 7, 2),
+        ('rejected', 1, CURRENT_DATE() - 1, '17:45:00', 11, 2),
+        ('unconfirmed', 2, CURRENT_DATE() + 3, '13:15:00', 13, 2);

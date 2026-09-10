@@ -1,0 +1,48 @@
+.grid-container {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+}
+
+
+.inputShortText {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    border: 1px solid #e0ddd4;
+    border-radius: 8px;
+    background: var(--offwhite-yellow);
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    justify-content: center;
+    display: flex;
+    margin-bottom: 8px;
+}
+
+.inputShortText:focus {
+    border-color: var(--dark-brown);
+    background: #fff;
+}
+
+/*Removing min height and using padding instead for input*/
+.inputLongText {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    border: 1px solid #e0ddd4;
+    border-radius: 8px;
+    background: var(--offwhite-yellow);
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+
+    margin-bottom: 8px;
+    padding-top: 10px ;
+    padding-bottom: 50px;
+
+}
+
+.inputLongText:focus {
+    border-color: var(--dark-brown);
+    background: #fff;
+}
