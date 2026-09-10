@@ -1,5 +1,5 @@
---DROP TABLE IF EXISTS USERS;
-CREATE TABLE IF NOT EXISTS USERS(
+--DROP TABLE IF EXISTS Users;
+CREATE TABLE IF NOT EXISTS Users(
     id INT PRIMARY KEY AUTO_INCREMENT,
     email VARCHAR(255) UNIQUE NOT NULL,
     password TEXT NOT NULL,                                     -- not sure how long this is (hashed), does it need UNIQUE constraint?
