@@ -10,9 +10,82 @@
 
 <main>
     <div layout:fragment="content">
-        <section>
-            <h2>Cook Profile</h2>
-        </section>
+
+        <div class="cook-profile-page">
+
+            <aside class="cook-sidebar">
+                <div class="cook-sidebar-card">
+                    <h3 th:text="${cook.firstName + ' ' + cook.lastName}">Cook Name</h3>
+                    <p th:text="${cook.city}">City</p>
+
+                    <div class="cook-stats">
+                        <span th:text="${cook.rating}">0.0</span> Rating
+                    </div>
+                </div>
+
+                <nav class="cook-sidebar-nav">
+                    <ul>
+                        <li class="active">Profile</li>
+                        <li>Cuisine</li>
+                        <li>Pickup</li>
+                        <li>Availability</li>
+                    </ul>
+                </nav>
+
+                <div class="cook-sidebar-card" style="margin-top: 10px;">
+                    <p style="color: red; font-weight:bold;">DANGER ZONE</p>
+                    <a style="color: red; cursor: pointer;">Deactivate my cook account</a>
+                </div>
+            </aside>
+
+
+            <!-- main part -->
+            <section class="cook-form-panel">
+                <h2>Profile</h2>
+                <p>How you appear to buyers across CommunityEats.</p>
+
+                <form th:action="@{/cookProfile}" method="post" th:object="${cook}">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First name</label>
+                            <input type="text" id="firstName" th:field="*{firstName}" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">Last name</label>
+                            <input type="text" id="lastName" th:field="*{lastName}" />
+                        </div>
+                    </div>
+
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" th:field="*{city}" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phoneNum">Phone number</label>
+                                <input type="text" id="phoneNum" th:field="*{phoneNum}" />
+                            </div>
+                        </div>
+
+                            <div class="form-group">
+                                <label for="bio">Bio</label>
+                                <textarea id="bio" th:field="*{bio}" maxlength="300"></textarea>
+                            </div>
+
+
+                            <div class="form-actions">
+                                <button type="submit">Save changes</button>
+                            </div>
+
+                </form>
+
+            </section>
+        </div>
+
     </div>
 </main>
 
