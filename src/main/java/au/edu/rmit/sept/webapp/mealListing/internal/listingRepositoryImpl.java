@@ -38,6 +38,7 @@ public class listingRepositoryImpl implements listingRepository{
     private float price;
     private int portions;
     private String address;
+
     private Date dateReleased;
 
     @Autowired
@@ -45,7 +46,6 @@ public class listingRepositoryImpl implements listingRepository{
 
     //stuff from sebastian's web app coding notes - i think this differs from what u have anna
     private final DataSource source;
-
     public listingRepositoryImpl(DataSource source) {
         this.source = source;
     }
@@ -77,26 +77,11 @@ public class listingRepositoryImpl implements listingRepository{
         return allListingsList;
     }
 
-    //overwriting anna's stuff with seb's web app stuff.
     @Override
     public Listing getListingById(int id) {
         String selectByIdQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, dateReleased from listings where id = ?";
         Listing listing = jdbcTemplate.queryForObject(selectByIdQuery, BeanPropertyRowMapper.newInstance(Listing.class), id);
         return listing;
-//        try {
-//            Connection connection = this.source.getConnection();
-//            PreparedStatement stm = connection.prepareStatement("SELECT * FROM listings;");
-//            List<Listing> listings = new ArrayList<>();
-//            ResultSet rs = stm.executeQuery();
-//            while (rs.next()) {
-//                Listing l = new Listing(rs.getLong(1), rs.getString(2), rs.getInt(3));
-//                listings.add(l);
-//            }
-//            connection.close();
-//            return listings;
-//        } catch (SQLException e) {
-//            throw new UncategorizedScriptException("Error in findAll", e);
-//        }
     }
 
     @Override

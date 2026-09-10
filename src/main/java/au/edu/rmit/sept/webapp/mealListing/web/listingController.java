@@ -1,11 +1,15 @@
 package au.edu.rmit.sept.webapp.mealListing.web;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
 
 @Controller
 public class listingController {
+    @Autowired
+    private listingRepository listingRepository;
 
     //routes cooks to their profile page which has their listings
 
@@ -29,9 +33,8 @@ public class listingController {
     //routes buyers to the search page containing listings
     @GetMapping("/search")
     public String search(Model model) {
+        model.addAttribute("allMealListings", listingRepository.getAllListings());
         return "mealListing/search.html";
     }
-
-    //route buyers to specific meal listing
 
 }

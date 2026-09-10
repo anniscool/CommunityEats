@@ -41,7 +41,7 @@
         <!--  filtering and sorting area  -->
         <section class="">
             <div class="p-2 d-flex justify-content-between align-content-center">
-                <p class="m-0 p-0"><b>4</b> results found</p>
+                <p class="m-0 p-0"><b th:text="${allMealListings.size()}"></b> results found</p>
 
                 <!-- Filtering and sorting buttons -->
                 <div class="d-flex">
@@ -195,91 +195,32 @@
         <!--  BIG meal listing container  -->
         <div class="pb-3 px-2">
 
-            <!-- results will appear here. need to have pagination. -->
-            <div class="row">
+            <!-- not-hardcoded stuff!!! thymeleaf takes the modal attribute, dynamically displays. bootstrap deals with layout-->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
 
-                <div class="col mealCard border border-1 rounded-2 m-2">
-                    <a data-bs-toggle="modal" data-bs-target="#mealModal">
-                        <!-- image -->
-                        <div class="overflow-hidden ratio ratio-16x9">
-                            <img th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
-                        </div>
-
-                        <!-- details div -->
-                        <div class="p-3">
-                            <div class="">
-                                <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';">Lamb Shoulder Ragu Rigatoni with Basil</p>
+                <!-- wrapper div to put col on, so that margin around mealCards doesn't mess up bootstrap-->
+                <div class="col  " th:each="listing : ${allMealListings}">
+                    <div class="mealCard border border-1 rounded-2" >
+                        <a data-bs-toggle="modal" data-bs-target="#mealModal">
+                            <!-- image. replace w not-hardcoded stuff -->
+                            <div class="overflow-hidden ratio ratio-16x9">
+                                <img th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
                             </div>
 
-                            <div class="d-flex justify-content-between">
-                                <p class="label">Kaprica Jones</p>
-                                <p class="label">$15</p>
+                            <!-- details div -->
+                            <div class="p-3">
+                                <div class="">
+                                    <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';" th:text="${listing.name}"></p>
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+                                    <p class="label">chef name tbd</p>
+                                    <p class="label" th:text="${listing.price}"></p>
+                                </div>
                             </div>
-                        </div>
-                    </a>
-                </div>
+                        </a>
 
-                <div class="col mealCard border border-1 rounded-2 m-2">
-                    <a>
-                        <!-- image -->
-                        <div class="overflow-hidden ratio ratio-16x9">
-                            <img th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
-                        </div>
-
-                        <!-- details div -->
-                        <div class="p-3">
-                            <div class="">
-                                <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';">Lamb Shoulder Ragu Rigatoni with Basil</p>
-                            </div>
-
-                            <div class="d-flex justify-content-between">
-                                <p class="label">Kaprica Jones</p>
-                                <p class="label">$15</p>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="col mealCard border border-1 rounded-2 m-2">
-                    <a>
-                        <!-- image -->
-                        <div class="overflow-hidden ratio ratio-16x9">
-                            <img th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
-                        </div>
-
-                        <!-- details div -->
-                        <div class="p-3">
-                            <div class="">
-                                <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';">Lamb Shoulder Ragu Rigatoni with Basil</p>
-                            </div>
-
-                            <div class="d-flex justify-content-between">
-                                <p class="label">Kaprica Jones</p>
-                                <p class="label">$15</p>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="col mealCard border border-1 rounded-2 m-2">
-                    <a>
-                        <!-- image -->
-                        <div class="overflow-hidden ratio ratio-16x9">
-                            <img th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
-                        </div>
-
-                        <!-- details div -->
-                        <div class="p-3">
-                            <div class="">
-                                <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';">Lamb Shoulder Ragu Rigatoni with Basil</p>
-                            </div>
-
-                            <div class="d-flex justify-content-between">
-                                <p class="label">Kaprica Jones</p>
-                                <p class="label">$15</p>
-                            </div>
-                        </div>
-                    </a>
+                    </div>
                 </div>
 
             </div>
@@ -288,7 +229,7 @@
         <!-- get meal modal template -->
         <div th:replace="~{fragments/mealModal :: mealModal}"></div>
 
-        <!-- pagination from bootstrap -->
+        <!-- hardcoded pagination from bootstrap -->
         <nav class="bg-transparent p-2" aria-label="Meal Listing Pagination">
             <ul class="pagination justify-content-center ">
                 <li class="page-item disabled">
