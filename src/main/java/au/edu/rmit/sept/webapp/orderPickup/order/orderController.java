@@ -9,11 +9,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class orderController {
 
-    @GetMapping("/buyerDashboard")
-    public String buyerDashboard(Model model) {
-        return "orderPickup/buyerDashboard.html";
-    }
-
     @GetMapping("/order")
     public String order(
             @RequestParam(defaultValue = "all") String filter,
