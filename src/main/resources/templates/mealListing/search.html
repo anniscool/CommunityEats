@@ -199,9 +199,22 @@
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
 
                 <!-- wrapper div to put col on, so that margin around mealCards doesn't mess up bootstrap-->
-                <div class="col  " th:each="listing : ${allMealListings}">
+                <div class="col" th:each="listing : ${allMealListings}">
                     <div class="mealCard border border-1 rounded-2" >
-                        <a data-bs-toggle="modal" data-bs-target="#mealModal">
+                        <a data-bs-toggle="modal" data-bs-target="#mealModal"
+                           th:attr="data-bs-name=${listing.name},
+                                    data-bs-price=${listing.price},
+                                    data-bs-description=${listing.description},
+                                    data-bs-ingredients=${listing.ingredients},
+                                    data-bs-cuisine=${listing.cuisineType},
+                                    data-bs-dietary=${listing.dietaryType},
+                                    data-bs-address=${listing.address},
+                                    data-bs-portions=${listing.portions},
+                                    data-bs-pickupDate=${listing.pickupDate},
+                                    data-bs-image=${listing.img}
+                                    "
+                        >
+
                             <!-- image. replace w not-hardcoded stuff -->
                             <div class="overflow-hidden ratio ratio-16x9">
                                 <img th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
@@ -215,7 +228,7 @@
 
                                 <div class="d-flex justify-content-between">
                                     <p class="label">chef name tbd</p>
-                                    <p class="label" th:text="${listing.price}"></p>
+                                    <p class="label" th:text="'$' + ${listing.price}"></p>
                                 </div>
                             </div>
                         </a>
@@ -245,10 +258,8 @@
         </nav>
 
     </div>
-
 </main>
 
 </body>
-
 
 </html>
