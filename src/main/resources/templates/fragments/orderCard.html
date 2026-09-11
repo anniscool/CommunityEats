@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <link rel="stylesheet" href="mealListing/search.css">
+
+    <style>
+        .card-header {
+            background: #ffb6a1;
+        }
+
+        /*.card-header:hover {*/
+        /*    background: #ff8d6c;*/
+        /*}*/
+
+        .nav-tabs {
+            margin-top: 10px;
+            margin-bottom: 10px;
+            /*background-color: #C98B65FF;*/
+        }
+
+        .nav-link {
+            color: white;
+        }
+
+        .nav-link:active {
+            color: black;
+        }
+
+        .nav-link:hover {
+            background-color: #d88a64;
+            color: white;
+        }
+
+        .total {
+            background-color: var(--primary-bg);
+        }
+    </style>
+</head>
+<body>
+
+
+<div th:fragment="orderCard">
+
+    <div class="card mb-3">
+        <div class="card-header align-items-center">
+            <div class="hstack gap-3 justify-content-between">
+                <p>ORDER ID</p>
+                <div class="status px-3 py-2 bg-success-subtle rounded-4 me-auto">
+                    <div class="spinner-grow spinner-grow-sm text-success" role="status">
+                        <span class="visually-hidden">hello</span>
+                    </div>
+                    <p class="d-inline">Confirmed</p>
+                </div>
+                <p>Placed 9:14 AM</p>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="hstack gap-5 justify-content-between">
+                <div class="vstack me-auto">
+                    <p>COOK</p>
+                    <h5>Suzy Cooks</h5>
+                    <h6><i>34 Toorak Rd, Melbourne, VIC 3000</i></h6>
+                </div>
+                <div class="vstack">
+                    <p>PICKUP TIME</p>
+                    <h5>12:30 PM</h5>
+                    <h6><u>Change Time</u></h6>
+                </div>
+            </div>
+            <div>
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <div class="hstack justify-content-between">
+                            <p>2 x Jerk Chicken Plate</p>
+                            <p>$32.00</p>
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <div class="hstack justify-content-between">
+                            <p>2 x Rice & Peas</p>
+                            <p>$8.00</p>
+                        </div>
+                    </li>
+                    <li class="list-group-item total">
+                        <div class="hstack justify-content-between">
+                            <h6>TOTAL</h6>
+                            <h6>$40.00</h6>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

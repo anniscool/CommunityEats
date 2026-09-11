@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/userManagement/buyerProfile.css">
+    <title>Buyer Profile</title>
+</head>
+<body>
+
+<main>
+    <div layout:fragment="content">
+        <div class="primaryContainer">
+            <div class="mainContent">
+                <div class="col-3">
+                    <div class="profile">
+                        <div class="content">
+                            <h5>Amara Osei</h5>
+                            <p>Melbourne, Australia</p>
+                            <hr/>
+                            <div class="secondaryContent">
+                                <div class="content">
+                                    <h5 style="color: var(--mandarin)">47</h5>
+                                    <p>Orders</p>
+                                </div>
+                                <div class="content">
+                                    <h5 style="color: var(--mandarin)">12</h5>
+                                    <p>Reviews</p>
+                                </div>
+                                <div class="content">
+                                    <h5 style="color: var(--mandarin)">9</h5>
+                                    <p>Saved</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="deactivate">
+                        <div class="content">
+                            <p style="color: red">DANGER ZONE</p>
+                            <a style="color: red">Deactivate my account</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-9">
+                    <div class="editProfile">
+                        <form>
+                            <div class="content">
+                                <h3>Profile</h3>
+                                <p style="color: var(--dark-brown)">How you appear to cooks across Community Eats.</p>
+                                <div class="mainContent">
+                                    <div class="col-6">
+                                        <label for="firstName">First Name</label>
+                                        <input class="inputShortText" id="firstName" placeholder="Amara"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="lastName">Last Name</label>
+                                        <input class="inputShortText" id="lastName" placeholder="Osei"/>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="email">Email</label>
+                                    <input class="inputShortText" id="email" placeholder="amara.osei@example.com"/>
+                                </div>
+                                <div>
+                                    <label for="phoneNumber">Phone Number</label>
+                                    <input class="inputShortText" id="phoneNumber" placeholder="0123456789"/>
+                                </div>
+                                <div class="rightAlignContent">
+                                    <a class="button">Reset</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="saveChanges">
+                        <div class="thirdContent">
+                            <p>Changes are applied immediately to your public profile.</p>
+                            <a class="button">Save Changes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

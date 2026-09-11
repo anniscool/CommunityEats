@@ -19,5 +19,59 @@
 
 .filterSection {
     padding: 10px;
-    border: 1px solid;
+    /*border: 1px solid;*/
+}
+
+/*text styling*/
+.label {
+    color: var(--dark-green);
+    font-family: 'Raleway', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0;
+}
+
+/*meal listing item*/
+.mealCard {
+    padding-left: 0px;
+    padding-right: 0px;
+    min-width: 0;
+    background-color: white;
+    transition: box-shadow 0.1s ease-in-out;
+}
+
+.mealCard:hover {
+    box-shadow: 1px 0px 8px rgba(0, 0, 0, 0.2);
+}
+
+.mealCard img {
+    border-radius: 4px 4px 0px 0px;
+}
+
+.mealCard p {
+    padding: 0px;
+    margin: 0px;
+}
+
+/*stealing fevs styling*/
+.dashboardPrimaryBtn {
+    background-color: #df802c;
+    color: #fef4e2;
+}
+
+.dashboardPrimaryBtn:hover {
+    background-color: #c96e20;
+    color: #fffaf0;
+}
+
+.tag {
+    margin-right: 2px;
+    margin-top: 2px;
+    padding: 3px 10px;
+    background-color: #f5f0cc;
+    border: 1px solid #c9b965;
+    border-radius: 100px;
+    color: #5a5215;
+    font-size: 0.75rem;
+    font-weight: 600;
 }

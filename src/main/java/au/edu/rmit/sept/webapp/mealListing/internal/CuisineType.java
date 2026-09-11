@@ -3,6 +3,8 @@ package au.edu.rmit.sept.webapp.mealListing.internal;
 public enum CuisineType {
     AUSTRALIAN,
     ITALIAN,
+    FILIPINO,
+    VIETNAMESE,
     CHINESE,
     INDIAN,
     GREEK,

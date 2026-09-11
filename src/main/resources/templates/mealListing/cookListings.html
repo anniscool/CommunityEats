@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="mealListing/search.css">
+    <script th:src="@{/js/main.js}" defer></script>
+    <title>CommunityEats</title>
+</head>
+<body>
+
+<main>
+    <div layout:fragment="content">
+        <div class="parent">
+            <!-- Inspired by Hannah's code -->
+            <!--  BIG meal listing container  -->
+            <div class="pb-3 px-2">
+
+                <!-- results will appear here. need to have pagination. -->
+                <div class="row">
+
+                    <div class="col mealCard border border-1 rounded-2 m-2">
+                        <a data-bs-toggle="modal" data-bs-target="#mealModal">
+                            <!-- image -->
+                            <div class="overflow-hidden ratio ratio-16x9">
+                                <img th:src="@{https://plus.unsplash.com/premium_photo-1700072294825-f8d75b6fddbc?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                            </div>
+
+                            <!-- details div -->
+                            <div class="p-3">
+                                <div class="">
+                                    <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';">Truman introduced Cooper to the Double R Diner's cherry pies the next day. Enamored by the establishment's pies, he ordered several more throughout his stay in Twin Peaks.[3]</p>
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+                                    <p class="label">Twin Peaks Cherry Pie</p>
+                                    <p class="label">$15</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col mealCard border border-1 rounded-2 m-2">
+                        <a data-bs-toggle="modal" data-bs-target="#mealModal">
+                            <!-- image -->
+                            <div class="overflow-hidden ratio ratio-16x9">
+                                <img th:src="@{https://plus.unsplash.com/premium_photo-1700072294825-f8d75b6fddbc?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                            </div>
+
+                            <!-- details div -->
+                            <div class="p-3">
+                                <div class="">
+                                    <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';">Twin Peaks Cherry Pie</p>
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+                                    <p class="label">Twin Peaks Cherry Pie</p>
+                                    <p class="label">$15</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col mealCard border border-1 rounded-2 m-2">
+                        <a data-bs-toggle="modal" data-bs-target="#mealModal">
+                            <!-- image -->
+                            <div class="overflow-hidden ratio ratio-16x9">
+                                <img th:src="@{https://plus.unsplash.com/premium_photo-1700072294825-f8d75b6fddbc?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                            </div>
+
+                            <!-- details div -->
+                            <div class="p-3">
+                                <div class="">
+                                    <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';">A Twin Peaks local delicacy of American diner food, Sheriff Truman introduces Dale Cooper and the world to the Double R Diner's cherry pies. The acclaimed Special Agent enamored by the establishment's pies, ordered several more throughout his stay in Twin Peaks alongside a cup of dark coffee</p>
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+                                    <p class="label">Twin Peaks Cherry Pie</p>
+                                    <p class="label">$15</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col mealCard border border-1 rounded-2 m-2">
+                        <a data-bs-toggle="modal" data-bs-target="#mealModal">
+                            <!-- image -->
+                            <div class="overflow-hidden ratio ratio-16x9">
+                                <img th:src="@{https://plus.unsplash.com/premium_photo-1700072294825-f8d75b6fddbc?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                            </div>
+
+                            <!-- details div -->
+                            <div class="p-3">
+                                <div class="">
+                                    <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';">A Twin Peaks local delicacy of American diner food, Sheriff Truman introduces Dale Cooper and the world to the Double R Diner's cherry pies. The acclaimed Special Agent enamored by the establishment's pies, ordered several more throughout his stay in Twin Peaks alongside a cup of dark coffee</p>
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+                                    <p class="label">Twin Peaks Cherry Pie</p>
+                                    <p class="label">$15</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- get meal modal template -->
+            <div th:replace="~{fragments/cookMealModal :: cookMealModal}"></div>
+
+
+        </div>
+    </div>
+
+</main>
+
+</body>
+
+
+</html>
