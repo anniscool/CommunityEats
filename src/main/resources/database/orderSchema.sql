@@ -3,7 +3,7 @@ CREATE TABLE IF NOT EXISTS Orders(
     id INT PRIMARY KEY AUTO_INCREMENT,
     orderStatus ENUM('accepted', 'rejected', 'unconfirmed') NOT NULL DEFAULT 'unconfirmed',
     quantity INT NOT NULL DEFAULT 1,
-    pickupDate DATE NOT NULL DEFAULT (CURRENT_DATE()),
+    pickupDate DATE,
     pickupTime TIME,
 
     mealID INT,

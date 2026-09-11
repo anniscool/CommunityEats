@@ -77,7 +77,7 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Override
     public List<Listing> getAllListings() {
-        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, dateReleased from listings";
+        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, pickupDate, pickupTimes, dateReleased from listings";
         //Manually set using Bean with custom logic for ingredients (also dietaryType in the future)
         List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class){
             @Override
@@ -90,7 +90,7 @@ public class listingRepositoryImpl implements listingRepository{
                 //strip quotation marks before and after []
                 ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
                 ingredientsJSON = ingredientsJSON.replace("\\", "");
-                System.out.println("ingredientsJSON: " + ingredientsJSON);
+                //System.out.println("ingredientsJSON: " + ingredientsJSON);
 
 
                 try {
