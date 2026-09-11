@@ -81,6 +81,8 @@ a {
 
 button {
     background-color: var(--mandarin);
+    padding: 10px;
+    border-radius: 5px;
 }
 
 button:hover {

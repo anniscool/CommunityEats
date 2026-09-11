@@ -4,15 +4,83 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
-    <title>CommunityEats</title>
+    <title>Checkout</title>
 </head>
+
+    <style>
+        .header {
+            background: #ecd9b7;
+            padding: 16px;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        button {
+            padding: 30px;
+        }
+
+        .hstack {
+            align-items: center;
+            justify-content: center;
+            display: flex;
+        }
+    </style>
+
 <body>
 
 <main>
     <div layout:fragment="content">
-        <section>
-            <h2>Pickup</h2>
-        </section>
+
+        <div class="header">
+            <h1>Checkout Orders</h1>
+            <h4>Get in quick to finalize your orders!</h4>
+        </div>
+
+
+        <div>
+            <ul class="list-group">
+                <li class="list-group-item">
+                    <div class="hstack justify-content-between">
+                        <h6>Jerk Chicken Plate</h6>
+                        <div class="hstack justify-content-end gap-5">
+                            <div class="hstack gap-3">
+                                <button>+</button>
+                                <p>2</p>
+                                <button>-</button>
+                            </div>
+                            <p>$32.00</p>
+                        </div>
+                    </div>
+                </li>
+                <li class="list-group-item">
+                    <div class="vstack">
+                        <div class="hstack justify-content-between">
+                            <h6>Rice & Peas</h6>
+                            <div class="hstack justify-content-end gap-5">
+                                <div class="hstack gap-3">
+                                    <button>+</button>
+                                    <p>2</p>
+                                    <button>-</button>
+                                </div>
+                                <p>$8.00</p>
+                            </div>
+                        </div>
+                        <div class="hstack gap-3">
+                            <textarea placeholder="Enter a note here"></textarea>
+                            <button type="submit">Add Notes</button>
+                        </div>
+                    </div>
+                </li>
+                <li class="list-group-item total">
+                    <div class="hstack justify-content-end gap-5">
+                        <h5><b>TOTAL</b></h5>
+                        <h6><b>$40.00</b></h6>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+
     </div>
 </main>
 
