@@ -66,6 +66,10 @@
     font-weight: 500;
 }
 
+.orderFilter:hover {
+    color: #6b4a2a;
+}
+
 .orderFilter.active {
     background-color: #df802c;
     color: #fef4e2;
@@ -169,6 +173,12 @@
 
 .orderCustomer {
     font-size: 1.5rem;
+    color: #2C1A0E;
+    font-weight: 700;
+}
+
+.orderItemName {
+    color: #3d4113;
 }
 
 .orderDescription {
@@ -249,13 +259,16 @@
 }
 
 .priceBreakdownContent {
-    display: none;
     padding: 15px;
     background: #fef4e2;
 }
 
-.priceBreakdown.open .priceBreakdownContent {
-    display: block;
+.priceBreakdownArrow {
+    transition: transform 0.2s ease;
+}
+
+.priceBreakdownToggle:not(.collapsed) .priceBreakdownArrow {
+    transform: rotate(180deg);
 }
 
 /* customer notes */
@@ -289,13 +302,33 @@
 }
 
 /* action buttons */
-.dashboardPrimaryBtn {
+.dashboardPrimaryBtnNew {
     background-color: #df802c;
     color: #fef4e2;
 }
 
-.dashboardPrimaryBtn:hover {
+.dashboardPrimaryBtnNew:hover {
     background-color: #c96e20;
+    color: #fffaf0;
+}
+
+.dashboardPrimaryBtnPreparing {
+    background-color: #696e21;
+    color: #fef4e2;
+}
+
+.dashboardPrimaryBtnPreparing:hover {
+    background-color: #3d4113;
+    color: #fffaf0;
+}
+
+.dashboardPrimaryBtnReady {
+    background-color: #6b4a2a;
+    color: #fef4e2;
+}
+
+.dashboardPrimaryBtnReady:hover {
+    background-color: #2C1A0E;
     color: #fffaf0;
 }
 
