@@ -14,10 +14,13 @@ CREATE TABLE IF NOT EXISTS Users(
 
 
     -- more for cooks
-    bio TEXT,
     cuisines JSON,                         -- add an array of their cuisine specialities
     rating FLOAT DEFAULT 0,
     street VARCHAR(255),
     postcode INT,
-    state VARCHAR(3)
+    state VARCHAR(3),
+
+    --identity and display fields for cooks' profile
+    bio VARCHAR(300),
+    city VARCHAR(255)
 );
