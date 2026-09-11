@@ -12,6 +12,8 @@ CREATE TABLE IF NOT EXISTS Listings(
     isActive BOOLEAN NOT NULL DEFAULT TRUE,                     -- is it part of their active menu
     dateReleased TIMESTAMP DEFAULT CURRENT_TIMESTAMP(),
     address TEXT,
+    pickupDate DATE,
+    pickupTimes JSON,-- store as array so buyer can pick later on
     cookID INT,
     FOREIGN KEY (cookID) REFERENCES Users(id) ON DELETE CASCADE
 );

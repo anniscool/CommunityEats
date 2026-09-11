@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport">
+    <title>CommunityEats | Search</title>
     <link rel="stylesheet" href="mealListing/search.css">
+    <script th:src="@{/js/main.js}" defer></script>
 
     <style>
-        h6 {
-
-        }
     </style>
+
 </head>
 <body>
 
@@ -25,9 +25,11 @@
                     <div class="modal-header d-flex justify-content between">
 
                         <div>
-                            <h4 class="p-0 m-0 fw-bold" style="font-family: 'Playfair Display';">Lamb Shoulder Ragu Rigatoni</h4>
+                            <h4 class="p-0 m-0 fw-bold name" style="font-family: 'Playfair Display';">Untitled Meal</h4>
                             <div class="d-flex">
-                                <p class="tag">Italian</p>
+                                <p class="tag cuisine">Undefined</p>
+
+                                <!-- this is hardcoded for now-->
                                 <p class="p-0 m-0">★★★★★  <span class="fw-bold small">4.9</span> <span class="small">(28)</span></p>
                             </div>
                         </div>
@@ -40,14 +42,13 @@
                         <div class="col-4 p-2">
                             <!-- image will go here. cook info in LHS column too? -->
                             <div class="overflow-hidden ratio ratio-16x9">
-                                <img th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Pasta">
+                                <img  th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Meal listing image" id="listingImage">
                             </div>
 
                             <div class="pt-2">
                                 <h6 class="label">Dietary</h6>
                                 <div class="d-flex">
-                                    <p class="tag">Gluten-free</p>
-                                    <p class="tag">Halal</p>
+                                    <p class="tag dietary">Gluten-free</p>
                                 </div>
                             </div>
 
@@ -56,12 +57,12 @@
                         <div class="col-8 p-2">
                             <div>
                                 <h6 class="label">About This Meal</h6>
-                                <p>Tender spiced lamb kofta grilled over charcoal, served with saffron basmati rice and house-made tahini. this desc is from figma make</p>
+                                <p class="description">Tender spiced lamb kofta grilled over charcoal, served with saffron basmati rice and house-made tahini. this desc is from figma make</p>
                             </div>
 
                             <div>
                                 <h6 class="label">Ingredients</h6>
-                                <p>no list? just paragraph. lorem ipsum capsicum, lamb shoulder, wheat noodles, eggs, tomatoes</p>
+                                <p class="ingredients">No ingredients defined</p>
                             </div>
 
                             <!-- pickup/availability details -->
@@ -71,27 +72,32 @@
                                 <div class="row">
                                     <div class="col border-end border-1">
                                         <p class="label">Pickup</p>
-                                        <p>6/10/2026, 6:00PM</p>
+                                        <p><span class="pickupDate">Date unknown</span></p>
+                                        <!-- TODO: decide if we show pickup times here, or if that's done later on in order stage -->
                                     </div>
 
                                     <div class="col border-end border-1">
                                         <p class="label">Location</p>
-                                        <p>Doncaster, VIC</p>
+                                        <p class="address">No location set</p>
                                     </div>
 
                                     <div class="col">
                                         <p class="label">Portions Left</p>
-                                        <p>6</p>
+                                        <p class="portions">Unknown</p>
                                     </div>
                                 </div>
                             </div>
 
                             <div>
                                 <h6 class="label">About the Cook</h6>
-                                <div>
-                                    <!--image of cook on LHS, name on RHS + ratings+reviews -->
+                                <div class="pt-1">
+                                    <!-- name on RHS + ratings+reviews -->
+                                    <div class="d-flex">
+                                        <p class="fw-bold py-0 pe-2 m-0">Cook Name</p>
+                                        <p class="p-0 m-0 small">★★★★★  <span class="fw-bold">4.9</span> (28)</p>
+                                    </div>
 
-                                    <p>this is cook description. above this will be 2-col layout w cook image on LHS, then cook name+rating+rewiew num on RHS. check figma</p>
+                                    <p>this is cook description.s</p>
                                 </div>
                             </div>
                         </div>
@@ -100,7 +106,7 @@
                     <div class="modal-footer d-flex justify-content-between">
 <!--                        cost per serve + order now button-->
                         <div>
-                            <p>Cost per serve: $16</p>
+                            <p class="price">Cost per serve: undefined</p>
                         </div>
 
                         <button class="btn dashboardPrimaryBtn" type="button">Order Now</button>

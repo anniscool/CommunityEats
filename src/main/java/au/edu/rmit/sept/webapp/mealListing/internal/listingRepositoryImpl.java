@@ -1,11 +1,15 @@
 package au.edu.rmit.sept.webapp.mealListing.internal;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.JsonObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import org.springframework.jdbc.datasource.init.UncategorizedScriptException;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -23,6 +27,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Map;
 
 //function: implement all the operations to the database.
 @Repository
@@ -72,8 +77,33 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Override
     public List<Listing> getAllListings() {
-        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, dateReleased from listings";
-        List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class));
+        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, pickupDate, pickupTimes, dateReleased from listings";
+        //Manually set using Bean with custom logic for ingredients (also dietaryType in the future)
+        List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class){
+            @Override
+            public Listing mapRow(ResultSet rs, int rowNum) throws SQLException {
+                //automatically map rest of object
+                Listing listing = super.mapRow(rs, rowNum);
+
+                String ingredientsJSON = rs.getString("ingredients");
+                ObjectMapper objectMapper = new ObjectMapper();
+                //strip quotation marks before and after []
+                ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
+                ingredientsJSON = ingredientsJSON.replace("\\", "");
+                //System.out.println("ingredientsJSON: " + ingredientsJSON);
+
+
+                try {
+                    List<String> ingredientsParse = objectMapper.readValue(ingredientsJSON, new TypeReference<List<String>>() {});
+                    System.out.println("List string ingredients parse: " + ingredientsParse);
+                    listing.setIngredients(ingredientsParse);
+                } catch (JsonProcessingException e) {
+                    throw new RuntimeException(e);
+                }
+
+                return listing;
+            }
+        });
         return allListingsList;
     }
 
@@ -81,6 +111,7 @@ public class listingRepositoryImpl implements listingRepository{
     public Listing getListingById(int id) {
         String selectByIdQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, dateReleased from listings where id = ?";
         Listing listing = jdbcTemplate.queryForObject(selectByIdQuery, BeanPropertyRowMapper.newInstance(Listing.class), id);
+        System.out.println("individual listing:" + listing.getIngredients());
         return listing;
     }
 
