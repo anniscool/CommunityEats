@@ -68,7 +68,9 @@ public class ListingApiController {
             }
         }
 
+        System.out.println("listing repo add:" + listingRepository.addListing(listing));
         return listingRepository.addListing(listing);
+
     }
 
     @GetMapping("/listings")
