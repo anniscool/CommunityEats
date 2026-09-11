@@ -32,4 +32,17 @@ public class User {
     @NotBlank(message = "Phone number is required")
     @Pattern(regexp = "^0[0-9]{9}$", message = "Enter a valid 10-digit Australian phone number")
     private String phoneNum;
+
+    //fields for cook profile begin here:
+    @Size(max = 300, message = "Bio must be 300 characters or less.")
+    private String bio;
+
+    private String city;
+
+    //private String instagramHandle; --could maybe implement this as sprint 2?
+
+    private String cuisines;
+
+    private float rating;
+
 }

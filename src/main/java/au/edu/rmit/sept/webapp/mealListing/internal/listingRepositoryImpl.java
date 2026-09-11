@@ -1,5 +1,7 @@
 package au.edu.rmit.sept.webapp.mealListing.internal;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
@@ -36,21 +38,36 @@ public class listingRepositoryImpl implements listingRepository{
     private float price;
     private int portions;
     private String address;
+
     private Date dateReleased;
+
     @Autowired
     JdbcTemplate jdbcTemplate;
 
     //stuff from sebastian's web app coding notes - i think this differs from what u have anna
     private final DataSource source;
-
     public listingRepositoryImpl(DataSource source) {
         this.source = source;
     }
 
     @Override
-    public int addListing(Listing listing){
+    public int addListing(Listing listing)  {
         String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryType, ingredients, price, portions, address) values (?,?,?,?,?,?,?,?,?)";
-         return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType().name(), listing.getIngredients(), listing.getPrice(), listing.getPortions(), listing.getAddress());
+
+        //Ingredients input is empty
+        if (listing.getIngredients().isEmpty()){
+            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType().name(), null, listing.getPrice(), listing.getPortions(), listing.getAddress());
+        }
+        else {
+            try {
+                ObjectMapper objectMapper = new ObjectMapper();
+                String jsonIngredients = objectMapper.writeValueAsString(listing.getIngredients());
+                System.out.println("JSON: " + jsonIngredients);
+                return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType().name(), jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getAddress());
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
     @Override
@@ -60,26 +77,11 @@ public class listingRepositoryImpl implements listingRepository{
         return allListingsList;
     }
 
-    //overwriting anna's stuff with seb's web app stuff.
     @Override
     public Listing getListingById(int id) {
         String selectByIdQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, dateReleased from listings where id = ?";
         Listing listing = jdbcTemplate.queryForObject(selectByIdQuery, BeanPropertyRowMapper.newInstance(Listing.class), id);
         return listing;
-//        try {
-//            Connection connection = this.source.getConnection();
-//            PreparedStatement stm = connection.prepareStatement("SELECT * FROM listings;");
-//            List<Listing> listings = new ArrayList<>();
-//            ResultSet rs = stm.executeQuery();
-//            while (rs.next()) {
-//                Listing l = new Listing(rs.getLong(1), rs.getString(2), rs.getInt(3));
-//                listings.add(l);
-//            }
-//            connection.close();
-//            return listings;
-//        } catch (SQLException e) {
-//            throw new UncategorizedScriptException("Error in findAll", e);
-//        }
     }
 
     @Override
