@@ -12,6 +12,7 @@
  *      3.4. allergens
  * 4. ACTION BUTTONS
  * 5. HISTORY
+ * 6. DASHBOARD STAT LABELS
  */
 
 /* dashboard header*/
@@ -20,8 +21,32 @@
     border-bottom: 1px solid #cdb08a;
 }
 
-.dashboardFont {
+.dashboardEyebrow,
+.dashboardStatLabel,
+.dashboardSectionLabel,
+.orderID {
     font-family: 'JetBrains Mono', monospace;
+}
+
+.dashboardEyebrow {
+    color: #696e21;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+}
+
+.dashboardHeading, .orderCustomer {
+    font-family: 'Raleway', Arial, sans-serif;
+    color: #2C1A0E;
+}
+
+.dashboardHeading {
+    font-size: 2.2rem;
+}
+
+.dashboardSubText {
+    color: #6b4a2a;
 }
 
 /* main tabs */
@@ -30,6 +55,7 @@
     padding: 4px;
     background-color: #b8c464;
     border-radius: 12px;
+    margin-left: 24px;
 }
 
 .dashboardMainTab {
@@ -341,4 +367,84 @@
 .dashboardCancelBtn:hover {
     background-color: #f5dfd7;
     color: #8b2b1a;
+}
+
+/* order history */
+
+.dashboardTableContainer {
+    overflow: hidden;
+    border: 1px solid #cdb08a;
+    border-radius: 12px;
+}
+
+.dashboardTable thead th {
+    background-color: #dce8b0;
+    color: #3d4113;
+    border: 0;
+    padding: 14px 18px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+}
+
+.dashboardTable td {
+    background-color: #fef4e2;
+    color: #2C1A0E;
+    border-color: #fef4e2;
+    padding: 16px 18px;
+    vertical-align: middle;
+}
+
+.historyStatus {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.historyPicked {
+    background-color: #e8d9c0;
+    color: #6b4a2a;
+}
+
+.historyCancelled {
+    background-color: #f5dfd7;
+    color: #8b2b1a;
+}
+
+/* dashboard stat labels */
+.dashboardStatCard {
+    background-color: #fef4e2;
+    border: 1px solid #cdb08a;
+    border-radius: 12px;
+    padding: 20px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.dashboardStatCard:hover {
+    box-shadow: 0 6px 18px rgba(44, 26, 14, 0.12);
+    transform: translateY(-2px);
+}
+
+.dashboardStatLabel {
+    color: #6b4a2a;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07rem;
+}
+
+.dashboardStatValue {
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.8rem;
+    color: #2C1A0E;
+}
+
+.dashboardOrange {
+    color: #df802c;
+}
+
+.dashboardGreen {
+    color: #696e21;
 }

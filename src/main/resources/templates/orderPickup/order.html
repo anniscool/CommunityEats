@@ -15,10 +15,85 @@
             <!-- cook's dashboard header -->
             <section class="cookDashboardHeader">
                 <!-- TODO: finalise what you want the header to look like -->
+                <div class="container py-2">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div>
+                            <p class="dashboardEyebrow mb-1">
+                                Cook Portal
+                            </p>
+
+                            <h1 class="dashboardHeading mb-1">
+                                Welcome, Cook!
+                            </h1>
+
+                            <p class="dashboardSubText mb-0">
+                                Here's what's going on with your orders today.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </section>
 
+            <div class="container pt-4">
+                <div class="row g-3 mb-5">
+
+                    <div class="col-6 col-lg-3">
+                        <div class="dashboardStatCard h-100">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="dashboardStatLabel mb-0">
+                                    Active Orders
+                                </p>
+                            </div>
+                            <h2 class="dashboardStatValue dashboardOrange mb-0">
+                                3
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-3">
+                        <div class="dashboardStatCard h-100">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="dashboardStatLabel mb-0">
+                                    Ready for Pickup
+                                </p>
+                            </div>
+                            <h2 class="dashboardStatValue dashboardGreen mb-0">
+                                1
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-3">
+                        <div class="dashboardStatCard h-100">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="dashboardStatLabel mb-0">
+                                    Today's Earnings
+                                </p>
+                            </div>
+                            <h2 class="dashboardStatValue mb-0">
+                                $46.00
+                            </h2>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-3">
+                        <div class="dashboardStatCard h-100">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="dashboardStatLabel mb-0">
+                                    Completed Today
+                                </p>
+                            </div>
+                            <h2 class="dashboardStatValue mb-0">
+                                2
+                            </h2>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
             <!-- cook's dashboard tabs -->
-            <div class="dashboardMainTabs mb-1 mt-4" role="tablist">
+            <div class="dashboardMainTabs mb-2" role="tablist">
                 <button type="button" class="dashboardMainTab active" data-bs-toggle="tab" data-bs-target="#currentOrders">
                     Current Orders
                 </button>
@@ -188,7 +263,7 @@
 
                             </div>
 
-                            <div class="customerNote mv-4">
+                            <div class="customerNote my-4">
                                 <p class="dashboardSectionLabel mb-1">
                                     Customer Note
                                 </p>
@@ -198,7 +273,7 @@
                                 </p>
                             </div>
 
-                            <div class="d-flex align-items center flex-wrap gap-3 mb-4 mt-4">
+                            <div class="d-flex align-items-center flex-wrap gap-3 mb-4 mt-4">
                         <span class="allergenBadge">
                             Dairy-free
                         </span>
@@ -279,7 +354,7 @@
 
                                 <!-- TODO: orderItem class should duplicate depending on how many UNIQUE items are ordered -->
                                 <div class="orderItem">
-                                    <input class="form-check-input prepCheckbox" type="checkbox">
+                                    <input class="form-check-input prepCheckbox" type="checkbox" checked disabled>
                                     <strong class="orderQuantity">
                                         2x
                                     </strong>
@@ -338,7 +413,7 @@
                                     </div>
                                 </div>
 
-                                <div class="d-flex align-items center flex-wrap gap-3 mb-4 mt-4">
+                                <div class="d-flex align-items-center flex-wrap gap-3 mb-4 mt-4">
                             <span class="allergenBadge">
                                 None
                             </span>
@@ -420,7 +495,7 @@
 
                                 <!-- TODO: orderItem class should duplicate depending on how many UNIQUE items are ordered -->
                                 <div class="orderItem">
-                                    <input class="form-check-input prepCheckbox" type="checkbox">
+                                    <input class="form-check-input prepCheckbox" type="checkbox" checked disabled>
                                     <strong class="orderQuantity">
                                         2x
                                     </strong>
@@ -430,7 +505,7 @@
                                 </div>
 
                                 <div class="orderItem">
-                                    <input class="form-check-input prepCheckbox" type="checkbox">
+                                    <input class="form-check-input prepCheckbox" type="checkbox" checked disabled>
                                     <strong class="orderQuantity">
                                         2x
                                     </strong>
@@ -479,7 +554,7 @@
                                     </div>
                                 </div>
 
-                                <div class="d-flex align-items center flex-wrap gap-3 mb-4 mt-4">
+                                <div class="d-flex align-items-center flex-wrap gap-3 mb-4 mt-4">
                             <span class="allergenBadge">
                                 None
                             </span>
@@ -505,12 +580,87 @@
                         </div>
                     </article>
                 </section>
+
+                <!-- order history -->
+                <section id="orderHistory" class="tab-pane fade">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <p class="text-muted mb-0">
+                            Last 10 orders
+                        </p>
+                        <p class="fw-semibold mb-0">
+                            Total earned:
+                            <span class="dashboardOrange">
+                            $282.00
+                        </span>
+                        </p>
+
+                    </div>
+
+
+                    <div class="dashboardTableContainer">
+                        <div class="table-responsive">
+
+                            <table class="table dashboardTable mb-0">
+
+                                <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Buyer</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                                </thead>
+
+                                <tbody>
+                                <tr>
+                                    <td class="orderID">ORD-4814</td>
+                                    <td>Keisha M.</td>
+                                    <td>1× Oxtail Stew, 1× Rice &amp; Peas</td>
+                                    <td class="fw-semibold">$28.00</td>
+                                    <td>Aug 24, 6:42 PM</td>
+                                    <td>
+                                    <span class="historyStatus historyPicked">
+                                        Picked Up
+                                    </span>
+                                    </td>
+                                </tr>
+
+
+                                <tr>
+                                    <td class="orderID">ORD-4813</td>
+                                    <td>Jordan L.</td>
+                                    <td>3× Jerk Chicken Plate</td>
+                                    <td class="fw-semibold">$48.00</td>
+                                    <td>Aug 24, 5:10 PM</td>
+                                    <td>
+                                    <span class="historyStatus historyPicked">
+                                        Picked Up
+                                    </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="orderID">ORD-4811</td>
+                                    <td>Darius C.</td>
+                                    <td>2× Tamale Trio</td>
+                                    <td class="fw-semibold">$28.00</td>
+                                    <td>Aug 24, 1:20 PM</td>
+                                    <td>
+                                    <span class="historyStatus historyCancelled">
+                                        Cancelled
+                                    </span>
+                                    </td>
+                                </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
             </div>
-
-            <!-- order history -->
-            <section id="orderHistory" class="tab-pane fade">
-
-            </section>
 
         </div>
     </div>
