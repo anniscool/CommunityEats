@@ -48,6 +48,10 @@ public class signupController {
             }
         }
 
+        if (userRepository.searchUserByEmail(user.getEmail())) {
+            result.rejectValue("email", "error.user", "An account with this email already exists.");
+        }
+
         if (result.hasErrors()) {
             return "user/signUp.html";
         }

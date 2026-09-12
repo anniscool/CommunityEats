@@ -29,4 +29,17 @@ public class UserRepositoryImpl implements UserRepository {
                 user.getState());
     }
 
+    @Override
+    public boolean searchUserByEmail(String email) {
+        String query = "select count(*) from users where email = ?";
+        Integer count = jdbcTemplate.queryForObject(query, Integer.class, email);
+
+        if (count != null && count > 0) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+
 }
