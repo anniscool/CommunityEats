@@ -12,14 +12,17 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public int insertUser(User user) {
-        String insertQuery = "insert into users(email, password, firstName, lastName, phoneNum, userType) values (?, ?, ?, ?, ?, ?)";
+        String insertQuery = "insert into users(email, password, firstName, lastName, phoneNum, userType, street, postcode, state) values (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         return jdbcTemplate.update(insertQuery,
                 user.getEmail(),
                 user.getPassword(),
                 user.getFirstName(),
                 user.getLastName(),
                 user.getPhoneNum(),
-                user.getUserType());
+                user.getUserType(),
+                user.getStreet(),
+                user.getPostcode(),
+                user.getState());
     }
 
 }

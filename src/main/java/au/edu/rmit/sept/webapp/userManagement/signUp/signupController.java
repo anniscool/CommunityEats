@@ -32,6 +32,18 @@ public class signupController {
             result.rejectValue("confirmPassword", "error.user", "Passwords do not match.");
         }
 
+        if ("cook".equals(user.getUserType())) {
+            if (user.getStreet() == null || user.getStreet().isBlank()) {
+                result.rejectValue("street", "error.user", "Street address is required for cooks.");
+            }
+            if (user.getPostcode() == null || user.getPostcode().isBlank()) {
+                result.rejectValue("postcode", "error.user", "Postcode is required for cooks.");
+            }
+            if (user.getState() == null || user.getState().isBlank()) {
+                result.rejectValue("state", "error.user", "State is required for cooks.");
+            }
+        }
+
         if (result.hasErrors()) {
             return "user/signUp.html";
         }

@@ -5,6 +5,14 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
     <title>CommunityEats</title>
+    <style>
+        #cookAddressFields {
+            display: none;
+        }
+        form:has(#cookOption:checked) #cookAddressFields {
+            display: block;
+        }
+    </style>
 </head>
 <body>
 <main>
@@ -101,9 +109,31 @@
 
                     </div>
 
+                    <div id="cookAddressFields" class="mb-3">
+                        <label class="form-label d-block">Your address (used for pickup)</label>
+                        <input type="text" class="form-control mb-2" th:field="*{street}" placeholder="Street address">
+                        <div class="text-danger small" th:if="${#fields.hasErrors('street')}" th:errors="*{street}"></div>
+
+                        <div class="row">
+                            <div class="col-8">
+                                <input type="text" class="form-control" th:field="*{postcode}" placeholder="Postcode">
+                                <div class="text-danger small" th:if="${#fields.hasErrors('postcode')}" th:errors="*{postcode}"></div>
+                                </div>
+
+                                <div class="col-4">
+                                    <input type="text" class="form-control" th:field="*{state}" placeholder="VIC">
+                                    <div class="text-danger small" th:if="${#fields.hasErrors('state')}" th:errors="*{state}"></div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+
                     <div class="mb-3 form-check">
-                        <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                        <input type="checkbox" class="form-check-input" id="agreeTerms" th:field="*{agreeTerms}">
                         <label class="form-check-label" for="agreeTerms">I agree to CommunityEats' Terms of Service and Privacy Policy</label>
+                        <div class="text-danger small" th:if="${#fields.hasErrors('agreeTerms')}" th:errors="*{agreeTerms}"></div>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Create my account</button>
 

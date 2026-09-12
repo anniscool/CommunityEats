@@ -45,4 +45,14 @@ public class User {
 
     private float rating;
 
+    private String street;
+
+    @Pattern(regexp = "^[0-9]{4}$", message = "Enter a valid 4 digit postcode.")
+    private String postcode;
+
+    private String state;
+
+    @AssertTrue(message = "You must agree to terms of service and privacy policy.")
+    private boolean agreeTerms;
+
 }
