@@ -22,9 +22,9 @@
                 <div class="modal-content">
 
 <!--                header -->
-                    <div class="modal-header d-flex justify-content between">
+                    <div class="modal-header d-flex justify-content between align-content-center">
 
-                        <div>
+                        <div class="p-0 m-0">
                             <h4 class="p-0 m-0 fw-bold name" style="font-family: 'Playfair Display';">Untitled Meal</h4>
                             <div class="d-flex">
                                 <p class="tag cuisine">Undefined</p>
@@ -45,10 +45,17 @@
                                 <img  th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Meal listing image" id="listingImage">
                             </div>
 
-                            <div class="pt-2">
-                                <h6 class="label">Dietary</h6>
-                                <div class="d-flex">
-                                    <p class="tag dietary">Gluten-free</p>
+                            <div class="d-flex">
+                                <div class="pt-2 pe-5">
+                                    <h6 class="label">Dietary</h6>
+                                    <div class="d-flex">
+                                        <p class="tag dietary">Gluten-free</p>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2">
+                                    <p class="label">Portions Left</p>
+                                    <p class="portions">Unknown</p>
                                 </div>
                             </div>
 
@@ -71,19 +78,19 @@
                                 <!-- 3 different columns-->
                                 <div class="row">
                                     <div class="col border-end border-1">
-                                        <p class="label">Pickup</p>
+                                        <p class="label">Pickup Date</p>
                                         <p><span class="pickupDate">Date unknown</span></p>
                                         <!-- TODO: decide if we show pickup times here, or if that's done later on in order stage -->
                                     </div>
 
                                     <div class="col border-end border-1">
-                                        <p class="label">Location</p>
-                                        <p class="address">No location set</p>
+                                        <p class="label">Pickup Times</p>
+                                        <p class="pickupTimes">None available</p>
                                     </div>
 
                                     <div class="col">
-                                        <p class="label">Portions Left</p>
-                                        <p class="portions">Unknown</p>
+                                        <p class="label">Location</p>
+                                        <p class="address">No location set</p>
                                     </div>
                                 </div>
                             </div>

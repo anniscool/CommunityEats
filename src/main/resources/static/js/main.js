@@ -22,6 +22,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
     const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
     const listingImg = event.relatedTarget.getAttribute("data-bs-image");
+    //pickup time
 
     //console.log(listingIngredients);
 
@@ -42,13 +43,15 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     modalCuisine.textContent=listingCuisine;
     modalDescription.textContent=listingDescription;
     modalDietary.textContent=listingDietary;
-    modalIngredients.textContent=listingIngredients;
+    //Console.log("ingredients " + listingIngredients);
+    modalIngredients.textContent=listingIngredients.slice(1, -1);
     modalAddress.textContent=listingAddress;
     modalPortions.textContent=listingPortions;
     modalPickupDate.textContent=listingPickupDate;
 
-    console.log("listing image link is " + listingImg);
+    // console.log("listing image link is " + listingImg);
     //update image
     const modalImage = document.getElementById("listingImage");
-    modalImage.src = "../../../../" + listingImg;
+    modalImage.src = listingImg;
+    //console.log("lisiting image is " + listingImg);
 });
