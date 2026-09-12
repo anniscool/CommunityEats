@@ -29,7 +29,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api")
 public class ListingApiController {
-    private final static String uploadDirectory = "src/main/resources/static/images/";
+    private final static String uploadDirectory = "src/main/resources/static/images/mealListingImages";
 
     @Autowired
     listingRepository listingRepository;
@@ -55,11 +55,14 @@ public class ListingApiController {
                 Path filePath = Paths.get(uploadDirectory).resolve(uniqueId);
                 Files.write(filePath, imageFile.getBytes());
 
+                //fixing up filepath so that spring knows where the images are
+                String result = filePath.toString().replace('\\', '/');
+                result = result.replace("src/main/resources/static/", ""); //cant just change the upload directory - need this here
+
                 //save img link to listing
-                listing.setImg(filePath.toString());
+                listing.setImg(result);
 
-                System.out.println("saved to: " + filePath.toAbsolutePath());
-
+                //System.out.println("saved to: " + filePath.toAbsolutePath());
                 //redirect the user
                 response.sendRedirect("/listing/success");
 

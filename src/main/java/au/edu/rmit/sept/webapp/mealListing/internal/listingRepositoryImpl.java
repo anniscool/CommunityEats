@@ -78,7 +78,7 @@ public class listingRepositoryImpl implements listingRepository{
     @Override
     public List<Listing> getAllListings() {
         String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, pickupDate, pickupTimes, dateReleased from listings";
-        //Manually set using Bean with custom logic for ingredients (also dietaryType in the future)
+        //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
         List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class){
             @Override
             public Listing mapRow(ResultSet rs, int rowNum) throws SQLException {
@@ -92,10 +92,9 @@ public class listingRepositoryImpl implements listingRepository{
                 ingredientsJSON = ingredientsJSON.replace("\\", "");
                 //System.out.println("ingredientsJSON: " + ingredientsJSON);
 
-
                 try {
                     List<String> ingredientsParse = objectMapper.readValue(ingredientsJSON, new TypeReference<List<String>>() {});
-                    System.out.println("List string ingredients parse: " + ingredientsParse);
+                    //System.out.println("List string ingredients parse: " + ingredientsParse);
                     listing.setIngredients(ingredientsParse);
                 } catch (JsonProcessingException e) {
                     throw new RuntimeException(e);
