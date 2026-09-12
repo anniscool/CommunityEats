@@ -29,8 +29,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api")
 public class ListingApiController {
-//    hey queen its hannah can we change the upload directory to be src/resources/static/images ?
-    private final static String uploadDirectory = "mealImg/";
+    private final static String uploadDirectory = "src/main/resources/static/images/";
 
     @Autowired
     listingRepository listingRepository;
