@@ -12,6 +12,10 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public int insertUser(User user) {
+
+        //treat blank postcode as null
+        Integer postcode = (user.getPostcode() == null || user.getPostcode().isBlank()) ? null : Integer.parseInt(user.getPostcode());
+
         String insertQuery = "insert into users(email, password, firstName, lastName, phoneNum, userType, street, postcode, state) values (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         return jdbcTemplate.update(insertQuery,
                 user.getEmail(),
@@ -21,7 +25,7 @@ public class UserRepositoryImpl implements UserRepository {
                 user.getPhoneNum(),
                 user.getUserType(),
                 user.getStreet(),
-                user.getPostcode(),
+                postcode,
                 user.getState());
     }
 

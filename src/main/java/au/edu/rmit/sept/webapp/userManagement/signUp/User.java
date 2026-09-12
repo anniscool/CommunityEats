@@ -47,7 +47,7 @@ public class User {
 
     private String street;
 
-    @Pattern(regexp = "^[0-9]{4}$", message = "Enter a valid 4 digit postcode.")
+    @Pattern(regexp = "^$|^[0-9]{4}$", message = "Enter a valid 4 digit postcode.")
     private String postcode;
 
     private String state;
