@@ -11,6 +11,7 @@ function hideFilter() {
 const mealModal = document.getElementById("mealModal");
 
 mealModal.addEventListener('show.bs.modal', function (event) {
+
     //get the values to from the listing
     const listingName = event.relatedTarget.getAttribute('data-bs-name');
     const listingPrice = event.relatedTarget.getAttribute('data-bs-price');
@@ -22,7 +23,13 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
     const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
     const listingImg = event.relatedTarget.getAttribute("data-bs-image");
-    //pickup time
+    const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
+
+    //cook information
+    const cookFirstName = event.relatedTarget.getAttribute("data-bs-cookFirstName");
+    const cookLastName = event.relatedTarget.getAttribute("data-bs-cookLastName");
+    const cookBio = event.relatedTarget.getAttribute("data-bs-cookBio");
+    const cookCuisines = event.relatedTarget.getAttribute("data-bs-cookCuisines");
 
     //console.log(listingIngredients);
 
@@ -36,6 +43,10 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     const modalAddress = mealModal.querySelector('.address');
     const modalPortions = mealModal.querySelector('.portions');
     const modalPickupDate = mealModal.querySelector('.pickupDate');
+    const modalCookName = mealModal.querySelector('.cookName');
+    const modalCookBio = mealModal.querySelector('.cookBio');
+    const modalCookRating = mealModal.querySelector('.cookRating');
+    const modalPickupTimes = mealModal.querySelector('.pickupTimes');
 
     //update modal content
     modalName.textContent=listingName;
@@ -48,10 +59,16 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     modalAddress.textContent=listingAddress;
     modalPortions.textContent=listingPortions;
     modalPickupDate.textContent=listingPickupDate;
+    modalPickupTimes.textContent=listingPickupTimes.slice(1, -1);
 
-    // console.log("listing image link is " + listingImg);
     //update image
     const modalImage = document.getElementById("listingImage");
     modalImage.src = listingImg;
     //console.log("lisiting image is " + listingImg);
+
+    //update cook information in modal
+    modalCookName.textContent = cookFirstName + ' ' + cookLastName;
+    modalCookBio.textContent = cookBio;
+    modalCookRating.textContent = cookRating;
+
 });

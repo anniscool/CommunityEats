@@ -1,6 +1,7 @@
 package au.edu.rmit.sept.webapp.mealListing.api;
 
 import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
+import au.edu.rmit.sept.webapp.mealListing.internal.ListingWithCook;
 import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -78,7 +79,14 @@ public class ListingApiController {
 
     @GetMapping("/listings")
     public List<Listing> getAllListings(){
+        //hannah tbd: get user's filters and sort values (organise them here and insert as parameter)
         return listingRepository.getAllListings();
+    }
+
+    //not sure if i did getMapping right
+    @GetMapping("/listings/listingsAndCooks")
+    public List<ListingWithCook> getListingsAndCooks() {
+        return listingRepository.getListingsAndCooks();
     }
 
     @GetMapping("/listings/{id}")

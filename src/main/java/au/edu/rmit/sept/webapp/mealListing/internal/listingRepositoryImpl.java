@@ -43,8 +43,16 @@ public class listingRepositoryImpl implements listingRepository{
     private float price;
     private int portions;
     private String address;
-
     private Date dateReleased;
+    private String pickupDate;
+    private String pickupTimes; //probably change to list<String>?
+
+    //specifically for getAllListingsCooks()
+    private String cookFirstName;
+    private String cookLastName;
+    private String cookCuisines; //this is actually JSON
+    private float cookRating;
+    private String cookBio;
 
     @Autowired
     JdbcTemplate jdbcTemplate;
@@ -77,6 +85,8 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Override
     public List<Listing> getAllListings() {
+        //hannah tbd: apply filtering and sorting logic her
+
         String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, pickupDate, pickupTimes, dateReleased from listings";
         //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
         List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class){
@@ -104,6 +114,57 @@ public class listingRepositoryImpl implements listingRepository{
             }
         });
         return allListingsList;
+    }
+
+    @Override
+    public List<ListingWithCook> getListingsAndCooks() {
+
+        String query = "select l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.ingredients, l.price, l.portions, l.address, l.pickupDate, l.pickupTimes, l.dateReleased, " +
+                       "u.firstname, u.lastname, u.bio, u.rating, u.cuisines " +
+                       "from listings as l join users as u on l.cookid = u.id";
+
+        //get anna's logic from getAllListings()
+
+        //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
+        List<ListingWithCook> results = jdbcTemplate.query(query, new BeanPropertyRowMapper<ListingWithCook>(ListingWithCook.class){
+
+            @Override
+            public ListingWithCook mapRow(ResultSet rs, int rowNum) throws SQLException {
+                //automatically map rest of object
+                ListingWithCook listing = super.mapRow(rs, rowNum);
+
+                //get ingredients
+                String ingredientsJSON = rs.getString("ingredients");
+                ObjectMapper objectMapper = new ObjectMapper();
+                //strip quotation marks before and after []
+                ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
+                ingredientsJSON = ingredientsJSON.replace("\\", "");
+
+                //get pickup times
+                String pickupTimesJSON = rs.getString("pickupTimes");
+                //strip quotation marks before and after []
+                pickupTimesJSON = pickupTimesJSON.substring(1, pickupTimesJSON.length() - 1);
+                pickupTimesJSON = pickupTimesJSON.replace("\\", "");
+
+                try {
+                    //attempt to get ingredients
+                    List<String> ingredientsParse = objectMapper.readValue(ingredientsJSON, new TypeReference<List<String>>() {});
+                    //System.out.println("List string ingredients parse: " + ingredientsParse);
+                    listing.setIngredients(ingredientsParse);
+
+                    //attempt to get pickupTimes
+                    List<String> pickupTimesParse = objectMapper.readValue(pickupTimesJSON, new TypeReference<List<String>>() {});
+                    //System.out.println("List string pickupTimes parse: " + pickupTimesParse);
+                    listing.setPickupTimes(pickupTimesParse);
+                } catch (JsonProcessingException e) {
+                    throw new RuntimeException(e);
+                }
+
+                return listing;
+            }
+        });
+
+        return results;
     }
 
     @Override
