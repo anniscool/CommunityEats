@@ -17,6 +17,9 @@ public class cookProfileController {
     private UserRepository userRepository;
 
     //TODO: replace with actual login logic once login implemented
+    //currently cookProfile page will crash upon click if you don't first signup with a user [email must be johndoe@email.com]
+    //this is due to email being hardcoded
+    //will replace with login logic
     private String getCurrentUserEmail() {
         return "johndoe@email.com";
     }
