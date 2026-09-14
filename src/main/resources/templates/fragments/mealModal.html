@@ -6,7 +6,6 @@
     <title>CommunityEats | Search</title>
     <link rel="stylesheet" href="mealListing/search.css">
     <script th:src="@{/js/main.js}" defer></script>
-
     <style>
     </style>
 
@@ -29,8 +28,8 @@
                             <div class="d-flex">
                                 <p class="tag cuisine">Undefined</p>
 
-                                <!-- this is hardcoded for now-->
-                                <p class="p-0 m-0">★★★★★  <span class="fw-bold small">4.9</span> <span class="small">(28)</span></p>
+                                <!-- majority of this is hardcoded for now-->
+                                <p class="p-0 m-0">★★★★★  <span class="fw-bold small mealRating">No rating</span> <span class="small">(28)</span></p>
                             </div>
                         </div>
 
@@ -45,15 +44,15 @@
                                 <img  th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Meal listing image" id="listingImage">
                             </div>
 
-                            <div class="d-flex">
-                                <div class="pt-2 pe-5">
+                            <div class="d-flex justify-content-evenly">
+                                <div class="pt-2 pe-2 mw-75 ">
                                     <h6 class="label">Dietary</h6>
-                                    <div class="d-flex">
-                                        <p class="tag dietary">Gluten-free</p>
+                                    <div class="dietary">
+
                                     </div>
                                 </div>
 
-                                <div class="pt-2">
+                                <div class="pt-2 mw-25">
                                     <p class="label">Portions Left</p>
                                     <p class="portions">Unknown</p>
                                 </div>

@@ -97,7 +97,7 @@ public class listingRepositoryImpl implements listingRepository{
     public List<Listing> getAllListings() {
         //hannah tbd: apply filtering and sorting logic her
 
-        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, pickupDate, pickupTimes, dateReleased from listings";
+        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, mealRating, price, portions, address, pickupDate, pickupTimes, dateReleased from listings";
         //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
         List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class){
             @Override
@@ -129,7 +129,7 @@ public class listingRepositoryImpl implements listingRepository{
     @Override
     public List<ListingWithCook> getListingsAndCooks() {
 
-        String query = "select l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.ingredients, l.price, l.portions, l.address, l.pickupDate, l.pickupTimes, l.dateReleased, " +
+        String query = "select l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.ingredients, l.price, l.portions, l.address, l.pickupDate, l.pickupTimes, l.dateReleased, l.mealRating, " +
                        "u.firstname, u.lastname, u.bio, u.rating, u.cuisines " +
                        "from listings as l join users as u on l.cookid = u.id";
 
@@ -156,6 +156,13 @@ public class listingRepositoryImpl implements listingRepository{
                 pickupTimesJSON = pickupTimesJSON.substring(1, pickupTimesJSON.length() - 1);
                 pickupTimesJSON = pickupTimesJSON.replace("\\", "");
 
+                //get dietary type
+                String dietaryJSON = rs.getString("dietaryType");
+                //strip quotation marks before and after []
+                dietaryJSON = dietaryJSON.substring(1, dietaryJSON.length() - 1);
+                dietaryJSON = dietaryJSON.replace("\\", "");
+
+
                 try {
                     //attempt to get ingredients
                     List<String> ingredientsParse = objectMapper.readValue(ingredientsJSON, new TypeReference<List<String>>() {});
@@ -164,8 +171,12 @@ public class listingRepositoryImpl implements listingRepository{
 
                     //attempt to get pickupTimes
                     List<String> pickupTimesParse = objectMapper.readValue(pickupTimesJSON, new TypeReference<List<String>>() {});
-                    //System.out.println("List string pickupTimes parse: " + pickupTimesParse);
                     listing.setPickupTimes(pickupTimesParse);
+
+                    //attempt to get dietaryTypes
+                    List<String> dietaryParse = objectMapper.readValue(dietaryJSON, new TypeReference<List<String>>() {});
+                    listing.setDietaryType(dietaryParse);
+
                 } catch (JsonProcessingException e) {
                     throw new RuntimeException(e);
                 }

@@ -31,4 +31,5 @@ public class Listing {
     private LocalDate pickupDate;
     private List<String> pickupTimes; //temporary for now, store as LocalTime laters
     private Date dateReleased;
+    private float mealRating;
 }
