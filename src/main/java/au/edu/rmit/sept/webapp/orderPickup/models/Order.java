@@ -1,11 +1,16 @@
 package au.edu.rmit.sept.webapp.orderPickup.models;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.sql.Time;                   // FIXME: I don't think this is correct
 import java.util.Date;
 
 
 
 // FIXME: CHECK WITH TEAM ON FORMAT
+@Getter
+@Setter
 public class Order {
     private int id;
     private OrderStatus orderStatus;

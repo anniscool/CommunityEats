@@ -53,8 +53,6 @@
             <h4>Check out your orders today!</h4>
         </div>
 
-        <div class="hstack justify-content-between">
-
         <nav>
             <div class="nav nav-tabs" id="nav-tab" role="tablist">
                 <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#currentOrders"
@@ -77,7 +75,7 @@
                                 <div class="spinner-grow spinner-grow-sm text-success" role="status">
                                     <span class="visually-hidden">hello</span>
                                 </div>
-                                <p class="d-inline"><span>Confirmed</span></p>
+                                <p class="d-inline"><span th:text="${order.orderStatus}">Confirmed</span></p>
                             </div>
                             <p>Placed at <span th:text="${order.timePlaced}">9:14 AM</span></p>
                         </div>
@@ -91,8 +89,8 @@
                             </div>
                             <div class="vstack">
                                 <p>PICKUP TIME</p>
-                                <h5>12:30 PM</h5>
-                                <h6><u>Change Time</u></h6>
+                                <h5><span th:text="${order.pickupTime}">12:30 PM</span></h5>
+                                <h6><u>Cancel</u></h6>
                             </div>
                         </div>
                         <div>
@@ -207,7 +205,7 @@
         </div>
 
     </div>
-    </div>
+
 </main>
 
 </body>
