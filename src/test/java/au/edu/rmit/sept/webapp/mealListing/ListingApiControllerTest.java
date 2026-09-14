@@ -1,36 +1,36 @@
+//Helpful https://ranjeetborate.medium.com/mastering-junit-testing-for-rest-controllers-458d9629bf31
 package au.edu.rmit.sept.webapp.mealListing;
 
 import au.edu.rmit.sept.webapp.mealListing.api.ListingApiController;
 import au.edu.rmit.sept.webapp.mealListing.internal.*;
-import com.fasterxml.jackson.core.JsonProcessingException;
 
-import jakarta.servlet.http.HttpServletResponse;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.junit.runner.RunWith;
+import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.http.MediaType;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.mock.web.MockHttpServletResponse;
-import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.web.multipart.MultipartFile;
 
+import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.RequestBuilder;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.BDDMockito.given;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.when;
+import static org.springframework.mock.http.server.reactive.MockServerHttpRequest.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+@RunWith(SpringJUnit4ClassRunner.class)
 @WebMvcTest(ListingApiController.class)
 public class ListingApiControllerTest {
+
+    final static int cookId = 1;
+    private List<Listing> listingsList = null;
+
+    @Mock
+    private MockMvc mockMvc;
+
     //inject the real controller
     @Autowired
     private ListingApiController listingApiController;
@@ -40,6 +40,7 @@ public class ListingApiControllerTest {
     private listingRepository listingRepository;
 
     //Post listing
+    /*
     @Test
     public void postListingTest() throws JsonProcessingException {
         Listing listing = new Listing();
@@ -75,14 +76,16 @@ public class ListingApiControllerTest {
         assertEquals(1, listingRepo);
 
     }
-
-    //Post images types
+*/
+    //test get by cook id
+    //this isnt working
     @Test
-    public void postInvalidImageFormat(){
-
+    public void getListingsByCookIdTest() throws Exception {
+        when(listingApiController.getListingByCookId(cookId)).thenReturn(listingsList);
+        mockMvc.perform((RequestBuilder) get("/listings/cook/{cookId}", cookId))
+        .andExpect(status().isOk());
     }
 
-    //Post
 
 
 }

@@ -36,12 +36,37 @@ public class ListingApiController {
     listingRepository listingRepository;
 
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})
-    public int addListing(@ModelAttribute Listing listing, @RequestParam ("ingredients") String inputIngredients, @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response) throws JsonProcessingException {
+    public int addListing(@ModelAttribute Listing listing, @RequestParam ("ingredients") String inputIngredients,
+                          @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
+                          @RequestParam(value = "streetAddress") String streetAddress ,
+                          @RequestParam(value = "streetAddressSuite", defaultValue="") String streetAddressSuite ,
+                          @RequestParam(value = "cityAddress") String cityAddress ,
+                          @RequestParam(value = "postcodeAddress") int postcodeAddress ,
+                          @RequestParam(value = "stateAddress") String stateAddress ,
+                          @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response)
+            throws JsonProcessingException {
 
         //Convert HTML Param into list to set listing
         List<String> ingredientsList = List.of(inputIngredients.split(","));
         System.out.println(ingredientsList);
         listing.setIngredients(ingredientsList);
+
+        //if empty then assign NULL
+        if (inputDietaryType == null){
+            listing.setDietaryType(null);
+        } else {
+            listing.setDietaryType(inputDietaryType);
+        }
+
+        //put address together
+        if (streetAddressSuite.isEmpty()){
+            //Put address together
+            String address = streetAddress + "," + cityAddress + "," + stateAddress + " " + postcodeAddress;
+            listing.setAddress(address);
+        } else {
+            String address = streetAddress + "," + cityAddress + "," + stateAddress + " " + postcodeAddress + " Suite " + streetAddressSuite;
+            listing.setAddress(address);
+        }
 
         //checks if file was posted
         if (imageFile != null && !imageFile.isEmpty()){
@@ -147,5 +172,10 @@ public class ListingApiController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }*/
+
+    @GetMapping("/listings/cook/{id}")
+    public List<Listing> getListingByCookId(@PathVariable("id") int id){
+        return listingRepository.getListingsByCookId(id);
+    }
 
 }

@@ -17,4 +17,5 @@ public interface listingRepository {
     Listing getListingById(int id);
     int updateListing(Listing listing);
     int deleteByListingId(int id);
+    List<Listing> getListingsByCookId(int id);
 }

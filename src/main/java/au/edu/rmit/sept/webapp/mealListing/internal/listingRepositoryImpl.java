@@ -69,14 +69,24 @@ public class listingRepositoryImpl implements listingRepository{
 
         //Ingredients input is empty
         if (listing.getIngredients().isEmpty()){
-            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType().name(), null, listing.getPrice(), listing.getPortions(), listing.getAddress());
+            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType(), null, listing.getPrice(), listing.getPortions(), listing.getAddress());
         }
+
+        if (listing.getDietaryType().isEmpty()){
+            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), null, null, listing.getPrice(), listing.getPortions(), listing.getAddress());
+        }
+
         else {
             try {
                 ObjectMapper objectMapper = new ObjectMapper();
                 String jsonIngredients = objectMapper.writeValueAsString(listing.getIngredients());
-                System.out.println("JSON: " + jsonIngredients);
-                return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType().name(), jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getAddress());
+                System.out.println("JSON ingredients: " + jsonIngredients);
+
+                String jsonDietaryType = objectMapper.writeValueAsString(listing.getDietaryType());
+                System.out.println("JSON dietary type:" + jsonDietaryType);
+
+
+                return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getAddress());
             } catch (JsonProcessingException e) {
                 throw new RuntimeException(e);
             }
@@ -178,7 +188,7 @@ public class listingRepositoryImpl implements listingRepository{
     @Override
     public int updateListing(Listing listing) {
         String updateQuery = "update listings set name = ?, description = ?, img = ?, cuisineType = ?, dietaryType = ?, ingredients = ?, price = ?, portions = ?, address = ? where id = ?";
-        return jdbcTemplate.update(updateQuery,listing.getId(),listing.getName(),listing.getDescription(), listing.getImg(),listing.getCuisineType().name(), listing.getDietaryType().name(), listing.getIngredients(), listing.getPrice(), listing.getPortions(), listing.getAddress(), listing.getDateReleased());
+        return jdbcTemplate.update(updateQuery,listing.getId(),listing.getName(),listing.getDescription(), listing.getImg(),listing.getCuisineType().name(), listing.getDietaryType(), listing.getIngredients(), listing.getPrice(), listing.getPortions(), listing.getAddress(), listing.getDateReleased());
     }
 
     @Override
@@ -186,5 +196,37 @@ public class listingRepositoryImpl implements listingRepository{
         String deleteByIdQuery = "delete from listings where id = ?";
         return jdbcTemplate.update(deleteByIdQuery, id);
     }
+
+    @Override
+    public List<Listing> getListingsByCookId(int id){
+        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, pickupDate, pickupTimes, dateReleased from listings where COOKID=?";
+        //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
+        List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class){
+            @Override
+            public Listing mapRow(ResultSet rs, int rowNum) throws SQLException {
+                //automatically map rest of object
+                Listing listing = super.mapRow(rs, rowNum);
+
+                String ingredientsJSON = rs.getString("ingredients");
+                ObjectMapper objectMapper = new ObjectMapper();
+                //strip quotation marks before and after []
+                ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
+                ingredientsJSON = ingredientsJSON.replace("\\", "");
+                //System.out.println("ingredientsJSON: " + ingredientsJSON);
+
+                try {
+                    List<String> ingredientsParse = objectMapper.readValue(ingredientsJSON, new TypeReference<List<String>>() {});
+                    //System.out.println("List string ingredients parse: " + ingredientsParse);
+                    listing.setIngredients(ingredientsParse);
+                } catch (JsonProcessingException e) {
+                    throw new RuntimeException(e);
+                }
+
+                return listing;
+            }
+        }, id);
+        return allListingsList;
+    }
+
 
 }

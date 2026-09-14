@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="mealListing/search.css">
+    <link rel="stylesheet" href="mealListing/cookListings.css">
     <script th:src="@{/js/main.js}" defer></script>
     <title>CommunityEats</title>
 </head>
@@ -12,6 +13,14 @@
 
 <main>
     <div layout:fragment="content">
+        <div class="containerHeadingButton">
+            <h1>Current Meal Listings</h1>
+            <span class="rightAlign">
+            <button class="addNewListingBtn">
+                <a href="/listing">+ Add new listing</a>
+            </button>
+        </span>
+        </div>
         <div class="parent">
             <!-- Inspired by Hannah's code -->
             <!--  BIG meal listing container  -->

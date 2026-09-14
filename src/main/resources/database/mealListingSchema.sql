@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS Listings(
     description TEXT not null,
     img TEXT,
     cuisineType VARCHAR(255) not null,
-    dietaryType VARCHAR(255) not null,                                  -- store as array
+    dietaryType JSON ,                                  -- store as array
     ingredients  JSON ,                                  -- store as array
     price DOUBLE not null,
     portions INT not null,

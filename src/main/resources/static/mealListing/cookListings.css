@@ -46,3 +46,29 @@
     border-color: var(--dark-brown);
     background: #fff;
 }
+
+.addNewListingBtn{
+    margin-top: 12px;
+    width: auto;
+    margin-bottom: 12px;
+    background-color: var(--mandarin);
+    height: 50px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-family: 'Raleway', Arial, sans-serif;
+    border: #975820;
+}
+
+.rightAlign{
+    margin-top: 12px;
+    justify-content: flex-end;
+    display: flex;
+}
+
+.containerHeadingButton{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}

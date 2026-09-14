@@ -20,7 +20,9 @@ public class Listing {
     private String img;
 
     private CuisineType cuisineType;
-    private DietaryType dietaryType;
+    //changed to list
+    private List<String> dietaryType;
+
     //change in sprint 2
     private List<String> ingredients;
     private double price;
