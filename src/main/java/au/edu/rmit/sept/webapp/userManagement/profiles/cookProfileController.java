@@ -36,7 +36,7 @@ public class cookProfileController {
 //        cook.setUserType("cook");
 //        cook.setPhoneNum("0403899672");
 //        cook.setCity("Melbourne");
-//        cook.setBio("Delicious home made Italian food, made with love");
+//        cook.setBio("Delicious all made Italian food, made with love");
 //        cook.setCuisines("[\"Italian\"]");
 //        cook.setRating(4.8f);
     }
