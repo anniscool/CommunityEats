@@ -4,6 +4,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import org.springframework.jdbc.core.RowMapper;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 @Repository
 public class UserRepositoryImpl implements UserRepository {
 
@@ -12,14 +16,71 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public int insertUser(User user) {
-        String insertQuery = "insert into users(email, password, firstName, lastName, phoneNum, userType) values (?, ?, ?, ?, ?, ?)";
+
+        //treat blank postcode as null
+        Integer postcode = (user.getPostcode() == null || user.getPostcode().isBlank()) ? null : Integer.parseInt(user.getPostcode());
+
+        String insertQuery = "insert into users(email, password, firstName, lastName, phoneNum, userType, street, postcode, state) values (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         return jdbcTemplate.update(insertQuery,
                 user.getEmail(),
                 user.getPassword(),
                 user.getFirstName(),
                 user.getLastName(),
                 user.getPhoneNum(),
-                user.getUserType());
+                user.getUserType(),
+                user.getStreet(),
+                postcode,
+                user.getState());
+    }
+
+    @Override
+    public boolean searchUserByEmail(String email) {
+        String query = "select count(*) from users where email = ?";
+        Integer count = jdbcTemplate.queryForObject(query, Integer.class, email);
+
+        if (count != null && count > 0) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+
+    @Override
+    public User findByEmail(String email) {
+        String query = "select * from users where email = ?";
+        return jdbcTemplate.queryForObject(query, new UserRowMapper(), email);
+    }
+
+    @Override
+    public int updateCookProfile(User user) {
+        String updateQuery = "update users set firstName = ?, lastName = ?, city = ?, phoneNum = ?, bio = ? where email = ?";
+        return jdbcTemplate.update(updateQuery,
+                user.getFirstName(),
+                user.getLastName(),
+                user.getCity(),
+                user.getPhoneNum(),
+                user.getBio(),
+                user.getEmail());
+
+    }
+
+    private static class UserRowMapper implements RowMapper<User> {
+        @Override
+        public User mapRow(ResultSet rs, int rowNum) throws SQLException {
+            User user = new User();
+            user.setFirstName(rs.getString("firstName"));
+            user.setLastName(rs.getString("lastName"));
+            user.setEmail(rs.getString("email"));
+            user.setPassword(rs.getString("password"));
+            user.setUserType(rs.getString("userType"));
+            user.setPhoneNum(rs.getString("phoneNum"));
+            user.setBio(rs.getString("bio"));
+            user.setCity(rs.getString("city"));
+            user.setCuisines(rs.getString("cuisines"));
+            user.setRating(rs.getFloat("rating"));
+            return user;
+        }
     }
 
 }

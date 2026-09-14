@@ -49,12 +49,14 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="firstName">First name</label>
-                            <input type="text" id="firstName" th:field="*{firstName}" />
+                            <input class="inputShortText" type="text" id="firstName" th:field="*{firstName}" />
+                            <span th:if="${firstNameError}" th:text="${firstNameError}" style="color:red"></span>
                         </div>
 
                         <div class="form-group">
                             <label for="lastName">Last name</label>
-                            <input type="text" id="lastName" th:field="*{lastName}" />
+                            <input class="inputShortText" type="text" id="lastName" th:field="*{lastName}" />
+                            <span th:if="${lastNameError}" th:text="${lastNameError}" style="color:red"></span>
                         </div>
                     </div>
 
@@ -62,18 +64,21 @@
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="city">City</label>
-                                <input type="text" id="city" th:field="*{city}" />
+                                <input class="inputShortText" type="text" id="city" th:field="*{city}" />
+                                <span th:if="${cityError}" th:text="${cityError}" style="color:red"></span>
                             </div>
 
                             <div class="form-group">
                                 <label for="phoneNum">Phone number</label>
-                                <input type="text" id="phoneNum" th:field="*{phoneNum}" />
+                                <input class="inputShortText" type="text" id="phoneNum" th:field="*{phoneNum}" />
+                                <span th:if="${phoneNumError}" th:text="${phoneNumError}" style="color:red"></span>
                             </div>
                         </div>
 
                             <div class="form-group">
                                 <label for="bio">Bio</label>
-                                <textarea id="bio" th:field="*{bio}" maxlength="300"></textarea>
+                                <textarea class="inputLongText" id="bio" th:field="*{bio}" maxlength="300"></textarea>
+                                <span th:if="${bioError}" th:text="${bioError}" style="color:red"></span>
                             </div>
 
 
