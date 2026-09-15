@@ -21,9 +21,16 @@ public class SecurityConfig {
     //currently, .permitAll() will allow access to all pages without login [this is termporary, will fix once login logic implemented]
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests((authorize) -> authorize
-                .anyRequest().permitAll() //temporary; currently leaves everything open
-        )
+        http
+                .authorizeHttpRequests((authorize) -> authorize
+                        .anyRequest().permitAll()
+                )
+
+                .formLogin((form) -> form
+                        .loginPage("/login")
+                        .usernameParameter("email")
+                        .defaultSuccessUrl("/buyerProfile")
+                )
 
                 //without this h2 console isn't visible
                 .csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"))
