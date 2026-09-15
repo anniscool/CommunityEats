@@ -2,11 +2,15 @@ package au.edu.rmit.sept.webapp.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.AccessDeniedHandler;
 
 @Configuration
 @EnableWebSecurity
@@ -17,10 +21,20 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
+    private final UserDetailsService userDetailsService;
+
+
+    public SecurityConfig(
+            UserDetailsService userDetailsService) {
+        this.userDetailsService = userDetailsService;
+    }
+
     //bean to control which routes require authentiction and which routes don't
     //currently, .permitAll() will allow access to all pages without login [this is termporary, will fix once login logic implemented]
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http.httpBasic(Customizer.withDefaults())
+                .userDetailsService(userDetailsService);
         http
                 .authorizeHttpRequests((authorize) -> authorize
                         .anyRequest().permitAll()
@@ -28,7 +42,6 @@ public class SecurityConfig {
 
                 .formLogin((form) -> form
                         .loginPage("/login")
-                        .usernameParameter("email")
                         .defaultSuccessUrl("/buyerProfile")
                 )
 
