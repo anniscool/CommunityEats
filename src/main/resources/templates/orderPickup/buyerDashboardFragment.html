@@ -70,12 +70,12 @@
                 <div class="card mb-3" th:each="order : ${orders}">
                     <div class="card-header align-items-center">
                         <div class="hstack gap-3 justify-content-between">
-                            <p>ORD-<span th:text="${order.id}">ER ID</span></p>
+                            <p>ORD-<span th:text="${order.id}">ID</span></p>
                             <div class="status px-3 py-2 bg-success-subtle rounded-4 me-auto">
                                 <div class="spinner-grow spinner-grow-sm text-success" role="status">
-                                    <span class="visually-hidden">hello</span>
+                                    <span class="visually-hidden">Loading...</span>
                                 </div>
-                                <p class="d-inline"><span th:text="${order.orderStatus}">Confirmed</span></p>
+                                <p class="d-inline" th:text="${order.orderStatus}">Confirmed</p>
                             </div>
                             <p>Placed at <span th:text="${order.timePlaced}">9:14 AM</span></p>
                         </div>
@@ -89,28 +89,22 @@
                             </div>
                             <div class="vstack">
                                 <p>PICKUP TIME</p>
-                                <h5><span th:text="${order.pickupTime}">12:30 PM</span></h5>
-                                <h6><u>Cancel</u></h6>
+                                <h5 th:text="${order.pickupTime}">12:30 PM</h5>
+                                <button>Cancel</button>
                             </div>
                         </div>
                         <div>
                             <ul class="list-group">
                                 <li class="list-group-item">
                                     <div class="hstack justify-content-between">
-                                        <p>2 x Jerk Chicken Plate</p>
+                                        <p><span th:text="${order.quantity}">2</span> x Jerk Chicken Plate (ID: <span th:text="${order.mealID}">2</span>)</p>
                                         <p>$32.00</p>
-                                    </div>
-                                </li>
-                                <li class="list-group-item">
-                                    <div class="hstack justify-content-between">
-                                        <p>2 x Rice & Peas</p>
-                                        <p>$8.00</p>
                                     </div>
                                 </li>
                                 <li class="list-group-item total">
                                     <div class="hstack justify-content-between">
                                         <h6>TOTAL</h6>
-                                        <h6>$40.00</h6>
+                                        <h6 th:text="${order.total}">$40.00</h6>
                                     </div>
                                 </li>
                             </ul>

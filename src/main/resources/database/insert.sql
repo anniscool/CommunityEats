@@ -51,10 +51,10 @@ INSERT INTO listings (name, description, img, cuisineType, dietaryType, ingredie
         ('Vietnamese Iced Coffee Flan', 'Silky egg custard flan topped with condensed milk and coffee.', '/images/mealListingImages/vietnameseIcedCoffeeFlan.jpg', 'VIETNAMESE', '["VEGETARIAN"]', '["Eggs", "Condensed milk", "Coffee", "Sugar"]', 8.00, 4, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 3, '["13:00:00"]', 4.9, 1);
 -- ===== ORDERS (all placed by buyerID = 2, Jack) =====
 
-INSERT INTO ORDERS (orderStatus, quantity, pickupDate, pickupTime, mealID, buyerID)
+INSERT INTO ORDERS (orderStatus, quantity, pickupDate, pickupTime, total, mealID, buyerID)
     VALUES
-        ('accepted', 2, CURRENT_DATE() + 1, '18:00:00', 1, 2),
-        ('unconfirmed', 1, CURRENT_DATE() + 2, '17:00:00', 4, 2),
-        ('accepted', 3, CURRENT_DATE() + 1, '18:30:00', 7, 2),
-        ('rejected', 1, CURRENT_DATE() + 1, '19:00:00', 11, 2),
-        ('unconfirmed', 2, CURRENT_DATE() + 3, '13:00:00', 13, 2);
+        ('accepted', 2, CURRENT_DATE() + 1, '18:00:00',14.50, 1, 2),
+        ('unconfirmed', 1, CURRENT_DATE() + 2, '17:00:00', 10.00, 4, 2),
+        ('accepted', 3, CURRENT_DATE() + 1, '18:30:00', 40.50, 7, 2),
+        ('rejected', 1, CURRENT_DATE() + 1, '19:00:00', 14.00, 11, 2),
+        ('unconfirmed', 2, CURRENT_DATE() + 3, '13:00:00', 22.00, 13, 2);

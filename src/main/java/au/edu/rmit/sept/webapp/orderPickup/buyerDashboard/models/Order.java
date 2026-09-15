@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.orderPickup.models;
+package au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.models;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -18,15 +18,25 @@ public class Order {
     private Date pickpuDate;
     private Time pickupTime;
     private Time timePlaced;
+    private double total;
 
-    public Order(int id, String orderStatus, int quantity, Date pickupDate, Time pickupTime, Time timePlaced) {
+    // FOREIGN KEYS
+    private int mealID;
+    private int buyerID;
+
+    public Order(int id, String orderStatus, int quantity, Date pickupDate,
+                 Time pickupTime, Time timePlaced,  double total, int mealID, int buyerID) {
         this.id = id;
         this.orderStatus = OrderStatus.valueOf(orderStatus);
         this.quantity = quantity;
         this.pickpuDate = pickupDate;
         this.pickupTime = pickupTime;
         this.timePlaced = timePlaced;
+        this.total = total;
+
+        // the Foreign Keys
+        this.mealID = mealID;
+        this.buyerID = buyerID;
     }
 
-    // TODO: Add the userID
 }
