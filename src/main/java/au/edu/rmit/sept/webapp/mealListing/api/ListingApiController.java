@@ -1,31 +1,33 @@
+/*
+REFERENCES
+uploads images. ref https://mkyong.com/spring-boot/spring-boot-file-upload-example/ and https://www.youtube.com/watch?v=4O3jwbhWk4w
+
+makes the url from the saved image. ref = https://medium.com/@dulanjayasandaruwan1998/uploading-images-in-a-spring-boot-project-a-step-by-step-guide-8a55248ea520
+*/
+
 package au.edu.rmit.sept.webapp.mealListing.api;
 
 import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
 import au.edu.rmit.sept.webapp.mealListing.internal.ListingWithCook;
 import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import jakarta.annotation.Resource;
-import jakarta.servlet.http.HttpServlet;
+
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.UrlResource;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.io.File;
 import java.io.IOException;
-import java.net.MalformedURLException;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+
+
 
 @RestController
 @RequestMapping("/api")
@@ -128,50 +130,6 @@ public class ListingApiController {
     public int deleteListingById(@PathVariable("id") int id){
         return listingRepository.deleteByListingId(id);
     }
-
-    /*uploads images. ref https://mkyong.com/spring-boot/spring-boot-file-upload-example/ and https://www.youtube.com/watch?v=4O3jwbhWk4w
-
-    @PostMapping("/listing/img")
-    public ResponseEntity<String> uploadImage(@RequestParam MultipartFile file) throws IOException {
-        File directory = new File(uploadDirectory);
-
-        String fileType = file.getContentType();
-
-        if (fileType == null || !allowedTypes.contains(fileType)){
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("please upload either a jpeg or png");
-        }
-
-        if (directory.exists()){
-            directory.mkdir();
-        }
-
-        Path filePath = Paths.get(uploadDirectory).resolve(file.getOriginalFilename());
-        Files.write(filePath, file.getBytes());
-        System.out.println("saved to: " + filePath.toAbsolutePath());
-        return ResponseEntity.ok("file uploaded " + file.getOriginalFilename());
-    }
-
-    makes the url from the saved image. ref = https://medium.com/@dulanjayasandaruwan1998/uploading-images-in-a-spring-boot-project-a-step-by-step-guide-8a55248ea520
-    @GetMapping("/listing/img/{filename}")
-    public ResponseEntity<org.springframework.core.io.Resource> getImage(@PathVariable String filename) {
-        try {
-
-            Path filePath = Paths.get(uploadDirectory).resolve(filename);
-            System.out.println("looking for: " + filePath.toAbsolutePath());
-
-            org.springframework.core.io.Resource resource = new UrlResource(filePath.toUri());
-
-            if (resource.exists()) {
-                return ResponseEntity.ok()
-                        .contentType(MediaType.IMAGE_JPEG)
-                        .body(resource);
-            } else {
-                return ResponseEntity.notFound().build();
-            }
-        } catch (MalformedURLException e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
-    }*/
 
     @GetMapping("/listings/cook/{id}")
     public List<Listing> getListingByCookId(@PathVariable("id") int id){

@@ -21,7 +21,6 @@ import static org.mockito.Mockito.when;
 import static org.springframework.mock.http.server.reactive.MockServerHttpRequest.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@RunWith(SpringJUnit4ClassRunner.class)
 @WebMvcTest(ListingApiController.class)
 public class ListingApiControllerTest {
 
