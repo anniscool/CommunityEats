@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS Orders(
     pickupDate DATE NOT NULL DEFAULT CURRENT_DATE(),
     pickupTime TIME,
     timePlaced TIME NOT NULL DEFAULT CURRENT_TIME(),
+    total FLOAT NOT NULL,
 
     mealID INT,
     FOREIGN KEY (mealID) REFERENCES Listings(id) ON DELETE CASCADE,

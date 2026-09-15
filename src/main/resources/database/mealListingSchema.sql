@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS Listings(
     description TEXT not null,
     img TEXT,
     cuisineType VARCHAR(255) not null,
-    dietaryType VARCHAR(255) not null,                                  -- store as array
+    dietaryType JSON ,                                  -- store as array
     ingredients  JSON ,                                  -- store as array
     price DOUBLE not null,
     portions INT not null,
@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS Listings(
     address TEXT,
     pickupDate DATE,
     pickupTimes JSON,-- store as array so buyer can pick later on
+    mealRating FLOAT DEFAULT 0,
     cookID INT,
     FOREIGN KEY (cookID) REFERENCES Users(id) ON DELETE CASCADE
 );

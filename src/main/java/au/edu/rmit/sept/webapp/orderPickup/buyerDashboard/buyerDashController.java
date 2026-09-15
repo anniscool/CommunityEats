@@ -1,8 +1,7 @@
-package au.edu.rmit.sept.webapp.orderPickup;
+package au.edu.rmit.sept.webapp.orderPickup.buyerDashboard;
 
-import au.edu.rmit.sept.webapp.orderPickup.models.Order;
-import au.edu.rmit.sept.webapp.orderPickup.repositories.BuyerDashRepository;
-import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
+import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.services.BuyerDashService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -27,7 +26,7 @@ public class buyerDashController {
     @GetMapping
     String all(Model model){
 
-        Collection<Order> orders = service.getAllOrders();
+        Collection<Order> orders = service.getAllOrdersByBuyerID((long) 2);
 
         model.addAttribute("orders", orders);
 
