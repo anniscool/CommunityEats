@@ -42,8 +42,7 @@ Many local communities have limited takeaway options, with most choices consisti
 * ThymeLeaf (Front-end)
 * spring-boot-starter-web (Api includes Tomcat)
 * spring-boot-starter-security (User Authentication)
-* spring-boot-starter-data-jpa (JPA - MySQL database connector that maps database rows to java objects)
-* h2 (in memory database with JPA)
+* h2 (in memory database with JDBC)
 * Lombok (Removes boilerplate code)
 
 #### Address Validation
