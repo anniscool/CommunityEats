@@ -17,15 +17,16 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Autowired
     JdbcTemplate jdbcTemplate;
 
+    //using the in built spring boot user details service to authenticate user login
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         RowMapper<ReturningUser> userRowMapper = (rs, rowNum) -> new ReturningUser(rs.getString("EMAIL"), rs.getString("PASSWORD"), rs.getString("USERTYPE"));
         List<ReturningUser> userList = jdbcTemplate.query("SELECT email, password, usertype FROM users WHERE email = ?", userRowMapper, email);
-        System.out.println(userList.get(0));
+        //if the list is empty that means that the user doesnt exist
         if (userList.isEmpty()) {
             throw new RuntimeException("User does not exist!");
         }
-
+        //mapping the found user to the user details object that must be returned
         return User.withUsername(userList.get(0).getEmail())
                 .password(userList.get(0).getPassword())
                 .roles(userList.get(0).getUserType())

@@ -2,6 +2,7 @@ package au.edu.rmit.sept.webapp.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -11,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
 @Configuration
 @EnableWebSecurity
@@ -37,12 +39,18 @@ public class SecurityConfig {
                 .userDetailsService(userDetailsService);
         http
                 .authorizeHttpRequests((authorize) -> authorize
+                        //currently granting access to pages regardless of role
+                        //will finalise this based on team discussion
+//                        .requestMatchers("/", "/aboutUs", "/signup", "/login").permitAll() //all of these pages can be accessed by anyone
+//                        .requestMatchers("/listing", "/cookDashboard", "/cookProfile").hasRole("COOK")//pages that only cook can access
+//                        .requestMatchers("/search", "/buyerProfile", "/buyerDashboard", "/order").hasRole("BUYER") //pages only buyers can access
                         .anyRequest().permitAll()
                 )
 
                 .formLogin((form) -> form
                         .loginPage("/login")
-                        .defaultSuccessUrl("/buyerProfile")
+                        .successHandler(customSuccessHandler())
+                        .permitAll()
                 )
 
                 //without this h2 console isn't visible
@@ -51,5 +59,11 @@ public class SecurityConfig {
 
 
         return http.build();
+    }
+
+    //using the custom success handler to redirect the user to a specific page after login based on user role
+    @Bean
+    public AuthenticationSuccessHandler customSuccessHandler() {
+        return new CustomAuthenticationSuccessHandler();
     }
 }
