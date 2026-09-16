@@ -20,8 +20,12 @@ public class buyerProfileController {
     @GetMapping("/buyerProfile")
     public String home(Model model){
         //retrieving the email of the current logged in user
+        //These next 2 lines are needed to get the information based on the logged in user
+        //checks for which users have been authenticated
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        //gets the username or in our case the email of that user
         String email = authentication.getName();
+        //use that email and pass it to a query in ur repository that will retrieve all the information of that user
         User buyer = returningUserRepository.findUserByEmail(email);
         model.addAttribute("buyer", buyer);
         return "user/buyerProfile.html";
