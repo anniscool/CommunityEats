@@ -6,7 +6,6 @@
     <title>CommunityEats | Search</title>
     <link rel="stylesheet" href="mealListing/search.css">
     <script th:src="@{/js/main.js}" defer></script>
-
     <style>
     </style>
 
@@ -29,8 +28,8 @@
                             <div class="d-flex">
                                 <p class="tag cuisine">Undefined</p>
 
-                                <!-- this is hardcoded for now-->
-                                <p class="p-0 m-0">★★★★★  <span class="fw-bold small">4.9</span> <span class="small">(28)</span></p>
+                                <!-- majority of this is hardcoded for now-->
+                                <p class="p-0 m-0">★★★★★  <span class="fw-bold small mealRating">No rating</span> <span class="small">(28)</span></p>
                             </div>
                         </div>
 
@@ -45,15 +44,15 @@
                                 <img  th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Meal listing image" id="listingImage">
                             </div>
 
-                            <div class="d-flex">
-                                <div class="pt-2 pe-5">
+                            <div class="d-flex justify-content-evenly">
+                                <div class="pt-2 pe-2 mw-75 ">
                                     <h6 class="label">Dietary</h6>
-                                    <div class="d-flex">
-                                        <p class="tag dietary">Gluten-free</p>
+                                    <div class="dietary">
+
                                     </div>
                                 </div>
 
-                                <div class="pt-2">
+                                <div class="pt-2 mw-25">
                                     <p class="label">Portions Left</p>
                                     <p class="portions">Unknown</p>
                                 </div>
@@ -117,8 +116,53 @@
                             <p class="price">Cost per serve: undefined</p>
                         </div>
 
-                        <button class="btn dashboardPrimaryBtn" type="button">Order Now</button>
+
+<!--                        idk why but the first one opens by default -->
+                        <button class="btn dashboardPrimaryBtn" type="button"
+                                data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"
+                                aria-controls="offcanvasRight">Order Now</button>
                     </div>
+
+
+<!--                    the order checkout sidebar - offcanvas -->
+<!--                    source: https://getbootstrap.com/docs/5.3/components/offcanvas -->
+                    <div class="offcanvas offcanvas-end show" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+                        <div class="offcanvas-header">
+                            <h5 class="offcanvas-title" id="offcanvasRightLabel">Checkout Order</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <div class="vstack justify-content-between">
+                                <h6 class="name">Meal Title</h6>
+                                <div class="hstack justify-content-between">
+                                    <label class="me-auto">Quantity
+                                        <input type="number" min="1" class="form-control">
+                                    </label>
+                                    <button class="rounded-pill p-2">-</button>
+                                    <button class="rounded-pill p-2">+</button>
+                                </div>
+                                <label>Pickup Time
+                                    <input type="time" class="form-control">
+                                </label>
+
+                                <hr>
+
+                                <h6>Finalize Payment</h6>
+                                <div class="hstack">
+                                    <label>Card Number
+                                        <input type="text" maxlength="16" class="form-control w-75">
+                                    </label>
+                                    <label>CVV
+                                        <input type="password" maxlength="3" class="form-control w-25">
+                                    </label>
+                                </div>
+
+                                <button class="btn bg-success text-white m-3" type="submit">Confirm Order</button>
+                            </div>
+                        </div>
+                    </div>
+
+
                 </div>
             </div>
         </div>

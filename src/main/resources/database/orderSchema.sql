@@ -1,10 +1,12 @@
 --DROP TABLE IF EXISTS Orders;
 CREATE TABLE IF NOT EXISTS Orders(
-    id INT PRIMARY KEY AUTO_INCREMENT,
+    id LONG PRIMARY KEY AUTO_INCREMENT,
     orderStatus ENUM('accepted', 'rejected', 'unconfirmed') NOT NULL DEFAULT 'unconfirmed',
     quantity INT NOT NULL DEFAULT 1,
-    pickupDate DATE,
+    pickupDate DATE NOT NULL DEFAULT CURRENT_DATE(),
     pickupTime TIME,
+    timePlaced TIME NOT NULL DEFAULT CURRENT_TIME(),
+    total FLOAT NOT NULL,
 
     mealID INT,
     FOREIGN KEY (mealID) REFERENCES Listings(id) ON DELETE CASCADE,

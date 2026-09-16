@@ -65,6 +65,7 @@
                             <div class="form-group">
                                 <label for="city">City</label>
                                 <input class="inputShortText" type="text" id="city" th:field="*{city}" />
+                                <span th:if="${cityError}" th:text="${cityError}" style="color:red"></span>
                             </div>
 
                             <div class="form-group">
@@ -74,9 +75,31 @@
                             </div>
                         </div>
 
+                    <div class="form-group">
+                        <label for="street">Street address</label>
+                        <input class="inputShortText" type="text" id="street" th:field="*{street}" />
+                        <span th:if="${streetError}" th:text="${streetError}" style="color:red"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="postcode">Postcode</label>
+                            <input class="inputShortText" type="text" id="postcode" th:field="*{postcode}" />
+                            <span th:if="${postcodeError}" th:text="${postcodeError}" style="color:red"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input class="inputShortText" type="text" id="state" th:field="*{state}" />
+                            <span th:if="${stateError}" th:text="${stateError}" style="color:red"></span>
+                        </div>
+
+                    </div>
+
                             <div class="form-group">
                                 <label for="bio">Bio</label>
                                 <textarea class="inputLongText" id="bio" th:field="*{bio}" maxlength="300"></textarea>
+                                <span th:if="${bioError}" th:text="${bioError}" style="color:red"></span>
                             </div>
 
 

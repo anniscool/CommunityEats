@@ -4,6 +4,7 @@ public enum DietaryType{
     VEGETARIAN,
     VEGAN,
     KOSHER,
+    NUTFREE,
     HALAL,
     GLUTENFREE,
     DAIRYFREE,
