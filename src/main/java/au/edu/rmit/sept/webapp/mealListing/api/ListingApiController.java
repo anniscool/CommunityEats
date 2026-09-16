@@ -8,6 +8,7 @@ makes the url from the saved image. ref = https://medium.com/@dulanjayasandaruwa
 package au.edu.rmit.sept.webapp.mealListing.api;
 
 import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
+import au.edu.rmit.sept.webapp.mealListing.internal.listingService;
 import au.edu.rmit.sept.webapp.mealListing.internal.ListingWithCook;
 import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -35,6 +36,7 @@ public class ListingApiController {
     private final static String uploadDirectory = "src/main/resources/static/images/mealListingImages";
 
     @Autowired
+    //private listingService listingService;
     listingRepository listingRepository;
 
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})

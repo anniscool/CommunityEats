@@ -30,6 +30,6 @@ public class Listing {
     private String address;
     private LocalDate pickupDate;
     private List<String> pickupTimes; //temporary for now, store as LocalTime laters
-    private Date dateReleased;
-    private float mealRating;
+    private LocalDate dateReleased;
+    private double mealRating;
 }

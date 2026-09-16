@@ -41,7 +41,7 @@
         <!--  filtering and sorting area  -->
         <section class="">
             <div class="p-2 d-flex justify-content-between align-content-center">
-                <p class="m-0 p-0"><b th:text="${allMealListings.size()}"></b> results found</p>
+                <p class="m-0 p-0"  th:text="${allMealListings.size()} + ' results found'">0 results found</p>
 
                 <!-- Filtering and sorting buttons -->
                 <div class="d-flex">
@@ -235,7 +235,7 @@
 
                                 <div class="d-flex justify-content-between">
                                     <p class="label" th:text="${listing.firstName} + ' ' + ${listing.lastName}">Unknown Chef</p>
-                                    <p class="label" th:text="'$' + ${listing.price}"></p>
+                                    <p class="label" th:text="'$' + ${#numbers.formatDecimal(listing.price, 1, 2)}"></p>
                                 </div>
                             </div>
                         </a>
@@ -246,7 +246,7 @@
             </div>
 
 <!--        if theres no meal listings then this is shown-->
-            <p class="text-center" th:if="${allMealListings.isEmpty()}">No meal listings found.</p>
+            <p class="text-center" th:if="${allMealListings.isEmpty() or allMealListings==null}">No meal listings found.</p>
         </div>
 
         <!-- get meal modal template -->

@@ -14,7 +14,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
 
     //get the values to from the listing
     const listingName = event.relatedTarget.getAttribute('data-bs-name');
-    const listingPrice = event.relatedTarget.getAttribute('data-bs-price');
+    const listingPrice = parseFloat(event.relatedTarget.getAttribute('data-bs-price'));
     const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
     const listingDescription = event.relatedTarget.getAttribute('data-bs-description');
 
@@ -57,7 +57,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
 
     //update modal content
     modalName.textContent=listingName;
-    modalPrice.textContent="Cost per serve: $" + listingPrice;
+    modalPrice.textContent="Cost per serve: $" + listingPrice.toFixed(2);
     modalCuisine.textContent=listingCuisine;
     modalDescription.textContent=listingDescription;
     //modalDietary.textContent=listingDietary;
@@ -79,7 +79,6 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     modalCookRating.textContent = cookRating;
 
     //update dietary type
-
     //remove previous children if another modal was opened
     modalDietary.replaceChildren();
     for (let i = 0 ; i < listingDietary.length; i++) {

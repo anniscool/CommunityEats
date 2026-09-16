@@ -70,6 +70,11 @@ public class ListingApiControllerTest {
     }
 
     @Test
+    public void getListingsAndCooksTest() throws Exception {
+        mockMvc.perform(get("/api/listings/listingsAndCooks")).andExpect(status().isOk());
+    }
+
+    @Test
     //https://stackoverflow.com/questions/49956208/spring-controller-testing-with-mockmvc-post-method
     //https://stackoverflow.com/questions/36568518/testing-form-posts-through-mockmvc
     public void postListingTest() throws Exception {

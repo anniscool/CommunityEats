@@ -9,10 +9,10 @@ import java.util.List;
 @Service
 public class ListingServiceImpl implements listingService {
 
-    private listingRepositoryImpl repository;
+    private listingRepository repository;
 
     @Autowired
-    public ListingServiceImpl(listingRepositoryImpl repository) {
+    public ListingServiceImpl(listingRepository repository) {
         this.repository = repository;
     }
 
@@ -20,5 +20,10 @@ public class ListingServiceImpl implements listingService {
     public List<Listing> getAllListings() {
         return repository.getAllListings();
     }
+
+//    @Override
+//    List<Listing> getListingsByCookId(int id) {
+//        return repository.getAllListings();
+//    }
 
 }
