@@ -1,5 +1,7 @@
 package au.edu.rmit.sept.webapp.userManagement.logIn;
 
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,7 +29,9 @@ public class cookProfileController {
 
     @GetMapping("/cookProfile")
     public String home(Model model){
-        User cook = userRepository.findByEmail(getCurrentUserEmail());
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User cook = userRepository.findByEmail(email);
         model.addAttribute("cook", cook);
         return "user/cookProfile.html";
 //        cook.setFirstName("John");
@@ -44,69 +48,27 @@ public class cookProfileController {
     @PostMapping("/cookProfile")
     public String saveProfile(@ModelAttribute User formCook, Model model) {
 
-        User cook = userRepository.findByEmail(getCurrentUserEmail());
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User cook = userRepository.findByEmail(email);
 
         boolean hasError = false;
 
         if (formCook.getFirstName() == null || formCook.getFirstName().isBlank()) {
             model.addAttribute("firstNameError", "First name is required.");
             hasError = true;
-        } else if (formCook.getFirstName() != null && formCook.getFirstName().length() > 255) {
-            model.addAttribute("firstNameError", "First name is too long.");
-            hasError = true;
-        } else if (formCook.getFirstName() != null && !formCook.getFirstName().matches("^[A-Za-z\\-' ]+$")) {
-            model.addAttribute("firstNameError", "First name must only contain letters.");
-            hasError = true;
         }
-
 
         if (formCook.getLastName() == null || formCook.getLastName().isBlank()) {
             model.addAttribute("lastNameError", "Last name is required.");
-            hasError = true;
-        } else if (formCook.getLastName() != null && formCook.getLastName().length() > 255) {
-            model.addAttribute("lastNameError", "Last name is too long.");
-            hasError = true;
-        } else if (formCook.getLastName() != null && !formCook.getLastName().matches("^[A-Za-z\\-' ]+$")) {
-            model.addAttribute("lastNameError", "Last name must only contain letters.");
-            hasError = true;
-        }
-
-        if (formCook.getBio() != null && formCook.getBio().length() > 300) {
-            model.addAttribute("bioError", "Bio must be 300 characters or less.");
-            hasError = true;
-        }
-
-        if (formCook.getCity() != null && formCook.getCity().length() > 255) {
-            model.addAttribute("cityError", "City is too long.");
             hasError = true;
         }
 
         if (formCook.getPhoneNum() == null || formCook.getPhoneNum().isBlank()) {
             model.addAttribute("phoneNumError", "Phone number is required.");
             hasError = true;
-        } else if (formCook.getPhoneNum() == null || !formCook.getPhoneNum().matches("^0[0-9]{9}$")) {
+        } else if (!formCook.getPhoneNum().matches("^0[0-9]{9}$")) {
             model.addAttribute("phoneNumError", "Enter a valid 10-digit Australian phone number.");
-            hasError = true;
-        }
-
-        if (formCook.getStreet() == null || formCook.getStreet().isBlank()) {
-            model.addAttribute("streetError", "Street address is required.");
-            hasError = true;
-        } else if (formCook.getStreet().length() > 255) {
-            model.addAttribute("streetError", "Street address is too long.");
-            hasError = true;
-        }
-
-        if (formCook.getPostcode() == null || !formCook.getPostcode().matches("^[0-9]{4}$")) {
-            model.addAttribute("postcodeError", "Enter a valid 4-digit postcode.");
-            hasError = true;
-        }
-
-        if (formCook.getState() == null || formCook.getState().isBlank()) {
-            model.addAttribute("stateError", "State is required.");
-            hasError = true;
-        } else if (!formCook.getState().matches("^[A-Za-z]{2,3}$")) {
-            model.addAttribute("stateError", "Enter a valid state abbreviation (e.g. VIC)");
             hasError = true;
         }
 
@@ -115,14 +77,11 @@ public class cookProfileController {
             return "user/cookProfile.html";
         }
 
-        cook.setFirstName(formCook.getFirstName().trim());
-        cook.setLastName(formCook.getLastName().trim());
+        cook.setFirstName(formCook.getFirstName());
+        cook.setLastName(formCook.getLastName());
         cook.setCity(formCook.getCity());
-        cook.setPhoneNum(formCook.getPhoneNum().trim());
+        cook.setPhoneNum(formCook.getPhoneNum());
         cook.setBio(formCook.getBio());
-        cook.setStreet(formCook.getStreet().trim());
-        cook.setPostcode(formCook.getPostcode().trim());
-        cook.setState(formCook.getState().trim().toUpperCase());
 
         userRepository.updateCookProfile(cook);
 

@@ -2,11 +2,17 @@ package au.edu.rmit.sept.webapp.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 
 @Configuration
 @EnableWebSecurity
@@ -17,13 +23,42 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
+    private final UserDetailsService userDetailsService;
+
+
+    public SecurityConfig(
+            UserDetailsService userDetailsService) {
+        this.userDetailsService = userDetailsService;
+    }
+
     //bean to control which routes require authentiction and which routes don't
     //currently, .permitAll() will allow access to all pages without login [this is termporary, will fix once login logic implemented]
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests((authorize) -> authorize
-                .anyRequest().permitAll() //temporary; currently leaves everything open
-        )
+        http.httpBasic(Customizer.withDefaults())
+                .userDetailsService(userDetailsService);
+        http
+                .authorizeHttpRequests((authorize) -> authorize
+                        //currently granting access to pages regardless of role
+                        //will finalise this based on team discussion
+//                        .requestMatchers("/", "/aboutUs", "/signup", "/login").permitAll() //all of these pages can be accessed by anyone
+//                        .requestMatchers("/listing", "/cookDashboard", "/cookProfile").hasRole("COOK")//pages that only cook can access
+//                        .requestMatchers("/search", "/buyerProfile", "/buyerDashboard", "/order").hasRole("BUYER") //pages only buyers can access
+                        .anyRequest().permitAll()
+                )
+
+                .formLogin((form) -> form
+                        .loginPage("/login")
+                        .successHandler(customSuccessHandler())
+                        .permitAll()
+                )
+
+                .logout(logout -> logout
+                        .logoutSuccessUrl("/login?logout")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
+                        .permitAll()
+                )
 
                 //without this h2 console isn't visible
                 .csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"))
@@ -31,5 +66,11 @@ public class SecurityConfig {
 
 
         return http.build();
+    }
+
+    //using the custom success handler to redirect the user to a specific page after login based on user role
+    @Bean
+    public AuthenticationSuccessHandler customSuccessHandler() {
+        return new CustomAuthenticationSuccessHandler();
     }
 }
