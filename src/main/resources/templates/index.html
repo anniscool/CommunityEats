@@ -6,6 +6,26 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
     <title>CommunityEats</title>
+
+    <style>
+        .search-cta-btn {
+            display: inline-block;
+            background-color: var(--mandarin);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-family: 'Raleway', sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: background-color 0.2s;
+        }
+
+        .search-cta-btn:hover {
+            background-color: var(--mandarin-dark);
+        }
+    </style>
 </head>
 
 <body>
@@ -17,17 +37,7 @@
                 <h1>Real food, made at home, <br>shared with your community.</h1>
                 <p>Connect with home cooks near you. Order authentic, lovingly prepared meals and pick them up fresh.</p>
 
-                <form class="search-bar">
-                    <input type="text" placeholder="Your area or postcode">
-                    <select>
-                        <option selected>Any cuisine</option>
-                        <option>Italian</option>
-                        <option>Indian</option>
-                        <option>Middle Eastern</option>
-                        <option>Vietnamese</option>
-                    </select>
-                    <button type="submit">Find meals</button>
-                </form>
+                <a th:href="@{/search}" class="search-cta-btn">Search Meals</a>
 
                 <div class="filter-chips">
                     <span class="chip">Gluten-free</span>
@@ -35,6 +45,8 @@
                     <span class="chip">Halal</span>
                     <span class="chip">Vegan</span>
                 </div>
+
+
             </div>
         </div>
 

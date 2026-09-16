@@ -89,6 +89,27 @@ public class cookProfileController {
             hasError = true;
         }
 
+        if (formCook.getStreet() == null || formCook.getStreet().isBlank()) {
+            model.addAttribute("streetError", "Street address is required.");
+            hasError = true;
+        } else if (formCook.getStreet().length() > 255) {
+            model.addAttribute("streetError", "Street address is too long.");
+            hasError = true;
+        }
+
+        if (formCook.getPostcode() == null || !formCook.getPostcode().matches("^[0-9]{4}$")) {
+            model.addAttribute("postcodeError", "Enter a valid 4-digit postcode.");
+            hasError = true;
+        }
+
+        if (formCook.getState() == null || formCook.getState().isBlank()) {
+            model.addAttribute("stateError", "State is required.");
+            hasError = true;
+        } else if (!formCook.getState().matches("^[A-Za-z]{2,3}$")) {
+            model.addAttribute("stateError", "Enter a valid state abbreviation (e.g. VIC)");
+            hasError = true;
+        }
+
         if (hasError) {
             model.addAttribute("cook", formCook);
             return "user/cookProfile.html";
@@ -99,6 +120,9 @@ public class cookProfileController {
         cook.setCity(formCook.getCity());
         cook.setPhoneNum(formCook.getPhoneNum().trim());
         cook.setBio(formCook.getBio());
+        cook.setStreet(formCook.getStreet().trim());
+        cook.setPostcode(formCook.getPostcode().trim());
+        cook.setState(formCook.getState().trim().toUpperCase());
 
         userRepository.updateCookProfile(cook);
 
