@@ -23,6 +23,8 @@ import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf; //to bypass spring security
 
+import org.mockito.ArgumentCaptor;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -142,6 +144,115 @@ public class signUpControllerTest {
         verify(userRepository, never()).insertUser(any(User.class));
 
     }
+
+    //sign up as cook happy path:
+    @Test
+    void cookSignUpHappyPath() throws Exception {
+
+        //when userRepository is called with this email, should return false [so signup can succeed]
+        when(userRepository.searchUserByEmail("newcook@email.com")).thenReturn(false);
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", "newcook@email.com")
+                        .param("password", "password123")
+                        .param("confirmPassword", "password123")
+                        .param("userType", "cook")
+                        .param("phoneNum", "0456899786")
+                        .param("agreeTerms", "true")
+                        .param("street", "12 Collins St")
+                        .param("postcode", "3000")
+                        .param("state", "VIC"))
+                .andExpect(status().is3xxRedirection()) //verifies a redirection occurred; 3xxx redirect is HTTP status code for redirects
+                .andExpect(redirectedUrl("/login"));
+
+        verify(userRepository).insertUser(any(User.class));
+    }
+
+    //test to ensure password is hashed before saivng
+    @Test
+    void passwordShouldBeHashedBeforeSaving() throws Exception {
+
+        when(userRepository.searchUserByEmail("newcook@email.com")).thenReturn(false);
+        when(passwordEncoder.encode("password123")).thenReturn("hashedPassword");
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", "newcook@email.com")
+                        .param("password", "password123")
+                        .param("confirmPassword", "password123")
+                        .param("userType", "buyer") //cook requires additional address fields, which aren't being sent currently
+                        .param("phoneNum", "0456899786")
+                        .param("agreeTerms", "true"))
+                .andExpect(status().is3xxRedirection()) //verifies a redirection occurred; 3xxx redirect is HTTP status code for redirects
+                .andExpect(redirectedUrl("/login"));
+
+        ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
+        verify(userRepository).insertUser(captor.capture());
+        assertEquals("hashedPassword", captor.getValue().getPassword());
+
+    }
+
+    //invalid email format
+    @Test
+    void invalidEmailShouldBeRejected() throws Exception {
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", "notanemail")
+                        .param("password", "password123")
+                        .param("confirmPassword", "password123")
+                        .param("userType", "buyer")
+                        .param("phoneNum", "0456899786")
+                        .param("agreeTerms", "true"))
+                .andExpect(status().isOk()) //no redirect occurs
+                .andExpect(content().string(containsString("Must be a valid email.")));
+
+        verify(userRepository, never()).insertUser(any(User.class));
+
+    }
+
+    //password too small
+    @Test
+    void passwordInvalidLength() throws Exception {
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", "newcook@email.com")
+                        .param("password", "pass1")
+                        .param("confirmPassword", "pass1")
+                        .param("userType", "buyer")
+                        .param("phoneNum", "0456899786")
+                        .param("agreeTerms", "true"))
+                .andExpect(status().isOk()) //no redirect occurs
+                .andExpect(content().string(containsString("Password must be at least 8 characters.")));
+
+        verify(userRepository, never()).insertUser(any(User.class));
+
+    }
+
+    //user doesn't click 'accept terms'
+    @Test
+    void omitAcceptTerms() throws Exception {
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", "newcook@email.com")
+                        .param("password", "password123")
+                        .param("confirmPassword", "password123")
+                        .param("userType", "buyer")
+                        .param("phoneNum", "0456899786"))
+                .andExpect(status().isOk()) //no redirect occurs
+                .andExpect(content().string(containsString("You must agree to terms of service and privacy policy.")));
+
+        verify(userRepository, never()).insertUser(any(User.class));
+    }
+
 
 
 
