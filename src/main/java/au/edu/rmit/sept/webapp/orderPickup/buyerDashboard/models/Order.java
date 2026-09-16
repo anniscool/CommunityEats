@@ -14,6 +14,7 @@ import java.util.Date;
 public class Order {
     private int id;
     private OrderStatus orderStatus;
+    private CookStatus cookStatus;
     private int quantity;
     private Date pickpuDate;
     private Time pickupTime;
