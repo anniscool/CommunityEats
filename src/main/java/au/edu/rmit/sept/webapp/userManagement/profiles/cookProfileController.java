@@ -67,7 +67,7 @@ public class cookProfileController {
         if (formCook.getPhoneNum() == null || formCook.getPhoneNum().isBlank()) {
             model.addAttribute("phoneNumError", "Phone number is required.");
             hasError = true;
-        } else if (formCook.getPhoneNum() == null || !formCook.getPhoneNum().matches("^0[0-9]{9}$")) {
+        } else if (!formCook.getPhoneNum().matches("^0[0-9]{9}$")) {
             model.addAttribute("phoneNumError", "Enter a valid 10-digit Australian phone number.");
             hasError = true;
         }
