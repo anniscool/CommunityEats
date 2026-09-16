@@ -19,6 +19,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
+import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 
 @SpringBootTest
 @AutoConfigureMockMvc
