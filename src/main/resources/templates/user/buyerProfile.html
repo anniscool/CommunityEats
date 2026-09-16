@@ -16,23 +16,11 @@
                 <div class="col-3">
                     <div class="profile">
                         <div class="content">
-                            <h5>Amara Osei</h5>
-                            <p>Melbourne, Australia</p>
+                            <h5 th:text="${buyer.firstName + ' ' + buyer.lastName}">Buyer Name</h5>
                             <hr/>
-                            <div class="secondaryContent">
-                                <div class="content">
-                                    <h5 style="color: var(--mandarin)">47</h5>
-                                    <p>Orders</p>
-                                </div>
-                                <div class="content">
-                                    <h5 style="color: var(--mandarin)">12</h5>
-                                    <p>Reviews</p>
-                                </div>
-                                <div class="content">
-                                    <h5 style="color: var(--mandarin)">9</h5>
-                                    <p>Saved</p>
-                                </div>
-                            </div>
+<!--                            <div class="secondaryContent">-->
+<!--                                <p th:text="${buyer.dateJoined}">Date Joined</p>-->
+<!--                            </div>-->
                         </div>
                     </div>
                     <div class="deactivate">
@@ -44,39 +32,40 @@
                 </div>
                 <div class="col-9">
                     <div class="editProfile">
-                        <form>
+                        <form th:action="@{/buyerProfile}" method="post" th:object="${buyer}">
                             <div class="content">
                                 <h3>Profile</h3>
                                 <p style="color: var(--dark-brown)">How you appear to cooks across Community Eats.</p>
                                 <div class="mainContent">
                                     <div class="col-6">
                                         <label for="firstName">First Name</label>
-                                        <input class="inputShortText" id="firstName" placeholder="Amara"/>
+                                        <input class="inputShortText" id="firstName" th:field="*{firstName}"/>
+                                        <span th:if="${firstName}" th:text="${firstName}" style="color:red"></span>
                                     </div>
                                     <div class="col-6">
                                         <label for="lastName">Last Name</label>
-                                        <input class="inputShortText" id="lastName" placeholder="Osei"/>
+                                        <input class="inputShortText" id="lastName" th:field="*{lastName}"/>
+                                        <span th:if="${lastName}" th:text="${lastName}" style="color:red"></span>
                                     </div>
                                 </div>
                                 <div>
                                     <label for="email">Email</label>
-                                    <input class="inputShortText" id="email" placeholder="amara.osei@example.com"/>
+                                    <input class="inputShortText" id="email" th:field="*{email}"/>
+                                    <span th:if="${email}" th:text="${email}" style="color:red"></span>
                                 </div>
                                 <div>
                                     <label for="phoneNumber">Phone Number</label>
-                                    <input class="inputShortText" id="phoneNumber" placeholder="0123456789"/>
+                                    <input class="inputShortText" id="phoneNumber" th:field="*{phoneNum}"/>
+                                    <span th:if="${phoneNum}" th:text="${phoneNum}" style="color:red"></span>
                                 </div>
-                                <div class="rightAlignContent">
-                                    <a class="button">Reset</a>
+                            </div>
+                            <div class="saveChanges">
+                                <div class="thirdContent">
+                                    <p>Changes are applied immediately to your public profile.</p>
+                                    <button class="button" type="submit">Save Changes</button>
                                 </div>
                             </div>
                         </form>
-                    </div>
-                    <div class="saveChanges">
-                        <div class="thirdContent">
-                            <p>Changes are applied immediately to your public profile.</p>
-                            <a class="button">Save Changes</a>
-                        </div>
                     </div>
                 </div>
             </div>
