@@ -18,14 +18,6 @@ public class cookProfileController {
     @Autowired
     private UserRepository userRepository;
 
-    //TODO: replace with actual login logic once login implemented
-    //currently cookProfile page will crash upon click if you don't first signup with a user [email must be johndoe@email.com]
-    //this is due to email being hardcoded
-    //will replace with login logic
-    private String getCurrentUserEmail() {
-        return "johndoe@email.com";
-    }
-
 
     @GetMapping("/cookProfile")
     public String home(Model model){
@@ -34,15 +26,6 @@ public class cookProfileController {
         User cook = userRepository.findByEmail(email);
         model.addAttribute("cook", cook);
         return "user/cookProfile.html";
-//        cook.setFirstName("John");
-//        cook.setLastName("Doe");
-//        cook.setEmail("johndoe@email.com");
-//        cook.setUserType("cook");
-//        cook.setPhoneNum("0403899672");
-//        cook.setCity("Melbourne");
-//        cook.setBio("Delicious all made Italian food, made with love");
-//        cook.setCuisines("[\"Italian\"]");
-//        cook.setRating(4.8f);
     }
 
     @PostMapping("/cookProfile")

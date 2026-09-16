@@ -383,7 +383,7 @@ html, body {
 .cook-sidebar-nav {
     background-color: var(--offwhite-yellow);
     border-radius: 8px;
-    overflow: hidden;
+    /*overflow: hidden;*/
 }
 
 .cook-sidebar-nav ul {
