@@ -22,6 +22,9 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         ReturningUser foundUser = existingUserRepository.findUserByEmail(email);
+        if (foundUser == null) {
+            throw new UsernameNotFoundException("User not found!");
+        }
         //mapping the found user to the user details object that must be returned
         return User.withUsername(foundUser.getEmail())
                 .password(foundUser.getPassword())

@@ -3,12 +3,14 @@ package au.edu.rmit.sept.webapp.userManagement;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 
+import au.edu.rmit.sept.webapp.userManagement.logIn.ExistingUserRepository;
 import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUser;
 import au.edu.rmit.sept.webapp.userManagement.logIn.UserDetailsServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -35,31 +38,38 @@ import java.util.List;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@ExtendWith(MockitoExtension.class)
 public class UserDetailsServiceImplTest {
 
+    private static final String URL = "/login";
+
+    @Autowired
+    private MockMvc mvc;
+
     @Mock
-    private JdbcTemplate jdbcTemplate;
+    private ExistingUserRepository existingUserRepository;
 
     @InjectMocks
     private UserDetailsServiceImpl userDetailsService;
 
-    //currently these fail since mocking jdbc template is not supported
+    @BeforeEach
+    public void setup() {
+        MockitoAnnotations.openMocks(this);
+    }
 
-//    @Test
-//    public void loadUserByUsername_UserExists() {
-//        ReturningUser mockUser = new ReturningUser("alice@email.com", "password", "ROLE_buyer");
-//        String test = "SELECT email, password, usertype FROM users WHERE email = ?";
-//        when(jdbcTemplate.query(test, any(RowMapper.class), mockUser.getEmail())).thenReturn(List.of(mockUser));
-//        UserDetails userDetails = userDetailsService.loadUserByUsername("alice@email.com");
-//        assertEquals("alice@email.com", userDetails.getUsername());
-//    }
-//
-//    @Test
-//    public void loadUserByUsername_UserDoesNotExist() {
-//        String test = "SELECT email, password, usertype FROM users WHERE email = ?";
-//        when(jdbcTemplate.query(test, any(RowMapper.class), "invalid@invalid.com")).thenReturn(List.of(null));
-//        assertThrows(UsernameNotFoundException.class, () -> userDetailsService.loadUserByUsername("invalid@invalid.com"));
-//    }
+    @Test
+    public void loadUserByUsername_Exist() {
+        ReturningUser mockUser = new ReturningUser("alice@email.com", "password", "buyer");
+        when(existingUserRepository.findUserByEmail("alice@email.com")).thenReturn(mockUser);
+        UserDetails userDetails = userDetailsService.loadUserByUsername("alice@email.com");
+        assertEquals("alice@email.com", userDetails.getUsername());
+        assertEquals("password", userDetails.getPassword());
+        assertEquals(1, userDetails.getAuthorities().size());
+    }
+
+    @Test
+    public void loadUserByUsername_DoesNotExist() {
+        when(existingUserRepository.findUserByEmail("invalid@email.com")).thenReturn(null);
+        assertThrows(UsernameNotFoundException.class, () -> userDetailsService.loadUserByUsername("invalid@email.com"));
+    }
 
 }
