@@ -244,6 +244,9 @@
                 </div>
 
             </div>
+
+<!--        if theres no meal listings then this is shown-->
+            <p class="text-center" th:if="${allMealListings.isEmpty()}">No meal listings found.</p>
         </div>
 
         <!-- get meal modal template -->
