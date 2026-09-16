@@ -5,14 +5,14 @@
     <meta name="viewport">
     <link rel="stylesheet" href="mealListing/search.css">
     <link rel="stylesheet" href="mealListing/cookListing.css">
+    <script th:src="@{/js/cookMealModal.js}" defer></script>
 
 </head>
 <body>
 
 <!--reference: https://o7planning.org/11975/bootstrap-modal-->
 <div th:fragment="cookMealModal">
-
-    <div class="modal" id="mealModal" tabindex="-1">
+    <div class="modal" id="cookMealModal" tabindex="-1">
         <div class="modal-dialog modal-xl modal-dialog-centered">
             <!--                content actually viewable?-->
             <div class="modal-content">
@@ -21,11 +21,12 @@
                 <div class="modal-header d-flex justify-content between">
 
                     <div>
-                        <input type="text"  class="inputShortText" style="font-family: 'Playfair Display';" value="Twin Peaks Cherry Pie">
+                        <input type="text"  class="inputShortText name" style="font-family: 'Playfair Display';" placeholder="Meal name">
+                        <!--
                         <div class="d-flex">
-                            <p class="tag">American</p>
                             <p class="p-0 m-0">★★★★★  <span class="fw-bold small">4.9</span> <span class="small">(28)</span></p>
                         </div>
+                        -->
                     </div>
 
                     <p type="button" class="fs-1 close ms-auto p-0 m-0" data-bs-dismiss="modal">&times;</p>
@@ -36,14 +37,63 @@
                     <div class="col-4 p-2">
                         <!-- image will go here. cook info in LHS column too? -->
                         <div class="overflow-hidden ratio ratio-16x9">
-                            <img th:src="@{https://plus.unsplash.com/premium_photo-1700072294825-f8d75b6fddbc?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D}" class="img-fluid object-fit-cover zoom-effect" alt="Pie">
+                            <img class="img-fluid object-fit-cover zoom-effect listingImage" id="listingImage">
+
+                        </div>
+
+                        <div>
+                            <label class="label">Dietary</label>
+                            <p class="p2">Select all that apply</p>
+                            <div class="dietaryType">
+
+                            </div>
+                            <fieldset name = "dietaryType" id = "dietaryType" >
+                                <ul class="rowTwo">
+                                    <li>
+                                        <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" name="dietaryType" value="VEGETARIAN">
+                                            Vegetarian
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="p2"  for="vegan"><input type="checkbox" id="vegan" name="dietaryType" value="VEGAN">
+                                            Vegan
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" name="dietaryType" value="GLUTENFREE">
+                                            Gluten Free
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" name="dietaryType" value="DAIRYFREE">
+                                            Dairy Free
+                                        </label>
+
+                                    </li>
+                                    <li>
+                                        <label class="p2"  for="halal"><input type="checkbox" id="halal" name="dietaryType" value="HALAL">
+                                            Halal
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="p2" for="kosher"><input type="checkbox" id="kosher" name="dietaryType" value="KOSHER">
+                                            Kosher
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <label class="p2"  for="nutfree"><input type="checkbox" id="nutfree" name="dietaryType" value="NUTFREE">
+                                            Nut free
+                                        </label>
+                                    </li>
+                                </ul>
+                            </fieldset>
                         </div>
 
                         <div class="pt-2">
-                            <h6 class="label">Dietary</h6>
+                            <h6 class="label"></h6>
                             <div class="d-flex">
-                                <p class="tag">Gluten-free</p>
-                                <p class="tag">Halal</p>
+                                <p class="tag cuisine"></p>
+                                <p class="tag"></p>
                             </div>
                         </div>
 
@@ -52,46 +102,63 @@
                     <div class="col-8 p-2">
                         <div>
                             <h6 class="label">About This Meal</h6>
-
-                            <textarea class="inputLongText" placeholder="Description">e world to the Double R Diner's cherry pies. The acclaimed Special Agent enamored by the establishment's pies, ordered several more throughout his stay in Twin Peaks alongside a cup of dark coffee.
+                            <textarea class="inputLongText description" placeholder="Description">
                             </textarea>
-
+                            <h6 class="label">Cuisine Type</h6>
+                            <select class="inputShortText cuisineType" required>
+                                <option value="" disabled>Select a cuisine type</option>
+                                <option value="AUSTRALIAN">Australian</option>
+                                <option value="CHINESE">Chinese</option>
+                                <option value="ITALIAN">Italian</option>
+                                <option value="VIETNAMESE">Vietnamese</option>
+                                <option value="FILIPINO">Filipino</option>
+                                <option value="INDIAN">Indian</option>
+                                <option value="GREEK">Greek</option>
+                                <option value="THAI">Thai</option>
+                                <option value="MEXICAN">Mexican</option>
+                                <option value="AMERICAN">American</option>
+                                <option value="BRITISH">British</option>
+                                <option value="JAPANESE">Japanese</option>
+                                <option value="NIGERIAN">Nigerian</option>
+                                <option value="BALKANS">Balkans</option>
+                                <option value="MIDDLEEASTERN">Middle Eastern</option>
+                                <option value="SOUTHAMERICAN">South American</option>
+                                <option value="EASTASIAN">East Asian</option>
+                                <option value="SOUTHEASTASIAN">South East Asian</option>
+                                <option value="SOUTHASIAN">South Asian</option>
+                                <option value="EUROPEAN">European</option>
+                                <option value="AFRICAN">African</option>
+                                <option value="FUSION">Fusion</option>
+                                <option value="DESSERT">Dessert</option>
+                                <option value="OTHER">Other</option>
+                            </select>
                         </div>
 
                         <div>
                             <h6 class="label">Ingredients</h6>
-                            <textarea class="inputShortText" placeholder="Ingredients...">flour, sugar, butter, cherry, vanila</textarea>
+                            <textarea class="inputLongText ingredients">
+                            </textarea>
                         </div>
 
                         <!-- pickup/availability details -->
-                        <div>
 
                             <!-- 3 different columns-->
                             <div class="row">
                                 <div class="col border-end border-1">
-                                    <p class="label">Pickup</p>
-                                    <input placeholder="31/12/2026 12pm">
+                                    <p class="label">Cost per serve ($)</p>
+                                    <input class="inputShortText price" value="placeholder">
                                 </div>
 
                                 <div class="col border-end border-1">
-                                    <p class="label">Location</p>
-                                    <input placeholder="Brunswick, VIC">
+                                    <p class="label">Portions</p>
+                                    <input class="inputShortText portions" value="placeholder">
                                 </div>
 
-                                <div class="col">
-                                    <p class="label">Portions Left</p>
-                                    <input placeholder="8">
-                                </div>
-                            </div>
-                        </div>
 
-                        <div>
-                            <h6 class="label">About the Cook</h6>
-                            <div>
-                                <!--image of cook on LHS, name on RHS + ratings+reviews -->
-
-                                <p>this is cook description. above this will be 2-col layout w cook image on LHS, then cook name+rating+rewiew num on RHS. check figma</p>
                             </div>
+                        <div class="col border-end border-1">
+                            <p class="label">Location</p>
+                            <input type="text"  class="inputShortText address">
                         </div>
                     </div>
                 </div>
@@ -99,14 +166,17 @@
                 <div class="modal-footer d-flex justify-content-between">
                     <!--                        cost per serve + order now button-->
                     <div>
-                        <p class="label">Cost per serve</p>
-                        <input placeholder="$15">
+
                     </div>
+
 
                     <button class="btn dashboardPrimaryBtn" type="button">Save Changes</button>
                 </div>
             </div>
+            </div>
+
         </div>
+
     </div>
 </div>
 
