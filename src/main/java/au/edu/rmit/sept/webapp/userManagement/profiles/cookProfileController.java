@@ -1,5 +1,7 @@
 package au.edu.rmit.sept.webapp.userManagement.logIn;
 
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,18 +18,12 @@ public class cookProfileController {
     @Autowired
     private UserRepository userRepository;
 
-    //TODO: replace with actual login logic once login implemented
-    //currently cookProfile page will crash upon click if you don't first signup with a user [email must be johndoe@email.com]
-    //this is due to email being hardcoded
-    //will replace with login logic
-    private String getCurrentUserEmail() {
-        return "johndoe@email.com";
-    }
-
 
     @GetMapping("/cookProfile")
     public String home(Model model){
-        User cook = userRepository.findByEmail(getCurrentUserEmail());
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User cook = userRepository.findByEmail(email);
         model.addAttribute("cook", cook);
         return "user/cookProfile.html";
 //        cook.setFirstName("John");
@@ -44,25 +40,43 @@ public class cookProfileController {
     @PostMapping("/cookProfile")
     public String saveProfile(@ModelAttribute User formCook, Model model) {
 
-        User cook = userRepository.findByEmail(getCurrentUserEmail());
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User cook = userRepository.findByEmail(email);
 
         boolean hasError = false;
 
+        //checking if first name is null or empty
         if (formCook.getFirstName() == null || formCook.getFirstName().isBlank()) {
             model.addAttribute("firstNameError", "First name is required.");
             hasError = true;
         }
 
+        //checking if first name contains any digits or whitespace
+        if (formCook.getFirstName().matches(".*\\d.*") || formCook.getFirstName().matches(".*\\\\s.*")) {
+            model.addAttribute("firstNameError", "First name cannot include any digits or whitespace");
+            hasError = true;
+        }
+
+        //checking if last name is null or empty
         if (formCook.getLastName() == null || formCook.getLastName().isBlank()) {
             model.addAttribute("lastNameError", "Last name is required.");
             hasError = true;
         }
 
+        //checking if last name contains digits or whitespace
+        if (formCook.getLastName().matches(".*\\d.*") || formCook.getLastName().matches(".*\\\\s.*")) {
+            model.addAttribute("lastNameError", "Last name cannot include any digits or whitespace");
+            hasError = true;
+        }
+
+        //checking if phone number is null or empty
         if (formCook.getPhoneNum() == null || formCook.getPhoneNum().isBlank()) {
             model.addAttribute("phoneNumError", "Phone number is required.");
             hasError = true;
         }
 
+        //checking that phone number is a 10 digit number
         if (formCook.getPhoneNum() == null || !formCook.getPhoneNum().matches("^0[0-9]{9}$")) {
             model.addAttribute("phoneNumError", "Enter a valid 10-digit Australian phone number.");
             hasError = true;

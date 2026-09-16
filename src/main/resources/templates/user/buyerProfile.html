@@ -40,23 +40,22 @@
                                     <div class="col-6">
                                         <label for="firstName">First Name</label>
                                         <input class="inputShortText" id="firstName" th:field="*{firstName}"/>
-                                        <span th:if="${firstName}" th:text="${firstName}" style="color:red"></span>
+                                        <span th:if="${firstNameError}" th:text="${firstNameError}" style="color:red"></span>
                                     </div>
                                     <div class="col-6">
                                         <label for="lastName">Last Name</label>
                                         <input class="inputShortText" id="lastName" th:field="*{lastName}"/>
-                                        <span th:if="${lastName}" th:text="${lastName}" style="color:red"></span>
+                                        <span th:if="${lastNameError}" th:text="${lastNameError}" style="color:red"></span>
                                     </div>
                                 </div>
                                 <div>
                                     <label for="email">Email</label>
                                     <input class="inputShortText" id="email" th:field="*{email}"/>
-                                    <span th:if="${email}" th:text="${email}" style="color:red"></span>
                                 </div>
                                 <div>
                                     <label for="phoneNumber">Phone Number</label>
                                     <input class="inputShortText" id="phoneNumber" th:field="*{phoneNum}"/>
-                                    <span th:if="${phoneNum}" th:text="${phoneNum}" style="color:red"></span>
+                                    <span th:if="${phoneNumError}" th:text="${phoneNumError}" style="color:red"></span>
                                 </div>
                             </div>
                             <div class="saveChanges">

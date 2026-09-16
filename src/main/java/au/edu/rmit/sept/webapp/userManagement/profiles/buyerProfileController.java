@@ -38,49 +38,37 @@ public class buyerProfileController {
 
         //checking if first name is blank or empty
         if (user.getFirstName() == null || user.getFirstName().isBlank()) {
-            model.addAttribute("firstNameBlankError", "First name is a required field");
+            model.addAttribute("firstNameError", "First name is a required field");
             error = true;
         }
 
         //checking if first name contains any digits or whitespace
         if (user.getFirstName().matches(".*\\d.*") || user.getFirstName().matches(".*\\\\s.*")) {
-            model.addAttribute("firstNameInvalidError", "First name cannot include any digits or whitespace");
+            model.addAttribute("firstNameError", "First name cannot include any digits or whitespace");
             error = true;
         }
 
         //checking if last name is blank or empty
         if (user.getLastName() == null || user.getLastName().isBlank()) {
-            model.addAttribute("lastNameBlankError", "Last name is a required field");
+            model.addAttribute("lastNameError", "Last name is a required field");
             error = true;
         }
 
         //checking if last name contains any digits or whitespace
         if (user.getLastName().matches(".*\\d.*") || user.getLastName().matches(".*\\\\s.*")) {
-            model.addAttribute("lastNameInvalidError", "Last name cannot include any digits or whitespace");
-            error = true;
-        }
-
-        //checking if email is blank or empty
-        if (user.getEmail() == null || user.getEmail().isBlank()) {
-            model.addAttribute("emailBlankError", "Email is a required field");
-            error = true;
-        }
-
-        //checking if email does not include '@' symbol
-        if (!user.getEmail().contains("@") || !user.getEmail().contains(".")) {
-            model.addAttribute("emailInvalidError", "Email needs to include '@' and '.'.");
+            model.addAttribute("lastNameError", "Last name cannot include any digits or whitespace");
             error = true;
         }
 
         //checking if phone number is blank
         if (user.getPhoneNum() == null || user.getPhoneNum().isBlank()) {
-            model.addAttribute("phoneNumBlankError", "Phone number is a required field");
+            model.addAttribute("phoneNumError", "Phone number is a required field");
             error = true;
         }
 
         //checking if phone number is all digits, number is 10 digits in length and does not include any white spaces
         if (!user.getPhoneNum().matches(".*\\d.*") || !user.getPhoneNum().matches("\\d{10}") || user.getPhoneNum().matches(".*\\s.*")) {
-            model.addAttribute("phoneNumInvalidError", "Phone number must only include digits, must be 10 digits in length and cannot include white spaces");
+            model.addAttribute("phoneNumError", "Phone number must only include digits, must be 10 digits in length and cannot include white spaces");
             error = true;
         }
 
