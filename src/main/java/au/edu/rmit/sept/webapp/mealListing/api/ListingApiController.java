@@ -50,13 +50,6 @@ public class ListingApiController {
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})
     public int addListing(@ModelAttribute Listing listing, @RequestParam ("ingredients") String inputIngredients,
                           @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
-                          /*
-                          @RequestParam(value = "streetAddress") String streetAddress ,
-                          @RequestParam(value = "streetAddressSuite", defaultValue="") String streetAddressSuite ,
-                          @RequestParam(value = "cityAddress") String cityAddress ,
-                          @RequestParam(value = "postcodeAddress") int postcodeAddress ,
-                          @RequestParam(value = "stateAddress") String stateAddress ,
-                           */
                           @RequestParam("imageFile") MultipartFile imageFile,
                           HttpServletResponse response)
             throws JsonProcessingException {
@@ -72,18 +65,6 @@ public class ListingApiController {
         } else {
             listing.setDietaryType(inputDietaryType);
         }
-
-        //put address together
-        /*
-        if (streetAddressSuite.isEmpty()){
-            //Put address together
-            String address = streetAddress + "," + cityAddress + "," + stateAddress + " " + postcodeAddress;
-            listing.setAddress(address);
-        } else {
-            String address = streetAddress + "," + cityAddress + "," + stateAddress + " " + postcodeAddress + " Suite " + streetAddressSuite;
-            listing.setAddress(address);
-        }
-*/
 
         //checks if file was posted
         if (imageFile != null && !imageFile.isEmpty()){
@@ -144,13 +125,6 @@ public class ListingApiController {
                             @ModelAttribute Listing listing,
                             @RequestParam ("ingredients") String inputIngredients,
                             @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
-                            /*
-                            @RequestParam(value = "streetAddress") String streetAddress ,
-                            @RequestParam(value = "streetAddressSuite", defaultValue="") String streetAddressSuite ,
-                            @RequestParam(value = "cityAddress") String cityAddress ,
-                            @RequestParam(value = "postcodeAddress") int postcodeAddress ,
-                            @RequestParam(value = "stateAddress") String stateAddress ,
-                             */
                             @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response)
             throws JsonProcessingException {
         //find listing
@@ -179,18 +153,6 @@ public class ListingApiController {
         } else {
             currListing.setDietaryType(inputDietaryType);
         }
-
-        //put address together
-        /*
-        if (streetAddressSuite.isEmpty()){
-            //Put address together
-            String address = streetAddress + "," + cityAddress + "," + stateAddress + " " + postcodeAddress;
-            currListing.setAddress(address);
-        } else {
-            String address = streetAddress + "," + cityAddress + " " + stateAddress + " " + postcodeAddress + " Suite " + streetAddressSuite;
-            currListing.setAddress(address);
-        }
-        */
 
         //checks if file was posted
         if (imageFile != null && !imageFile.isEmpty()){

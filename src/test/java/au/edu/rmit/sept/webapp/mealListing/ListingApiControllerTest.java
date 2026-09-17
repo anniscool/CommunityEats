@@ -8,6 +8,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.ToString;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
@@ -58,6 +59,27 @@ public class ListingApiControllerTest {
 
 
     final int mealId = 1;
+
+    @BeforeEach
+    public void addRepo(){
+        MockMultipartFile mockMultipartFile = new MockMultipartFile("imageFile", "test.png", MediaType.IMAGE_JPEG_VALUE, "test".getBytes());
+        Listing priorListing = new Listing();
+        List<String> ingredientsTest = new ArrayList<>();
+
+        ingredientsTest.add("Flour");
+        priorListing.setName("Test");
+        priorListing.setDescription("This is for the test");
+        priorListing.setImg( mockMultipartFile.toString());
+        priorListing.setPrice(10.0);
+        priorListing.setPortions(1);
+        priorListing.setStreetAddress("Building 10 Swanston St");
+        priorListing.setCityAddress("Melbourne");
+        priorListing.setStateAddress("VIC");
+        priorListing.setIngredients(ingredientsTest);
+        priorListing.setCuisineType(CuisineType.AUSTRALIAN);
+
+        listingRepository.addListing(priorListing);
+    }
 
     @Test
     public void getListingByIdTest() throws Exception {
@@ -128,8 +150,37 @@ public class ListingApiControllerTest {
                 .andExpect(status().is4xxClientError());
     }
 
+    @Test
+    public void getListingByIdFailTest() throws Exception {
+        mockMvc.perform(get("/api/listing/-1"))
+                //expect fails
+                .andExpect(status().is4xxClientError());
+    }
 
     /*
+    @Test
+    public void updateListingTest() throws Exception {
+        //new name to update
+        String newName = "Double R Diner Cherry Pie";
+        MockMultipartFile mockMultipartFile = new MockMultipartFile("imageFile", "TwinPeaksPie.png", MediaType.IMAGE_JPEG_VALUE, "TwinPeaksPie".getBytes());
+
+        mockMvc.perform(multipart("/api/listing/1")
+                        .file(mockMultipartFile)
+                        .param("name", newName)
+                        .param("description", mealName)
+                        .param("dietaryType", "NUTFREE")
+                        .param("cuisineType", "AMERICAN")
+                        .param("ingredients", "Cherry")
+                        .param("price", "10.0")
+                        .param("portions", "4.5")
+                        .param("streetAddress", "Double R Diner, Main St")
+                        .param("cityAddress", "Twin Peaks")
+                        .param("postcodeAddress", "6000")
+                        .param("stateAddress", "WA")
+                )
+                //expect as it reloads to the listing page after success
+                .andExpect(redirectedUrlPattern("/api/listing/{*}"));
+    }
 
     DIFFERENT TESTING STYLE???
 
