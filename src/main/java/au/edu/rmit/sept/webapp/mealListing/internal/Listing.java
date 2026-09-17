@@ -40,4 +40,7 @@ public class Listing {
     private List<String> pickupTimes; //temporary for now, store as LocalTime laters
     private LocalDate dateReleased;
     private double mealRating;
+
+    //Cook ID ??
+    private int cookID;
 }

@@ -13,7 +13,7 @@ import java.util.List;
 public interface listingRepository {
     int addListing(Listing listing);
     List<Listing> getAllListings();
-    List<ListingWithCook> getListingsAndCooks();
+    List<ListingWithCook> getListingsAndCooks(SearchFilterSort userSearch);
     Listing getListingById(int id);
     String updateListing(Listing listing);
     int deleteByListingId(int id);

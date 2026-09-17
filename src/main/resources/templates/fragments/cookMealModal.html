@@ -17,7 +17,7 @@
             <input type="hidden"th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
             <!--                content actually viewable?-->
             <div class="modal-content">
-
+                <input type= "hidden" class="id" name="id">
                 <!--                header -->
                 <div class="modal-header d-flex justify-content between">
                     <!-- refactored from buyerDashboard -->
@@ -41,7 +41,6 @@
                         <!-- bootstrap requires row to be seperate -->
                         <div class="row">
 
-                            <input hidden class="id">
                             <div>
                                 <input name="name" id="name" type="text" class="inputShortText name" style="font-family: 'Playfair Display';" placeholder="Meal name">
                                 <!--

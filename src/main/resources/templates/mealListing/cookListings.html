@@ -53,12 +53,14 @@
                                     data-bs-pickupDate=${listing.pickupDate},
                                     data-bs-image=${listing.img}
                                     ">
-                        <!-- image -->
+                        <input class="id" type="hidden" name="id" id="id">
+
+                                <!-- image -->
                         <div class="overflow-hidden ratio ratio-16x9">
                             <img th:src="${listing.img}" class="img-fluid object-fit-cover zoom-effect" alt="${listing.name}">
                         </div>
 
-                        <!-- details div -->
+                                <!-- details div -->
                         <div class="p-3">
                             <div class="containerHeadingButton">
                                 <p class="p-0 m-0 fw-bold text-truncate" th:text="${listing.name}" style="font-family: 'Playfair Display';">
