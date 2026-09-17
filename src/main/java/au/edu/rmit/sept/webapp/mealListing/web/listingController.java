@@ -35,6 +35,7 @@ public class listingController {
     //routes buyers to the search page containing listings
     @GetMapping("/search")
     public String search(Model model) {
+        //this will have to return the
         model.addAttribute("allMealListings", listingRepository.getListingsAndCooks());
         return "mealListing/search.html";
     }

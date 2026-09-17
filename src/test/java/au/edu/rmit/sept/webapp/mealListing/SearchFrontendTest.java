@@ -51,10 +51,6 @@
 //
 //    //test that filter box is closed
 //
-//    //test that on load, the meal card listing name, cook name, and price are updated
-//
-//    //test that blank modal content is filled
-//
 //    //test that new modal content replaces old modal content
 //
 //}

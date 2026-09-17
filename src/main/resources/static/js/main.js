@@ -24,12 +24,17 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     //console.log("listing dietary array is " + listingDietary);
 
     const listingIngredients = event.relatedTarget.getAttribute('data-bs-ingredients');
-    const listingAddress = event.relatedTarget.getAttribute('data-bs-address');
     const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
     const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
     const listingImg = event.relatedTarget.getAttribute("data-bs-image");
     const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
     const listingMealRating = event.relatedTarget.getAttribute("data-bs-mealRating");
+
+    //address stuff
+    const listingStreetAddress = event.relatedTarget.getAttribute("data-bs-streetAddress");
+    const listingCityAddress = event.relatedTarget.getAttribute("data-bs-cityAddress");
+    const listingStateAddress = event.relatedTarget.getAttribute("data-bs-stateAddress");
+    const listingPostcodeAddress = event.relatedTarget.getAttribute("data-bs-postcodeAddress");
 
     //cook information
     const cookFirstName = event.relatedTarget.getAttribute("data-bs-cookFirstName");
@@ -63,7 +68,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     //modalDietary.textContent=listingDietary;
     //Console.log("ingredients " + listingIngredients);
     modalIngredients.textContent=listingIngredients.slice(1, -1);
-    modalAddress.textContent=listingAddress;
+    modalAddress.textContent= listingStreetAddress + ", " + listingCityAddress + " " + listingPostcodeAddress + ", " + listingStateAddress;
     modalPortions.textContent=listingPortions;
     modalPickupDate.textContent=listingPickupDate;
     modalPickupTimes.textContent=listingPickupTimes.slice(1, -1);
