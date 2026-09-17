@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.orderPickup.order;
+package au.edu.rmit.sept.webapp.orderPickup.controllers;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.CookStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;

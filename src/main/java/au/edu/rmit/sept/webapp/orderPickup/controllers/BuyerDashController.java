@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.orderPickup;
+package au.edu.rmit.sept.webapp.orderPickup.controllers;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
