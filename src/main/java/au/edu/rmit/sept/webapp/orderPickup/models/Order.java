@@ -29,7 +29,7 @@ public class Order {
 
         this.id = id;
         this.orderStatus = OrderStatus.valueOf(orderStatus);
-        this.cookStatus = CookStatus.valueOf(cookStatus);
+        this.cookStatus = CookStatus.fromDatabaseValue(cookStatus);
         this.quantity = quantity;
         this.pickupDate = pickupDate;
         this.pickupTime = pickupTime;

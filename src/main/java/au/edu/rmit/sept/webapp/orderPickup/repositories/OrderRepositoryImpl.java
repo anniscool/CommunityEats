@@ -31,20 +31,28 @@ public class OrderRepositoryImpl implements OrderRepository {
     public List<Order> findActiveOrdersByCookID(int cookID) {
 
         String sql = """
-                SELECT o.*,
-                       COALESCE(
-                           (
-                               SELECT SUM(oi.quantity)
-                               FROM OrderItems oi
-                               WHERE oi.orderID = o.id
-                           ),
-                           0
-                       ) AS totalQuantity
-                FROM Orders o
-                WHERE o.cookID = ?
-                  AND o.cookStatus NOT IN ('PICKED_UP', 'CANCELLED')
-                ORDER BY o.pickupDate ASC, o.pickupTime ASC;
-                """;
+            SELECT o.*,
+                   COALESCE(
+                       (
+                           SELECT SUM(oi2.quantity)
+                           FROM OrderItems oi2
+                           JOIN Listings l2 ON l2.id = oi2.listingID
+                           WHERE oi2.orderID = o.id
+                             AND l2.cookID = ?
+                       ),
+                       0
+                   ) AS totalQuantity
+            FROM Orders o
+            WHERE EXISTS (
+                SELECT 1
+                FROM OrderItems oi
+                JOIN Listings l ON l.id = oi.listingID
+                WHERE oi.orderID = o.id
+                  AND l.cookID = ?
+            )
+              AND o.cookStatus NOT IN ('pickedUp', 'cancelled')
+            ORDER BY o.pickupDate ASC, o.pickupTime ASC;
+            """;
 
         List<Order> orders = new ArrayList<>();
         try (
@@ -52,6 +60,7 @@ public class OrderRepositoryImpl implements OrderRepository {
                 PreparedStatement stm = connection.prepareStatement(sql)
         ) {
             stm.setInt(1, cookID);
+            stm.setInt(2, cookID);
 
             try (ResultSet rs = stm.executeQuery()) {
                 while (rs.next()) {
@@ -68,20 +77,28 @@ public class OrderRepositoryImpl implements OrderRepository {
     public List<Order> findByCookIDAndStatus(int cookID, CookStatus status) {
 
         String sql = """
-                SELECT o.*,
-                       COALESCE(
-                           (
-                               SELECT SUM(oi.quantity)
-                               FROM OrderItems oi
-                               WHERE oi.orderID = o.id
-                           ),
-                           0
-                       ) AS totalQuantity
-                FROM Orders o
-                WHERE o.cookID = ?
-                  AND o.cookStatus = ?
-                ORDER BY o.pickupDate ASC, o.pickupTime ASC;
-                """;
+            SELECT o.*,
+                   COALESCE(
+                       (
+                           SELECT SUM(oi2.quantity)
+                           FROM OrderItems oi2
+                           JOIN Listings l2 ON l2.id = oi2.listingID
+                           WHERE oi2.orderID = o.id
+                             AND l2.cookID = ?
+                       ),
+                       0
+                   ) AS totalQuantity
+            FROM Orders o
+            WHERE EXISTS (
+                SELECT 1
+                FROM OrderItems oi
+                JOIN Listings l ON l.id = oi.listingID
+                WHERE oi.orderID = o.id
+                  AND l.cookID = ?
+            )
+              AND o.cookStatus = ?
+            ORDER BY o.pickupDate ASC, o.pickupTime ASC;
+            """;
 
         List<Order> orders = new ArrayList<>();
         try (
@@ -89,7 +106,8 @@ public class OrderRepositoryImpl implements OrderRepository {
                 PreparedStatement stm = connection.prepareStatement(sql)
         ) {
             stm.setInt(1, cookID);
-            stm.setString(2, status.name());
+            stm.setInt(2, cookID);
+            stm.setString(3, status.getDatabaseValue());
 
             try (ResultSet rs = stm.executeQuery()) {
                 while (rs.next()) {
@@ -168,11 +186,17 @@ public class OrderRepositoryImpl implements OrderRepository {
     public long countActiveOrders(int cookID) {
 
         String sql = """
-                SELECT COUNT(*)
-                FROM Orders
-                WHERE cookID = ?
-                  AND cookStatus NOT IN ('PICKED_UP', 'CANCELLED');
-                """;
+            SELECT COUNT(*)
+            FROM Orders o
+            WHERE EXISTS (
+                SELECT 1
+                FROM OrderItems oi
+                JOIN Listings l ON l.id = oi.listingID
+                WHERE oi.orderID = o.id
+                  AND l.cookID = ?
+            )
+              AND o.cookStatus NOT IN ('pickedUp', 'cancelled');
+            """;
 
         try (
                 Connection connection = source.getConnection();
@@ -195,18 +219,24 @@ public class OrderRepositoryImpl implements OrderRepository {
     public long countByCookStatus(int cookID, CookStatus status) {
 
         String sql = """
-                SELECT COUNT(*)
-                FROM Orders
-                WHERE cookID = ?
-                  AND cookStatus = ?;
-                """;
+            SELECT COUNT(*)
+            FROM Orders o
+            WHERE EXISTS (
+                SELECT 1
+                FROM OrderItems oi
+                JOIN Listings l ON l.id = oi.listingID
+                WHERE oi.orderID = o.id
+                  AND l.cookID = ?
+            )
+              AND o.cookStatus = ?;
+            """;
 
         try (
                 Connection connection = source.getConnection();
                 PreparedStatement stm = connection.prepareStatement(sql)
         ) {
             stm.setInt(1, cookID);
-            stm.setString(2, status.name());
+            stm.setString(2, status.getDatabaseValue());
 
             try (ResultSet rs = stm.executeQuery()) {
                 if (rs.next()) {
@@ -223,17 +253,23 @@ public class OrderRepositoryImpl implements OrderRepository {
     public int updateCookStatus(long orderID, int cookID, CookStatus status) {
 
         String sql = """
-                UPDATE Orders
-                SET cookStatus = ?
-                WHERE id = ?
-                  AND cookID = ?;
-                """;
+            UPDATE Orders
+            SET cookStatus = ?
+            WHERE id = ?
+              AND EXISTS (
+                  SELECT 1
+                  FROM OrderItems oi
+                  JOIN Listings l ON l.id = oi.listingID
+                  WHERE oi.orderID = Orders.id
+                    AND l.cookID = ?
+              );
+            """;
 
         try (
                 Connection connection = source.getConnection();
                 PreparedStatement stm = connection.prepareStatement(sql)
         ) {
-            stm.setString(1, status.name());
+            stm.setString(1, status.getDatabaseValue());
             stm.setLong(2, orderID);
             stm.setInt(3, cookID);
 
@@ -296,13 +332,21 @@ public class OrderRepositoryImpl implements OrderRepository {
     public long countCompletedBetween(int cookID, LocalDateTime start, LocalDateTime end) {
 
         String sql = """
-                SELECT COUNT(*)
-                FROM Orders
-                WHERE cookID = ?
-                  AND cookStatus = 'PICKED_UP'
-                  AND completedAt >= ?
-                  AND completedAt < ?;
-                """;
+            SELECT COUNT(*)
+            FROM Orders o
+            WHERE EXISTS (
+                SELECT 1
+                FROM OrderItems oi
+                JOIN Listings l
+                    ON l.id = oi.listingID
+                WHERE oi.orderID = o.id
+                  AND l.cookID = ?
+            )
+              AND o.cookStatus = 'pickedUp'
+              AND o.completedAt >= ?
+              AND o.completedAt < ?;
+            """;
+
 
         try (
                 Connection connection = source.getConnection();
@@ -327,13 +371,20 @@ public class OrderRepositoryImpl implements OrderRepository {
     public BigDecimal getEarningsBetween(int cookID, LocalDateTime start, LocalDateTime end) {
 
         String sql = """
-                SELECT COALESCE(SUM(total), 0)
-                FROM Orders
-                WHERE cookID = ?
-                  AND cookStatus = 'PICKED_UP'
-                  AND completedAt >= ?
-                  AND completedAt < ?;
-                """;
+        SELECT COALESCE(SUM(o.total), 0)
+        FROM Orders o
+        WHERE EXISTS (
+            SELECT 1
+            FROM OrderItems oi
+            JOIN Listings l
+                ON l.id = oi.listingID
+            WHERE oi.orderID = o.id
+              AND l.cookID = ?
+        )
+          AND o.cookStatus = 'pickedUp'
+          AND o.completedAt >= ?
+          AND o.completedAt < ?;
+        """;
 
         try (
                 Connection connection = source.getConnection();
@@ -359,21 +410,31 @@ public class OrderRepositoryImpl implements OrderRepository {
     public List<Order> findLastTenHistoryOrders(int cookID) {
 
         String sql = """
-                SELECT o.*,
-                       COALESCE(
-                           (
-                               SELECT SUM(oi.quantity)
-                               FROM OrderItems oi
-                               WHERE oi.orderID = o.id
-                           ),
-                           0
-                       ) AS totalQuantity
-                FROM Orders o
-                WHERE o.cookID = ?
-                  AND o.cookStatus IN ('PICKED_UP', 'CANCELLED')
-                ORDER BY COALESCE(o.completedAt, o.timePlaced) DESC
-                LIMIT 10;
-                """;
+            SELECT o.*,
+                   COALESCE(
+                       (
+                           SELECT SUM(oi2.quantity)
+                           FROM OrderItems oi2
+                           JOIN Listings l2
+                               ON l2.id = oi2.listingID
+                           WHERE oi2.orderID = o.id
+                             AND l2.cookID = ?
+                       ),
+                       0
+                   ) AS totalQuantity
+            FROM Orders o
+            WHERE EXISTS (
+                SELECT 1
+                FROM OrderItems oi
+                JOIN Listings l
+                    ON l.id = oi.listingID
+                WHERE oi.orderID = o.id
+                  AND l.cookID = ?
+            )
+              AND o.cookStatus IN ('pickedUp', 'cancelled')
+            ORDER BY COALESCE(o.completedAt, o.timePlaced) DESC
+            LIMIT 10;
+            """;
 
         List<Order> orders = new ArrayList<>();
         try (
@@ -381,6 +442,7 @@ public class OrderRepositoryImpl implements OrderRepository {
                 PreparedStatement stm = connection.prepareStatement(sql)
         ) {
             stm.setInt(1, cookID);
+            stm.setInt(2, cookID);
 
             try (ResultSet rs = stm.executeQuery()) {
                 while (rs.next()) {
