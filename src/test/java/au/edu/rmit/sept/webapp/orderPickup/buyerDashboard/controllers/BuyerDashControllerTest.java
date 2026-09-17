@@ -18,8 +18,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.models.Order;
-import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.services.BuyerDashService;
+import au.edu.rmit.sept.webapp.orderPickup.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
 
 @SpringBootTest
 @AutoConfigureMockMvc

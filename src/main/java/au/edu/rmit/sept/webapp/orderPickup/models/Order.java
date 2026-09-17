@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.models;
+package au.edu.rmit.sept.webapp.orderPickup.models;
 
 import lombok.Getter;
 import lombok.Setter;

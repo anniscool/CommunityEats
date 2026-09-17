@@ -1,6 +1,6 @@
-package au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.repositories;
+package au.edu.rmit.sept.webapp.orderPickup.repositories;
 
-import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.models.Order;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;

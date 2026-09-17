@@ -1,0 +1,126 @@
+package au.edu.rmit.sept.webapp.userManagement.logIn;
+
+import static org.hamcrest.Matchers.containsString;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.never;
+import static org.mockito.ArgumentMatchers.any;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.web.servlet.MockMvc;
+
+import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+public class cookProfileControllerTest {
+
+    //the url path this test is aimed at
+    private static final String URL = "/cookProfile";
+
+    //simulates browser sending GET/POST requests without actually starting a server
+    @Autowired
+    private MockMvc mvc;
+
+    //replaces real userRepository with a fake one
+    @MockBean
+    private UserRepository userRepository;
+
+    @Test
+    @WithMockUser(username = "johndoe@email.com")
+    void shouldDisplayCookProfilePage() throws Exception {
+
+        //builds a fake User object
+        User cook = new User();
+        cook.setFirstName("John");
+        cook.setEmail("johndoe@email.com");
+
+        //when findByEmail is called, retunr the fake object rather than a real user
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(cook);
+
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("John")));
+
+    }
+
+
+    @Test
+    @WithMockUser(username = "johndoe@email.com")
+    void shouldUpdateProfileOnValidSubmit() throws Exception {
+
+        //represents user's current saved profile before updating
+        User existingCook = new User();
+        existingCook.setEmail("johndoe@email.com");
+
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(existingCook);
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "Jane")
+                        .param("lastName", "Doe")
+                        .param("phoneNum", "0412345678")
+                        .param("city", "Melbourne")
+                        .param("bio", "Updated bio")
+                        .param("street", "12 Collins St")
+                        .param("postcode", "3000")
+                        .param("state", "VIC"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Jane"))); //confirms the new updated name appears on page
+
+        verify(userRepository).updateCookProfile(any(User.class));
+
+    }
+
+
+    @Test
+    @WithMockUser(username = "johndoe@email.com")
+    void shouldRejectMissingFirstName() throws Exception {
+
+        User existingCook = new User();
+        existingCook.setEmail("johndoe@email.com");
+
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(existingCook);
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "")
+                        .param("lastName", "Doe")
+                        .param("phoneNum", "0412345678"))
+                .andExpect(status().isOk()) //controller should not redirect, it reloads form with errors
+                .andExpect(content().string(containsString("First name is required.")));
+
+        verify(userRepository, never()).updateCookProfile(any(User.class));
+
+    }
+
+
+    @Test
+    @WithMockUser(username = "johndoe@email.com")
+    void shouldRejectInvalidPhoneNumber() throws Exception {
+
+        User existingCook = new User();
+
+        existingCook.setEmail("johndoe@email.com");
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(existingCook);
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "Jane")
+                        .param("lastName", "Doe")
+                        .param("phoneNum", "123"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Enter a valid 10-digit Australian phone number.")));
+
+        verify(userRepository, never()).updateCookProfile(any(User.class));
+
+    }
+}

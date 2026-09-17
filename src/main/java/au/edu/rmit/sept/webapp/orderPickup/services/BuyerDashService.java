@@ -1,6 +1,6 @@
-package au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.services;
+package au.edu.rmit.sept.webapp.orderPickup.services;
 
-import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.models.Order;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;

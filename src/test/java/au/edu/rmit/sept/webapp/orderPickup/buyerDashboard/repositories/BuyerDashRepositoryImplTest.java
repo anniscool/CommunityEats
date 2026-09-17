@@ -2,7 +2,8 @@ package au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.repositories;
 
 import javax.sql.DataSource;
 
-import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.repositories.BuyerDashRepository;
+import au.edu.rmit.sept.webapp.orderPickup.repositories.BuyerDashRepositoryImpl;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
