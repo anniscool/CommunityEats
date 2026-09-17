@@ -199,7 +199,19 @@ public class listingRepositoryImpl implements listingRepository{
     @Override
     public int updateListing(Listing listing) {
         String updateQuery = "update listings set name = ?, description = ?, img = ?, cuisineType = ?, dietaryType = ?, ingredients = ?, price = ?, portions = ?, address = ? where id = ?";
-        return jdbcTemplate.update(updateQuery,listing.getId(),listing.getName(),listing.getDescription(), listing.getImg(),listing.getCuisineType().name(), listing.getDietaryType(), listing.getIngredients(), listing.getPrice(), listing.getPortions(), listing.getAddress(), listing.getDateReleased());
+            try {
+                ObjectMapper objectMapper = new ObjectMapper();
+                String jsonIngredients = objectMapper.writeValueAsString(listing.getIngredients());
+                System.out.println("JSON ingredients: " + jsonIngredients);
+
+                String jsonDietaryType = objectMapper.writeValueAsString(listing.getDietaryType());
+                System.out.println("JSON dietary type:" + jsonDietaryType);
+
+                return jdbcTemplate.update(updateQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getAddress());
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+        //return jdbcTemplate.update(updateQuery,listing.getId(),listing.getName(),listing.getDescription(), listing.getImg(),listing.getCuisineType().name(), listing.getDietaryType(), listing.getIngredients(), listing.getPrice(), listing.getPortions(), listing.getAddress(), listing.getDateReleased());
     }
 
     @Override

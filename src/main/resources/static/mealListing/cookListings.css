@@ -133,3 +133,25 @@
     /*splits into two parts*/
     grid-template-columns: 1fr 1fr;
 }
+
+.hoverImage {
+    text-align: center;
+    justify-content: center;
+    display: flex;
+}
+
+
+.hoverImage:hover {
+    opacity: 0.5;
+}
+.hoverImage .editBtn {
+    opacity: 0;
+    visibility: hidden;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.hoverImage:hover .editBtn{
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0.3s;
+}

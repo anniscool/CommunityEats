@@ -33,11 +33,13 @@
                 <div class="row">
 
                     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
-                        <div class="col" th:each="listing:${cookMealListings}">
+                        <div class="col" th:each="listing : ${cookMealListings}">
                             <div class="mealCard border border-1 rounded-2" >
 
                             <a data-bs-toggle="modal" data-bs-target="#cookMealModal"
-                               th:attr="data-bs-name=${listing.name},
+                               th:attr="
+                                    data-bs-id=${listing.id},
+                                    data-bs-name=${listing.name},
                                     data-bs-price=${listing.price},
                                     data-bs-description=${listing.description},
                                     data-bs-ingredients=${listing.ingredients},
@@ -81,8 +83,6 @@
 
             <!-- get meal modal template -->
             <div th:replace="~{fragments/cookMealModal :: cookMealModal}"></div>
-
-
         </div>
     </div>
 

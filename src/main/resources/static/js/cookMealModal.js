@@ -6,6 +6,8 @@ const cookMealModal = document.getElementById("cookMealModal");
 cookMealModal.addEventListener('show.bs.modal', function (event) {
 
     //get the values to from the listing
+    const listingId = event.relatedTarget.getAttribute('data-bs-id');
+    console.log("listing id: " + listingId);
     const listingName = event.relatedTarget.getAttribute('data-bs-name');
     const listingPrice = event.relatedTarget.getAttribute('data-bs-price');
     const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
@@ -25,6 +27,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
 
     //get modal content
+    const modalId = cookMealModal.querySelector('.id');
     const modalName = cookMealModal.querySelector('.name');
     const modalPrice = cookMealModal.querySelector('.price');
     const modalCuisine = cookMealModal.querySelector('.cuisineType');
@@ -33,10 +36,11 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const modalIngredients = cookMealModal.querySelector('.ingredients');
     const modalAddress = cookMealModal.querySelector('.address');
     const modalPortions = cookMealModal.querySelector('.portions');
-    const modalPickupDate = cookMealModal.querySelector('.pickupDate');
-    const modalPickupTimes = cookMealModal.querySelector('.pickupTimes');
+    //const modalPickupDate = cookMealModal.querySelector('.pickupDate');
+    //const modalPickupTimes = cookMealModal.querySelector('.pickupTimes');
 
     //update modal content
+    modalId.value= listingId;
     modalName.value=listingName;
     modalPrice.value=listingPrice;
     modalDescription.value=listingDescription;
@@ -49,13 +53,17 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     modalImage.src = listingImg;
 
     modalIngredients.value=listingIngredients.slice(1, -1);
-    modalDietary.textContent=listingDietary;
+    //modalDietary.textContent=listingDietary;
 
+    const form = cookMealModal.querySelector("form");
+
+    //let javascript set the route
+    form.action = `/api/listing/${listingId}`;
 
 //    modalIngredients.value=listingIngredients.slice(1, -1);
 
     //stops the script -> debug
-    modalDietary.textContent=listingDietary;
+    //modalDietary.textContent=listingDietary;
     //Console.log("ingredients " + listingIngredients);
 
     //modalPickupDate.textContent=listingPickupDate;

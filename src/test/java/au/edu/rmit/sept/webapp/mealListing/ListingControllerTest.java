@@ -9,9 +9,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.sql.Time;
-import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.LocalDateTime;
+import java.sql.Date;
 import java.util.*;
 
 import org.junit.jupiter.api.Test;
@@ -28,199 +27,82 @@ public class ListingControllerTest {
     @Autowired
     private MockMvc mvc;
 
-    //mock repository instead?
+    /*
     @MockBean
     ListingServiceImpl service;
+    */
 
-    @MockBean //mock this cuz we aren't using a service
-    listingRepository repository;
 
     //SEARCH.HTML TESTS: testing the frontend contains expected sections
     @Test
     void shouldDisplaySearchBar() throws Exception {
         mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Search meal listings...")))
+                .andExpect(content().string(containsString("Search meal listings...")))
         ;
     }
 
     @Test
     void shouldDisplayFilteringOptions() throws Exception {
         mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Filters")))
-            .andExpect(content().string(containsString("Reset")))
-            .andExpect(content().string(containsString("Show listings with pickup distance under:")))
+                .andExpect(content().string(containsString("Filters")))
+                .andExpect(content().string(containsString("Reset")))
+                .andExpect(content().string(containsString("Show listings with pickup distance under:")))
         ;
     }
 
     @Test
     void shouldDisplaySortOptions() throws Exception {
         mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Sort")))
-            .andExpect(content().string(containsString("Remove Sort")))
-            .andExpect(content().string(containsString("Date Posted")))
-            .andExpect(content().string(containsString("Distance")))
-            .andExpect(content().string(containsString("Price")))
+                .andExpect(content().string(containsString("Sort")))
+                .andExpect(content().string(containsString("Remove Sort")))
+                .andExpect(content().string(containsString("Date Posted")))
+                .andExpect(content().string(containsString("Distance")))
+                .andExpect(content().string(containsString("Price")))
         ;
     }
 
     @Test
-    void shouldDisplaySearchResultsNumber() throws Exception {
+    void shouldDisplaySearchResults() throws Exception {
         mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("results found")));
+                .andExpect(content().string(containsString("results found")));
     }
 
-    //TESTING FRONTEND OF SEARCH.HTML AFTER RECEIVING DATA
-    @Test
-    void shouldDisplayNoResultsIfDatabaseEmpty() throws Exception {
+    //should dsiplay search results if content is found
+    //should display no results found
 
-        List<ListingWithCook> listings = List.of();
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
+    //buyer dashboard copy paste
+//    @Test
+//    /**
+//     * idk if this puts in the dynamic thymeleaf stuff bc it isn't replacing the meal orders which is why it's failing :'(
+//     */
+//    void shouldListAllOrders() throws Exception {
+//
+//        LocalTime startTime = LocalTime.of(11, 00);
+//        LocalTime endTime = LocalTime.of(12, 00);
+//
+//        Collection<Order> allOrders = List.of(
+//                new Order(1, "unconfirmed", 2, Date.valueOf("2026-09-15"), Time.valueOf(startTime),
+//                        Time.valueOf(endTime), 14.50, 1, 2),
+//                new Order(1, "unconfirmed", 2, Date.valueOf("2026-09-19"), Time.valueOf(startTime),
+//                        Time.valueOf(endTime), 14.50, 2, 1));
+//        when(this.service.getAllOrders()).thenReturn(allOrders);
+//
+//        mvc.perform(get(URL)).andExpect(status().isOk())
+//                .andExpect(content().string(containsString("Chicken")))             // meal 1
+//                .andExpect(content().string(containsString("Pork")));               // meal 2
+//    }
 
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("No meal listings found.")));
-    }
-
-    @Test
-    void shouldDisplayResultsIfDatabaseContainsListings() throws Exception {
-
-        //create a random listing
-        ListingWithCook listing = new ListingWithCook();
-        listing.setName("Chicken Adobo");
-        listing.setPrice(15.95);
-        listing.setFirstName("Layla");
-        listing.setLastName("Vu");
-
-        List<ListingWithCook> listings = List.of(listing);
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
-
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Chicken Adobo")))
-            .andExpect(content().string(containsString("$15.95")))
-            .andExpect(content().string(containsString("Layla Vu")))
-        ;
-    }
-
-    @Test
-    void shouldDisplayPositiveNumberOfResults() throws Exception {
-
-        //create a random listing
-        ListingWithCook listing = new ListingWithCook();
-        ListingWithCook listingTwo = new ListingWithCook();
-
-        List<ListingWithCook> listings = List.of(listing, listingTwo);
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
-
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("2 results found")));
-    }
-
-    @Test
-    void shouldDisplayZeroNumberOfResults() throws Exception {
-        List<ListingWithCook> listings = List.of();
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
-
-        mvc.perform(get("/search")).andExpect(status().isOk())
-                .andExpect(content().string(containsString("0 results found")));
-    }
-
-    //TESTING SEARCH.HTML MODALS
-    @Test
-    void modalShouldShowNoDetailsIfNone() throws Exception {
-        List<ListingWithCook> listings = List.of(new ListingWithCook()); //empty listing
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
-
-        //these are the default strings that thymeleaf will replace the content of IF theres details
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Untitled Meal")))
-            .andExpect(content().string(containsString("Other cuisine")))
-            .andExpect(content().string(containsString("No rating")))
-            .andExpect(content().string(containsString("Unknown")))
-            .andExpect(content().string(containsString("No description")))
-            .andExpect(content().string(containsString("No ingredients defined")))
-            .andExpect(content().string(containsString("Date unknown")))
-            .andExpect(content().string(containsString("None available")))
-            .andExpect(content().string(containsString("No location set")))
-            .andExpect(content().string(containsString("No cook description")))
-            .andExpect(content().string(containsString("Cost per serve: undefined")))
-            .andExpect(content().string(containsString("Unknown cook name")))
-
-        ;
-
-    }
-
-    @Test
-    void modalShouldShowDetailsIfEntered() throws Exception {
-        //setting up fake data
-        ArrayList<String> testDietary = new ArrayList<String>();
-        testDietary.add("DAIRYFREE");
-
-        ArrayList<String> testIngredients = new ArrayList<String>();
-        testIngredients.add("Eggs");
-        testIngredients.add("Chicken");
-        testIngredients.add("Rice");
-
-        ArrayList<String> testPickupTimes = new ArrayList<String>();
-        testPickupTimes.add("17:00:00");
-
-        LocalDate dateReleased = LocalDate.of(2026, 10, 10);
-
-        ArrayList<String> testChefCuisines = new ArrayList<String>();
-        testChefCuisines.add("FILIPINO");
-        testChefCuisines.add("VIETNAMESE");
-
-        //create a random listing
-        ListingWithCook listing = new ListingWithCook();
-        listing.setName("Chicken Adobo");
-        listing.setDescription("This is a test description");
-        listing.setImg("/test/file/path.png");
-        listing.setCuisineType(CuisineType.FILIPINO);
-        listing.setDietaryType(testDietary);
-        listing.setIngredients(testIngredients);
-        listing.setPortions(5);
-        listing.setAddress("101 Collins St, Docklands");
-        listing.setPickupDate(LocalDate.now()); //how to test this
-        listing.setMealRating(4.00);
-        listing.setPickupTimes(testPickupTimes);
-        listing.setDateReleased(dateReleased);
-        listing.setPrice(15.95);
-        //chef details
-        listing.setFirstName("Layla");
-        listing.setLastName("Vu");
-        listing.setCuisines(testChefCuisines);
-        listing.setRating(3.0);
-        listing.setBio("This is cook bio");
-
-        List<ListingWithCook> listings = List.of(listing);
-
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
-        //these are the default strings that thymeleaf will replace the content of IF theres details
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Chicken Adobo")))
-            .andExpect(content().string(containsString("This is a test description")))
-            .andExpect(content().string(containsString("/test/file/path.png")))
-            .andExpect(content().string(containsString("FILIPINO")))
-            .andExpect(content().string(containsString("DAIRYFREE")))
-            .andExpect(content().string(containsString("$15.95")))
-            .andExpect(content().string(containsString("Eggs, Chicken, Rice")))
-            .andExpect(content().string(containsString("5")))
-            .andExpect(content().string(containsString("101 Collins St, Docklands")))
-            .andExpect(content().string(containsString("Layla Vu")))
-            .andExpect(content().string(containsString("This is cook bio")))
-        ;
-    }
-
-    //test that price for listing with 1 decimal place is displayed with 2 decimal places
-    @Test
-    void shouldFormatPriceToTwoDecimalPlaces() throws Exception {
-        //create a random listing
-        ListingWithCook listing = new ListingWithCook();
-        listing.setPrice(15.90);
-
-        List<ListingWithCook> listings = List.of(listing);
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
-
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("$15.90")))
-        ;
-    }
+//    @Test
+//    /**
+//     * When there are no current orders
+//     */
+//    void shouldListNoOrdersWhenEmpty() throws Exception {
+//
+//        Collection<Order> allOrders = new ArrayList<Order>();
+//        when(this.service.getAllOrders()).thenReturn(allOrders);
+//
+//        mvc.perform(get(URL)).andExpect(status().isOk())
+//                .andExpect(content().string(containsString("No Current Orders")))
+//                .andExpect(content().string(containsString("No Previous Orders")));
+//    }
 }

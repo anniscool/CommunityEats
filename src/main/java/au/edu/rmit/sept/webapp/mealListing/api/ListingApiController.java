@@ -25,7 +25,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 
@@ -38,6 +40,8 @@ public class ListingApiController {
     @Autowired
     //private listingService listingService;
     listingRepository listingRepository;
+
+    private static Map<Integer, Listing> allListings = new HashMap<>();
 
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})
     public int addListing(@ModelAttribute Listing listing, @RequestParam ("ingredients") String inputIngredients,
@@ -123,12 +127,89 @@ public class ListingApiController {
         return listingRepository.getListingById(id);
     }
 
-    @PutMapping("/listing")
-    public int updateListing(@RequestBody Listing listing){
-        return listingRepository.updateListing(listing);
+    //Change it to post because we have so many values
+    @PostMapping(value="/listing/{id}", consumes = {"multipart/form-data"})
+    public int updateListing(
+                            @PathVariable int id,
+                            @ModelAttribute Listing listing,
+                            @RequestParam ("ingredients") String inputIngredients,
+                            @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
+                            @RequestParam(value = "streetAddress") String streetAddress ,
+                            @RequestParam(value = "streetAddressSuite", defaultValue="") String streetAddressSuite ,
+                            @RequestParam(value = "cityAddress") String cityAddress ,
+                            @RequestParam(value = "postcodeAddress") int postcodeAddress ,
+                            @RequestParam(value = "stateAddress") String stateAddress ,
+                            @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response)
+            throws JsonProcessingException {
+        //find listing
+        Listing currListing = listingRepository.getListingById(id);
+        System.out.println("currlisting: " + currListing);
+
+
+        //Convert HTML Param into list to set listing
+        List<String> ingredientsList = List.of(inputIngredients.split(","));
+        currListing.setIngredients(ingredientsList);
+
+        //Set with the current listing info
+        currListing.setName(listing.getName());
+        currListing.setDescription(listing.getDescription());
+        currListing.setPortions(listing.getPortions());
+        currListing.setPrice(listing.getPrice());
+        currListing.setMealRating(listing.getMealRating());
+
+        //if empty then assign NULL
+        if (inputDietaryType == null){
+            currListing.setDietaryType(null);
+        } else {
+            currListing.setDietaryType(inputDietaryType);
+        }
+
+        //put address together
+        if (streetAddressSuite.isEmpty()){
+            //Put address together
+            String address = streetAddress + "," + cityAddress + "," + stateAddress + " " + postcodeAddress;
+            currListing.setAddress(address);
+        } else {
+            String address = streetAddress + "," + cityAddress + "," + stateAddress + " " + postcodeAddress + " Suite " + streetAddressSuite;
+            currListing.setAddress(address);
+        }
+
+        //checks if file was posted
+        if (imageFile != null && !imageFile.isEmpty()){
+            try {
+                File directory = new File(uploadDirectory);
+                if (!directory.exists()){
+                    directory.mkdirs();
+                }
+                //generate a unique filename to avoid conflicts
+                String uniqueId = UUID.randomUUID()+ "_" + imageFile.getOriginalFilename();
+                //pass the filepath
+                Path filePath = Paths.get(uploadDirectory).resolve(uniqueId);
+                Files.write(filePath, imageFile.getBytes());
+
+                //fixing up filepath so that spring knows where the images are
+                String result = filePath.toString().replace('\\', '/');
+                result = result.replace("src/main/resources/static/", ""); //cant just change the upload directory - need this here
+
+                //save img link to listing
+                currListing.setImg(result);
+
+                //System.out.println("saved to: " + filePath.toAbsolutePath());
+                //redirect the user
+                response.sendRedirect("/cooklisting");
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        } else {
+            //otherwise retain the curr image
+            currListing.setImg(listing.getImg());
+        }
+
+        return listingRepository.updateListing(currListing);
     }
 
-    @PostMapping("/listing/{id}")
+    @PostMapping("/listings/{id}")
     public int deleteListingById(@PathVariable("id") int id){
         return listingRepository.deleteByListingId(id);
     }

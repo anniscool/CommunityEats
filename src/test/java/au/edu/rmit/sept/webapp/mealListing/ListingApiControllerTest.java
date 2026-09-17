@@ -105,6 +105,7 @@ public class ListingApiControllerTest {
     }
 
     //invalid type eg double when portions expected to be single
+    @Test
     public void postListingFailTest() throws Exception {
 
         MockMultipartFile mockMultipartFile = new MockMultipartFile("imageFile", "TwinPeaksPie.png", MediaType.IMAGE_JPEG_VALUE, "TwinPeaksPie".getBytes());

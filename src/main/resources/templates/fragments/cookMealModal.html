@@ -13,172 +13,269 @@
 <!--reference: https://o7planning.org/11975/bootstrap-modal-->
 <div th:fragment="cookMealModal">
     <div class="modal" id="cookMealModal" tabindex="-1">
-        <div class="modal-dialog modal-xl modal-dialog-centered">
+        <form class="modal-dialog modal-xl modal-dialog-centered" enctype="multipart/form-data" th:method="POST">
             <!--                content actually viewable?-->
             <div class="modal-content">
 
                 <!--                header -->
                 <div class="modal-header d-flex justify-content between">
-
-                    <div>
-                        <input type="text"  class="inputShortText name" style="font-family: 'Playfair Display';" placeholder="Meal name">
-                        <!--
-                        <div class="d-flex">
-                            <p class="p-0 m-0">★★★★★  <span class="fw-bold small">4.9</span> <span class="small">(28)</span></p>
+                    <!-- refactored from buyerDashboard -->
+                    <nav>
+                        <div class="nav nav-tabs" id="nav-meal" role="tablist">
+                            <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#mealInfo"
+                                    type="button" role="tab" aria-controls="nav-home" aria-selected="true">Meal Information</button>
+                            <button class="nav-link" id="nav-location" data-bs-toggle="tab" data-bs-target="#location"
+                                    type="button" role="tab" aria-controls="nav-location" aria-selected="false">Location Information</button>
+                            <button class="nav-link" id="nav-pickupInfo" data-bs-toggle="tab" data-bs-target="#pickupInfo"
+                                    type="button" role="tab" aria-controls="nav-pickupInfo" aria-selected="false">Pickup Information</button>
                         </div>
-                        -->
-                    </div>
+                    </nav>
 
                     <p type="button" class="fs-1 close ms-auto p-0 m-0" data-bs-dismiss="modal">&times;</p>
                 </div>
 
-                <!--                body-->
-                <div class="modal-body row">
-                    <div class="col-4 p-2">
-                        <!-- image will go here. cook info in LHS column too? -->
-                        <div class="overflow-hidden ratio ratio-16x9">
-                            <img class="img-fluid object-fit-cover zoom-effect listingImage" id="listingImage">
+                <div class="tab-content" id="nav-tabContent">
+                    <!--                body-->
+                    <div class="tab-pane fade show active modal-body" id="mealInfo" >
+                        <!-- bootstrap requires row to be seperate -->
+                        <div class="row">
+                            <input hidden class="id">
+                            <div>
+                                <input name="name" id="name" type="text" class="inputShortText name" style="font-family: 'Playfair Display';" placeholder="Meal name">
+                                <!--
+                                <div class="d-flex">
+                                    <p class="p-0 m-0">★★★★★  <span class="fw-bold small">4.9</span> <span class="small">(28)</span></p>
+                                </div>
+                                -->
+                            </div>
 
-                        </div>
+                            <div class="col-4 p-2">
+                                <div class="hoverImage">
+                                    <!-- image will go here. cook info in LHS column too? -->
+                                    <div class="overflow-hidden ratio ratio-16x9">
+                                        <img class="img-fluid object-fit-cover zoom-effect listingImage" id="listingImage">
+                                        <input name="imageFile" id="imageFile"  class="editBtn" type="file" accept="image/*">
 
-                        <div>
-                            <label class="label">Dietary</label>
-                            <p class="p2">Select all that apply</p>
-                            <div class="dietaryType">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="label">Dietary</label>
+                                    <p class="p2">Select all that apply</p>
+                                    <div class="dietaryType">
+
+                                    </div>
+                                    <fieldset name="dietaryType" id="dietaryType"  >
+                                        <ul class="rowTwo">
+                                            <li>
+                                                <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" name="dietaryType" value="VEGETARIAN">
+                                                    Vegetarian
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="p2"  for="vegan"><input type="checkbox" id="vegan" name="dietaryType" value="VEGAN">
+                                                    Vegan
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" name="dietaryType" value="GLUTENFREE">
+                                                    Gluten Free
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" name="dietaryType" value="DAIRYFREE">
+                                                    Dairy Free
+                                                </label>
+
+                                            </li>
+                                            <li>
+                                                <label class="p2"  for="halal"><input type="checkbox" id="halal" name="dietaryType" value="HALAL">
+                                                    Halal
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="p2" for="kosher"><input type="checkbox" id="kosher" name="dietaryType" value="KOSHER">
+                                                    Kosher
+                                                </label>
+                                            </li>
+                                            <li>
+                                                <label class="p2"  for="nutfree"><input type="checkbox" id="nutfree" name="dietaryType" value="NUTFREE">
+                                                    Nut free
+                                                </label>
+                                            </li>
+                                        </ul>
+                                    </fieldset>
+                                </div>
+
+                                <!--
+                                <div class="pt-2">
+                                    <h6 class="label"></h6>
+                                    <div class="d-flex">
+                                        <p class="tag cuisine"></p>
+                                        <p class="tag"></p>
+                                    </div>
+                                </div>
+                                -->
+                            </div>
+
+                            <div class="col-8 p-2">
+                                <div>
+                                    <h6 class="label">About This Meal</h6>
+                                    <textarea name="description" id="description"   class="inputLongText description" placeholder="Description">
+                            </textarea>
+                                    <h6 class="label">Cuisine Type</h6>
+                                    <select name="cuisineType" id="cuisineType"  class="inputShortText cuisineType" >
+                                        <option value="" disabled>Select a cuisine type</option>
+                                        <option value="AUSTRALIAN">Australian</option>
+                                        <option value="CHINESE">Chinese</option>
+                                        <option value="ITALIAN">Italian</option>
+                                        <option value="VIETNAMESE">Vietnamese</option>
+                                        <option value="FILIPINO">Filipino</option>
+                                        <option value="INDIAN">Indian</option>
+                                        <option value="GREEK">Greek</option>
+                                        <option value="THAI">Thai</option>
+                                        <option value="MEXICAN">Mexican</option>
+                                        <option value="AMERICAN">American</option>
+                                        <option value="BRITISH">British</option>
+                                        <option value="JAPANESE">Japanese</option>
+                                        <option value="NIGERIAN">Nigerian</option>
+                                        <option value="BALKANS">Balkans</option>
+                                        <option value="MIDDLEEASTERN">Middle Eastern</option>
+                                        <option value="SOUTHAMERICAN">South American</option>
+                                        <option value="EASTASIAN">East Asian</option>
+                                        <option value="SOUTHEASTASIAN">South East Asian</option>
+                                        <option value="SOUTHASIAN">South Asian</option>
+                                        <option value="EUROPEAN">European</option>
+                                        <option value="AFRICAN">African</option>
+                                        <option value="FUSION">Fusion</option>
+                                        <option value="DESSERT">Dessert</option>
+                                        <option value="OTHER">Other</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <h6 class="label">Ingredients</h6>
+                                    <textarea name="ingredients" id="ingredients"  class="inputLongText ingredients">
+                            </textarea>
+                                </div>
+
+                                <!-- pickup/availability details -->
+
+                                <!-- 3 different columns-->
+                                <div class="row">
+                                    <div class="col border-end border-1">
+                                        <p class="label">Cost per serve ($)</p>
+                                        <input name="price" id="price"  class="inputShortText price" value="placeholder">
+                                    </div>
+
+                                    <div class="col border-end border-1">
+                                        <p class="label">Portions</p>
+                                        <input name="portions" id="portions"  class="inputShortText portions" value="placeholder">
+                                    </div>
+
+
+                                </div>
 
                             </div>
-                            <fieldset name = "dietaryType" id = "dietaryType" >
-                                <ul class="rowTwo">
-                                    <li>
-                                        <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" name="dietaryType" value="VEGETARIAN">
-                                            Vegetarian
-                                        </label>
-                                    </li>
-                                    <li>
-                                        <label class="p2"  for="vegan"><input type="checkbox" id="vegan" name="dietaryType" value="VEGAN">
-                                            Vegan
-                                        </label>
-                                    </li>
-                                    <li>
-                                        <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" name="dietaryType" value="GLUTENFREE">
-                                            Gluten Free
-                                        </label>
-                                    </li>
-                                    <li>
-                                        <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" name="dietaryType" value="DAIRYFREE">
-                                            Dairy Free
-                                        </label>
-
-                                    </li>
-                                    <li>
-                                        <label class="p2"  for="halal"><input type="checkbox" id="halal" name="dietaryType" value="HALAL">
-                                            Halal
-                                        </label>
-                                    </li>
-                                    <li>
-                                        <label class="p2" for="kosher"><input type="checkbox" id="kosher" name="dietaryType" value="KOSHER">
-                                            Kosher
-                                        </label>
-                                    </li>
-                                    <li>
-                                        <label class="p2"  for="nutfree"><input type="checkbox" id="nutfree" name="dietaryType" value="NUTFREE">
-                                            Nut free
-                                        </label>
-                                    </li>
-                                </ul>
-                            </fieldset>
                         </div>
-
-                        <div class="pt-2">
-                            <h6 class="label"></h6>
-                            <div class="d-flex">
-                                <p class="tag cuisine"></p>
-                                <p class="tag"></p>
-                            </div>
-                        </div>
-
                     </div>
 
-                    <div class="col-8 p-2">
-                        <div>
-                            <h6 class="label">About This Meal</h6>
-                            <textarea class="inputLongText description" placeholder="Description">
-                            </textarea>
-                            <h6 class="label">Cuisine Type</h6>
-                            <select class="inputShortText cuisineType" required>
-                                <option value="" disabled>Select a cuisine type</option>
-                                <option value="AUSTRALIAN">Australian</option>
-                                <option value="CHINESE">Chinese</option>
-                                <option value="ITALIAN">Italian</option>
-                                <option value="VIETNAMESE">Vietnamese</option>
-                                <option value="FILIPINO">Filipino</option>
-                                <option value="INDIAN">Indian</option>
-                                <option value="GREEK">Greek</option>
-                                <option value="THAI">Thai</option>
-                                <option value="MEXICAN">Mexican</option>
-                                <option value="AMERICAN">American</option>
-                                <option value="BRITISH">British</option>
-                                <option value="JAPANESE">Japanese</option>
-                                <option value="NIGERIAN">Nigerian</option>
-                                <option value="BALKANS">Balkans</option>
-                                <option value="MIDDLEEASTERN">Middle Eastern</option>
-                                <option value="SOUTHAMERICAN">South American</option>
-                                <option value="EASTASIAN">East Asian</option>
-                                <option value="SOUTHEASTASIAN">South East Asian</option>
-                                <option value="SOUTHASIAN">South Asian</option>
-                                <option value="EUROPEAN">European</option>
-                                <option value="AFRICAN">African</option>
-                                <option value="FUSION">Fusion</option>
-                                <option value="DESSERT">Dessert</option>
-                                <option value="OTHER">Other</option>
-                            </select>
+                    <div class="tab-pane fade modal-body" id="location">
+                        <h1>Location</h1>
+                        <div class="col">
+                            <p>Current Location</p>
+                            <input type="text" name="address" id="address" class="inputShortText address" disabled>
                         </div>
-
-                        <div>
-                            <h6 class="label">Ingredients</h6>
-                            <textarea class="inputLongText ingredients">
-                            </textarea>
-                        </div>
-
-                        <!-- pickup/availability details -->
-
-                            <!-- 3 different columns-->
+                        <fieldset>
+                            <div>
+                                <label class="label">
+                                    Address Line 1
+                                    <span style="color:darkred" >*</span>
+                                </label>
+                                <input name="streetAddress" id="streetAddress" type="text" class="inputShortText" placeholder="123 Main St" >
+                            </div>
                             <div class="row">
-                                <div class="col border-end border-1">
-                                    <p class="label">Cost per serve ($)</p>
-                                    <input class="inputShortText price" value="placeholder">
-                                </div>
+                                <div>
+                                    <label class="label">
+                                        Optional Suite, Room, Apartment
 
-                                <div class="col border-end border-1">
-                                    <p class="label">Portions</p>
-                                    <input class="inputShortText portions" value="placeholder">
+                                    </label>
+                                    <input placeholder="eg 100" name="streetAddressSuite" id="streetAddressSuite" type="number" class="inputShortText">
                                 </div>
+                                <div>
+                                    <label class="label">City/Suburb<span style="color:darkred" >*</span></label>
+                                    <input placeholder="Melbourne" name = "cityAddress" id = "cityAddress" type="text" class="inputShortText" >
+                                </div>
+                            </div>
 
+                            <div class="row">
+                                <div>
+                                    <label class="label">
+                                        Postcode <span style="color:darkred" >*</span>
+                                    </label>
+                                    <input placeholder="eg 3000" name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText" >
+                                </div>
+                                <div>
+                                    <label class="label">
+                                        State/Territory
+                                        <span style="color:darkred" >*</span>
+                                    </label>
+                                    <select class="inputShortText" name="stateAddress" id="stateAddress">
+                                        <option value="" disabled>Select your state/territory</option>
+                                        <option value="VIC">Victoria</option>
+                                        <option value="NSW">New South Wales</option>
+                                        <option value="QLD">Queensland</option>
+                                        <option value="SA">South Australia</option>
+                                        <option value="WA">Western Australia</option>
+                                        <option value="NT">Northern Territory</option>
+                                        <option value="TAS">Tasmania</option>
+                                    </select>
+                                </div>
 
                             </div>
-                        <div class="col border-end border-1">
-                            <p class="label">Location</p>
-                            <input type="text"  class="inputShortText address">
+                        </fieldset>
                         </div>
+
+                    <div class="tab-pane fade modal-body" id="pickupInfo">
+                        <h1>Pickup Information</h1>
+                            <!-- 2 different columns-->
+                            <div class="row">
+                                <div class="col border-end border-1">
+                                    <p class="label">Pickup Date</p>
+                                    <p><span class="pickupDate">26/09/2026</span></p>
+
+                                </div>
+
+                                <div class="col border-end border-1">
+                                    <p class="label">Pickup Times</p>
+                                    <!-- TODO: decide if we show pickup times here, or if that's done later on in order stage -->
+                                    <p class="pickupTimes">19:00</p>
+                                    <p class="pickupTimes">20:00</p>
+
+                                </div>
+
+                            </div>
+                            <input type="date">
+                            <input type="time">
+                            <div class="rightAlign">
+                                <button class="editBtn">+ Add</button>
+                            </div>
                     </div>
                 </div>
 
+
                 <div class="modal-footer d-flex justify-content-between">
-                    <!--                        cost per serve + order now button-->
                     <div>
 
                     </div>
-
-
-                    <button class="btn dashboardPrimaryBtn" type="button">Save Changes</button>
+                    <button class="btn dashboardPrimaryBtn" type="submit">Save Changes</button>
                 </div>
             </div>
-            </div>
 
+            </form>
+            </div>
         </div>
 
     </div>
-</div>
 
 </body>
 </html>
