@@ -449,3 +449,9 @@ html, body {
     color: white;
     cursor: pointer;
 }
+
+.rightAlignContent {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px;
+}

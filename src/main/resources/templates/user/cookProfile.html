@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
+    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet" />
+    <link th:href="@{/css/app.css}" rel="stylesheet" />
+    <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}" defer></script>
     <title>CommunityEats</title>
 </head>
 <body>
@@ -100,11 +103,6 @@
                                 <textarea class="inputLongText" id="bio" th:field="*{bio}" maxlength="300"></textarea>
                                 <span th:if="${bioError}" th:text="${bioError}" style="color:red"></span>
                             </div>
-
-                    <div>
-                        <p>Cuisine Specialities</p>
-                        <p th:field="{cuisines}">Cuisines</p>
-                    </div>
 
 
                             <div class="form-actions">

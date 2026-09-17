@@ -38,7 +38,10 @@ public class buyerProfileControllerTests {
 
 //    @Test
 //    void shouldDisplayBuyerProfile() throws Exception {
-//        mvc.perform(get(URL)).andExpect(status().isOk()).andExpect(content().string(containsString("Profile")));
+//        User buyer = new User();
+//        buyer.setFirstName("Alice");
+//        buyer.setLastName("Brown");
+//        mvc.perform(get(URL).sessionAttr("buyer", buyer)).andExpect(status().isOk()).andExpect(content().string(containsString("Alice Brown")));
 //    }
 
 }
