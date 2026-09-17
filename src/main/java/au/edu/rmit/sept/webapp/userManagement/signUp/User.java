@@ -4,6 +4,8 @@ import lombok.Getter;
 import lombok.Setter;
 import jakarta.validation.constraints.*; //imports the validation rules
 
+import java.util.List;
+
 @Getter
 @Setter
 public class User {
@@ -44,7 +46,7 @@ public class User {
 
     //private String instagramHandle; --could maybe implement this as sprint 2?
 
-    private String cuisines;
+    private List<String> cuisines;
 
     private float rating;
 
