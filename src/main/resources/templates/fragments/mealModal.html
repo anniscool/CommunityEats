@@ -132,33 +132,35 @@
                             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                         </div>
                         <div class="offcanvas-body">
-                            <div class="vstack justify-content-between">
-                                <h6 class="name">Meal Title</h6>
-                                <div class="hstack justify-content-between">
-                                    <label class="me-auto">Quantity
-                                        <input type="number" min="1" class="form-control">
+                            <form method="POST" action="#">
+                                <div class="vstack justify-content-between">
+                                    <h6 class="name">Meal Title</h6>
+                                    <div class="hstack justify-content-between my-3">
+                                        <label class="me-auto">Quantity
+                                            <input type="number" min="1" max="portions" value="1" class="form-control">
+                                        </label>
+                                        <button class="rounded-pill p-2">-</button>
+                                        <button class="rounded-pill p-2">+</button>
+                                    </div>
+                                    <label>Pickup Time
+                                        <input type="time" class="form-control">
                                     </label>
-                                    <button class="rounded-pill p-2">-</button>
-                                    <button class="rounded-pill p-2">+</button>
+
+                                    <hr>
+
+                                    <h6>Finalize Payment</h6>
+                                    <div class="hstack">
+                                        <label>Card Number
+                                            <input type="text" maxlength="16" class="form-control w-75">
+                                        </label>
+                                        <label>CVV
+                                            <input type="password" maxlength="3" class="form-control w-25">
+                                        </label>
+                                    </div>
+
+                                    <button class="btn bg-success text-white m-3" type="submit">Confirm Order</button>
                                 </div>
-                                <label>Pickup Time
-                                    <input type="time" class="form-control">
-                                </label>
-
-                                <hr>
-
-                                <h6>Finalize Payment</h6>
-                                <div class="hstack">
-                                    <label>Card Number
-                                        <input type="text" maxlength="16" class="form-control w-75">
-                                    </label>
-                                    <label>CVV
-                                        <input type="password" maxlength="3" class="form-control w-25">
-                                    </label>
-                                </div>
-
-                                <button class="btn bg-success text-white m-3" type="submit">Confirm Order</button>
-                            </div>
+                            </form>
                         </div>
                     </div>
 

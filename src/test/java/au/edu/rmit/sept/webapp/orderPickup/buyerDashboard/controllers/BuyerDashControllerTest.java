@@ -23,7 +23,7 @@ import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.services.BuyerDashServ
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class buyerDashControllerTest {
+public class BuyerDashControllerTest {
 
     private static final String URL = "/buyerDashboard";
 
