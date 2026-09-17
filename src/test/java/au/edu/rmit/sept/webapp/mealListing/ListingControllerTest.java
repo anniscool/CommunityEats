@@ -49,8 +49,7 @@ public class ListingControllerTest {
     void shouldDisplayFilteringOptions() throws Exception {
         mvc.perform(get("/search")).andExpect(status().isOk())
             .andExpect(content().string(containsString("Filters")))
-            .andExpect(content().string(containsString("Reset")))
-            .andExpect(content().string(containsString("Show listings with pickup distance under:")))
+            .andExpect(content().string(containsString("Reset")));
         ;
     }
 
@@ -76,7 +75,9 @@ public class ListingControllerTest {
     void shouldDisplayNoResultsIfDatabaseEmpty() throws Exception {
 
         List<ListingWithCook> listings = List.of();
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
+
+        SearchFilterSort dummy = new SearchFilterSort();
+        when(this.repository.getListingsAndCooks(dummy)).thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("No meal listings found.")));
@@ -93,7 +94,9 @@ public class ListingControllerTest {
         listing.setLastName("Vu");
 
         List<ListingWithCook> listings = List.of(listing);
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
+
+        SearchFilterSort dummy = new SearchFilterSort();
+        when(this.repository.getListingsAndCooks(dummy)).thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Chicken Adobo")))
@@ -110,7 +113,9 @@ public class ListingControllerTest {
         ListingWithCook listingTwo = new ListingWithCook();
 
         List<ListingWithCook> listings = List.of(listing, listingTwo);
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
+
+        SearchFilterSort dummy = new SearchFilterSort();
+        when(this.repository.getListingsAndCooks(dummy)).thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("2 results found")));
@@ -119,7 +124,9 @@ public class ListingControllerTest {
     @Test
     void shouldDisplayZeroNumberOfResults() throws Exception {
         List<ListingWithCook> listings = List.of();
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
+
+        SearchFilterSort dummy = new SearchFilterSort();
+        when(this.repository.getListingsAndCooks(dummy)).thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("0 results found")));
@@ -129,7 +136,9 @@ public class ListingControllerTest {
     @Test
     void modalShouldShowNoDetailsIfNone() throws Exception {
         List<ListingWithCook> listings = List.of(new ListingWithCook()); //empty listing
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
+
+        SearchFilterSort dummy = new SearchFilterSort();
+        when(this.repository.getListingsAndCooks(dummy)).thenReturn(listings);
 
         //these are the default strings that thymeleaf will replace the content of IF theres details
         mvc.perform(get("/search")).andExpect(status().isOk())
@@ -197,7 +206,8 @@ public class ListingControllerTest {
 
         List<ListingWithCook> listings = List.of(listing);
 
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
+        SearchFilterSort dummy = new SearchFilterSort();
+        when(this.repository.getListingsAndCooks(dummy)).thenReturn(listings);
         //these are the default strings that thymeleaf will replace the content of IF theres details
         mvc.perform(get("/search")).andExpect(status().isOk())
             .andExpect(content().string(containsString("Chicken Adobo")))
@@ -225,7 +235,9 @@ public class ListingControllerTest {
         listing.setPrice(15.90);
 
         List<ListingWithCook> listings = List.of(listing);
-        when(this.repository.getListingsAndCooks()).thenReturn(listings);
+
+        SearchFilterSort dummy = new SearchFilterSort();
+        when(this.repository.getListingsAndCooks(dummy)).thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
             .andExpect(content().string(containsString("$15.90")))

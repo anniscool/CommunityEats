@@ -7,10 +7,7 @@ makes the url from the saved image. ref = https://medium.com/@dulanjayasandaruwa
 
 package au.edu.rmit.sept.webapp.mealListing.api;
 
-import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
-import au.edu.rmit.sept.webapp.mealListing.internal.listingService;
-import au.edu.rmit.sept.webapp.mealListing.internal.ListingWithCook;
-import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
+import au.edu.rmit.sept.webapp.mealListing.internal.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -107,11 +104,12 @@ public class ListingApiController {
         return listingRepository.getAllListings();
     }
 
-    //not sure if i did getMapping right
-    @GetMapping("/listings/listingsAndCooks")
-    public List<ListingWithCook> getListingsAndCooks() {
-        return listingRepository.getListingsAndCooks();
-    }
+    //DONT NEED THIS cuz im not changing the data, just the view.
+//    //not sure if i did getMapping right
+//    @GetMapping("/listings/listingsAndCooks")
+//    public List<ListingWithCook> getListingsAndCooks() {
+//        return listingRepository.getListingsAndCooks();
+//    }
 
     @GetMapping("/listings/{id}")
     public Listing getListingById(@PathVariable("id") int id){

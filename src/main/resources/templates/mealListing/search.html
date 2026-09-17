@@ -32,11 +32,11 @@
 
         <!--  header containing the searchbar  -->
 
-        <form action="/get" th:action="@{/search}" th:object="${SearchFilterSort}">
+        <form  method="get" th:action="@{/search}" th:object="${userSearch}">
 
             <search>
                 <div class="searchbar mt-2 d-flex py-2 rounded-1">
-                    <input class="form-control search-input" type="search" name="search" placeholder="Search meal listings...">
+                    <input class="form-control search-input" type="search" th:field="*{search}" placeholder="Search meal listings...">
                     <button type="submit" class="dashboardPrimaryBtn mx-2 btn">Search</button>
                 </div>
             </search>
@@ -46,17 +46,11 @@
                 <div class="py-2 d-flex justify-content-between align-content-center">
                     <p class="m-0 p-0"  th:text="${allMealListings.size()} + ' results found'">0 results found</p>
 
-                    <!-- Filtering and sorting buttons -->
-                    <div class="d-flex">
-                        <button type="button" class="btn dashboardPrimaryBtn" onclick="hideFilter()">Filters</button>
-
-                        <select class="form-select mx-2" id="sort" name="sort">
-                            <option value="" selected disabled hidden>Sort</option>
-                            <option value="newest">Date Posted</option>
-                            <option value="price">Price</option>
-                            <option value="distance">Distance</option>
-                            <option value="removeSort">Remove Sort</option>
-                        </select>
+                    <!-- Filtering  button -->
+                    <div class="d-flex mx-2">
+                        <button type="button" class="btn dashboardPrimaryBtn" onclick="hideFilter()">Filter</button>
+<!--                    go straight to controller w no form parameters attached -->
+                        <a th:href="@{/search}" class="ms-2 btn dashboardPrimaryBtn">Reset</a>
                     </div>
                 </div>
 
@@ -68,8 +62,8 @@
                             <div class="col filterSection border-end border-1">
                                 <h6>Cuisine</h6>
 
-                                <select class="form-select" id="cuisineType" name="cuisineType">
-                                    <option value="" disabled>Select a cuisine type</option>
+                                <select class="form-select" id="cuisineType" th:field="*{cuisineType}">
+                                    <option value="">Select a cuisine type</option>
                                     <option value="AUSTRALIAN">Australian</option>
                                     <option value="CHINESE">Chinese</option>
                                     <option value="ITALIAN">Italian</option>
@@ -101,33 +95,33 @@
                             <div class="col filterSection border-end border-1">
                                 <h6>Dietary</h6>
 
-                                <fieldset name="dietaryType" id="dietaryType" >
+                                <fieldset id="dietaryType" >
 
-                                    <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" name="dietaryType" value="VEGETARIAN">
+                                    <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" th:field="*{dietaryType}" value="VEGETARIAN">
                                         Vegetarian
                                     </label>
 
-                                    <label class="p2"  for="vegan"><input type="checkbox" id="vegan" name="dietaryType" value="VEGAN">
+                                    <label class="p2"  for="vegan"><input type="checkbox" id="vegan"th:field="*{dietaryType}" value="VEGAN">
                                         Vegan
                                     </label>
 
-                                    <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" name="dietaryType" value="GLUTENFREE">
+                                    <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" th:field="*{dietaryType}" value="GLUTENFREE">
                                         Gluten Free
                                     </label>
 
-                                    <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" name="dietaryType" value="DAIRYFREE">
+                                    <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" nth:field="*{dietaryType}" value="DAIRYFREE">
                                         Dairy Free
                                     </label>
 
-                                    <label class="p2"  for="halal"><input type="checkbox" id="halal" name="dietaryType" value="HALAL">
+                                    <label class="p2"  for="halal"><input type="checkbox" id="halal" th:field="*{dietaryType}" value="HALAL">
                                         Halal
                                     </label>
 
-                                    <label class="p2" for="kosher"><input type="checkbox" id="kosher" name="dietaryType" value="KOSHER">
+                                    <label class="p2" for="kosher"><input type="checkbox" id="kosher" th:field="*{dietaryType}" value="KOSHER">
                                         Kosher
                                     </label>
 
-                                    <label class="p2"  for="nutfree"><input type="checkbox" id="nutfree" name="dietaryType" value="NUTFREE">
+                                    <label class="p2"  for="nutfree"><input type="checkbox" id="nutfree" th:field="*{dietaryType}" value="NUTFREE">
                                         Nut free
                                     </label>
 
@@ -142,32 +136,43 @@
                                 <div class="row align-items-center">
                                     <div class="col d-flex flex-column">
                                         <label for='minprice' class="label" >Min</label>
-                                        <input class='form-control w-100' type="number" id="minprice" name="minPrice">
+                                        <input class='form-control w-100' type="number" id="minprice" th:field="*{minPrice}">
                                     </div>
 
                                     <p class="col text-center m-0"> to </p>
 
                                     <div class="col">
                                         <label for="maxprice" class="label">Max</label>
-                                        <input class='form-control w-100 d-flex flex-column' type="number" id="maxprice" name="maxPrice">
+                                        <input class='form-control w-100 d-flex flex-column' type="number" id="maxprice" th:field="*{maxPrice}">
                                     </div>
 
                                 </div>
                             </div>
 
-                            <!-- distance filtering -->
-                            <div class="col filterSection">
+                            <!-- location filtering -->
+                            <div class="col filterSection border-end border-1">
                                 <h6>Location</h6>
-                                <p class="label">Suburb:</p>
-                                <select class="form-select" id="suburb" name="suburb">
+                                <select class="form-select" id="suburb" th:field="*{suburb}">
+                                    <option th:value="${''}">Select suburb...</option>
                                     <option th:each="suburb : ${listingSuburbs}" th:text="${suburb}" th:value="${suburb}"></option>
+                                </select>
+                            </div>
+
+                            <div class="col filterSection">
+                                <h6>Sort by</h6>
+                                <select class="form-select" id="sort" th:field="*{sort}">
+                                    <option value="">Sort</option>
+                                    <option value="pickupDateAsc">Pickup date (asc)</option>
+                                    <option value="mealRatingDesc">Meal Rating (desc)</option>
+                                    <option value="priceAsc">Price (asc)</option>
+                                    <option value="priceDesc">Price (desc)</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="container-fluid d-flex border-top border-1 p-2">
-                            <button type="submit" class="btn dashboardPrimaryBtn">Filter</button>
-                            <button type="reset" class="btn mx-2 dashboardPrimaryBtn">Reset</button>
+                            <button type="submit" class="btn dashboardPrimaryBtn">Filter/Sort Results</button>
+<!--                            <button type="reset" class="btn mx-2 dashboardPrimaryBtn">Reset</button>-->
                         </div>
 
                     </div>
@@ -235,7 +240,9 @@
             </div>
 
 <!--        if theres no meal listings then this is shown-->
-            <p class="text-center" th:if="${allMealListings.isEmpty() or allMealListings==null}">No meal listings found.</p>
+            <div class="p-10 my-5">
+                <p class="text-center" th:if="${allMealListings.isEmpty() or allMealListings==null}">No meal listings found.</p>
+            </div>
         </div>
 
         <!-- get meal modal template -->

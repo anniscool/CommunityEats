@@ -139,14 +139,68 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Override
     //used for the search.html page - gets listings and cook information, filtering/sorting/searching if needed
-    public List<ListingWithCook> getListingsAndCooks() {
+    public List<ListingWithCook> getListingsAndCooks(SearchFilterSort userSearch) {
 
         String query = "select l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.ingredients, l.price, l.portions, l.streetAddress, l.cityAddress, l.stateAddress, l.postcodeAddress, l.pickupDate, l.pickupTimes, l.dateReleased, l.mealRating, " +
                        "u.firstname, u.lastname, u.bio, u.rating, u.cuisines " +
                        "from listings as l join users as u on l.cookid = u.id";
 
-        //get anna's logic from getAllListings()
+        //get data from user search, and put it into query as needed
 
+        //searching by listing name + ingredients - ALWAYS done, so that we can have the 'where' statement
+        String search = userSearch.getSearch();
+        if (search == null) {
+            search = "";
+        }
+        query += " where (UPPER(l.name) like UPPER('%" + search + "%')";
+        query += " or UPPER(l.description) like UPPER('%" + search + "%'))";
+
+        //filtering
+        if (userSearch.getCuisineType() != null && !userSearch.getCuisineType().isEmpty()) {
+            query += " and l.cuisineType = '" +  userSearch.getCuisineType() + "'";
+        }
+
+        if (userSearch.getDietaryType() != null && !userSearch.getDietaryType().isEmpty()) {
+            query += " and (l.dietaryType LIKE('%" +  userSearch.getDietaryType().get(0) + "%')";
+
+            for (int i = 1 ; i < userSearch.getDietaryType().size() ; i++) {
+                query += " or l.dietaryType LIKE('%" +  userSearch.getDietaryType().get(i)  + "%')";
+            }
+            query += ")";
+        }
+
+        System.out.println("query is " + query);
+
+        if (userSearch.getMinPrice() != null && !userSearch.getMinPrice().isEmpty()) {
+            query += " and l.price >= " + userSearch.getMinPrice();
+        }
+
+        if (userSearch.getMaxPrice() != null && !userSearch.getMaxPrice().isEmpty()) {
+            query += " and l.price <= " + userSearch.getMaxPrice();
+        }
+
+        if (userSearch.getSuburb() != null && !userSearch.getSuburb().isEmpty()) {
+            query += " and l.cityAddress = '" +  userSearch.getSuburb() + "'";
+        }
+
+        //sorting
+        if (userSearch.getSort() != null) {
+            //System.out.println("get sort is " + userSearch.getSort());
+            if (userSearch.getSort().equals("pickupDateAsc")) {
+                query += " order by l.pickupDate ASC";
+            }
+            else if (userSearch.getSort().equals("mealRatingDesc")) {
+                query += " order by l.mealRating DESC";
+            }
+            else if (userSearch.getSort().equals("priceAsc")) {
+                query += " order by l.price ASC";
+            }
+            else if (userSearch.getSort().equals("priceDesc")) {
+                query += " order by l.price DESC";
+            }
+        }
+
+        //get anna's logic from getAllListings()
         //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
         List<ListingWithCook> results = jdbcTemplate.query(query, new BeanPropertyRowMapper<ListingWithCook>(ListingWithCook.class){
 
