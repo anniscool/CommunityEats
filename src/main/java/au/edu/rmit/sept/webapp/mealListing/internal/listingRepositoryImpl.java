@@ -1,5 +1,7 @@
 package au.edu.rmit.sept.webapp.mealListing.internal;
 
+import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -10,6 +12,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Repository;
 import org.springframework.jdbc.datasource.init.UncategorizedScriptException;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -57,6 +61,9 @@ public class listingRepositoryImpl implements listingRepository{
     @Autowired
     JdbcTemplate jdbcTemplate;
 
+    @Autowired
+    private UserRepository userRepository;
+
     //stuff from sebastian's web app coding notes - i think this differs from what u have anna
     private final DataSource source;
     public listingRepositoryImpl(DataSource source) {
@@ -66,7 +73,11 @@ public class listingRepositoryImpl implements listingRepository{
     @Override
     public int addListing(Listing listing)  {
         String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress) values (?,?,?,?,?,?,?,?,?,?,?,?)";
-
+        /* use this later when User model has getId()
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User user = userRepository.findByEmail(email);
+        */
         //Ingredients input is empty
         if (listing.getIngredients().isEmpty()){
             return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType(), null, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(),  listing.getStateAddress(), listing.getPostcodeAddress());
@@ -207,6 +218,13 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Override
     public String updateListing(Listing listing) {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User user = userRepository.findByEmail(email);
+
+
+
         String updateQuery = "update listings set name = ?, description = ?, img = ?, cuisineType = ?, dietaryType = ?, ingredients = ?, price = ?, portions = ?,  streetAddress = ?, cityAddress = ?, stateAddress = ?, postcodeAddress = ? where id = ?";
             try {
                 ObjectMapper objectMapper = new ObjectMapper();

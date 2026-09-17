@@ -127,6 +127,9 @@ public class ListingApiController {
                             @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
                             @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response)
             throws JsonProcessingException {
+        //FUTURE ME implement a checker for the user
+
+
         //find listing
         Listing currListing = listingRepository.getListingById(id);
         System.out.println("currlisting: " + currListing);

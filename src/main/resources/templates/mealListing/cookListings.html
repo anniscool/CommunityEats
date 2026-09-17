@@ -53,11 +53,12 @@
                                     data-bs-pickupDate=${listing.pickupDate},
                                     data-bs-image=${listing.img}
                                     ">
-                        <!-- image -->
+                        <input class="id" type="hidden" name="id" id="id">
+
+                                <!-- image -->
                         <div class="overflow-hidden ratio ratio-16x9">
                             <img th:src="${listing.img}" class="img-fluid object-fit-cover zoom-effect" alt="${listing.name}">
                         </div>
-                        <input class="id" type="hidden" name="id" id="id">
 
                                 <!-- details div -->
                         <div class="p-3">
