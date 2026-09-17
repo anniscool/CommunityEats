@@ -91,10 +91,22 @@ public class ListingApiControllerTest {
         mockMvc.perform(get("/api/listings")).andExpect(status().isOk());
     }
 
-    @Test
-    public void getListingsAndCooksTest() throws Exception {
-        mockMvc.perform(get("/api/listings/listingsAndCooks")).andExpect(status().isOk());
-    }
+    //removed this method from controller
+//    @Test
+//    public void getListingsAndCooksTest() throws Exception {
+//        mockMvc.perform(get("/api/listings/listingsAndCooks")
+//                .param("name", mealName)
+//                .param("description", mealName)
+//                .param("dietaryType", "NUTFREE")
+//                .param("cuisineType", "AMERICAN")
+//                .param("ingredients", "Cherry")
+//                .param("price", "10.0")
+//                .param("portions", "4")
+//                .param("streetAddress", "Double R Diner, Main St")
+//                .param("cityAddress", "Twin Peaks")
+//                .param("postcodeAddress", "6000")
+//                .param("stateAddress", "WA")).andExpect(status().isOk());
+//    }
 
     @Test
     //https://stackoverflow.com/questions/49956208/spring-controller-testing-with-mockmvc-post-method

@@ -169,7 +169,7 @@ public class listingRepositoryImpl implements listingRepository{
             query += ")";
         }
 
-        System.out.println("query is " + query);
+        //System.out.println("query is " + query);
 
         if (userSearch.getMinPrice() != null && !userSearch.getMinPrice().isEmpty()) {
             query += " and l.price >= " + userSearch.getMinPrice();
