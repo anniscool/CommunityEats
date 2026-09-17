@@ -1,7 +1,7 @@
-package au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.services;
+package au.edu.rmit.sept.webapp.orderPickup.services;
 
-import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.models.Order;
-import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.repositories.BuyerDashRepository;
+import au.edu.rmit.sept.webapp.orderPickup.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.repositories.BuyerDashRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

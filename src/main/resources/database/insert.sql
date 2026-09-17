@@ -4,7 +4,7 @@
 INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned, bio, cuisines, rating, street, postcode, state)
 VALUES (
            'cook@test.com',
-           'password',
+           '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC',              -- note: maps to password
            'Maria', NULL, 'Santos',
            '0412345678',
            'cook',
@@ -21,12 +21,20 @@ VALUES (
 INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned)
 VALUES (
            'buyer@test.com',
-           'password',
+           '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC',          -- note: maps to password
            'Jack', NULL, 'Nguyen',
            '0498765432',
            'buyer',
            0, FALSE
-       );
+       ),
+    (
+        'sylvia@test.com',
+        '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC',          -- note: maps to password
+        'Sylvia', NULL, 'Patterson',
+        '0420333444',
+        'buyer',
+        0, FALSE
+    );
 
 -- ===== LISTINGS (all belonging to cookID = 1, Maria) =====
 
