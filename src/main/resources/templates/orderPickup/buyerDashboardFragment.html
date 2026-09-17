@@ -92,7 +92,12 @@
                             <div class="vstack">
                                 <p>PICKUP TIME</p>
                                 <h5 th:text="${order.pickupTime}">12:30 PM</h5>
-                                <button>Cancel</button>
+
+<!--                                create a mock form to support the deletion of an order-->
+                                <form th:action="@{/buyerDashboard/{id}(id=${order.id})}" method="post">
+                                    <button type="submit" class="bg-danger-subtle">Cancel</button>
+                                </form>
+
                             </div>
                         </div>
                         <div>

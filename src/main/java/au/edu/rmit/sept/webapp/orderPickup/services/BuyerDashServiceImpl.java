@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Collection;
+import java.util.Optional;
 
 @Service
 public class BuyerDashServiceImpl implements BuyerDashService {
@@ -25,5 +26,20 @@ public class BuyerDashServiceImpl implements BuyerDashService {
     @Override
     public Collection<Order> getAllOrdersByBuyerID(long buyerID) {
         return repository.findAllByBuyerID(buyerID);
+    }
+
+    @Override
+    public Optional<Order> getOrderById(long orderID) {
+        return repository.findById(orderID);
+    }
+
+    @Override
+    public Order placeOrder(Order order) {
+        return repository.create(order);
+    }
+
+    @Override
+    public void cancelOrder(long orderID) {
+        repository.delete(orderID);
     }
 }

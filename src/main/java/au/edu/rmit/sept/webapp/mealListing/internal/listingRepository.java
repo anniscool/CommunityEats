@@ -15,7 +15,8 @@ public interface listingRepository {
     List<Listing> getAllListings();
     List<ListingWithCook> getListingsAndCooks();
     Listing getListingById(int id);
-    int updateListing(Listing listing);
+    String updateListing(Listing listing);
     int deleteByListingId(int id);
     List<Listing> getListingsByCookId(int id);
+    List<String> getListingSuburbs();
 }

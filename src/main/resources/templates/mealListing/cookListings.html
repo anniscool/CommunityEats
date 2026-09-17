@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="mealListing/search.css">
     <link rel="stylesheet" href="mealListing/cookListings.css">
 
-    <script th:src="@{/js/main.js}" defer></script>
+    <script th:src="@{/js/cookMealModal.js}" defer></script>
     <title>CommunityEats | Cook Listings</title>
 </head>
 <body>
@@ -33,22 +33,26 @@
                 <div class="row">
 
                     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
-                        <div class="col" th:each="listing:${cookMealListings}">
+                        <div class="col" th:each="listing : ${cookMealListings}">
                             <div class="mealCard border border-1 rounded-2" >
 
                             <a data-bs-toggle="modal" data-bs-target="#cookMealModal"
-                               th:attr="data-bs-name=${listing.name},
+                               th:attr="
+                                    data-bs-id=${listing.id},
+                                    data-bs-name=${listing.name},
                                     data-bs-price=${listing.price},
                                     data-bs-description=${listing.description},
                                     data-bs-ingredients=${listing.ingredients},
                                     data-bs-cuisine=${listing.cuisineType},
                                     data-bs-dietary=${listing.dietaryType},
-                                    data-bs-address=${listing.address},
+                                    data-bs-streetAddress=${listing.streetAddress},
+                                    data-bs-cityAddress=${listing.cityAddress},
+                                    data-bs-stateAddress=${listing.stateAddress},
+                                    data-bs-postcodeAddress=${listing.postcodeAddress},
                                     data-bs-portions=${listing.portions},
                                     data-bs-pickupDate=${listing.pickupDate},
                                     data-bs-image=${listing.img}
-                                    "
-                            >
+                                    ">
                         <!-- image -->
                         <div class="overflow-hidden ratio ratio-16x9">
                             <img th:src="${listing.img}" class="img-fluid object-fit-cover zoom-effect" alt="${listing.name}">
@@ -56,7 +60,6 @@
 
                         <!-- details div -->
                         <div class="p-3">
-
                             <div class="containerHeadingButton">
                                 <p class="p-0 m-0 fw-bold text-truncate" th:text="${listing.name}" style="font-family: 'Playfair Display';">
                                 </p>
@@ -64,7 +67,6 @@
                                     <button class="editBtn">Edit</button>
                                 </span>
                             </div>
-
                             <div>
                                 <p class="p2" th:text="${listing.description}"></p>
                             </div>
@@ -73,7 +75,6 @@
                                 <p class="label" th:text="${listing.price}"></p>
                             </div>
                         </div>
-                        </a>
                         </a>
                     </div>
 
@@ -84,8 +85,6 @@
 
             <!-- get meal modal template -->
             <div th:replace="~{fragments/cookMealModal :: cookMealModal}"></div>
-
-
         </div>
     </div>
 
