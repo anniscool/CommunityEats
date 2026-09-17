@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.orderPickup.models;
+package au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.models;
 
 public enum OrderStatus {
     accepted,

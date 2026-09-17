@@ -17,20 +17,26 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     const listingPrice = event.relatedTarget.getAttribute('data-bs-price');
     const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
     const listingDescription = event.relatedTarget.getAttribute('data-bs-description');
-    const listingDietary = event.relatedTarget.getAttribute('data-bs-dietary');
+
+    //get listingDietary as an array. first remove json brackets at start and end. then split
+    let listingDietary = event.relatedTarget.getAttribute('data-bs-dietary').slice(1, -1);
+    listingDietary = listingDietary.split(',');
+    //console.log("listing dietary array is " + listingDietary);
+
     const listingIngredients = event.relatedTarget.getAttribute('data-bs-ingredients');
     const listingAddress = event.relatedTarget.getAttribute('data-bs-address');
     const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
     const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
     const listingImg = event.relatedTarget.getAttribute("data-bs-image");
     const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
+    const listingMealRating = event.relatedTarget.getAttribute("data-bs-mealRating");
 
     //cook information
     const cookFirstName = event.relatedTarget.getAttribute("data-bs-cookFirstName");
     const cookLastName = event.relatedTarget.getAttribute("data-bs-cookLastName");
     const cookBio = event.relatedTarget.getAttribute("data-bs-cookBio");
     const cookCuisines = event.relatedTarget.getAttribute("data-bs-cookCuisines");
-
+    const cookRating = event.relatedTarget.getAttribute("data-bs-cookRating");
     //console.log(listingIngredients);
 
     //get modal content
@@ -47,28 +53,45 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     const modalCookBio = mealModal.querySelector('.cookBio');
     const modalCookRating = mealModal.querySelector('.cookRating');
     const modalPickupTimes = mealModal.querySelector('.pickupTimes');
+    const modalMealRating = mealModal.querySelector('.mealRating');
 
     //update modal content
     modalName.textContent=listingName;
     modalPrice.textContent="Cost per serve: $" + listingPrice;
     modalCuisine.textContent=listingCuisine;
     modalDescription.textContent=listingDescription;
-    modalDietary.textContent=listingDietary;
+    //modalDietary.textContent=listingDietary;
     //Console.log("ingredients " + listingIngredients);
     modalIngredients.textContent=listingIngredients.slice(1, -1);
     modalAddress.textContent=listingAddress;
     modalPortions.textContent=listingPortions;
     modalPickupDate.textContent=listingPickupDate;
     modalPickupTimes.textContent=listingPickupTimes.slice(1, -1);
+    modalMealRating.textContent=listingMealRating;
 
     //update image
     const modalImage = document.getElementById("listingImage");
     modalImage.src = listingImg;
-    //console.log("lisiting image is " + listingImg);
 
     //update cook information in modal
     modalCookName.textContent = cookFirstName + ' ' + cookLastName;
     modalCookBio.textContent = cookBio;
     modalCookRating.textContent = cookRating;
+
+    //update dietary type
+
+    //remove previous children if another modal was opened
+    modalDietary.replaceChildren();
+    for (let i = 0 ; i < listingDietary.length; i++) {
+        let dietaryTag = document.createElement("p");
+
+        //style the tag and add the text content
+        dietaryTag.className = 'tag d-inline-block me-1';
+        dietaryTag.textContent = listingDietary[i];
+        console.log("dietary type is " + listingDietary[i]);
+
+        //add it to dom
+        modalDietary.appendChild(dietaryTag);
+    }
 
 });

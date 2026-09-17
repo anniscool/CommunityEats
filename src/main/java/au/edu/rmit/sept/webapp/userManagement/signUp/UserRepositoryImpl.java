@@ -54,13 +54,19 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public int updateCookProfile(User user) {
-        String updateQuery = "update users set firstName = ?, lastName = ?, city = ?, phoneNum = ?, bio = ? where email = ?";
+
+        Integer postcode = (user.getPostcode() == null || user.getPostcode().isBlank()) ? null : Integer.parseInt(user.getPostcode());
+
+        String updateQuery = "update users set firstName = ?, lastName = ?, city = ?, phoneNum = ?, bio = ?, street = ?, postcode = ?, state = ? where email = ?";
         return jdbcTemplate.update(updateQuery,
                 user.getFirstName(),
                 user.getLastName(),
                 user.getCity(),
                 user.getPhoneNum(),
                 user.getBio(),
+                user.getStreet(),
+                postcode,
+                user.getState(),
                 user.getEmail());
 
     }
@@ -79,6 +85,11 @@ public class UserRepositoryImpl implements UserRepository {
             user.setCity(rs.getString("city"));
             user.setCuisines(rs.getString("cuisines"));
             user.setRating(rs.getFloat("rating"));
+
+            user.setStreet(rs.getString("street"));
+            int postcode = rs.getInt("postcode");
+            user.setPostcode(rs.wasNull() ? "" : String.valueOf(postcode));
+            user.setState(rs.getString("state"));
             return user;
         }
     }

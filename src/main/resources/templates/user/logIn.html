@@ -16,17 +16,23 @@
                     <h1>Welcome Back!</h1>
                     <h5>Log In to connect with your local community.</h5>
                     <hr class="border-black" />
-                    <form>
+                    <div th:if="${param.error}">
+                        Invalid username or password.
+                    </div>
+                    <div th:if="${param.logout}">
+                        You have been logged out.
+                    </div>
+                    <form th:action="@{/login}" method="post">
                         <div class="elementFormatting">
                             <label for="email">Email Address</label>
-                            <input class="inputShortText" type="email" id="email" placeholder="Please enter your email address here."/>
+                            <input class="inputShortText" name="username" type="email" id="email"  placeholder="Please enter your email address here."/>
                         </div>
                         <div class="elementFormatting">
                             <label for="password">Password</label>
-                            <input class="inputShortText" type="password" id="password" placeholder="Please enter your password here."/>
+                            <input class="inputShortText" name="password" type="password" id="password" placeholder="Please enter your password here."/>
                         </div>
                         <div class="loginButtonFormat">
-                            <button class="loginButton">Log In</button>
+                            <button type="submit" class="loginButton">Log In</button>
                         </div>
                     </form>
                     <div class="redirect">
@@ -40,4 +46,7 @@
 
 </body>
 
+<footer>
+    <p th:class="light-text">CommunityEats 2026</p>
+</footer>
 </html>

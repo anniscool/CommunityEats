@@ -27,6 +27,8 @@ public class listingController {
 
     @GetMapping("/cooklisting")
     public String listings(Model model){
+        //change in the future int, but since we just have one cook we use 1
+        model.addAttribute("cookMealListings", listingRepository.getListingsByCookId(1));
         return "mealListing/cookListings.html";
     }
 

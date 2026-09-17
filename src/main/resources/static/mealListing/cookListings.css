@@ -46,3 +46,83 @@
     border-color: var(--dark-brown);
     background: #fff;
 }
+
+.addNewListingBtn{
+    margin-top: 12px;
+    width: auto;
+    margin-bottom: 12px;
+    background-color: var(--mandarin);
+    height: 50px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-family: 'Raleway', Arial, sans-serif;
+    border: #975820;
+}
+
+.editBtn{
+    width: 75px;
+    height: auto;
+    background-color: var(--mandarin);
+    height: 35px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-family: 'Raleway', Arial, sans-serif;
+    border: #975820;
+    text-align: center;
+    display: flex;
+    vertical-align: center;
+    padding: 0;
+}
+
+.rightAlign{
+    margin-top: 12px;
+    justify-content: flex-end;
+    display: flex;
+}
+
+.rightAlignNoMargin{
+    justify-content: flex-end;
+    display: flex;
+}
+
+
+.containerHeadingButton{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.p2 {
+    color: var(--dark-brown);
+    font-family: 'Raleway', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    margin: 0;
+}
+
+
+/*meal listing item*/
+.mealCard {
+    padding-left: 0px;
+    padding-right: 0px;
+    min-width: 0;
+    background-color: white;
+    transition: box-shadow 0.1s ease-in-out;
+    height: 100%;
+}
+
+.mealCard:hover {
+    box-shadow: 1px 0px 8px rgba(0, 0, 0, 0.2);
+}
+
+.mealCard img {
+    border-radius: 4px 4px 0px 0px;
+}
+
+.mealCard p {
+    padding: 0px;
+    margin: 0px;
+}

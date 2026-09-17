@@ -1,7 +1,6 @@
-package au.edu.rmit.sept.webapp.orderPickup.repositories;
+package au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.repositories;
 
-import au.edu.rmit.sept.webapp.orderPickup.models.Order;
-import au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus;
+import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.models.Order;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.datasource.init.UncategorizedScriptException;
 import org.springframework.stereotype.Repository;
@@ -29,12 +28,33 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
         try {
             Connection connection = this.source.getConnection();
             PreparedStatement stm = connection.prepareStatement("SELECT * FROM Orders;");
-            List<Order> orders = new ArrayList<>();
+            List<Order> orders = new ArrayList<Order>();
             ResultSet rs = stm.executeQuery();
             while (rs.next()) {
                 Order currOrder = new Order(rs.getInt("id"), rs.getString("orderStatus"),
                         rs.getInt("quantity"), rs.getDate("pickupDate"), rs.getTime("pickupTime"),
-                        rs.getTime("timePlaced"));
+                        rs.getTime("timePlaced"), rs.getFloat("total"), rs.getInt("mealID"), rs.getInt("buyerID"));
+                orders.add(currOrder);
+            }
+            connection.close();
+            return orders;
+        } catch (SQLException e) {
+            throw new UncategorizedScriptException("Error in findAll", e);
+        }
+    }
+
+    @Override
+    public List<Order> findAllByBuyerID(long buyerID) {
+        try {
+            Connection connection = this.source.getConnection();
+            PreparedStatement stm = connection.prepareStatement("SELECT * FROM Orders WHERE buyerID = ?;");
+            stm.setLong(1, buyerID);
+            List<Order> orders = new ArrayList<Order>();
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                Order currOrder = new Order(rs.getInt("id"), rs.getString("orderStatus"),
+                        rs.getInt("quantity"), rs.getDate("pickupDate"), rs.getTime("pickupTime"),
+                        rs.getTime("timePlaced"), rs.getFloat("total"), rs.getInt("mealID"), rs.getInt("buyerID"));
                 orders.add(currOrder);
             }
             connection.close();

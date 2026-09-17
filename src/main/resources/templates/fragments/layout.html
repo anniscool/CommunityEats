@@ -1,6 +1,6 @@
 <!--code taken from Sebastian's web app tutorial -->
 <!DOCTYPE html>
-<html lang="en" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<html lang="en" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="utf-8">
@@ -42,17 +42,26 @@
         </a>
 
 <!--        links -->
-        <div class='navbar sticky-md-top text-white'>
-            <a href="/listing">Listing</a>
-            <a href="/pickup">Checkout Order</a>
-            <a href="/signup">Sign Up</a>
-            <a href="/login">Log in</a>
-            <a href="/buyerDashboard">Buyer Dashboard</a>
-            <a href="/cookProfile">Cook Profile</a>
-            <a href="/aboutUs">About Us</a>
-            <a href="/buyerProfile">Buyer Profile</a>
-            <a href="/cooklisting">Cook Listings</a>
-        </div>
+            <div class='navbar sticky-md-top text-white' sec:authorize="!isAuthenticated()">
+                <a href="/aboutUs">About Us</a>
+                <a href="/signup">Sign Up</a>
+                <a href="/login">Log in</a>
+            </div>
+            <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('ROLE_buyer')">
+                <a href="/aboutUs">About Us</a>
+                <a href="/search">Search Meals</a>
+                <a href="/buyerProfile">Buyer Profile</a>
+                <a href="/buyerDashboard">Buyer Dashboard</a>
+                <a href="/order">Order Meals</a>
+                <a href="/login?logout">Logout</a>
+            </div>
+            <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('ROLE_cook')">
+                <a href="/aboutUs">About Us</a>
+                <a href="/listing">Search Meals</a>
+                <a href="/cookProfile">Cook Profile</a>
+                <a href="/cookDashboard">Cook Dashboard</a>
+                <a href="/login?logout">Logout</a>
+            </div>
     </nav>
 </div>
 

@@ -1,7 +1,7 @@
-package au.edu.rmit.sept.webapp.orderPickup.services;
+package au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.services;
 
-import au.edu.rmit.sept.webapp.orderPickup.models.Order;
-import au.edu.rmit.sept.webapp.orderPickup.repositories.BuyerDashRepository;
+import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.repositories.BuyerDashRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -20,5 +20,10 @@ public class BuyerDashServiceImpl implements BuyerDashService {
     @Override
     public Collection<Order> getAllOrders() {
         return repository.findAll();
+    }
+
+    @Override
+    public Collection<Order> getAllOrdersByBuyerID(long buyerID) {
+        return repository.findAllByBuyerID(buyerID);
     }
 }

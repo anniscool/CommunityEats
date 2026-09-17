@@ -383,7 +383,7 @@ html, body {
 .cook-sidebar-nav {
     background-color: var(--offwhite-yellow);
     border-radius: 8px;
-    overflow: hidden;
+    /*overflow: hidden;*/
 }
 
 .cook-sidebar-nav ul {
@@ -448,4 +448,10 @@ html, body {
     border: none;
     color: white;
     cursor: pointer;
+}
+
+.rightAlignContent {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px;
 }
