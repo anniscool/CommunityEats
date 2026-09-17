@@ -36,7 +36,9 @@ public class listingController {
     @GetMapping("/search")
     public String search(Model model) {
         //this will have to return the
+
         model.addAttribute("allMealListings", listingRepository.getListingsAndCooks());
+        model.addAttribute("listingSuburbs", listingRepository.getListingSuburbs());
         return "mealListing/search.html";
     }
 

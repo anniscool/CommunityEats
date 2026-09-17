@@ -127,6 +127,7 @@ public class listingRepositoryImpl implements listingRepository{
     }
 
     @Override
+    //used for the search.html page - gets listings and cook information, filtering/sorting/searching if needed
     public List<ListingWithCook> getListingsAndCooks() {
 
         String query = "select l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.ingredients, l.price, l.portions, l.streetAddress, l.cityAddress, l.stateAddress, l.postcodeAddress, l.pickupDate, l.pickupTimes, l.dateReleased, l.mealRating, " +
@@ -184,6 +185,14 @@ public class listingRepositoryImpl implements listingRepository{
                 return listing;
             }
         });
+
+        return results;
+    }
+
+    @Override
+    public List<String> getListingSuburbs() {
+        String query = "select distinct cityAddress from listings";
+        List<String> results = jdbcTemplate.queryForList(query, String.class);
 
         return results;
     }
