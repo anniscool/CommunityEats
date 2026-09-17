@@ -53,8 +53,8 @@ INSERT INTO listings (name, description, img, cuisineType, dietaryType, ingredie
 
 INSERT INTO ORDERS (orderStatus, cookStatus, quantity, pickupDate, pickupTime, total, mealID, buyerID)
     VALUES
-        ('accepted', 'new', 2, CURRENT_DATE() + 1, '18:00:00',14.50, 1, 2),
-        ('unconfirmed', 'new', 1, CURRENT_DATE() + 2, '17:00:00', 10.00, 4, 2),
-        ('accepted', 'new', 3, CURRENT_DATE() + 1, '18:30:00', 40.50, 7, 2),
+        ('accepted', 'newOrder', 2, CURRENT_DATE() + 1, '18:00:00',14.50, 1, 2),
+        ('unconfirmed', 'newOrder', 1, CURRENT_DATE() + 2, '17:00:00', 10.00, 4, 2),
+        ('accepted', 'newOrder', 3, CURRENT_DATE() + 1, '18:30:00', 40.50, 7, 2),
         ('rejected', NULL, 1, CURRENT_DATE() + 1, '19:00:00', 14.00, 11, 2),
-        ('unconfirmed', 'new', 2, CURRENT_DATE() + 3, '13:00:00', 22.00, 13, 2);
+        ('unconfirmed', 'newOrder', 2, CURRENT_DATE() + 3, '13:00:00', 22.00, 13, 2);

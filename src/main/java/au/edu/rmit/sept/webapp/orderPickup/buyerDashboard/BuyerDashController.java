@@ -33,9 +33,9 @@ public class BuyerDashController {
     String all(Model model) {
 
         // need to get the user id tho
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String email = authentication.getName();
-        User buyer = userRepo.findUserByEmail(email);
+//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+//        String email = authentication.getName();
+//        User buyer = userRepo.findUserByEmail(email);
 
         Collection<Order> orders = service.getAllOrdersByBuyerID((long) 2);
 

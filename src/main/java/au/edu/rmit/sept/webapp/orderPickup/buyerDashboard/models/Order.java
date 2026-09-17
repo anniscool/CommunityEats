@@ -25,6 +25,7 @@ public class Order {
     private int mealID;
     private int buyerID;
 
+    // TODO: GET THE COOKSTATUS TOO
     public Order(int id, String orderStatus, int quantity, Date pickupDate,
                  Time pickupTime, Time timePlaced,  double total, int mealID, int buyerID) {
         this.id = id;
