@@ -45,7 +45,10 @@
                                     data-bs-ingredients=${listing.ingredients},
                                     data-bs-cuisine=${listing.cuisineType},
                                     data-bs-dietary=${listing.dietaryType},
-                                    data-bs-address=${listing.address},
+                                    data-bs-streetAddress=${listing.streetAddress},
+                                    data-bs-cityAddress=${listing.cityAddress},
+                                    data-bs-stateAddress=${listing.stateAddress},
+                                    data-bs-postcodeAddress=${listing.postcodeAddress},
                                     data-bs-portions=${listing.portions},
                                     data-bs-pickupDate=${listing.pickupDate},
                                     data-bs-image=${listing.img}
@@ -64,7 +67,6 @@
                                     <button class="editBtn">Edit</button>
                                 </span>
                             </div>
-
                             <div>
                                 <p class="p2" th:text="${listing.description}"></p>
                             </div>

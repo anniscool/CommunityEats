@@ -14,6 +14,7 @@
 <div th:fragment="cookMealModal">
     <div class="modal" id="cookMealModal" tabindex="-1">
         <form class="modal-dialog modal-xl modal-dialog-centered" enctype="multipart/form-data" th:method="POST">
+            <input type="hidden"th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
             <!--                content actually viewable?-->
             <div class="modal-content">
 
@@ -39,6 +40,7 @@
                     <div class="tab-pane fade show active modal-body" id="mealInfo" >
                         <!-- bootstrap requires row to be seperate -->
                         <div class="row">
+
                             <input hidden class="id">
                             <div>
                                 <input name="name" id="name" type="text" class="inputShortText name" style="font-family: 'Playfair Display';" placeholder="Meal name">
@@ -185,25 +187,19 @@
                             <p>Current Location</p>
                             <input type="text" name="address" id="address" class="inputShortText address" disabled>
                         </div>
+
                         <fieldset>
-                            <div>
-                                <label class="label">
-                                    Address Line 1
-                                    <span style="color:darkred" >*</span>
-                                </label>
-                                <input name="streetAddress" id="streetAddress" type="text" class="inputShortText" placeholder="123 Main St" >
-                            </div>
                             <div class="row">
                                 <div>
                                     <label class="label">
-                                        Optional Suite, Room, Apartment
-
+                                        Address Line 1
+                                        <span style="color:darkred" >*</span>
                                     </label>
-                                    <input placeholder="eg 100" name="streetAddressSuite" id="streetAddressSuite" type="number" class="inputShortText">
+                                    <input name="streetAddress" id="streetAddress" type="text" class="inputShortText streetAddress" placeholder="123 Main St" >
                                 </div>
                                 <div>
                                     <label class="label">City/Suburb<span style="color:darkred" >*</span></label>
-                                    <input placeholder="Melbourne" name = "cityAddress" id = "cityAddress" type="text" class="inputShortText" >
+                                    <input placeholder="Melbourne" name = "cityAddress" id = "cityAddress" type="text" class="inputShortText cityAddress" >
                                 </div>
                             </div>
 
@@ -212,14 +208,14 @@
                                     <label class="label">
                                         Postcode <span style="color:darkred" >*</span>
                                     </label>
-                                    <input placeholder="eg 3000" name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText" >
+                                    <input placeholder="eg 3000" name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText postcodeAddress" >
                                 </div>
                                 <div>
                                     <label class="label">
                                         State/Territory
                                         <span style="color:darkred" >*</span>
                                     </label>
-                                    <select class="inputShortText" name="stateAddress" id="stateAddress">
+                                    <select class="inputShortText stateAddress" name="stateAddress" id="stateAddress">
                                         <option value="" disabled>Select your state/territory</option>
                                         <option value="VIC">Victoria</option>
                                         <option value="NSW">New South Wales</option>

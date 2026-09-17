@@ -139,24 +139,17 @@
                     <label>Address information</label>
                 </div>
                 <fieldset>
-                    <div>
-                        <label class="mealLabel">
-                            Address Line 1
-                            <span style="color:darkred" >*</span>
-                        </label>
-                        <input name="streetAddress" id="streetAddress" type="text" class="inputShortText" required>
-                    </div>
                     <div class="row">
                         <div>
                             <label class="mealLabel">
-                                Optional Suite, Room, Apartment
-
+                                Address Line 1
+                                <span style="color:darkred" >*</span>
                             </label>
-                            <input name="streetAddressSuite" id="streetAddressSuite" type="number" class="inputShortText">
+                            <input name="streetAddress" id="streetAddress" type="text" class="streetAddress inputShortText" required>
                         </div>
                         <div>
                             <label class="mealLabel">City/Suburb<span style="color:darkred" >*</span></label>
-                            <input name = "cityAddress" id = "cityAddress" type="text" class="inputShortText" required>
+                            <input name = "cityAddress" id = "cityAddress" type="text" class="cityAddress inputShortText" required>
                         </div>
                     </div>
 
@@ -165,14 +158,14 @@
                             <label class="mealLabel">
                                 Postcode <span style="color:darkred" >*</span>
                             </label>
-                            <input name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText" required>
+                            <input name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText postcodeAddress" required>
                         </div>
                         <div>
                             <label class="mealLabel">
                                 State/Territory
                                 <span style="color:darkred" >*</span>
                             </label>
-                            <select class="inputShortText" name="stateAddress" id="stateAddress" required>
+                            <select class="inputShortText stateAddress" name="stateAddress" id="stateAddress" required>
                                 <option value="" disabled>Select your state</option>
                                 <option value="VIC">Victoria</option>
                                 <option value="NSW">New South Wales</option>
