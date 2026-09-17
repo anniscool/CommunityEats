@@ -42,7 +42,9 @@ public class ListingRepositoryImplTest {
 
     @Test
     void getAllListingsWithCooksShouldHaveDefaultValues() {
-        var listings = repo.getListingsAndCooks();
+
+        SearchFilterSort dummy = new SearchFilterSort();
+        var listings = repo.getListingsAndCooks(dummy);
         assertEquals(15, listings.size());
     }
 

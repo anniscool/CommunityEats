@@ -7,10 +7,7 @@ makes the url from the saved image. ref = https://medium.com/@dulanjayasandaruwa
 
 package au.edu.rmit.sept.webapp.mealListing.api;
 
-import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
-import au.edu.rmit.sept.webapp.mealListing.internal.listingService;
-import au.edu.rmit.sept.webapp.mealListing.internal.ListingWithCook;
-import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
+import au.edu.rmit.sept.webapp.mealListing.internal.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -50,13 +47,6 @@ public class ListingApiController {
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})
     public int addListing(@ModelAttribute Listing listing, @RequestParam ("ingredients") String inputIngredients,
                           @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
-                          /*
-                          @RequestParam(value = "streetAddress") String streetAddress ,
-                          @RequestParam(value = "streetAddressSuite", defaultValue="") String streetAddressSuite ,
-                          @RequestParam(value = "cityAddress") String cityAddress ,
-                          @RequestParam(value = "postcodeAddress") int postcodeAddress ,
-                          @RequestParam(value = "stateAddress") String stateAddress ,
-                           */
                           @RequestParam("imageFile") MultipartFile imageFile,
                           HttpServletResponse response)
             throws JsonProcessingException {
@@ -72,18 +62,6 @@ public class ListingApiController {
         } else {
             listing.setDietaryType(inputDietaryType);
         }
-
-        //put address together
-        /*
-        if (streetAddressSuite.isEmpty()){
-            //Put address together
-            String address = streetAddress + "," + cityAddress + "," + stateAddress + " " + postcodeAddress;
-            listing.setAddress(address);
-        } else {
-            String address = streetAddress + "," + cityAddress + "," + stateAddress + " " + postcodeAddress + " Suite " + streetAddressSuite;
-            listing.setAddress(address);
-        }
-*/
 
         //checks if file was posted
         if (imageFile != null && !imageFile.isEmpty()){
@@ -126,11 +104,12 @@ public class ListingApiController {
         return listingRepository.getAllListings();
     }
 
-    //not sure if i did getMapping right
-    @GetMapping("/listings/listingsAndCooks")
-    public List<ListingWithCook> getListingsAndCooks() {
-        return listingRepository.getListingsAndCooks();
-    }
+    //DONT NEED THIS cuz im not changing the data, just the view.
+//    //not sure if i did getMapping right
+//    @GetMapping("/listings/listingsAndCooks")
+//    public List<ListingWithCook> getListingsAndCooks() {
+//        return listingRepository.getListingsAndCooks();
+//    }
 
     @GetMapping("/listings/{id}")
     public Listing getListingById(@PathVariable("id") int id){
@@ -144,15 +123,11 @@ public class ListingApiController {
                             @ModelAttribute Listing listing,
                             @RequestParam ("ingredients") String inputIngredients,
                             @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
-                            /*
-                            @RequestParam(value = "streetAddress") String streetAddress ,
-                            @RequestParam(value = "streetAddressSuite", defaultValue="") String streetAddressSuite ,
-                            @RequestParam(value = "cityAddress") String cityAddress ,
-                            @RequestParam(value = "postcodeAddress") int postcodeAddress ,
-                            @RequestParam(value = "stateAddress") String stateAddress ,
-                             */
                             @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response)
             throws JsonProcessingException {
+        //FUTURE ME implement a checker for the user
+
+
         //find listing
         Listing currListing = listingRepository.getListingById(id);
         System.out.println("currlisting: " + currListing);
@@ -179,18 +154,6 @@ public class ListingApiController {
         } else {
             currListing.setDietaryType(inputDietaryType);
         }
-
-        //put address together
-        /*
-        if (streetAddressSuite.isEmpty()){
-            //Put address together
-            String address = streetAddress + "," + cityAddress + "," + stateAddress + " " + postcodeAddress;
-            currListing.setAddress(address);
-        } else {
-            String address = streetAddress + "," + cityAddress + " " + stateAddress + " " + postcodeAddress + " Suite " + streetAddressSuite;
-            currListing.setAddress(address);
-        }
-        */
 
         //checks if file was posted
         if (imageFile != null && !imageFile.isEmpty()){

@@ -18,7 +18,7 @@ public class SearchFilterSort {
     private String sort;
 
     private String cuisineType;
-    private String dietaryType;
+    private List<String> dietaryType;
 
     private String minPrice;
     private String maxPrice;

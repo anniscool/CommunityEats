@@ -1,6 +1,8 @@
 //refactored from hannah's code
 //function: this updates the meal modal content dynamically for the cookListings.html page.
 //reference: https://getbootstrap.com/docs/5.0/components/modal/#varying-modal-content
+
+//Due to id, this is not secure so should probably aim to transfer this to Java
 const cookMealModal = document.getElementById("cookMealModal");
 
 cookMealModal.addEventListener('show.bs.modal', function (event) {
