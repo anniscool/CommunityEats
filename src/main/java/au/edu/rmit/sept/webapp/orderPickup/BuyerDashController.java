@@ -5,8 +5,7 @@ import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
 
@@ -42,5 +41,20 @@ public class BuyerDashController {
         // get the order list by user ID
 
         return "orderPickup/buyerDashboardFragment.html";
+    }
+
+    @PostMapping("/order/new")
+    public String placeNewOrder(@ModelAttribute Order order) {
+        order = this.service.placeOrder(order);
+        return "redirect:/buyerDashboard";
+    }
+
+    @PostMapping("/{id}")
+    /**
+     * Use a POST request instead of delete to cancel an order
+     */
+    public String delete(@PathVariable long id) {
+        this.service.cancelOrder(id);
+        return "redirect:/buyerDashboard";
     }
 }

@@ -61,9 +61,9 @@ public class BuyerDashControllerTest {
         LocalTime endTime = LocalTime.of(12, 00);
 
         Collection<Order> allOrders = List.of(
-                new Order(1, "unconfirmed", 2, Date.valueOf("2026-09-15"), Time.valueOf(startTime),
+                new Order(1, "unconfirmed", "newOrder", 2, Date.valueOf("2026-09-15"), Time.valueOf(startTime),
                         Time.valueOf(endTime), 14.50, 1, 2),
-                new Order(1, "unconfirmed", 2, Date.valueOf("2026-09-19"), Time.valueOf(startTime),
+                new Order(1, "unconfirmed", "newOrder", 2, Date.valueOf("2026-09-19"), Time.valueOf(startTime),
                         Time.valueOf(endTime), 14.50, 2, 1));
         when(this.service.getAllOrders()).thenReturn(allOrders);
 
