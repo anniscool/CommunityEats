@@ -57,12 +57,21 @@ INSERT INTO listings (name, description, img, cuisineType, dietaryType, ingredie
         ('Vietnamese Spring Rolls', 'Fresh rice paper rolls with prawn, vermicelli and herbs, served with peanut dipping sauce.', '/images/mealListingImages/vietnameseSpringRolls.jpg', 'VIETNAMESE', '["GLUTENFREE"]', '["Rice paper", "Prawn", "Vermicelli noodles", "Lettuce", "Mint", "Peanut sauce"]', 11.00, 3, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 2, '["17:30:00"]', 4.5, 1),
         ('Bun Cha', 'Grilled pork patties with rice vermicelli, herbs and dipping sauce.', '/images/mealListingImages/bunCha.jpg', 'VIETNAMESE', '["DAIRYFREE"]', '["Pork mince", "Rice vermicelli", "Lettuce", "Herbs", "Fish sauce"]', 14.50, 2, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 3, '["18:00:00", "18:30:00"]', 4.3, 1),
         ('Vietnamese Iced Coffee Flan', 'Silky egg custard flan topped with condensed milk and coffee.', '/images/mealListingImages/vietnameseIcedCoffeeFlan.jpg', 'VIETNAMESE', '["VEGETARIAN"]', '["Eggs", "Condensed milk", "Coffee", "Sugar"]', 8.00, 4, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 3, '["13:00:00"]', 4.9, 1);
--- ===== ORDERS (all placed by buyerID = 2, Jack) =====
 
-INSERT INTO ORDERS (orderStatus, cookStatus, quantity, pickupDate, pickupTime, total, mealID, buyerID)
+-- ===== ORDERS (all placed by buyerID = 2, Jack) =====
+INSERT INTO Orders (orderStatus, pickupDate, pickupTime, buyerID)
     VALUES
-        ('accepted', 'newOrder', 2, CURRENT_DATE() + 1, '18:00:00',14.50, 1, 2),
-        ('unconfirmed', 'newOrder', 1, CURRENT_DATE() + 2, '17:00:00', 10.00, 4, 2),
-        ('accepted', 'newOrder', 3, CURRENT_DATE() + 1, '18:30:00', 40.50, 7, 2),
-        ('rejected', NULL, 1, CURRENT_DATE() + 1, '19:00:00', 14.00, 11, 2),
-        ('unconfirmed', 'newOrder', 2, CURRENT_DATE() + 3, '13:00:00', 22.00, 13, 2);
+        ('ACCEPTED', CURRENT_DATE + 1, '18:00:00', 2),
+        ('UNCONFIRMED', CURRENT_DATE + 2, '17:00:00', 2),
+        ('ACCEPTED', CURRENT_DATE + 1, '18:30:00', 2),
+        ('REJECTED', CURRENT_DATE + 1, '19:00:00', 2),
+        ('UNCONFIRMED', CURRENT_DATE + 3, '13:00:00', 2);
+
+INSERT INTO OrderItems ( orderID, listingID, itemName, quantity, unitPrice, prepared)
+    VALUES
+        (1, 1, 'Meal 1', 2, 14.50, FALSE),
+        (2, 4, 'Meal 4', 1, 10.00, FALSE),
+        (3, 7, 'Meal 7', 3, 13.50, FALSE),
+        (4, 11, 'Meal 11', 1, 14.00, FALSE),
+        (5, 13, 'Meal 13', 2, 11.00, FALSE);
+
