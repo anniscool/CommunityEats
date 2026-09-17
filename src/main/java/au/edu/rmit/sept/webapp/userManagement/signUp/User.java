@@ -46,7 +46,7 @@ public class User {
 
     //private String instagramHandle; --could maybe implement this as sprint 2?
 
-    private List<String> cuisines;
+    private String cuisines;
 
     private float rating;
 
