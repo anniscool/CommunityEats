@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.orderPickup.pickup;
+package au.edu.rmit.sept.webapp.orderPickup.controllers;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

@@ -75,6 +75,7 @@ public class UserRepositoryImpl implements UserRepository {
         @Override
         public User mapRow(ResultSet rs, int rowNum) throws SQLException {
             User user = new User();
+            user.setId(rs.getInt("id"));
             user.setFirstName(rs.getString("firstName"));
             user.setLastName(rs.getString("lastName"));
             user.setEmail(rs.getString("email"));

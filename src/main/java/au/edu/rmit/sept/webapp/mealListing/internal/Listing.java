@@ -2,6 +2,7 @@ package au.edu.rmit.sept.webapp.mealListing.internal;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import java.time.LocalTime;
 import java.time.LocalDate;
@@ -27,9 +28,19 @@ public class Listing {
     private List<String> ingredients;
     private double price;
     private int portions;
-    private String address;
+
+    //address
+    private String streetAddress;
+    private String cityAddress;
+    private int postcodeAddress;
+    private String stateAddress;
+
+    //extra
     private LocalDate pickupDate;
     private List<String> pickupTimes; //temporary for now, store as LocalTime laters
-    private Date dateReleased;
-    private float mealRating;
+    private LocalDate dateReleased;
+    private double mealRating;
+
+    //Cook ID ??
+    private int cookID;
 }

@@ -62,9 +62,8 @@
 
 .editBtn{
     width: 75px;
-    height: auto;
     background-color: var(--mandarin);
-    height: 35px;
+    height: auto;
     border-radius: 12px;
     color: white;
     font-weight: bold;
@@ -72,7 +71,8 @@
     border: #975820;
     text-align: center;
     display: flex;
-    vertical-align: center;
+    justify-content: center;
+    align-items: center;
     padding: 0;
 }
 
@@ -125,4 +125,33 @@
 .mealCard p {
     padding: 0px;
     margin: 0px;
+}
+
+.rowTwo{
+    display: grid;
+    gap:20px;
+    /*splits into two parts*/
+    grid-template-columns: 1fr 1fr;
+}
+
+.hoverImage {
+    text-align: center;
+    justify-content: center;
+    display: flex;
+}
+
+
+.hoverImage:hover {
+    opacity: 0.5;
+}
+.hoverImage .editBtn {
+    opacity: 0;
+    visibility: hidden;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.hoverImage:hover .editBtn{
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0.3s;
 }

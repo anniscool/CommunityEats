@@ -1,0 +1,144 @@
+package au.edu.rmit.sept.webapp.orderPickup.repositories;
+
+import au.edu.rmit.sept.webapp.orderPickup.models.Order;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.datasource.init.UncategorizedScriptException;
+import org.springframework.stereotype.Repository;
+
+import javax.sql.DataSource;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public class BuyerDashRepositoryImpl implements BuyerDashRepository {
+
+    private final DataSource source;
+
+    @Autowired
+    public BuyerDashRepositoryImpl(DataSource source) {
+        this.source = source;
+    }
+
+
+    private Order extractOrder(ResultSet rs) throws SQLException {
+        return new Order(rs.getInt("id"), rs.getString("orderStatus"), rs.getString("cookStatus"),
+                rs.getInt("quantity"), rs.getDate("pickupDate"), rs.getTime("pickupTime"),
+                rs.getTime("timePlaced"), rs.getFloat("total"), rs.getInt("mealID"), rs.getInt("buyerID"));
+    }
+
+
+    @Override
+    public List<Order> findAll() {
+        try {
+            Connection connection = this.source.getConnection();
+            PreparedStatement stm = connection.prepareStatement("SELECT * FROM Orders;");
+            List<Order> orders = new ArrayList<Order>();
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                Order currOrder = extractOrder(rs);
+                orders.add(currOrder);
+            }
+            connection.close();
+            return orders;
+        } catch (SQLException e) {
+            throw new RuntimeException("Error in findAll orders", e);
+        }
+    }
+
+    @Override
+    /**
+     * get the current orders by the buyer's ID
+     */
+    public List<Order> findAllByBuyerID(long buyerID) {
+        try {
+            Connection connection = this.source.getConnection();
+            PreparedStatement stm = connection.prepareStatement("SELECT * FROM Orders WHERE buyerID = ?;");
+            stm.setLong(1, buyerID);
+            List<Order> orders = new ArrayList<Order>();
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                Order currOrder = extractOrder(rs);
+                orders.add(currOrder);
+            }
+            connection.close();
+            return orders;
+        } catch (SQLException e) {
+            throw new RuntimeException("Error in findAll", e);
+        }
+    }
+
+    @Override
+    public Optional<Order> findById(long id) {
+        try {
+            Connection connection = this.source.getConnection();
+            PreparedStatement stm = connection.prepareStatement("SELECT * FROM Orders WHERE id = ?;");
+            stm.setLong(1, id);
+            ResultSet rs = stm.executeQuery();
+            if (rs.next()) {
+                return Optional.of(extractOrder(rs));
+            }
+            connection.close();
+            return Optional.empty();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error in findById order", e);
+        }
+    }
+
+    @Override
+    public Order create(Order order) {
+        try {
+            Connection connection = this.source.getConnection();
+            PreparedStatement stm = connection.prepareStatement("INSERT INTO Orders (orderStatus, cookStatus," +
+                    " quantity, pickupTime, total, mealID, buyerID) VALUES (?, ?, ?, ?, ?, ?, ?);");
+            stm.setString(1, order.getOrderStatus());
+            stm.setString(2, order.getCookStatus());
+            stm.setInt(3, order.getQuantity());
+            stm.setTime(4, order.getPickupTime());
+            stm.setDouble(5, order.getTotal());
+            stm.setInt(6, order.getMealID());
+            stm.setInt(7, order.getBuyerID());
+
+            int row = stm.executeUpdate();
+
+            if (row == 0) {
+                throw new SQLException("Error while inserting order: " + order);
+            }
+
+            ResultSet generatedKeys = stm.getGeneratedKeys();
+            if (generatedKeys.next()) {
+                Long id = generatedKeys.getLong(1);
+                return new Order(id, order.getOrderStatus(), order.getCookStatus(), order.getQuantity(), order.getPickupDate(),
+                        order.getPickupTime(), order.getTimePlaced(), order.getTotal(), order.getMealID(), order.getBuyerID());
+            } else {
+                throw new SQLException("Creating order failed, no ID obtained.");
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error in creating order", e);
+        }
+    }
+
+//    public Order update(Order placeNewOrder);
+
+    @Override
+    public void delete(long orderID) {
+        try {
+            Connection connection = this.source.getConnection();
+            PreparedStatement stm = connection.prepareStatement("DELETE FROM Orders WHERE id = ?;");
+            stm.setLong(1, orderID);
+            int row = stm.executeUpdate();
+            if (row == 0) {
+                throw new SQLException("Error while deleting order: " + orderID);
+            }
+            connection.close();
+        } catch (SQLException e) {
+            throw new RuntimeException("Error in delete order", e);
+        }
+    }
+
+}

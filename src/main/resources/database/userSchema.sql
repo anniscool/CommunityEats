@@ -1,4 +1,4 @@
---DROP TABLE IF EXISTS Users;
+
 CREATE TABLE IF NOT EXISTS Users(
     id INT PRIMARY KEY AUTO_INCREMENT,
     email VARCHAR(255) UNIQUE NOT NULL,
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS Users(
     postcode INT,
     state VARCHAR(3),
 
-    --identity and display fields for cooks' profile
+    -- identity and display fields for cooks' profile
     bio VARCHAR(300),
     city VARCHAR(255)
 );

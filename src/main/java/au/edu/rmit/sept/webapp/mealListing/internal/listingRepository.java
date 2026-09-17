@@ -13,9 +13,10 @@ import java.util.List;
 public interface listingRepository {
     int addListing(Listing listing);
     List<Listing> getAllListings();
-    List<ListingWithCook> getListingsAndCooks();
+    List<ListingWithCook> getListingsAndCooks(SearchFilterSort userSearch);
     Listing getListingById(int id);
-    int updateListing(Listing listing);
+    String updateListing(Listing listing);
     int deleteByListingId(int id);
     List<Listing> getListingsByCookId(int id);
+    List<String> getListingSuburbs();
 }

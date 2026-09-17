@@ -4,7 +4,7 @@
 INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned, bio, cuisines, rating, street, postcode, state)
 VALUES (
            'cook@test.com',
-           'password',
+           '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC',              -- note: maps to password
            'Maria', NULL, 'Santos',
            '0412345678',
            'cook',
@@ -21,40 +21,178 @@ VALUES (
 INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned)
 VALUES (
            'buyer@test.com',
-           'password',
+           '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC',          -- note: maps to password
            'Jack', NULL, 'Nguyen',
            '0498765432',
            'buyer',
            0, FALSE
-       );
+       ),
+    (
+        'sylvia@test.com',
+        '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC',          -- note: maps to password
+        'Sylvia', NULL, 'Patterson',
+        '0420333444',
+        'buyer',
+        0, FALSE
+    );
 
 -- ===== LISTINGS (all belonging to cookID = 1, Maria) =====
 
 -- ===== LISTINGS (all belonging to cookID = 1, Maria) =====
 -- ===== LISTINGS (all belonging to cookID = 1, Maria) =====
-INSERT INTO listings (name, description, img, cuisineType, dietaryType, ingredients, price, portions, isActive, address, pickupDate, pickupTimes, mealRating, cookID)
+INSERT INTO listings (name, description, img, cuisineType, dietaryType, ingredients, price, portions, isActive, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, mealRating, cookID)
     VALUES
-        ('Chicken Adobo', 'Classic Filipino braised chicken in soy sauce, vinegar and garlic, served with steamed rice.', '/images/mealListingImages/chickenAdobo.jpg', 'FILIPINO', '["GLUTENFREE"]', '["Chicken thigh", "Soy sauce", "Vinegar", "Garlic", "Bay leaves", "Rice"]', 14.50, 2, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 1, '["12:00:00", "18:00:00"]', 4.8, 1),
-        ('Pork Sinigang', 'Sour tamarind soup with pork, vegetables and rice on the side.', '/images/mealListingImages/porkSinigang.jpg', 'FILIPINO', '["GLUTENFREE"]', '["Pork ribs", "Tamarind", "Kangkong", "Radish", "Tomato", "Rice"]', 15.00, 2, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 1, '["18:30:00"]', 4.6, 1),
-        ('Pancit Bihon', 'Stir-fried rice noodles with vegetables and chicken.', '/images/mealListingImages/pancitBihon.jpg', 'FILIPINO', '["DAIRYFREE"]', '["Rice noodles", "Chicken", "Carrot", "Cabbage", "Soy sauce"]', 13.00, 3, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 2, '["12:00:00", "13:00:00", "17:30:00"]', 4.3, 1),
-        ('Lumpia Shanghai', 'Crispy Filipino spring rolls filled with seasoned pork and vegetables, 10 pieces.', '/images/mealListingImages/lumpiaShanghai.jpg', 'FILIPINO', '["DAIRYFREE"]', '["Pork mince", "Carrot", "Spring onion", "Spring roll wrapper"]', 10.00, 4, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 2, '["17:00:00"]', 4.9, 1),
-        ('Beef Kare-Kare', 'Oxtail and vegetable stew in rich peanut sauce, served with bagoong.', '/images/mealListingImages/beefKareKare.jpg', 'FILIPINO', '["GLUTENFREE"]', '["Oxtail", "Peanut butter", "Eggplant", "Green beans", "Bok choy"]', 17.50, 2, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 3, '["19:00:00", "19:30:00"]', 4.7, 1),
-        ('Sisig', 'Sizzling chopped pork face and liver with onions, chili and calamansi.', '/images/mealListingImages/sisig.jpg', 'FILIPINO', '["GLUTENFREE"]', '["Pork", "Onion", "Chili", "Calamansi", "Mayonnaise"]', 16.00, 2, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 3, '["19:30:00"]', 4.5, 1),
-        ('Pad Thai', 'Stir-fried rice noodles with tamarind sauce, tofu, egg, bean sprouts and peanuts.', '/images/mealListingImages/padThai.jpg', 'THAI', '["VEGETARIAN"]', '["Rice noodles", "Tofu", "Egg", "Bean sprouts", "Peanuts", "Tamarind sauce"]', 13.50, 2, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 1, '["12:30:00", "18:30:00"]', 4.4, 1),
-        ('Green Curry Chicken', 'Thai green curry with chicken, eggplant and Thai basil, served with jasmine rice.', '/images/mealListingImages/greenCurryChicken.jpg', 'THAI', '["GLUTENFREE"]', '["Chicken", "Green curry paste", "Coconut milk", "Eggplant", "Thai basil", "Rice"]', 15.50, 2, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 2, '["18:00:00"]', 4.6, 1),
-        ('Tom Yum Soup', 'Hot and sour Thai soup with prawns, mushrooms and lemongrass.', '/images/mealListingImages/tomYumSoup.jpg', 'THAI', '["DAIRYFREE"]', '["Prawns", "Lemongrass", "Mushroom", "Lime leaves", "Chili", "Fish sauce"]', 12.00, 2, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 2, '["18:30:00"]', 4.2, 1),
-        ('Mango Sticky Rice', 'Sweet coconut sticky rice with fresh mango slices.', '/images/mealListingImages/mangoStickyRice.jpg', 'THAI', '["VEGETARIAN"]', '["Glutinous rice", "Coconut milk", "Mango", "Sugar"]', 9.00, 2, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 3, '["12:00:00", "17:00:00"]', 4.9, 1),
-        ('Pho Bo', 'Vietnamese beef noodle soup with fresh herbs and bean sprouts.', '/images/mealListingImages/phoBo.jpg', 'VIETNAMESE', '["DAIRYFREE"]', '["Rice noodles", "Beef", "Beef broth", "Bean sprouts", "Basil", "Lime"]', 14.00, 2, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 1, '["19:00:00"]', 4.7, 1),
-        ('Banh Mi', 'Vietnamese baguette with grilled pork, pate, pickled vegetables and coriander.', '/images/mealListingImages/banhMi.jpg', 'VIETNAMESE', '["DAIRYFREE"]', '["Baguette", "Pork", "Pate", "Carrot", "Daikon", "Coriander"]', 10.50, 1, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 1, '["12:15:00", "12:45:00"]', 4.8, 1),
-        ('Vietnamese Spring Rolls', 'Fresh rice paper rolls with prawn, vermicelli and herbs, served with peanut dipping sauce.', '/images/mealListingImages/vietnameseSpringRolls.jpg', 'VIETNAMESE', '["GLUTENFREE"]', '["Rice paper", "Prawn", "Vermicelli noodles", "Lettuce", "Mint", "Peanut sauce"]', 11.00, 3, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 2, '["17:30:00"]', 4.5, 1),
-        ('Bun Cha', 'Grilled pork patties with rice vermicelli, herbs and dipping sauce.', '/images/mealListingImages/bunCha.jpg', 'VIETNAMESE', '["DAIRYFREE"]', '["Pork mince", "Rice vermicelli", "Lettuce", "Herbs", "Fish sauce"]', 14.50, 2, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 3, '["18:00:00", "18:30:00"]', 4.3, 1),
-        ('Vietnamese Iced Coffee Flan', 'Silky egg custard flan topped with condensed milk and coffee.', '/images/mealListingImages/vietnameseIcedCoffeeFlan.jpg', 'VIETNAMESE', '["VEGETARIAN"]', '["Eggs", "Condensed milk", "Coffee", "Sugar"]', 8.00, 4, TRUE, '22 Rosewood Street, Preston VIC', CURRENT_DATE() + 3, '["13:00:00"]', 4.9, 1);
--- ===== ORDERS (all placed by buyerID = 2, Jack) =====
+        ('Chicken Adobo', 'Classic Filipino braised chicken in soy sauce, vinegar and garlic, served with steamed rice.', '/images/mealListingImages/chickenAdobo.jpg', 'FILIPINO', '["GLUTENFREE"]', '["Chicken thigh", "Soy sauce", "Vinegar", "Garlic", "Bay leaves", "Rice"]', 14.50, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 1, '["12:00:00", "18:00:00"]', 4.8, 1),
+        ('Pork Sinigang', 'Sour tamarind soup with pork, vegetables and rice on the side.', '/images/mealListingImages/porkSinigang.jpg', 'FILIPINO', '["GLUTENFREE", "NUTFREE"]', '["Pork ribs", "Tamarind", "Kangkong", "Radish", "Tomato", "Rice"]', 15.00, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 1, '["18:30:00"]', 4.6, 1),
+        ('Pancit Bihon', 'Stir-fried rice noodles with vegetables and chicken.', '/images/mealListingImages/pancitBihon.jpg', 'FILIPINO', '["DAIRYFREE"]', '["Rice noodles", "Chicken", "Carrot", "Cabbage", "Soy sauce"]', 13.00, 3, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 2, '["12:00:00", "13:00:00", "17:30:00"]', 4.3, 1),
+        ('Lumpia Shanghai', 'Crispy Filipino spring rolls filled with seasoned pork and vegetables, 10 pieces.', '/images/mealListingImages/lumpiaShanghai.jpg', 'FILIPINO', '["DAIRYFREE"]', '["Pork mince", "Carrot", "Spring onion", "Spring roll wrapper"]', 10.00, 4, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 2, '["17:00:00"]', 4.9, 1),
+        ('Beef Kare-Kare', 'Oxtail and vegetable stew in rich peanut sauce, served with bagoong.', '/images/mealListingImages/beefKareKare.jpg', 'FILIPINO', '["GLUTENFREE"]', '["Oxtail", "Peanut butter", "Eggplant", "Green beans", "Bok choy"]', 17.50, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 3, '["19:00:00", "19:30:00"]', 4.7, 1),
+        ('Sisig', 'Sizzling chopped pork face and liver with onions, chili and calamansi.', '/images/mealListingImages/sisig.jpg', 'FILIPINO', '["GLUTENFREE"]', '["Pork", "Onion", "Chili", "Calamansi", "Mayonnaise"]', 16.00, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 3, '["19:30:00"]', 4.5, 1),
+        ('Pad Thai', 'Stir-fried rice noodles with tamarind sauce, tofu, egg, bean sprouts and peanuts.', '/images/mealListingImages/padThai.jpg', 'THAI', '["VEGETARIAN"]', '["Rice noodles", "Tofu", "Egg", "Bean sprouts", "Peanuts", "Tamarind sauce"]', 13.50, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 1, '["12:30:00", "18:30:00"]', 4.4, 1),
+        ('Green Curry Chicken', 'Thai green curry with chicken, eggplant and Thai basil, served with jasmine rice.', '/images/mealListingImages/greenCurryChicken.jpg', 'THAI', '["GLUTENFREE"]', '["Chicken", "Green curry paste", "Coconut milk", "Eggplant", "Thai basil", "Rice"]', 15.50, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 2, '["18:00:00"]', 4.6, 1),
+        ('Tom Yum Soup', 'Hot and sour Thai soup with prawns, mushrooms and lemongrass.', '/images/mealListingImages/tomYumSoup.jpg', 'THAI', '["DAIRYFREE"]', '["Prawns", "Lemongrass", "Mushroom", "Lime leaves", "Chili", "Fish sauce"]', 12.00, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 2, '["18:30:00"]', 4.2, 1),
+        ('Mango Sticky Rice', 'Sweet coconut sticky rice with fresh mango slices.', '/images/mealListingImages/mangoStickyRice.jpg', 'THAI', '["VEGETARIAN"]', '["Glutinous rice", "Coconut milk", "Mango", "Sugar"]', 9.00, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 3, '["12:00:00", "17:00:00"]', 4.9, 1),
+        ('Pho Bo', 'Vietnamese beef noodle soup with fresh herbs and bean sprouts.', '/images/mealListingImages/phoBo.jpg', 'VIETNAMESE', '["DAIRYFREE"]', '["Rice noodles", "Beef", "Beef broth", "Bean sprouts", "Basil", "Lime"]', 14.00, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 1, '["19:00:00"]', 4.7, 1),
+        ('Banh Mi', 'Vietnamese baguette with grilled pork, pate, pickled vegetables and coriander.', '/images/mealListingImages/banhMi.jpg', 'VIETNAMESE', '["DAIRYFREE"]', '["Baguette", "Pork", "Pate", "Carrot", "Daikon", "Coriander"]', 10.50, 1, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 1, '["12:15:00", "12:45:00"]', 4.8, 1),
+        ('Vietnamese Spring Rolls', 'Fresh rice paper rolls with prawn, vermicelli and herbs, served with peanut dipping sauce.', '/images/mealListingImages/vietnameseSpringRolls.jpg', 'VIETNAMESE', '["GLUTENFREE"]', '["Rice paper", "Prawn", "Vermicelli noodles", "Lettuce", "Mint", "Peanut sauce"]', 11.00, 3, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 2, '["17:30:00"]', 4.5, 1),
+        ('Bun Cha', 'Grilled pork patties with rice vermicelli, herbs and dipping sauce.', '/images/mealListingImages/bunCha.jpg', 'VIETNAMESE', '["DAIRYFREE"]', '["Pork mince", "Rice vermicelli", "Lettuce", "Herbs", "Fish sauce"]', 14.50, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 3, '["18:00:00", "18:30:00"]', 4.3, 1),
+        ('Vietnamese Iced Coffee Flan', 'Silky egg custard flan topped with condensed milk and coffee.', '/images/mealListingImages/vietnameseIcedCoffeeFlan.jpg', 'VIETNAMESE', '["VEGETARIAN"]', '["Eggs", "Condensed milk", "Coffee", "Sugar"]', 8.00, 4, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 3, '["13:00:00"]', 4.9, 1);
 
-INSERT INTO ORDERS (orderStatus, cookStatus, quantity, pickupDate, pickupTime, total, mealID, buyerID)
-    VALUES
-        ('accepted', 'newOrder', 2, CURRENT_DATE() + 1, '18:00:00',14.50, 1, 2),
-        ('unconfirmed', 'newOrder', 1, CURRENT_DATE() + 2, '17:00:00', 10.00, 4, 2),
-        ('accepted', 'newOrder', 3, CURRENT_DATE() + 1, '18:30:00', 40.50, 7, 2),
-        ('rejected', NULL, 1, CURRENT_DATE() + 1, '19:00:00', 14.00, 11, 2),
-        ('unconfirmed', 'newOrder', 2, CURRENT_DATE() + 3, '13:00:00', 22.00, 13, 2);
+-- =====================================================
+-- DUMMY ORDERS
+-- =====================================================
+
+INSERT INTO Orders
+(id, orderStatus, cookStatus, quantity, pickupDate, pickupTime,
+ timePlaced, total, completedAt, mealID, buyerID)
+VALUES
+    -- Jack orders 2 Chicken Adobo
+    (1001, 'accepted',    'preparing', 2,
+     '2026-09-18', '12:30:00', '10:15:00',
+     29.00, NULL, 1, 2),
+
+    -- Sylvia orders 1 Pork Sinigang
+    (1002, 'accepted',    'ready', 1,
+     '2026-09-18', '13:00:00', '10:30:00',
+     15.00, NULL, 2, 3),
+
+    -- Jack previously ordered 3 Pancit Bihon
+    (1003, 'accepted',    'pickedUp', 3,
+     '2026-09-17', '18:30:00', '16:45:00',
+     39.00, '2026-09-17 18:35:00', 3, 2),
+
+    -- Sylvia has a pending Lumpia order
+    (1004, 'unconfirmed', 'newOrder', 1,
+     '2026-09-19', '17:00:00', '09:20:00',
+     10.00, NULL, 4, 3),
+
+    -- Jack had a Beef Kare-Kare order rejected
+    (1005, 'rejected',    'cancelled', 2,
+     '2026-09-18', '19:00:00', '11:10:00',
+     35.00, NULL, 5, 2),
+
+    -- Sylvia orders Lumpia + Chicken Adobo
+    (1006, 'accepted',    'preparing', 4,
+     '2026-09-18', '17:30:00', '12:05:00',
+     49.00, NULL, 4, 3),
+
+    -- Jack orders 2 Sisig
+    (1007, 'accepted',    'ready', 2,
+     '2026-09-18', '19:30:00', '11:45:00',
+     32.00, NULL, 6, 2),
+
+    -- Sylvia places an unconfirmed Pad Thai + Mango Sticky Rice order
+    (1008, 'unconfirmed', 'newOrder', 3,
+     '2026-09-20', '12:00:00', '12:10:00',
+     36.00, NULL, 7, 3),
+
+    -- Jack previously picked up Pork Sinigang + Lumpia
+    (1009, 'accepted',    'pickedUp', 2,
+     '2026-09-16', '19:30:00', '17:00:00',
+     25.00, '2026-09-16 19:42:00', 2, 2),
+
+    -- Sylvia orders Pancit Bihon + Beef Kare-Kare
+    (1010, 'accepted',    'preparing', 3,
+     '2026-09-18', '18:00:00', '13:20:00',
+     43.50, NULL, 3, 3);
+
+
+-- =====================================================
+-- DUMMY ORDER ITEMS
+-- =====================================================
+
+INSERT INTO OrderItems
+(orderID, listingID, itemName, quantity, unitPrice, prepared)
+VALUES
+
+    -- =================================================
+    -- Order 1001
+    -- 2 x Chicken Adobo @ $14.50 = $29.00
+    -- =================================================
+    (1001, 1, 'Chicken Adobo', 2, 14.50, FALSE),
+
+    -- =================================================
+    -- Order 1002
+    -- 1 x Pork Sinigang @ $15.00 = $15.00
+    -- =================================================
+    (1002, 2, 'Pork Sinigang', 1, 15.00, TRUE),
+
+    -- =================================================
+    -- Order 1003
+    -- 3 x Pancit Bihon @ $13.00 = $39.00
+    -- =================================================
+    (1003, 3, 'Pancit Bihon', 3, 13.00, TRUE),
+
+    -- =================================================
+    -- Order 1004
+    -- 1 x Lumpia Shanghai @ $10.00 = $10.00
+    -- =================================================
+    (1004, 4, 'Lumpia Shanghai', 1, 10.00, FALSE),
+
+    -- =================================================
+    -- Order 1005
+    -- 2 x Beef Kare-Kare @ $17.50 = $35.00
+    -- =================================================
+    (1005, 5, 'Beef Kare-Kare', 2, 17.50, FALSE),
+
+    -- =================================================
+    -- Order 1006
+    -- 2 x Lumpia Shanghai @ $10.00 = $20.00
+    -- 2 x Chicken Adobo @ $14.50 = $29.00
+    -- Total = $49.00
+    -- =================================================
+    (1006, 4, 'Lumpia Shanghai', 2, 10.00, TRUE),
+    (1006, 1, 'Chicken Adobo', 2, 14.50, FALSE),
+
+    -- =================================================
+    -- Order 1007
+    -- 2 x Sisig @ $16.00 = $32.00
+    -- =================================================
+    (1007, 6, 'Sisig', 2, 16.00, TRUE),
+
+    -- =================================================
+    -- Order 1008
+    -- 2 x Pad Thai @ $13.50 = $27.00
+    -- 1 x Mango Sticky Rice @ $9.00 = $9.00
+    -- Total = $36.00
+    -- =================================================
+    (1008, 7, 'Pad Thai', 2, 13.50, FALSE),
+    (1008, 10, 'Mango Sticky Rice', 1, 9.00, FALSE),
+
+    -- =================================================
+    -- Order 1009
+    -- 1 x Pork Sinigang @ $15.00
+    -- 1 x Lumpia Shanghai @ $10.00
+    -- Total = $25.00
+    -- =================================================
+    (1009, 2, 'Pork Sinigang', 1, 15.00, TRUE),
+    (1009, 4, 'Lumpia Shanghai', 1, 10.00, TRUE),
+
+    -- =================================================
+    -- Order 1010
+    -- 2 x Pancit Bihon @ $13.00 = $26.00
+    -- 1 x Beef Kare-Kare @ $17.50 = $17.50
+    -- Total = $43.50
+    -- =================================================
+    (1010, 3, 'Pancit Bihon', 2, 13.00, TRUE),
+    (1010, 5, 'Beef Kare-Kare', 1, 17.50, FALSE);

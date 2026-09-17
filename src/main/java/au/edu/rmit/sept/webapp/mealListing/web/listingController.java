@@ -5,6 +5,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
+import au.edu.rmit.sept.webapp.mealListing.internal.SearchFilterSort;
+import org.springframework.web.bind.annotation.ModelAttribute;
 
 @Controller
 public class listingController {
@@ -34,9 +36,14 @@ public class listingController {
 
     //routes buyers to the search page containing listings
     @GetMapping("/search")
-    public String search(Model model) {
-        model.addAttribute("allMealListings", listingRepository.getListingsAndCooks());
+    public String search(Model model, @ModelAttribute("userSearch") SearchFilterSort userSearch) {
 
+        //this is the data the user submits
+        model.addAttribute("userSearch", userSearch);
+
+        //search data returns here and is used to populate listings
+        model.addAttribute("allMealListings", listingRepository.getListingsAndCooks(userSearch));
+        model.addAttribute("listingSuburbs", listingRepository.getListingSuburbs());
         return "mealListing/search.html";
     }
 

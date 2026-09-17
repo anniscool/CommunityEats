@@ -1,0 +1,248 @@
+package au.edu.rmit.sept.webapp.mealListing;
+
+import au.edu.rmit.sept.webapp.mealListing.web.listingController;
+import au.edu.rmit.sept.webapp.mealListing.internal.*;
+import static org.hamcrest.Matchers.containsString;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.sql.Time;
+import java.time.LocalTime;
+import java.sql.Date;
+import java.time.LocalDate;
+import java.util.*;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.web.servlet.MockMvc;
+import static org.mockito.ArgumentMatchers.any;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+public class ListingControllerTest {
+
+    @Autowired
+    private MockMvc mvc;
+
+    /*
+    @MockBean
+    ListingServiceImpl service;
+    */
+
+    @MockBean //mock this cuz we aren't using a service
+    listingRepository repository;
+
+
+    //SEARCH.HTML TESTS: testing the frontend contains expected sections
+    @Test
+    void shouldDisplaySearchBar() throws Exception {
+        mvc.perform(get("/search")).andExpect(status().isOk())
+            .andExpect(content().string(containsString("Search meal listings...")))
+        ;
+    }
+
+    @Test
+    void shouldDisplayFilteringOptions() throws Exception {
+        mvc.perform(get("/search")).andExpect(status().isOk())
+            .andExpect(content().string(containsString("Filter")))
+            .andExpect(content().string(containsString("Reset")));
+        ;
+    }
+
+    @Test
+    void shouldDisplaySortOptions() throws Exception {
+        mvc.perform(get("/search")).andExpect(status().isOk())
+            .andExpect(content().string(containsString("Sort")))
+            .andExpect(content().string(containsString("Pickup date (asc)")))
+            .andExpect(content().string(containsString("Meal Rating (desc)")))
+            .andExpect(content().string(containsString("Price")))
+        ;
+    }
+
+    @Test
+    void shouldDisplaySearchResults() throws Exception {
+        mvc.perform(get("/search")).andExpect(status().isOk())
+            .andExpect(content().string(containsString("results found")));
+    }
+
+    //TESTING FRONTEND OF SEARCH.HTML AFTER RECEIVING DATA
+    @Test
+    void shouldDisplayNoResultsIfDatabaseEmpty() throws Exception {
+
+        List<ListingWithCook> listings = List.of();
+
+        SearchFilterSort dummy = new SearchFilterSort();
+        when(this.repository.getListingsAndCooks(dummy)).thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("No meal listings found.")));
+    }
+
+    @Test
+    void shouldDisplayResultsIfDatabaseContainsListings() throws Exception {
+
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+        listing.setName("Chicken Adobo");
+        listing.setPrice(15.95);
+        listing.setFirstName("Layla");
+        listing.setLastName("Vu");
+
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+            .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Chicken Adobo")))
+                //.andExpect(content().string(containsString("$15.95")))
+                .andExpect(content().string(containsString("Layla Vu")))
+        ;
+    }
+
+    @Test
+    void shouldDisplayPositiveNumberOfResults() throws Exception {
+
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+        ListingWithCook listingTwo = new ListingWithCook();
+
+        List<ListingWithCook> listings = List.of(listing, listingTwo);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+            .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("2 results found")));
+    }
+
+    @Test
+    void shouldDisplayZeroNumberOfResults() throws Exception {
+        List<ListingWithCook> listings = List.of();
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("0 results found")));
+    }
+
+    //TESTING SEARCH.HTML MODALS
+    @Test
+    void modalShouldShowNoDetailsIfNone() throws Exception {
+        List<ListingWithCook> listings = List.of(new ListingWithCook()); //empty listing
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(listings);
+
+        //these are the default strings that thymeleaf will replace the content of IF theres details
+        mvc.perform(get("/search")).andExpect(status().isOk())
+            .andExpect(content().string(containsString("Untitled Meal")))
+            .andExpect(content().string(containsString("Other cuisine")))
+            .andExpect(content().string(containsString("No rating")))
+            .andExpect(content().string(containsString("Unknown")))
+            .andExpect(content().string(containsString("No description")))
+            .andExpect(content().string(containsString("No ingredients defined")))
+            .andExpect(content().string(containsString("Date unknown")))
+            .andExpect(content().string(containsString("None available")))
+            .andExpect(content().string(containsString("No location set")))
+            .andExpect(content().string(containsString("No cook description")))
+            .andExpect(content().string(containsString("Cost per serve: undefined")))
+            .andExpect(content().string(containsString("Unknown cook name")))
+
+        ;
+
+    }
+
+    @Test
+    void modalShouldShowDetailsIfEntered() throws Exception {
+        //setting up fake data
+        ArrayList<String> testDietary = new ArrayList<String>();
+        testDietary.add("DAIRYFREE");
+
+        ArrayList<String> testIngredients = new ArrayList<String>();
+        testIngredients.add("Eggs");
+        testIngredients.add("Chicken");
+        testIngredients.add("Rice");
+
+        ArrayList<String> testPickupTimes = new ArrayList<String>();
+        testPickupTimes.add("17:00:00");
+
+        LocalDate dateReleased = LocalDate.of(2026, 10, 10);
+
+        ArrayList<String> testChefCuisines = new ArrayList<String>();
+        testChefCuisines.add("FILIPINO");
+        testChefCuisines.add("VIETNAMESE");
+
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+        listing.setName("Chicken Adobo");
+        listing.setDescription("This is a test description");
+        listing.setImg("/test/file/path.png");
+        listing.setCuisineType(CuisineType.FILIPINO);
+        listing.setDietaryType(testDietary);
+        listing.setIngredients(testIngredients);
+        listing.setPortions(5);
+        listing.setStreetAddress("101 Collins St");
+        listing.setCityAddress("Docklands");
+        listing.setStateAddress("VIC");
+        listing.setPostcodeAddress(3001);
+        listing.setPickupDate(LocalDate.now()); //how to test this
+        listing.setMealRating(4.00);
+        listing.setPickupTimes(testPickupTimes);
+        listing.setDateReleased(dateReleased);
+        listing.setPrice(15.95);
+        //chef details
+        listing.setFirstName("Layla");
+        listing.setLastName("Vu");
+        listing.setCuisines(testChefCuisines);
+        listing.setRating(3.0);
+        listing.setBio("This is cook bio");
+
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+            .thenReturn(listings);
+
+        //these are the default strings that thymeleaf will replace the content of IF theres details
+        mvc.perform(get("/search")).andExpect(status().isOk())
+            .andExpect(content().string(containsString("Chicken Adobo")))
+            .andExpect(content().string(containsString("This is a test description")))
+            .andExpect(content().string(containsString("/test/file/path.png")))
+            .andExpect(content().string(containsString("FILIPINO")))
+            .andExpect(content().string(containsString("DAIRYFREE")))
+            .andExpect(content().string(containsString("$15.95")))
+            .andExpect(content().string(containsString("Eggs, Chicken, Rice")))
+            .andExpect(content().string(containsString("5")))
+            .andExpect(content().string(containsString("101 Collins St")))
+            .andExpect(content().string(containsString("Docklands")))
+            .andExpect(content().string(containsString("3001")))
+            .andExpect(content().string(containsString("VIC")))
+            .andExpect(content().string(containsString("Layla Vu")))
+            .andExpect(content().string(containsString("This is cook bio")))
+        ;
+    }
+
+    //test that price for listing with 1 decimal place is displayed with 2 decimal places
+    @Test
+    void shouldFormatPriceToTwoDecimalPlaces() throws Exception {
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+        listing.setPrice(15.90);
+
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+            .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+            .andExpect(content().string(containsString("$15.90")))
+        ;
+    }
+
+}

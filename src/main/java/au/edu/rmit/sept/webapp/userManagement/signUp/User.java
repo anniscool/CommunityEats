@@ -8,6 +8,9 @@ import jakarta.validation.constraints.*; //imports the validation rules
 @Setter
 public class User {
 
+    // idk whether i need an annotation
+    private int id;
+
     @NotBlank(message = "First name is required.")
     private String firstName;
 
