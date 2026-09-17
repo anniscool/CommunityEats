@@ -2,7 +2,7 @@
 CREATE TABLE IF NOT EXISTS Orders(
     id LONG PRIMARY KEY AUTO_INCREMENT,
     orderStatus ENUM('accepted', 'rejected', 'unconfirmed') NOT NULL DEFAULT 'unconfirmed',
-    cookStatus ENUM('newOrder', 'preparing', 'ready'),
+    cookStatus ENUM('newOrder', 'preparing', 'ready', 'closed') NOT NULL DEFAULT 'newOrder',
     quantity INT NOT NULL DEFAULT 1,
     pickupDate DATE NOT NULL DEFAULT CURRENT_DATE(),
     pickupTime TIME,
