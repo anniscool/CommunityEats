@@ -14,7 +14,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
 
     //get the values to from the listing
     const listingName = event.relatedTarget.getAttribute('data-bs-name');
-    const listingPrice = event.relatedTarget.getAttribute('data-bs-price');
+    const listingPrice = parseFloat(event.relatedTarget.getAttribute('data-bs-price'));
     const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
     const listingDescription = event.relatedTarget.getAttribute('data-bs-description');
 
@@ -24,12 +24,17 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     //console.log("listing dietary array is " + listingDietary);
 
     const listingIngredients = event.relatedTarget.getAttribute('data-bs-ingredients');
-    const listingAddress = event.relatedTarget.getAttribute('data-bs-address');
     const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
     const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
     const listingImg = event.relatedTarget.getAttribute("data-bs-image");
     const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
     const listingMealRating = event.relatedTarget.getAttribute("data-bs-mealRating");
+
+    //address stuff
+    const listingStreetAddress = event.relatedTarget.getAttribute("data-bs-streetAddress");
+    const listingCityAddress = event.relatedTarget.getAttribute("data-bs-cityAddress");
+    const listingStateAddress = event.relatedTarget.getAttribute("data-bs-stateAddress");
+    const listingPostcodeAddress = event.relatedTarget.getAttribute("data-bs-postcodeAddress");
 
     //cook information
     const cookFirstName = event.relatedTarget.getAttribute("data-bs-cookFirstName");
@@ -57,13 +62,13 @@ mealModal.addEventListener('show.bs.modal', function (event) {
 
     //update modal content
     modalName.textContent=listingName;
-    modalPrice.textContent="Cost per serve: $" + listingPrice;
+    modalPrice.textContent="Cost per serve: $" + listingPrice.toFixed(2);
     modalCuisine.textContent=listingCuisine;
     modalDescription.textContent=listingDescription;
     //modalDietary.textContent=listingDietary;
     //Console.log("ingredients " + listingIngredients);
     modalIngredients.textContent=listingIngredients.slice(1, -1);
-    modalAddress.textContent=listingAddress;
+    modalAddress.textContent= listingStreetAddress + ", " + listingCityAddress + " " + listingPostcodeAddress + ", " + listingStateAddress;
     modalPortions.textContent=listingPortions;
     modalPickupDate.textContent=listingPickupDate;
     modalPickupTimes.textContent=listingPickupTimes.slice(1, -1);
@@ -79,7 +84,6 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     modalCookRating.textContent = cookRating;
 
     //update dietary type
-
     //remove previous children if another modal was opened
     modalDietary.replaceChildren();
     for (let i = 0 ; i < listingDietary.length; i++) {

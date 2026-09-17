@@ -65,15 +65,15 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Override
     public int addListing(Listing listing)  {
-        String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryType, ingredients, price, portions, address) values (?,?,?,?,?,?,?,?,?)";
+        String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress) values (?,?,?,?,?,?,?,?,?,?,?,?)";
 
         //Ingredients input is empty
         if (listing.getIngredients().isEmpty()){
-            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType(), null, listing.getPrice(), listing.getPortions(), listing.getAddress());
+            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType(), null, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(),  listing.getStateAddress(), listing.getPostcodeAddress());
         }
 
         if (listing.getDietaryType().isEmpty()){
-            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), null, null, listing.getPrice(), listing.getPortions(), listing.getAddress());
+            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), null, null, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress());
         }
 
         else {
@@ -86,7 +86,7 @@ public class listingRepositoryImpl implements listingRepository{
                 System.out.println("JSON dietary type:" + jsonDietaryType);
 
 
-                return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getAddress());
+                return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getStateAddress(),listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress());
             } catch (JsonProcessingException e) {
                 throw new RuntimeException(e);
             }
@@ -97,7 +97,7 @@ public class listingRepositoryImpl implements listingRepository{
     public List<Listing> getAllListings() {
         //hannah tbd: apply filtering and sorting logic her
 
-        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, mealRating, price, portions, address, pickupDate, pickupTimes, dateReleased from listings";
+        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, mealRating, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, dateReleased from listings";
         //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
         List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class){
             @Override
@@ -127,9 +127,10 @@ public class listingRepositoryImpl implements listingRepository{
     }
 
     @Override
+    //used for the search.html page - gets listings and cook information, filtering/sorting/searching if needed
     public List<ListingWithCook> getListingsAndCooks() {
 
-        String query = "select l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.ingredients, l.price, l.portions, l.address, l.pickupDate, l.pickupTimes, l.dateReleased, l.mealRating, " +
+        String query = "select l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.ingredients, l.price, l.portions, l.streetAddress, l.cityAddress, l.stateAddress, l.postcodeAddress, l.pickupDate, l.pickupTimes, l.dateReleased, l.mealRating, " +
                        "u.firstname, u.lastname, u.bio, u.rating, u.cuisines " +
                        "from listings as l join users as u on l.cookid = u.id";
 
@@ -189,17 +190,38 @@ public class listingRepositoryImpl implements listingRepository{
     }
 
     @Override
+    public List<String> getListingSuburbs() {
+        String query = "select distinct cityAddress from listings";
+        List<String> results = jdbcTemplate.queryForList(query, String.class);
+
+        return results;
+    }
+
+    @Override
     public Listing getListingById(int id) {
-        String selectByIdQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, dateReleased from listings where id = ?";
+        String selectByIdQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, dateReleased from listings where id = ?";
         Listing listing = jdbcTemplate.queryForObject(selectByIdQuery, BeanPropertyRowMapper.newInstance(Listing.class), id);
         System.out.println("individual listing:" + listing.getIngredients());
         return listing;
     }
 
     @Override
-    public int updateListing(Listing listing) {
-        String updateQuery = "update listings set name = ?, description = ?, img = ?, cuisineType = ?, dietaryType = ?, ingredients = ?, price = ?, portions = ?, address = ? where id = ?";
-        return jdbcTemplate.update(updateQuery,listing.getId(),listing.getName(),listing.getDescription(), listing.getImg(),listing.getCuisineType().name(), listing.getDietaryType(), listing.getIngredients(), listing.getPrice(), listing.getPortions(), listing.getAddress(), listing.getDateReleased());
+    public String updateListing(Listing listing) {
+        String updateQuery = "update listings set name = ?, description = ?, img = ?, cuisineType = ?, dietaryType = ?, ingredients = ?, price = ?, portions = ?,  streetAddress = ?, cityAddress = ?, stateAddress = ?, postcodeAddress = ? where id = ?";
+            try {
+                ObjectMapper objectMapper = new ObjectMapper();
+                String jsonIngredients = objectMapper.writeValueAsString(listing.getIngredients());
+                System.out.println("JSON ingredients: " + jsonIngredients);
+
+                String jsonDietaryType = objectMapper.writeValueAsString(listing.getDietaryType());
+                System.out.println("JSON dietary type:" + jsonDietaryType);
+
+                jdbcTemplate.update(updateQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), listing.getId());
+
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+            return "redirect:/cooklisting";
     }
 
     @Override
@@ -210,7 +232,7 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Override
     public List<Listing> getListingsByCookId(int id){
-        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, address, pickupDate, pickupTimes, dateReleased from listings where COOKID=?";
+        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, dateReleased from listings where COOKID=?";
         //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
         List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class){
             @Override

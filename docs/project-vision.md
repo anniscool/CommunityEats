@@ -66,3 +66,4 @@ Many local communities have limited takeaway options, with most choices consisti
 | 7/8  | Adding vision details                          | All      |
 | 17/8 | Adding dependencies details                    | Annabell |
 | 28/8 | Revised User Roles to reflect signed-in status | Ananya   |
+| 16/9 | Updating dependencies                          | Annabell |
