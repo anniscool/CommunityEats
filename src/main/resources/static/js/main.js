@@ -9,6 +9,7 @@ function hideFilter() {
 //function: this updates the meal modal content dynamically for the search.html page.
 //reference: https://getbootstrap.com/docs/5.0/components/modal/#varying-modal-content
 const mealModal = document.getElementById("mealModal");
+const checkoutSidebar = document.getElementById("offcanvasRight");
 
 mealModal.addEventListener('show.bs.modal', function (event) {
 
@@ -97,5 +98,16 @@ mealModal.addEventListener('show.bs.modal', function (event) {
         //add it to dom
         modalDietary.appendChild(dietaryTag);
     }
+
+
+
+    // set up the checkout sidebar
+    const mealName = checkoutSidebar.querySelector('.name');
+    const mealCost = checkoutSidebar.querySelector('.cost');
+    const pickupTimes = listingPickupTimes.split(", ");
+
+
+    mealName.textContent=listingName;
+    mealCost.textContent="Cost per serve: $" + String(listingPrice.toFixed(2));
 
 });
