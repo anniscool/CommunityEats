@@ -1,0 +1,28 @@
+package au.edu.rmit.sept.webapp.orderPickup.models;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class OrderItem {
+
+    private long id;
+    private long orderID;
+    private Integer listingID;
+    private String itemName;
+    private int quantity;
+    private BigDecimal unitPrice;
+    private boolean prepared;
+
+    // returns the total amount of the order
+    public BigDecimal getSubtotal() {
+        return unitPrice.multiply(BigDecimal.valueOf(quantity));
+    }
+}

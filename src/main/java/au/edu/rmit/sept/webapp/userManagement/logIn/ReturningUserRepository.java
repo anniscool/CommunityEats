@@ -7,4 +7,6 @@ public interface ReturningUserRepository {
     User findUserByEmail(String email);
 
     int updateBuyerProfile (User buyer);
+
+    int updateCuisineSpeciality(User buyer);
 }
