@@ -10,7 +10,7 @@ VALUES (
            'cook',
            0, FALSE,
            'Home cook specialising in Filipino and Southeast Asian comfort food. Cooking for 10+ years, love sharing family recipes.',
-           '["Filipino", "Thai", "Vietnamese"]',
+           'Filipino',
            4.7,
            '22 Rosewood Street',
            3072,

@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.userManagement;
+package au.edu.rmit.sept.webapp.userManagement.repositories;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
