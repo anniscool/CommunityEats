@@ -41,9 +41,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests((authorize) -> authorize
                         //currently granting access to pages regardless of role
                         //will finalise this based on team discussion
-//                        .requestMatchers("/", "/aboutUs", "/signup", "/login").permitAll() //all of these pages can be accessed by anyone
-//                        .requestMatchers("/listing", "/cookDashboard", "/cookProfile").hasRole("COOK")//pages that only cook can access
-//                        .requestMatchers("/search", "/buyerProfile", "/buyerDashboard", "/order").hasRole("BUYER") //pages only buyers can access
+                        .requestMatchers("/", "/aboutUs", "/signup", "/login", "/search").permitAll() //all of these pages can be accessed by anyone
+                        .requestMatchers("/listing", "/cookDashboard", "/cookProfile").hasRole("cook")//pages that only cook can access
+                        .requestMatchers("/buyerProfile", "/buyerDashboard").hasRole("buyer") //pages only buyers can access
                         .anyRequest().permitAll()
                 )
 
