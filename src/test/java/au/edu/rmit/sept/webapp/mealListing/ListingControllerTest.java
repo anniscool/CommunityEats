@@ -7,6 +7,10 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.mockito.Mockito.mock;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+
 
 import java.sql.Time;
 import java.time.LocalTime;
@@ -29,45 +33,38 @@ public class ListingControllerTest {
     @Autowired
     private MockMvc mvc;
 
-    /*
-    @MockBean
-    ListingServiceImpl service;
-    */
-
     @MockBean //mock this cuz we aren't using a service
     listingRepository repository;
 
+    //TODO: anna's tests
 
-    //SEARCH.HTML TESTS: testing the frontend contains expected sections
+    //SEARCH.HTML TESTS:
+    //model tests
     @Test
-    void shouldDisplaySearchBar() throws Exception {
+    public void testSearchViewIsReturned() throws Exception {
+        List<ListingWithCook> listings = List.of();
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class))).thenReturn(listings);
+
+        List<String> suburbs = List.of();
+        when(this.repository.getListingSuburbs()).thenReturn(suburbs);
+
         mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Search meal listings...")))
-        ;
+                .andExpect(model().attributeExists("userSearch"))
+                .andExpect(model().attribute("allMealListings", listings))
+                .andExpect(model().attribute("listingSuburbs", suburbs))
+                .andExpect(view().name("mealListing/search.html"));
     }
 
     @Test
-    void shouldDisplayFilteringOptions() throws Exception {
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Filter")))
-            .andExpect(content().string(containsString("Reset")));
-        ;
-    }
+    void shouldAddSuburbsToModel() throws Exception {
+        List<ListingWithCook> listings = List.of();
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class))).thenReturn(listings);
 
-    @Test
-    void shouldDisplaySortOptions() throws Exception {
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Sort")))
-            .andExpect(content().string(containsString("Pickup date (asc)")))
-            .andExpect(content().string(containsString("Meal Rating (desc)")))
-            .andExpect(content().string(containsString("Price")))
-        ;
-    }
+        List<String> suburbs = List.of("Preston", "Melton");
+        when(this.repository.getListingSuburbs()).thenReturn(suburbs);
 
-    @Test
-    void shouldDisplaySearchResults() throws Exception {
         mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("results found")));
+                .andExpect(model().attribute("listingSuburbs", suburbs));
     }
 
     //TESTING FRONTEND OF SEARCH.HTML AFTER RECEIVING DATA
@@ -132,7 +129,7 @@ public class ListingControllerTest {
                 .andExpect(content().string(containsString("0 results found")));
     }
 
-    //TESTING SEARCH.HTML MODALS
+    //FRONTEND TESTING SEARCH.HTML MODALS
     @Test
     void modalShouldShowNoDetailsIfNone() throws Exception {
         List<ListingWithCook> listings = List.of(new ListingWithCook()); //empty listing
@@ -229,7 +226,7 @@ public class ListingControllerTest {
     void shouldFormatPriceToTwoDecimalPlaces() throws Exception {
         //create a random listing
         ListingWithCook listing = new ListingWithCook();
-        listing.setPrice(15.90);
+        listing.setPrice(15.9);
 
         List<ListingWithCook> listings = List.of(listing);
 
@@ -238,6 +235,22 @@ public class ListingControllerTest {
 
         mvc.perform(get("/search")).andExpect(status().isOk())
             .andExpect(content().string(containsString("$15.90")))
+        ;
+    }
+
+    @Test
+    void shouldFormatWholeNumToTwoDecimalPlaces() throws Exception {
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+        listing.setPrice(15);
+
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("$15.00")))
         ;
     }
 

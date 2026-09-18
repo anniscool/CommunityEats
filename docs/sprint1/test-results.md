@@ -1,35 +1,37 @@
-### ACCEPTANCE TESTS -------------------------------------------------------------------
+# TEST RESULTS
+- Both the acceptance tests and unit test summaries can be found in this file.
+- Please scroll further down to see pass/fail logs and results of unit tests. 
 
-# [insert epic here]
-| Step # | Step Details | Expected Results | Actual Results | Pass/Fail |
-|--------|--------------|------------------|----------------|-----------|
-| xx     | xxxx         |                  | xxxx           | dccc      |
-
-# [insert epic here]
-| Step # | Step Details | Expected Results | Actual Results | Pass/Fail |
-|--------|--------------|------------------|----------------|-----------|
-| xx     | xxxx         |                  | xxxx           | dccc      |
-
-# [insert epic here]
-| Step # | Step Details | Expected Results | Actual Results | Pass/Fail |
-|--------|--------------|------------------|----------------|-----------|
-| xx     | xxxx         |                  | xxxx           | dccc      |
-
-### UNIT/INTEGRATION TESTS -------------------------------------------------------------------
-
-#  TEMPLATE (add as needed)
-| Test case | Test Result | Notes | By   |
-|-----------|-------------|-------|------|
-| xx        | xxxx        |       | xxxx |
-
-#  Create, Update, Delete Meal Listings
-| Test case | Test Result | Notes | By   |
-|-----------|-------------|-------|------|
-| xx        | xxxx        |       | xxxx |
+### Acceptance tests
+- Acceptance tests for the 7 user stories covered under the meal listing epic can be found in [meal-listing-acceptance-tests.md](meal-listing-acceptance-tests.md)
+- Acceptance tests for user stories covered under user management epic can be found in [user-management-acceptance-tests.md](user-management-acceptance-tests.md)
+- Acceptance tests for user stories covered under order pickup epic can be found in [order-pickup-acceptance-tests.md](order-pickup-acceptance-tests.md)
 
 
-#  Reading/Searching Meal Listings 
-| Test case | Test Result | Notes | By   |
-|-----------|-------------|-------|------|
-| xx        | xxxx        |       | xxxx |
+## UNIT/INTEGRATION TESTS
+Screenshots of the test pass/fail log are present below. Any failing tests will have notes attached.
 
+### All Tests
+These are all test results from all the below subcategories, run via the command 'mvn clean test'.
+[insert image here]
+
+### TEMPLATE: insert test file name here
+!(alt text)[../image/image_name_here.png]
+
+###  Create, Update, Delete Meal Listings: Repository Tests (Anna)
+
+<br>
+
+###  Meal Listings: ApiController Tests
+
+<br>
+
+###  Meal Listings: Controller Tests (reading, searching/filtering/sorting meal listings)
+An image demonstrating the log for the above reading/searching meal listing tests (ListingController) can be found below. All test cases pass as of 18/09/2026
+![ListingController test log](../images/listing_controller_hannah_tests.png)
+
+<br>
+
+###  Meal Listings (retrieving/reading meal listings, searching/filtering/sorting meal listings): Repository Tests
+An image demonstrating the log for the above reading/searching meal listing tests (ListingRepositoryImpl) can be found below. All test cases pass as of 18/09/2026.
+![ListingRepostiory test log](../images/listingRepositoryImpl_reading_meal_listings_tests_hannah.png)

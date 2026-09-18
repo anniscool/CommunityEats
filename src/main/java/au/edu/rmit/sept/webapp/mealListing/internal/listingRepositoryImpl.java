@@ -43,6 +43,7 @@ public class listingRepositoryImpl implements listingRepository{
     private CuisineType cuisineType;
     private DietaryType dietaryType;
     //change in sprint 2
+    //add dietaryPreference
     private String ingredients;
     private float price;
     private int portions;
@@ -63,12 +64,6 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Autowired
     private UserRepository userRepository;
-
-    //stuff from sebastian's web app coding notes - i think this differs from what u have anna
-    private final DataSource source;
-    public listingRepositoryImpl(DataSource source) {
-        this.source = source;
-    }
 
     @Override
     public int addListing(Listing listing)  {
@@ -140,26 +135,22 @@ public class listingRepositoryImpl implements listingRepository{
     @Override
     //used for the search.html page - gets listings and cook information, filtering/sorting/searching if needed
     public List<ListingWithCook> getListingsAndCooks(SearchFilterSort userSearch) {
-
         String query = "select l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.ingredients, l.price, l.portions, l.streetAddress, l.cityAddress, l.stateAddress, l.postcodeAddress, l.pickupDate, l.pickupTimes, l.dateReleased, l.mealRating, " +
                        "u.firstname, u.lastname, u.bio, u.rating, u.cuisines " +
                        "from listings as l join users as u on l.cookid = u.id";
 
         //get data from user search, and put it into query as needed
-
         //searching by listing name + ingredients - ALWAYS done, so that we can have the 'where' statement
         String search = userSearch.getSearch();
         if (search == null) {
             search = "";
         }
-        query += " where (UPPER(l.name) like UPPER('%" + search + "%')";
-        query += " or UPPER(l.description) like UPPER('%" + search + "%'))";
+        query += " where (UPPER(l.name) like UPPER('%" + search + "%') or UPPER(l.description) like UPPER('%" + search + "%'))";
 
         //filtering
         if (userSearch.getCuisineType() != null && !userSearch.getCuisineType().isEmpty()) {
             query += " and l.cuisineType = '" +  userSearch.getCuisineType() + "'";
         }
-
         if (userSearch.getDietaryType() != null && !userSearch.getDietaryType().isEmpty()) {
             query += " and (l.dietaryType LIKE('%" +  userSearch.getDietaryType().get(0) + "%')";
 
@@ -168,21 +159,15 @@ public class listingRepositoryImpl implements listingRepository{
             }
             query += ")";
         }
-
-        //System.out.println("query is " + query);
-
         if (userSearch.getMinPrice() != null && !userSearch.getMinPrice().isEmpty()) {
             query += " and l.price >= " + userSearch.getMinPrice();
         }
-
         if (userSearch.getMaxPrice() != null && !userSearch.getMaxPrice().isEmpty()) {
             query += " and l.price <= " + userSearch.getMaxPrice();
         }
-
         if (userSearch.getSuburb() != null && !userSearch.getSuburb().isEmpty()) {
             query += " and l.cityAddress = '" +  userSearch.getSuburb() + "'";
         }
-
         //sorting
         if (userSearch.getSort() != null) {
             //System.out.println("get sort is " + userSearch.getSort());
@@ -228,11 +213,9 @@ public class listingRepositoryImpl implements listingRepository{
                 dietaryJSON = dietaryJSON.substring(1, dietaryJSON.length() - 1);
                 dietaryJSON = dietaryJSON.replace("\\", "");
 
-
                 try {
                     //attempt to get ingredients
                     List<String> ingredientsParse = objectMapper.readValue(ingredientsJSON, new TypeReference<List<String>>() {});
-                    //System.out.println("List string ingredients parse: " + ingredientsParse);
                     listing.setIngredients(ingredientsParse);
 
                     //attempt to get pickupTimes
@@ -246,11 +229,9 @@ public class listingRepositoryImpl implements listingRepository{
                 } catch (JsonProcessingException e) {
                     throw new RuntimeException(e);
                 }
-
                 return listing;
             }
         });
-
         return results;
     }
 
@@ -258,7 +239,6 @@ public class listingRepositoryImpl implements listingRepository{
     public List<String> getListingSuburbs() {
         String query = "select distinct cityAddress from listings";
         List<String> results = jdbcTemplate.queryForList(query, String.class);
-
         return results;
     }
 
@@ -277,16 +257,14 @@ public class listingRepositoryImpl implements listingRepository{
         String email = authentication.getName();
         User user = userRepository.findByEmail(email);
 
-
-
         String updateQuery = "update listings set name = ?, description = ?, img = ?, cuisineType = ?, dietaryType = ?, ingredients = ?, price = ?, portions = ?,  streetAddress = ?, cityAddress = ?, stateAddress = ?, postcodeAddress = ? where id = ?";
             try {
                 ObjectMapper objectMapper = new ObjectMapper();
                 String jsonIngredients = objectMapper.writeValueAsString(listing.getIngredients());
-                System.out.println("JSON ingredients: " + jsonIngredients);
+                //System.out.println("JSON ingredients: " + jsonIngredients);
 
                 String jsonDietaryType = objectMapper.writeValueAsString(listing.getDietaryType());
-                System.out.println("JSON dietary type:" + jsonDietaryType);
+                //System.out.println("JSON dietary type:" + jsonDietaryType);
 
                 jdbcTemplate.update(updateQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), listing.getId());
 

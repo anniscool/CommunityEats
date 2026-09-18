@@ -1,6 +1,7 @@
 package au.edu.rmit.sept.webapp.orderPickup.controllers;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.models.OrderWithMealCook;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,7 @@ import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
 public class BuyerDashController {
 
     private BuyerDashService service;
+
     @Autowired
     private ReturningUserRepository userRepo;
 
@@ -37,19 +39,22 @@ public class BuyerDashController {
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
 
-        Collection<Order> orders = service.getAllOrdersByBuyerID((long) 2);
+        Collection<OrderWithMealCook> orders = service.getAllCurrentOrderDetailsByBuyerID((long) buyer.getId());
+        Collection<OrderWithMealCook> pastOrders = service.getAllPastOrderDetailsByBuyerID((long) buyer.getId());
 
         model.addAttribute("orders", orders);
         model.addAttribute("buyer", buyer);
+        model.addAttribute("pastOrders", pastOrders);
 
         // need to accept the user ID as a parameter - shouldn't be able to be modified
         // get the order list by user ID
 
-        return "orderPickup/buyerDashboardFragment.html";
+        return "orderPickup/buyerDashboard.html";
     }
 
     @PostMapping("/order/new")
     public String placeNewOrder(@ModelAttribute Order order) {
+        System.out.println(order.toString());
         order = this.service.placeOrder(order);
         return "redirect:/buyerDashboard";
     }

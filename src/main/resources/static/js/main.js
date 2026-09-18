@@ -9,10 +9,12 @@ function hideFilter() {
 //function: this updates the meal modal content dynamically for the search.html page.
 //reference: https://getbootstrap.com/docs/5.0/components/modal/#varying-modal-content
 const mealModal = document.getElementById("mealModal");
+const checkoutSidebar = document.getElementById("offcanvasRight");
 
 mealModal.addEventListener('show.bs.modal', function (event) {
 
     //get the values to from the listing
+    const listingID = event.relatedTarget.getAttribute("data-bs-id");
     const listingName = event.relatedTarget.getAttribute('data-bs-name');
     const listingPrice = parseFloat(event.relatedTarget.getAttribute('data-bs-price'));
     const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
@@ -57,6 +59,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     const modalCookName = mealModal.querySelector('.cookName');
     const modalCookBio = mealModal.querySelector('.cookBio');
     const modalCookRating = mealModal.querySelector('.cookRating');
+    const modalCookCuisines = mealModal.querySelector(".cookCuisines");
     const modalPickupTimes = mealModal.querySelector('.pickupTimes');
     const modalMealRating = mealModal.querySelector('.mealRating');
 
@@ -82,6 +85,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     modalCookName.textContent = cookFirstName + ' ' + cookLastName;
     modalCookBio.textContent = cookBio;
     modalCookRating.textContent = cookRating;
+    modalCookCuisines.textContent = cookCuisines.slice(2, -2).replaceAll('\\', '').replaceAll("\"", "");
 
     //update dietary type
     //remove previous children if another modal was opened
@@ -97,5 +101,30 @@ mealModal.addEventListener('show.bs.modal', function (event) {
         //add it to dom
         modalDietary.appendChild(dietaryTag);
     }
+
+
+
+    // set up the checkout sidebar
+    const mealName = checkoutSidebar.querySelector('.name');
+    const mealCost = checkoutSidebar.querySelector('.cost');
+    const id = checkoutSidebar.querySelector('.id');
+
+    // const pickupTimes = listingPickupTimes.slice(1, -1).split(", ");
+    // const selectDropdown = checkoutSidebar.querySelector('.form-select');
+    //
+    // // get rid of the old times for the previous listing
+    // selectDropdown.replaceChildren();
+    // // dynamically populate with the times for this listing
+    // pickupTimes.forEach(time => {
+    //     console.log(time);
+    //     let option = document.createElement("option");
+    //     option.value = time;
+    //     option.textContent = time;
+    //     selectDropdown.appendChild(option);
+    // })
+
+
+    mealName.textContent=listingName;
+    mealCost.textContent="Cost per serve: $" + String(listingPrice.toFixed(2));
 
 });

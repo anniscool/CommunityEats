@@ -35,6 +35,7 @@ public class BuyerDashControllerTest {
 
     @Test
     void shouldDisplayTitle() throws Exception {
+        // set up a mock user
         mvc.perform(get(URL)).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Welcome back, ")));
     }
