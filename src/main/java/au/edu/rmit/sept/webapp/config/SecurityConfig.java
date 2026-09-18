@@ -13,6 +13,10 @@ import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.logout.CookieClearingLogoutHandler;
+import org.springframework.security.web.authentication.logout.HeaderWriterLogoutHandler;
+import org.springframework.security.web.header.writers.ClearSiteDataHeaderWriter;
+
 
 @Configuration
 @EnableWebSecurity
@@ -25,6 +29,10 @@ public class SecurityConfig {
 
     private final UserDetailsService userDetailsService;
 
+    CookieClearingLogoutHandler cookies = new CookieClearingLogoutHandler("JSESSIONID");
+
+    HeaderWriterLogoutHandler clearSiteData = new HeaderWriterLogoutHandler(new ClearSiteDataHeaderWriter(ClearSiteDataHeaderWriter.Directive.ALL));
+
 
     public SecurityConfig(
             UserDetailsService userDetailsService) {
@@ -35,14 +43,12 @@ public class SecurityConfig {
     //currently, .permitAll() will allow access to all pages without login [this is termporary, will fix once login logic implemented]
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.httpBasic(Customizer.withDefaults())
-                .userDetailsService(userDetailsService);
         http
                 .authorizeHttpRequests((authorize) -> authorize
                         //currently granting access to pages regardless of role
                         //will finalise this based on team discussion
                         .requestMatchers("/", "/aboutUs", "/signup", "/login", "/search").permitAll() //all of these pages can be accessed by anyone
-                        .requestMatchers("/listing", "/cookDashboard", "/cookProfile").hasRole("cook")//pages that only cook can access
+                        .requestMatchers("/listing", "/order", "/cookProfile").hasRole("cook")//pages that only cook can access
                         .requestMatchers("/buyerProfile", "/buyerDashboard").hasRole("buyer") //pages only buyers can access
                         .anyRequest().permitAll()
                 )
@@ -57,6 +63,9 @@ public class SecurityConfig {
                         .logoutSuccessUrl("/login?logout")
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
+                        .addLogoutHandler(cookies)
+                        .addLogoutHandler(clearSiteData)
+                        .clearAuthentication(true)
                         .permitAll()
                 )
 
