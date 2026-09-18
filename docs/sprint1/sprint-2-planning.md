@@ -7,9 +7,19 @@
 | Attendees: | Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale |
 | Apologies: | N/A                                                                                                                  |
 
-### Spring 2 Goals
+### Sprint 2 Goals
+- Finish off core features (reviews and ratings, admin tasks)
+- Viewable cook profile per meal listing (Fevie will create this)
+- Implement extension tasks (as decided with product owner in week 9)
 
-### Stories moved from sprint 1 to sprint 2
+### Backlog from sprint 1
+- Buyers being able to order from multiple different cooks in the same order
+- Cooks being able to select multiple specialities 
+- pagination of meal listings in search 
+
+### Updates from Sprint 1
+- Extension tasks that were created in sprint 1 (such as showing meal listing location on map, reset password) were removed, as we hadn't confirmed these with Dale
 
 ### Committed User Stories
+- The user stories on github
 
