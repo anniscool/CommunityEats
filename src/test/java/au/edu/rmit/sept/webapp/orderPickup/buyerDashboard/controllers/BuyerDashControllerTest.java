@@ -59,12 +59,13 @@ public class BuyerDashControllerTest {
 
         LocalTime startTime = LocalTime.of(11, 00);
         LocalTime endTime = LocalTime.of(12, 00);
+        LocalTime nowTime = LocalTime.now();
 
         Collection<Order> allOrders = List.of(
                 new Order(1, "unconfirmed", "newOrder", 2, Date.valueOf("2026-09-15"), Time.valueOf(startTime),
-                        Time.valueOf(endTime), 14.50, 1, 2),
+                        Time.valueOf(endTime), 14.50, 1, 2, Time.valueOf(nowTime)),
                 new Order(1, "unconfirmed", "newOrder", 2, Date.valueOf("2026-09-19"), Time.valueOf(startTime),
-                        Time.valueOf(endTime), 14.50, 2, 1));
+                        Time.valueOf(endTime), 14.50, 2, 1, Time.valueOf(nowTime)));
         when(this.service.getAllOrders()).thenReturn(allOrders);
 
         mvc.perform(get(URL)).andExpect(status().isOk())

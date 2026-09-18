@@ -28,7 +28,8 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     private Order extractOrder(ResultSet rs) throws SQLException {
         return new Order(rs.getInt("id"), rs.getString("orderStatus"), rs.getString("cookStatus"),
                 rs.getInt("quantity"), rs.getDate("pickupDate"), rs.getTime("pickupTime"),
-                rs.getTime("timePlaced"), rs.getFloat("total"), rs.getInt("mealID"), rs.getInt("buyerID"));
+                rs.getTime("timePlaced"), rs.getFloat("total"), rs.getInt("mealID"),
+                rs.getInt("buyerID"), rs.getTime("completedAt"));
     }
 
 
@@ -113,7 +114,8 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
             if (generatedKeys.next()) {
                 Long id = generatedKeys.getLong(1);
                 return new Order(id, order.getOrderStatus(), order.getCookStatus(), order.getQuantity(), order.getPickupDate(),
-                        order.getPickupTime(), order.getTimePlaced(), order.getTotal(), order.getMealID(), order.getBuyerID());
+                        order.getPickupTime(), order.getTimePlaced(), order.getTotal(), order.getMealID(), order.getBuyerID(),
+                        order.getCompletedAt());
             } else {
                 throw new SQLException("Creating order failed, no ID obtained.");
             }

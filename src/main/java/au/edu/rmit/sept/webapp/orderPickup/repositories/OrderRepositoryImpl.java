@@ -460,7 +460,7 @@ public class OrderRepositoryImpl implements OrderRepository {
     // repetitive so helper function is used to keep implementation clean
     private Order mapOrder(ResultSet rs) throws SQLException {
         return new Order(
-                rs.getInt("id"),
+                rs.getLong("id"),
                 rs.getString("orderStatus"),
                 rs.getString("cookStatus"),
 
@@ -475,7 +475,8 @@ public class OrderRepositoryImpl implements OrderRepository {
                 // order can now contain multiple listings,
                 // so there is no single mealID anymore.
                 rs.getInt("mealID"),
-                rs.getInt("buyerID")
+                rs.getInt("buyerID"),
+                rs.getTime("completedAt")
         );
     }
 

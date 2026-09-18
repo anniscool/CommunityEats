@@ -19,13 +19,14 @@ public class Order {
     private Time pickupTime;
     private Time timePlaced;
     private double total;
+    private Time completedAt;
 
     // FOREIGN KEYS
     private int mealID;
     private int buyerID;
 
     public Order(long id, String orderStatus, String cookStatus, int quantity, Date pickupDate,
-            Time pickupTime, Time timePlaced, double total, int mealID, int buyerID) {
+            Time pickupTime, Time timePlaced, double total, int mealID, int buyerID, Time completedAt) {
 
         this.id = id;
         this.orderStatus = OrderStatus.valueOf(orderStatus);
@@ -35,6 +36,7 @@ public class Order {
         this.pickupTime = pickupTime;
         this.timePlaced = timePlaced;
         this.total = total;
+        this.completedAt = completedAt;
 
         // the foreign keys
         this.mealID = mealID;
