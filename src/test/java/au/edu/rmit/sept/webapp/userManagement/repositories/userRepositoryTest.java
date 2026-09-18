@@ -74,5 +74,4 @@ public class userRepositoryTest {
     void shouldReturnFalseIfEmailNotExists() {
         assertFalse(userRepository.searchUserByEmail("nobody@email.com"));
     }
-
 }
