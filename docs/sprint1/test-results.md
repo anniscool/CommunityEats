@@ -18,18 +18,24 @@
 ### UNIT/INTEGRATION TESTS -------------------------------------------------------------------
 
 #  TEMPLATE (add as needed)
-| Test case | Test Result | Notes | By   |
-|-----------|-------------|-------|------|
-| xx        | xxxx        |       | xxxx |
+| Test case | Test Result | Notes |
+|-----------|-------------|-------|
+| xx        | xxxx        |       | 
 
 #  Create, Update, Delete Meal Listings
-| Test case | Test Result | Notes | By   |
-|-----------|-------------|-------|------|
-| xx        | xxxx        |       | xxxx |
+| Test case | Test Result | Notes |
+|-----------|-------------|-------|
+| xx        | xxxx        |       | 
 
 
-#  Reading/Searching Meal Listings 
-| Test case | Test Result | Notes | By   |
-|-----------|-------------|-------|------|
-| xx        | xxxx        |       | xxxx |
+#  Reading/Searching Meal Listings: Repository Tests 
+| Test case | Test Result | Notes |
+|-----------|-------------|-------|
+| xx        | xxxx        |       | 
+
+#  Reading/Searching Meal Listings: Controller Tests
+| Test case   | Test Result | Notes |
+|-------------|-------------|-------|
+| Test search |         |       | 
+
 
