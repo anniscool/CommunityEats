@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.userManagement.logIn;
+package au.edu.rmit.sept.webapp.userManagement.controllers;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.when;
