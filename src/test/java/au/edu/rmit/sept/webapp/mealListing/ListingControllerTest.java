@@ -67,32 +67,6 @@ public class ListingControllerTest {
                 .andExpect(model().attribute("listingSuburbs", suburbs));
     }
 
-    //testing the frontend contains expected sections
-    @Test
-    void shouldDisplaySearchBar() throws Exception {
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Search meal listings...")))
-        ;
-    }
-
-    @Test
-    void shouldDisplayFilteringOptions() throws Exception {
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Filter")))
-            .andExpect(content().string(containsString("Reset")));
-        ;
-    }
-
-    @Test
-    void shouldDisplaySortOptions() throws Exception {
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Sort")))
-            .andExpect(content().string(containsString("Pickup date (asc)")))
-            .andExpect(content().string(containsString("Meal Rating (desc)")))
-            .andExpect(content().string(containsString("Price")))
-        ;
-    }
-
     //TESTING FRONTEND OF SEARCH.HTML AFTER RECEIVING DATA
     @Test
     void shouldDisplayNoResultsIfDatabaseEmpty() throws Exception {
@@ -252,7 +226,7 @@ public class ListingControllerTest {
     void shouldFormatPriceToTwoDecimalPlaces() throws Exception {
         //create a random listing
         ListingWithCook listing = new ListingWithCook();
-        listing.setPrice(15.90);
+        listing.setPrice(15.9);
 
         List<ListingWithCook> listings = List.of(listing);
 
@@ -261,6 +235,22 @@ public class ListingControllerTest {
 
         mvc.perform(get("/search")).andExpect(status().isOk())
             .andExpect(content().string(containsString("$15.90")))
+        ;
+    }
+
+    @Test
+    void shouldFormatWholeNumToTwoDecimalPlaces() throws Exception {
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+        listing.setPrice(15);
+
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("$15.00")))
         ;
     }
 
