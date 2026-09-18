@@ -91,7 +91,7 @@ public class ListingApiControllerTest {
         mockMvc.perform(get("/api/listings")).andExpect(status().isOk());
     }
 
-    //removed this method from controller
+    //removed this method from controller we could probably delete this test
 //    @Test
 //    public void getListingsAndCooksTest() throws Exception {
 //        mockMvc.perform(get("/api/listings/listingsAndCooks")

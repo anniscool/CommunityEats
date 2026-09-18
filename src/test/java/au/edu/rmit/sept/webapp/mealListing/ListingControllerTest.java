@@ -175,10 +175,6 @@ public class ListingControllerTest {
 
         LocalDate dateReleased = LocalDate.of(2026, 10, 10);
 
-        ArrayList<String> testChefCuisines = new ArrayList<String>();
-        testChefCuisines.add("FILIPINO");
-        testChefCuisines.add("VIETNAMESE");
-
         //create a random listing
         ListingWithCook listing = new ListingWithCook();
         listing.setName("Chicken Adobo");
@@ -200,7 +196,7 @@ public class ListingControllerTest {
         //chef details
         listing.setFirstName("Layla");
         listing.setLastName("Vu");
-        listing.setCuisines(testChefCuisines);
+        listing.setCuisines("FILIPINO");
         listing.setRating(3.0);
         listing.setBio("This is cook bio");
 
