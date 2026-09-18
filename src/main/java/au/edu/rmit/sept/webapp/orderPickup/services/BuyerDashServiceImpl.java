@@ -1,6 +1,7 @@
 package au.edu.rmit.sept.webapp.orderPickup.services;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.models.OrderWithMealCook;
 import au.edu.rmit.sept.webapp.orderPickup.repositories.BuyerDashRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -41,5 +42,20 @@ public class BuyerDashServiceImpl implements BuyerDashService {
     @Override
     public void cancelOrder(long orderID) {
         repository.delete(orderID);
+    }
+
+    @Override
+    public Collection<OrderWithMealCook> getAllOrderDetailsByBuyerID(long buyerID) {
+        return repository.getAllOrderData(buyerID);
+    }
+
+    @Override
+    public Collection<OrderWithMealCook> getAllPastOrderDetailsByBuyerID(long buyerID) {
+        return repository.getAllPastOrderData(buyerID);
+    }
+
+    @Override
+    public Collection<OrderWithMealCook> getAllCurrentOrderDetailsByBuyerID(long buyerID) {
+        return repository.getAllCurrentOrderData(buyerID);
     }
 }

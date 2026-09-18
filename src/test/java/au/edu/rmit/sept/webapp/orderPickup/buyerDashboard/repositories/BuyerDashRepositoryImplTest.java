@@ -49,39 +49,38 @@ public class BuyerDashRepositoryImplTest {
         flyway.clean();
     }
 
-//    @Test
-//    void findAllShouldGetAllDefaultOrders() {
-//        var orders = repo.findAll();
-//        assertEquals(5, orders.size());
-//    }
+    @Test
+    void findAllShouldGetAllDefaultOrders() {
+        var orders = repo.findAll();
+        assertEquals(10, orders.size());
+    }
 
-//    @Test
-//    void findByBuyerWithoutOrdersShouldBeEmpty() {
-//        var orders = this.repo.findAllByBuyerID(10L);
-//        assertEquals(0, orders.size());
-//    }
+    @Test
+    void findByBuyerWithoutOrdersShouldBeEmpty() {
+        var orders = this.repo.findAllByBuyerID(10L);
+        assertEquals(0, orders.size());
+    }
 
-//    @Test
-//    void findByBuyerWithOrdersShouldGetAllOrders() {
-//        var orders = this.repo.findAllByBuyerID(2L);
-//        assertEquals(5, orders.size());
-//    }
+    @Test
+    void findByBuyerWithOrdersShouldGetAllOrders() {
+        var orders = this.repo.findAllByBuyerID(2L);
+        assertEquals(5, orders.size());
+    }
 
 //    @Test
 //    // currently failing
 //    void shouldCreateOrder() {
 //        assertEquals(5, this.repo.findAll().size());
 //        var order = new Order(6L, "unconfirmed", "newOrder",
-//                2, Date.valueOf("2026-09-17"), Time.valueOf(LocalTime.of(11, 0)),
-//                Time.valueOf(LocalTime.of(13, 45)), 30.00, 1, 2);
+//                2, Date.valueOf("2026-09-17"), Time.valueOf(LocalTime.of(11, 0)), Time.valueOf(LocalTime.of(13, 45)), 30.00, 1, 2);
 //        this.repo.create(order);
 //        assertEquals(6, this.repo.findAll().size());
 //    }
 
     @Test
     void shouldDeleteOrder() {
-        assertEquals(5, repo.findAll().size());
-        repo.delete(1L);
-        assertEquals(4, repo.findAll().size());
+        assertEquals(10, repo.findAll().size());
+        repo.delete(1001L);
+        assertEquals(9, repo.findAll().size());
     }
 }

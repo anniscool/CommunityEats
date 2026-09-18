@@ -182,7 +182,8 @@
                 <div class="col" th:each="listing : ${allMealListings}">
                     <div class="mealCard border border-1 rounded-2" >
                         <a data-bs-toggle="modal" data-bs-target="#mealModal"
-                           th:attr="data-bs-name=${listing.name},
+                           th:attr="data-bs-id=${listing.id},
+                                    data-bs-name=${listing.name},
                                     data-bs-price=${listing.price},
                                     data-bs-description=${listing.description},
                                     data-bs-ingredients=${listing.ingredients},

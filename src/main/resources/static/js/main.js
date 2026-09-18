@@ -14,6 +14,7 @@ const checkoutSidebar = document.getElementById("offcanvasRight");
 mealModal.addEventListener('show.bs.modal', function (event) {
 
     //get the values to from the listing
+    const listingID = event.relatedTarget.getAttribute("data-bs-id");
     const listingName = event.relatedTarget.getAttribute('data-bs-name');
     const listingPrice = parseFloat(event.relatedTarget.getAttribute('data-bs-price'));
     const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
@@ -106,7 +107,21 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     // set up the checkout sidebar
     const mealName = checkoutSidebar.querySelector('.name');
     const mealCost = checkoutSidebar.querySelector('.cost');
-    const pickupTimes = listingPickupTimes.split(", ");
+    const id = checkoutSidebar.querySelector('.id');
+
+    // const pickupTimes = listingPickupTimes.slice(1, -1).split(", ");
+    // const selectDropdown = checkoutSidebar.querySelector('.form-select');
+    //
+    // // get rid of the old times for the previous listing
+    // selectDropdown.replaceChildren();
+    // // dynamically populate with the times for this listing
+    // pickupTimes.forEach(time => {
+    //     console.log(time);
+    //     let option = document.createElement("option");
+    //     option.value = time;
+    //     option.textContent = time;
+    //     selectDropdown.appendChild(option);
+    // })
 
 
     mealName.textContent=listingName;

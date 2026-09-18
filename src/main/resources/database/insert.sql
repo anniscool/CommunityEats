@@ -1,7 +1,7 @@
 -- NOTE: this data has been generated via an LLM. this data is automaticaly inserted into the H2 database upon running the app
 
 -- Cook
-INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned, bio, cuisines, rating, street, postcode, state)
+INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned, bio, cuisines, rating, street, city, postcode, state)
 VALUES (
            'cook@test.com',
            '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC',              -- note: maps to password
@@ -13,6 +13,7 @@ VALUES (
            'Filipino',
            4.7,
            '22 Rosewood Street',
+            'Melbourne',
            3072,
            'VIC'
        );
@@ -112,7 +113,23 @@ VALUES
     -- Sylvia orders Pancit Bihon + Beef Kare-Kare
     (1010, 'accepted',    'preparing', 3,
      '2026-09-18', '18:00:00', '13:20:00',
-     43.50, NULL, 3, 3);
+     43.50, NULL, 3, 3),
+
+    (1011, 'accepted',    'preparing', 2,
+     '2026-12-30', '19:30:00', '17:00:00',
+     25.00, '2026-09-16 19:42:00', 2, 2),
+
+    (1012, 'accepted',    'preparing', 2,
+     '2026-12-30', '19:30:00', '17:00:00',
+     25.00, '2026-09-16 19:42:00', 2, 3),
+
+    (1013, 'unconfirmed',    'newOrder', 2,
+    '2026-12-30', '19:30:00', '17:00:00',
+    32.00, NULL, 6, 2),
+
+    (1014, 'unconfirmed',    'newOrder', 2,
+    '2026-12-30', '19:30:00', '17:00:00',
+    32.00, NULL, 6, 3);
 
 
 -- =====================================================

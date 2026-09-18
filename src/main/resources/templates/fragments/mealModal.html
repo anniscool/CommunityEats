@@ -118,7 +118,6 @@
                         </div>
 
 
-<!--                        idk why but the first one opens by default -->
                         <button class="btn dashboardPrimaryBtn" type="button"
                                 data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"
                                 aria-controls="offcanvasRight">Order Now</button>
@@ -133,7 +132,7 @@
                             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                         </div>
                         <div class="offcanvas-body">
-                            <form method="POST" action="#">
+                            <form method="POST" action="@{/buyerDashboard/order/new}" enctype="multipart/form-data" id="checkout">
                                 <div class="vstack justify-content-between">
                                     <h6 class="name">Meal Title</h6>
                                     <div class="hstack justify-content-between my-3 gap-3">
@@ -143,10 +142,12 @@
                                         <p class="cost">Per serve: $</p>
                                     </div>
                                     <label>Pickup Time
-                                        <select id="pickupTime" class="form-select">
-                                            <option value="1">1</option>
-                                        </select>
+                                        <input type="time" class="form-control">
+<!--                                        <select id="pickupTime" class="form-select">-->
+<!--&lt;!&ndash;                                            dynamically populate with pickup times&ndash;&gt;-->
+<!--                                        </select>-->
                                     </label>
+                                    <input type= "hidden" class="id" name="id">
 
                                     <button class="btn bg-success text-white m-3" type="submit">Confirm Order</button>
                                 </div>

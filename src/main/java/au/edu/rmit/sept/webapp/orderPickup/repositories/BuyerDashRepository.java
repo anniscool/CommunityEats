@@ -1,6 +1,7 @@
 package au.edu.rmit.sept.webapp.orderPickup.repositories;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.models.OrderWithMealCook;
 import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
@@ -15,4 +16,9 @@ public interface BuyerDashRepository {
     public Order create(Order order);
 //    public Order update(Order placeNewOrder);
     public void delete(long orderID);
+
+    public List<OrderWithMealCook> getAllOrderData(long buyerID);
+    public List<OrderWithMealCook> getAllPastOrderData(long buyerID);
+    public List<OrderWithMealCook> getAllCurrentOrderData(long buyerID);
+
 }
