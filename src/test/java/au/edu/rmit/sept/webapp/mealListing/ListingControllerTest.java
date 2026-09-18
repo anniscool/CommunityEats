@@ -7,6 +7,9 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.mockito.Mockito.mock;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 
 import java.sql.Time;
 import java.time.LocalTime;
@@ -29,16 +32,41 @@ public class ListingControllerTest {
     @Autowired
     private MockMvc mvc;
 
-    /*
-    @MockBean
-    ListingServiceImpl service;
-    */
-
     @MockBean //mock this cuz we aren't using a service
     listingRepository repository;
 
+    //TODO: anna's tests
 
-    //SEARCH.HTML TESTS: testing the frontend contains expected sections
+    //SEARCH.HTML TESTS:
+    //model tests
+    @Test
+    public void testSearchViewIsReturned() throws Exception {
+        List<ListingWithCook> listings = List.of();
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class))).thenReturn(listings);
+
+        List<String> suburbs = List.of();
+        when(this.repository.getListingSuburbs()).thenReturn(suburbs);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(model().attributeExists("userSearch"))
+                .andExpect(model().attribute("allMealListings", listings))
+                .andExpect(model().attribute("listingSuburbs", suburbs))
+                .andExpect(view().name("mealListing/search.html"));
+    }
+
+    @Test
+    void shouldAddSuburbsToModel() throws Exception {
+        List<ListingWithCook> listings = List.of();
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class))).thenReturn(listings);
+
+        List<String> suburbs = List.of("Preston", "Melton");
+        when(this.repository.getListingSuburbs()).thenReturn(suburbs);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(model().attribute("listingSuburbs", suburbs));
+    }
+
+    //testing the frontend contains expected sections
     @Test
     void shouldDisplaySearchBar() throws Exception {
         mvc.perform(get("/search")).andExpect(status().isOk())
@@ -62,12 +90,6 @@ public class ListingControllerTest {
             .andExpect(content().string(containsString("Meal Rating (desc)")))
             .andExpect(content().string(containsString("Price")))
         ;
-    }
-
-    @Test
-    void shouldDisplaySearchResults() throws Exception {
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("results found")));
     }
 
     //TESTING FRONTEND OF SEARCH.HTML AFTER RECEIVING DATA
@@ -132,7 +154,7 @@ public class ListingControllerTest {
                 .andExpect(content().string(containsString("0 results found")));
     }
 
-    //TESTING SEARCH.HTML MODALS
+    //FRONTEND TESTING SEARCH.HTML MODALS
     @Test
     void modalShouldShowNoDetailsIfNone() throws Exception {
         List<ListingWithCook> listings = List.of(new ListingWithCook()); //empty listing
