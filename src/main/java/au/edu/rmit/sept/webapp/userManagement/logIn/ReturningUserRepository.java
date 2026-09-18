@@ -8,5 +8,4 @@ public interface ReturningUserRepository {
 
     int updateBuyerProfile (User buyer);
 
-    int updateCuisineSpeciality(User buyer);
 }

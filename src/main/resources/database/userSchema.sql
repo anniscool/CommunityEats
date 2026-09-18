@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS Users(
 
 
     -- more for cooks
-    cuisines JSON,                         -- add an array of their cuisine specialities
+    cuisines VARCHAR(255),                         -- add an array of their cuisine specialities
     rating FLOAT DEFAULT 0,
     street VARCHAR(255),
     postcode INT,

@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.userManagement.logIn;
+package au.edu.rmit.sept.webapp.userManagement.profiles;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -65,11 +65,27 @@ public class cookProfileController {
         cook.setCity(formCook.getCity());
         cook.setPhoneNum(formCook.getPhoneNum());
         cook.setBio(formCook.getBio());
+        cook.setCuisines(formCook.getCuisines());
 
         userRepository.updateCookProfile(cook);
 
         model.addAttribute("cook", cook);
         return "user/cookProfile.html";
     }
+
+//    @PostMapping("/cookProfile/")
+//    public String updateCuisineSpeciality(@ModelAttribute User formCook, Model model) {
+//
+//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+//        String email = authentication.getName();
+//        User cook = userRepository.findByEmail(email);
+//
+//        cook.setCuisines(formCook.getCuisines());
+//
+//        userRepository.updateCuisineSpeciality(cook);
+//        model.addAttribute("cook", cook);
+//
+//        return "user/cookProfile.html";
+//    }
 
 }
