@@ -58,6 +58,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     const modalCookName = mealModal.querySelector('.cookName');
     const modalCookBio = mealModal.querySelector('.cookBio');
     const modalCookRating = mealModal.querySelector('.cookRating');
+    const modalCookCuisines = mealModal.querySelector(".cookCuisines");
     const modalPickupTimes = mealModal.querySelector('.pickupTimes');
     const modalMealRating = mealModal.querySelector('.mealRating');
 
@@ -83,6 +84,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     modalCookName.textContent = cookFirstName + ' ' + cookLastName;
     modalCookBio.textContent = cookBio;
     modalCookRating.textContent = cookRating;
+    modalCookCuisines.textContent = cookCuisines.slice(2, -2).replaceAll('\\', '').replaceAll("\"", "");
 
     //update dietary type
     //remove previous children if another modal was opened

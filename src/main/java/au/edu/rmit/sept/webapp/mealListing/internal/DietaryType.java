@@ -1,12 +1,23 @@
 package au.edu.rmit.sept.webapp.mealListing.internal;
 
+//public enum DietaryType{
+//    VEGETARIAN,
+//    VEGAN,
+//    KOSHER,
+//    NUTFREE,
+//    HALAL,
+//    GLUTENFREE,
+//    DAIRYFREE,
+//    NONE
+//}
+
 public enum DietaryType{
-    VEGETARIAN,
-    VEGAN,
-    KOSHER,
+    LACTOSEFREE,
+    EGGFREE,
     NUTFREE,
-    HALAL,
     GLUTENFREE,
     DAIRYFREE,
+    SOYFREE,
     NONE
 }
+

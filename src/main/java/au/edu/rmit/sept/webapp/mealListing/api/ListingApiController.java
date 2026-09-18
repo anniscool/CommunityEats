@@ -42,6 +42,7 @@ public class ListingApiController {
     //private listingService listingService;
     listingRepository listingRepository;
 
+    //hannah: is this used? if not, delete
     private static Map<Integer, Listing> allListings = new HashMap<>();
 
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})
@@ -100,11 +101,10 @@ public class ListingApiController {
 
     @GetMapping("/listings")
     public List<Listing> getAllListings(){
-        //hannah tbd: get user's filters and sort values (organise them here and insert as parameter)
         return listingRepository.getAllListings();
     }
 
-    //DONT NEED THIS cuz im not changing the data, just the view.
+    //DONT NEED THIS cuz im not changing the data, just altering the frontend view.
 //    //not sure if i did getMapping right
 //    @GetMapping("/listings/listingsAndCooks")
 //    public List<ListingWithCook> getListingsAndCooks() {

@@ -36,5 +36,5 @@ Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <b
 - Future sprints should be more productive and consistent due to experiences and lessons learnt from sprint 1.
 - 
 
-# Burnup chart
+# Burndown chart
 - 
