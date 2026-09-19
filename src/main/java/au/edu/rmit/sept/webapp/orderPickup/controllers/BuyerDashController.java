@@ -4,6 +4,7 @@ import au.edu.rmit.sept.webapp.orderPickup.models.Order;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderWithMealCook;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -49,10 +50,10 @@ public class BuyerDashController {
     }
 
     @PostMapping("/order/new")
-    public String placeNewOrder(@ModelAttribute Order order) {
+    public void placeNewOrder(@RequestBody Order order) {
         System.out.println(order.toString());
-        order = this.service.placeOrder(order);
-        return "redirect:/buyerDashboard";
+        //order = this.service.placeOrder(order);
+        //return "redirect:/buyerDashboard";
     }
 
     @PostMapping("/{id}")

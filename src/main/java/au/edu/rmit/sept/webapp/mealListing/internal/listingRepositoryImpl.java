@@ -135,7 +135,7 @@ public class listingRepositoryImpl implements listingRepository{
     @Override
     //used for the search.html page - gets listings and cook information, filtering/sorting/searching if needed
     public List<ListingWithCook> getListingsAndCooks(SearchFilterSort userSearch) {
-        String query = "select l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.ingredients, l.price, l.portions, l.streetAddress, l.cityAddress, l.stateAddress, l.postcodeAddress, l.pickupDate, l.pickupTimes, l.dateReleased, l.mealRating, " +
+        String query = "select l.id, l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.ingredients, l.price, l.portions, l.streetAddress, l.cityAddress, l.stateAddress, l.postcodeAddress, l.pickupDate, l.pickupTimes, l.dateReleased, l.mealRating, " +
                        "u.firstname, u.lastname, u.bio, u.rating, u.cuisines " +
                        "from listings as l join users as u on l.cookid = u.id";
 

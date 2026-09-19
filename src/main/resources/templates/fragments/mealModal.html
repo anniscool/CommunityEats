@@ -132,22 +132,28 @@
                             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                         </div>
                         <div class="offcanvas-body">
-                            <form method="POST" action="@{/buyerDashboard/order/new}" enctype="multipart/form-data" id="checkout">
+                            <form th:method="POST" action="@{/buyerDashboard/order/new}" id="checkout">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
                                 <div class="vstack justify-content-between">
                                     <h6 class="name">Meal Title</h6>
                                     <div class="hstack justify-content-between my-3 gap-3">
                                         <label class="me-auto">Quantity
-                                            <input type="number" min="1" max="portions" value="1" class="form-control">
+                                            <input type="number" min="1" max="*{portions}" value="1" class="form-control orderQuantity">
                                         </label>
                                         <p class="cost">Per serve: $</p>
                                     </div>
                                     <label>Pickup Time
-                                        <input type="time" class="form-control">
-<!--                                        <select id="pickupTime" class="form-select">-->
-<!--&lt;!&ndash;                                            dynamically populate with pickup times&ndash;&gt;-->
-<!--                                        </select>-->
+<!--                                        <input type="time" class="form-control">-->
+                                        <select id="pickupTime" class="form-select">
+<!--                                            dynamically populate with pickup times-->
+                                        </select>
+                                    </label>
+                                    <hr>
+                                    <label><b>Total Price:</b> $
+                                        <input type="number" disabled class="totalPrice">
                                     </label>
                                     <input type= "hidden" class="id" name="id">
+                                    <input type= "hidden" class="selectedTime" name="selectedTime">
 
                                     <button class="btn bg-success text-white m-3" type="submit">Confirm Order</button>
                                 </div>
