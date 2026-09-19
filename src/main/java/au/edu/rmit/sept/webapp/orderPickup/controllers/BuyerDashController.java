@@ -1,6 +1,8 @@
 package au.edu.rmit.sept.webapp.orderPickup.controllers;
 
+import au.edu.rmit.sept.webapp.orderPickup.models.CookStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderWithMealCook;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
@@ -14,9 +16,11 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.awt.*;
+import java.sql.Time;
 import java.util.Collection;
 
 import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
+import org.springframework.web.servlet.ModelAndView;
 
 
 //NOTE i have changed this into a rest controller, which means your redirects must go into the non-rest controller or use HttpServlet (which i dont recommend)
@@ -36,7 +40,7 @@ public class BuyerDashController {
 
     //@GetMapping("/buyerDashboard")
     @GetMapping
-    String all(Model model) {
+    ModelAndView all(Model model) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
@@ -50,23 +54,35 @@ public class BuyerDashController {
         model.addAttribute("pastOrders", pastOrders);
 
         //change the return
-        return "orderPickup/buyerDashboard.html";
+        return new ModelAndView("orderPickup/buyerDashboard.html");
     }
 
     @PostMapping(value = "/order/new", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
-    public void placeNewOrder(@ModelAttribute Order order) {
-        System.out.println(order.toString());
-        //this.service.placeOrder(order);
-        //return "redirect:/buyerDashboard";
+    public ModelAndView placeNewOrder(@ModelAttribute Order order) {
+        //System.out.println(order.toString());
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User buyer = userRepo.findUserByEmail(email);
+
+        order.setBuyerID(buyer.getId());
+        order.setOrderStatus(OrderStatus.unconfirmed);
+        order.setCookStatus(CookStatus.NEW_ORDER);
+
+        // set the pickup time manually because it's not reading :'(
+        order.setPickupTime(Time.valueOf("12:30:00"));
+
+        this.service.placeOrder(order);
+        return new ModelAndView("redirect:/buyerDashboard");
     }
 
     @PostMapping("/{id}")
     /**
      * Use a POST request instead of delete to cancel an order
      */
-    public String delete(@PathVariable long id) {
+    public ModelAndView delete(@PathVariable long id) {
         this.service.cancelOrder(id);
         //change the return
-        return "redirect:/buyerDashboard";
+        return new ModelAndView("redirect:/buyerDashboard");
     }
 }

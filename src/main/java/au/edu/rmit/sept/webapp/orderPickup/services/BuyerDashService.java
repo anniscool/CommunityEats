@@ -12,7 +12,7 @@ public interface BuyerDashService {
     public Collection<Order> getAllOrders();
     public Collection<Order> getAllOrdersByBuyerID(long buyerID);
     public Optional<Order> getOrderById(long orderID);
-    public Order placeOrder(Order order);
+    public void placeOrder(Order order);
     public void cancelOrder(long orderID);
 
     public Collection<OrderWithMealCook> getAllOrderDetailsByBuyerID(long buyerID);

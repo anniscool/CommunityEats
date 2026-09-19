@@ -35,8 +35,8 @@ public class BuyerDashServiceImpl implements BuyerDashService {
     }
 
     @Override
-    public Order placeOrder(Order order) {
-        return repository.create(order);
+    public void placeOrder(Order order) {
+        repository.create(order);
     }
 
     @Override

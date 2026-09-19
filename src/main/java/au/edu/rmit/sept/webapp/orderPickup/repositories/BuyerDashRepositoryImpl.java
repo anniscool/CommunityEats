@@ -1,10 +1,11 @@
 package au.edu.rmit.sept.webapp.orderPickup.repositories;
 
+import au.edu.rmit.sept.webapp.orderPickup.models.CookStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderWithMealCook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.datasource.init.UncategorizedScriptException;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
@@ -103,13 +104,13 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     }
 
     @Override
-    public Order create(Order order) {
+    public void create(Order order) {
         try {
             Connection connection = this.source.getConnection();
             PreparedStatement stm = connection.prepareStatement("INSERT INTO Orders (orderStatus, cookStatus," +
                     " quantity, pickupTime, total, mealID, buyerID) VALUES (?, ?, ?, ?, ?, ?, ?);");
-            stm.setString(1, order.getOrderStatus());
-            stm.setString(2, order.getCookStatus());
+            stm.setString(1, OrderStatus.unconfirmed.toString());
+            stm.setString(2, CookStatus.NEW_ORDER.getDatabaseValue());
             stm.setInt(3, order.getQuantity());
             stm.setTime(4, order.getPickupTime());
             stm.setDouble(5, order.getTotal());
@@ -122,14 +123,14 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
                 throw new SQLException("Error while inserting order: " + order);
             }
 
-            ResultSet generatedKeys = stm.getGeneratedKeys();
-            if (generatedKeys.next()) {
-                Long id = generatedKeys.getLong(1);
-                return new Order(id, order.getOrderStatus(), order.getCookStatus(), order.getQuantity(), order.getPickupDate(),
-                        order.getPickupTime(), order.getTimePlaced(), order.getTotal(), order.getMealID(), order.getBuyerID());
-            } else {
-                throw new SQLException("Creating order failed, no ID obtained.");
-            }
+//            ResultSet generatedKeys = stm.getGeneratedKeys();
+//            if (generatedKeys.next()) {
+//                Long id = generatedKeys.getLong(1);
+//                return new Order(id, order.getOrderStatus(), order.getCookStatus(), order.getQuantity(), order.getPickupDate(),
+//                        order.getPickupTime(), order.getTimePlaced(), order.getTotal(), order.getMealID(), order.getBuyerID());
+//            } else {
+//                throw new SQLException("Creating order failed, no ID obtained.");
+//            }
 
         } catch (SQLException e) {
             throw new RuntimeException("Error in creating order", e);
