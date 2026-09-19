@@ -64,13 +64,13 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     modalCuisine.value=listingCuisine;
 
     console.log("listing dietary:" + listingDietary);
-    const modalChecklistGlutenFree = document.getElementById("glutenfree");
-    const modalChecklistNutFree = document.getElementById("nutfree");
-    const modalChecklistVegan = document.getElementById("vegan");
-    const modalChecklistVegetarian = document.getElementById("vegetarian");
-    const modalChecklistHalal = document.getElementById("halal");
-    const modalChecklistKosher = document.getElementById("kosher");
-    const modalChecklistDairyFree = document.getElementById("dairyfree");
+    const modalChecklistGlutenFree = document.getElementById("GLUTENFREE");
+    const modalChecklistNutFree = document.getElementById("NUTFREE");
+    const modalChecklistVegan = document.getElementById("VEGAN");
+    const modalChecklistVegetarian = document.getElementById("VEGETARIAN");
+    const modalChecklistHalal = document.getElementById("HALAL");
+    const modalChecklistKosher = document.getElementById("KOSHER");
+    const modalChecklistDairyFree = document.getElementById("DAIRYFREE");
 
     try {
         //parses from json to string
@@ -79,40 +79,60 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         console.log("listing parse:" + newParse);
         //get it into a normal format and remove []
         const parseAgain = JSON.parse(newParse).slice(1, -1);
-        const removeQuotes = parseAgain.replace(/"/g, "");
-        console.log("remove: " + removeQuotes);
+        //remove
+        const removeQuotesandWhiteSpace = parseAgain.replace(/"/g, "").replace(/ /g, "");
+        console.log("remove extra parts: " + removeQuotesandWhiteSpace);
 
         //split into array
-        const dietaryTypeList = removeQuotes.split(",");
+        const dietaryTypeList = removeQuotesandWhiteSpace.split(",");
+        modalDietary.textContent=removeQuotesandWhiteSpace;
 
-        modalDietary.textContent=removeQuotes;
+        console.log("DIETARY TYPE LIST: " + dietaryTypeList);
+
+        //assign modal first
+        modalChecklistGlutenFree.checked = false;
+        modalChecklistDairyFree.checked = false;
+        modalChecklistKosher.checked = false;
+        modalChecklistNutFree.checked = false;
+        modalChecklistHalal.checked = false;
+        modalChecklistVegan.checked = false;
+        modalChecklistNutFree.checked = false;
 
         for (let i = 0; i < dietaryTypeList.length; i++) {
             const currDietaryType = dietaryTypeList[i];
             console.log("CurrDietaryType: " + i + " " + currDietaryType );
+
+            //i think the error is that its skipping the next if statement as it already hits gluten free???
+
             if (currDietaryType === "GLUTENFREE") {
+                console.log("VISITS GLUTENFREE");
                 modalChecklistGlutenFree.checked = true;
             }
             if (currDietaryType === "VEGAN") {
+                console.log("VISITS VEGAN");
                 modalChecklistVegan.checked = true;
             }
             if (currDietaryType === "VEGETARIAN") {
+                console.log("VISITS VEGETARIAN");
                 modalChecklistVegetarian.checked = true;
             }
             if (currDietaryType === "HALAL") {
+                console.log("VISITS HALAL");
                 modalChecklistHalal.checked = true;
             }
             if (currDietaryType === "KOSHER") {
+                console.log("VISITS KOSHER");
                 modalChecklistKosher.checked = true;
             }
             if (currDietaryType === "NUTFREE") {
+                console.log("VISITS NUTFREE");
                 modalChecklistNutFree.checked = true;
             }
             if (currDietaryType === "DAIRYFREE") {
+                console.log("VISITS DAIRYFREE");
                 modalChecklistDairyFree.checked = true;
             }
         }
-
     } catch (e){
         console.log("error: ",e);
     }

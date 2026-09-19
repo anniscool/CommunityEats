@@ -107,6 +107,8 @@ mealModal.addEventListener('show.bs.modal', function (event) {
 
     // set up the checkout sidebar
     const mealName = checkoutSidebar.querySelector('.name');
+    const mealID = checkoutSidebar.querySelector('.mealID');
+    const buyerID = checkoutSidebar.querySelector('.buyerID');
     const mealCost = checkoutSidebar.querySelector('.cost');
     const id = checkoutSidebar.querySelector('.id');
     const selectedTime = checkoutSidebar.querySelector('.selectedTime');
@@ -131,8 +133,10 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     console.log("the total price is " + totalPrice.value);
 
 
-
-
+    //NOTE PLEASE CHANGE IT THIS IS HARD CODED !!!!! - anna
+    buyerID.value= 2;
+    mealID.value=parseInt(listingID);
+    console.log("meal Id on checkout: " + mealID);
     mealName.textContent=listingName;
     mealCost.textContent="Cost per serve: $" + String(listingPrice.toFixed(2));
     id.value=listingID;
