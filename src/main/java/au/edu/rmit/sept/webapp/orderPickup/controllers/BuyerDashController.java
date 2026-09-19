@@ -24,6 +24,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 
 //NOTE i have changed this into a rest controller, which means your redirects must go into the non-rest controller or use HttpServlet (which i dont recommend)
+// https://stackoverflow.com/questions/38700790/how-to-return-an-html-page-from-a-restful-controller-in-spring-boot
 @RestController
 @RequestMapping("/buyerDashboard")
 public class BuyerDashController {
