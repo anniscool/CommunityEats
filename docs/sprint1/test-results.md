@@ -35,3 +35,7 @@ An image demonstrating the log for the above reading/searching meal listing test
 ###  Meal Listings (retrieving/reading meal listings, searching/filtering/sorting meal listings): Repository Tests
 An image demonstrating the log for the above reading/searching meal listing tests (ListingRepositoryImpl) can be found below. All test cases pass as of 18/09/2026.
 ![ListingRepostiory test log](../images/listingRepositoryImpl_reading_meal_listings_tests_hannah.png)
+
+### Meal Listings (retrieving meal listing details)
+An image demonstrating the log for the tests testing javascript in main.js (for searching/retrieving meal listing details) can be found below.
+![FrontendSearchTest.java test log](../images/searchfrontendtests-results.png)

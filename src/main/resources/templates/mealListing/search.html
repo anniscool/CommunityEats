@@ -48,9 +48,9 @@
 
                     <!-- Filtering  button -->
                     <div class="d-flex mx-2">
-                        <button type="button" class="btn dashboardPrimaryBtn" onclick="hideFilter()">Filter</button>
+                        <button type="button" class="btn dashboardPrimaryBtn" onclick="hideFilter()" id="filterResultsButton">Filter Results</button>
 <!--                    go straight to controller w no form parameters attached -->
-                        <a th:href="@{/search}" class="ms-2 btn dashboardPrimaryBtn">Reset</a>
+                        <a th:href="@{/search}" class="ms-2 btn dashboardPrimaryBtn">Reset Filters</a>
                     </div>
                 </div>
 
@@ -182,6 +182,7 @@
                 <div class="col" th:each="listing : ${allMealListings}">
                     <div class="mealCard border border-1 rounded-2" >
                         <a data-bs-toggle="modal" data-bs-target="#mealModal"
+                           th:id="${listing.id}"
                            th:attr="data-bs-name=${listing.name},
                                     data-bs-price=${listing.price},
                                     data-bs-description=${listing.description},

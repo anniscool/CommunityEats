@@ -83,7 +83,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     modalCookName.textContent = cookFirstName + ' ' + cookLastName;
     modalCookBio.textContent = cookBio;
     modalCookRating.textContent = cookRating;
-    modalCookCuisines.textContent = cookCuisines.slice(2, -2).replaceAll('\\', '').replaceAll("\"", "");
+    modalCookCuisines.textContent = cookCuisines;
 
     //update dietary type
     //remove previous children if another modal was opened

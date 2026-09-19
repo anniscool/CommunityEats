@@ -151,9 +151,7 @@ public class ListingControllerTest {
             .andExpect(content().string(containsString("No cook description")))
             .andExpect(content().string(containsString("Cost per serve: undefined")))
             .andExpect(content().string(containsString("Unknown cook name")))
-
         ;
-
     }
 
     @Test

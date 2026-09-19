@@ -2,7 +2,7 @@
 # Team: P06-07
 
 ## Sprint: 1
-## Date: 17/09/2026
+## Date: 18/09/2026
 
 ## Attended:
 Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <br> Hannah Pham <br> Shravani Bhosale

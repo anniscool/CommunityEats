@@ -45,7 +45,7 @@ public class ListingRepositoryImplTest {
     //updateListing()
     //deleteListing()
 
-    //retrieving listings
+    //retrieving/reading listings
     @Test
     void getAllListingsShouldHaveDefaultValues() {
         var listings = repo.getAllListings();
