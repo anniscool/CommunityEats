@@ -12,10 +12,6 @@
             background: #ffb6a1;
         }
 
-        /*.card-header:hover {*/
-        /*    background: #ff8d6c;*/
-        /*}*/
-
         .header {
             background: #ffbf9e;
             padding: 16px;
@@ -53,48 +49,9 @@
     <div layout:fragment="content">
 
         <div class="header">
-            <h1>Welcome back, Jane</h1>
+            <h1 th:text="'Welcome back, ' + ${buyer.firstName}">Hello User</h1>
             <h4>Check out your orders today!</h4>
         </div>
-
-        <div class="hstack justify-content-between">
-            <div class="card" style="width: 30%">
-                <div class="card-header">
-                    <div class="hstack justify-content-between">
-                        <h6>ACTIVE ORDERS</h6>
-                        <h6>🛒</h6>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <h4>2</h4>
-                </div>
-            </div>
-
-            <div class="card" style="width: 30%">
-                <div class="card-header">
-                    <div class="hstack justify-content-between">
-                        <h6>ORDERS COMPLETED</h6>
-                        <h6>✅</h6>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <h4>4</h4>
-                </div>
-            </div>
-
-            <div class="card" style="width: 30%">
-                <div class="card-header">
-                    <div class="hstack justify-content-between">
-                        <h6>TOTAL SPENT</h6>
-                        <h6>💳</h6>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <h4>$80.00</h4>
-                </div>
-            </div>
-        </div>
-
 
         <nav>
             <div class="nav nav-tabs" id="nav-tab" role="tablist">
@@ -104,53 +61,57 @@
                         type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Order History</button>
             </div>
         </nav>
+
         <div class="tab-content" id="nav-tabContent">
+
+<!--            For the Current Orders Display-->
             <div class="tab-pane fade show active" id="currentOrders" role="tabpanel" aria-labelledby="nav-home-tab">
 
-                <div class="card mb-3">
+                <h5 th:if="${orders == null or orders.empty}">No Current Orders</h5>
+
+                <div class="card mb-3" th:each="order : ${orders}">
                     <div class="card-header align-items-center">
                         <div class="hstack gap-3 justify-content-between">
-                            <p>ORDER ID</p>
-                            <div class="status px-3 py-2 bg-success-subtle rounded-4 me-auto">
+                            <p>ORD-<span th:text="${order.id}">ID</span></p>
+                            <div class="status px-3 py-2 rounded-4 me-auto" th:classappend="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted} ? 'bg-success-subtle' : 'bg-danger-subtle'">
                                 <div class="spinner-grow spinner-grow-sm text-success" role="status">
-                                    <span class="visually-hidden">hello</span>
+                                    <span class="visually-hidden">Loading...</span>
                                 </div>
-                                <p class="d-inline">Confirmed</p>
+                                <p class="d-inline" th:text="${order.orderStatus}">Confirmed</p>
                             </div>
-                            <p>Placed 9:14 AM</p>
+                            <p>Placed at <span th:text="${order.timePlaced}">9:14 AM</span></p>
                         </div>
                     </div>
                     <div class="card-body">
                         <div class="hstack gap-5 justify-content-between">
                             <div class="vstack me-auto">
                                 <p>COOK</p>
-                                <h5>Suzy Cooks</h5>
-                                <h6><i>34 Toorak Rd, Melbourne, VIC 3000</i></h6>
+                                <h5 th:text="${order.firstName} + ' ' + ${order.lastName}">Suzy Cooks</h5>
+                                <h6 th:text="${order.street} + ', ' + ${order.city} + ', ' + ${order.state} + ' ' + ${order.postcode}"><i>34 Toorak Rd, Melbourne, VIC 3000</i></h6>
                             </div>
                             <div class="vstack">
                                 <p>PICKUP TIME</p>
-                                <h5>12:30 PM</h5>
-                                <h6><u>Change Time</u></h6>
+                                <h5 th:text="${order.pickupTime}">12:30 PM</h5>
+
+<!--                                create a mock form to support the deletion of an order-->
+                                <form th:action="@{/buyerDashboard/{id}(id=${order.id})}" method="post">
+                                    <button type="submit" class="bg-danger-subtle">Cancel</button>
+                                </form>
+
                             </div>
                         </div>
                         <div>
-                            <ul class="list-group">
+                            <ul class="list-group my-2">
                                 <li class="list-group-item">
                                     <div class="hstack justify-content-between">
-                                        <p>2 x Jerk Chicken Plate</p>
-                                        <p>$32.00</p>
-                                    </div>
-                                </li>
-                                <li class="list-group-item">
-                                    <div class="hstack justify-content-between">
-                                        <p>2 x Rice & Peas</p>
-                                        <p>$8.00</p>
+                                        <p><span th:text="${order.quantity} + ' x ' + ${order.mealName}">2 x Jerk Chicken Plate</span></p>
+                                        <p th:text="${order.quantity} + ' x ' + ${order.price}">2</p>
                                     </div>
                                 </li>
                                 <li class="list-group-item total">
                                     <div class="hstack justify-content-between">
                                         <h6>TOTAL</h6>
-                                        <h6>$40.00</h6>
+                                        <h6 th:text="${order.total}">$40.00</h6>
                                     </div>
                                 </li>
                             </ul>
@@ -160,71 +121,30 @@
 
             </div>
 
+
+<!--            For the Order History-->
             <div class="tab-pane fade" id="orderHistory" role="tabpanel" aria-labelledby="nav-profile-tab">
 
-                <div class="card mb-3">
+                <h5 th:if="${pastOrders == null or pastOrders.empty}">No Previous Orders</h5>
+
+                <div class="card mb-3" th:each="past : ${pastOrders}">
                     <div class="card-header align-items-center">
                         <div class="hstack justify-content-between">
-                            <p>ORDER ID</p>
-                            <p>31/12/2025, 5:00 PM</p>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div class="hstack gap-5 justify-content-between me-auto">
-                            <div class="vstack me-auto">
-                                <h5>Alice Smith</h5>
-
-                                <div>
-                                    <ul class="list-group">
-                                        <li class="list-group-item">
-                                            <div class="hstack justify-content-between">
-                                                <p>2 x Cali Burrito</p>
-                                                <p>$30.00</p>
-                                            </div>
-                                        </li>
-                                        <li class="list-group-item">
-                                            <div class="hstack justify-content-between">
-                                                <p>1 x Large Fries</p>
-                                                <p>$10.00</p>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-
-                            </div>
-                            <div class="vstack">
-                                <p>TOTAL</p>
-                                <h5>$40.00</h5>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="card mb-3">
-                    <div class="card-header align-items-center">
-                        <div class="hstack justify-content-between">
-                            <p>ORDER ID</p>
-                            <p>3/12/2025, 12:00 PM</p>
+                            <p th:text="'ORD-' + ${past.id}">ORDER ID</p>
+                            <p th:text="${past.pickupDate} + ', ' + ${past.pickupTime}">3/12/2025, 12:00 PM</p>
                         </div>
                     </div>
                     <div class="card-body">
                         <div class="vstack gap-5 justify-content-between ">
                             <div class="vstack">
-                                <h5>Alice Smith</h5>
+                                <h5 th:text="${past.firstName} + ' ' + ${past.lastName}">Alice Smith</h5>
 
                                 <div>
                                     <ul class="list-group">
                                         <li class="list-group-item">
                                             <div class="hstack justify-content-between">
-                                                <p>2 x Cali Burrito</p>
-                                                <p>$30.00</p>
-                                            </div>
-                                        </li>
-                                        <li class="list-group-item">
-                                            <div class="hstack justify-content-between">
-                                                <p>1 x Large Fries</p>
-                                                <p>$10.00</p>
+                                                <p><span th:text="${past.quantity} + ' x ' + ${past.mealName}">2 x Jerk Chicken Plate</span></p>
+                                                <p th:text="${past.quantity} + ' x ' + ${past.price}">2</p>
                                             </div>
                                         </li>
                                     </ul>
@@ -232,7 +152,7 @@
 
                             </div>
                             <div class="hstack ms-auto">
-                                <h5>TOTAL: $40.00</h5>
+                                <h5 th:text="'TOTAL: $' + ${past.total}">$40.00</h5>
                             </div>
                         </div>
 
@@ -243,6 +163,7 @@
         </div>
 
     </div>
+
 </main>
 
 </body>

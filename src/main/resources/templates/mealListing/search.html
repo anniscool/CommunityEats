@@ -179,7 +179,7 @@
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
 
                 <!-- wrapper div to put col on, so that margin around mealCards doesn't mess up bootstrap-->
-                <div class="col" th:each="listing : ${allMealListings}">
+                <div class="col" th:each="listing : ${pagedMealListings.content}">
                     <div class="mealCard border border-1 rounded-2" >
                         <a data-bs-toggle="modal" data-bs-target="#mealModal"
                            th:id="${listing.id}"
@@ -235,20 +235,33 @@
             </div>
         </div>
 
+<!--        //baeldung pagination-->
+<!--        <div th:if="${pagedMealListings.totalPages > 0}" class="pagination"-->
+<!--             th:each="pageNumber : ${pageNumbers}">-->
+
+<!--            <a th:href="@{/search(size=${pagedMealListings.size}, page=${pageNumber})}"-->
+<!--               th:text="${pageNumber}"-->
+<!--               th:class="${(pageNumber==pagedMealListings.number + 1)} ? 'active' : ''"></a>-->
+<!--        </div>-->
+
         <!-- get meal modal template -->
         <div th:replace="~{fragments/mealModal :: mealModal}"></div>
 
-        <!-- hardcoded pagination from bootstrap -->
+        <!-- hardcoded pagination from bootstrap combined with baeldung pagination-->
         <nav class="bg-transparent p-2" aria-label="Meal Listing Pagination">
-            <ul class="pagination justify-content-center ">
-                <li class="page-item disabled">
-                    <a class="page-link" href="#" tabindex="-1">Previous</a>
-                </li>
-                <li class="page-item"><a class="page-link text-dark" href="#">1</a></li>
-                <li class="page-item"><a class="page-link text-dark" href="#">2</a></li>
-                <li class="page-item"><a class="page-link text-dark" href="#">3</a></li>
-                <li class="page-item">
-                    <a class="page-link text-dark" href="#">Next</a>
+            <ul th:if="${pagedMealListings.totalPages > 0}" class="pagination justify-content-center ">
+
+                <li th:each="pageNumber : ${pageNumbers}" class="page-item">
+                    <a th:href="@{/search(size=${pagedMealListings.size}, page=${pageNumber},
+                       search=${userSearch.search},
+                       cuisineType=${userSearch.cuisineType},
+                       dietaryType=${userSearch.dietaryType},
+                       minPrice=${userSearch.minPrice},
+                       maxPrice=${userSearch.maxPrice},
+                       suburb=${userSearch.suburb},
+                       sort=${userSearch.sort})}"
+                       th:text="${pageNumber}"
+                       th:class="${(pageNumber==pagedMealListings.number + 1)} ? 'paginationActive page-link text-dark' : 'page-link text-dark'"></a>
                 </li>
             </ul>
         </nav>

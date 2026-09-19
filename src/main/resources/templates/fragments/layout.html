@@ -44,23 +44,26 @@
 <!--        links -->
             <div class='navbar sticky-md-top text-white' sec:authorize="!isAuthenticated()">
                 <a href="/aboutUs">About Us</a>
+                <a href="/search">Search Meals</a>
                 <a href="/signup">Sign Up</a>
                 <a href="/login">Log in</a>
             </div>
             <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('ROLE_buyer')">
                 <a href="/aboutUs">About Us</a>
-                <a href="/search">Search Meals</a>
                 <a href="/buyerProfile">Buyer Profile</a>
                 <a href="/buyerDashboard">Buyer Dashboard</a>
-                <a href="/order">Order Meals</a>
-                <a href="/login?logout">Logout</a>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">Logout</button>
+                </form>
             </div>
             <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('ROLE_cook')">
                 <a href="/aboutUs">About Us</a>
                 <a href="/listing">Search Meals</a>
                 <a href="/cookProfile">Cook Profile</a>
-                <a href="/cookDashboard">Cook Dashboard</a>
-                <a href="/login?logout">Logout</a>
+                <a href="/order">Cook Dashboard</a>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">Logout</button>
+                </form>
             </div>
     </nav>
 </div>

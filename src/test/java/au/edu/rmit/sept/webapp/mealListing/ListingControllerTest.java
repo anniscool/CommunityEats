@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.mockito.Mockito.mock;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+import static org.hamcrest.Matchers.*;
 
 
 import java.sql.Time;
@@ -251,5 +252,52 @@ public class ListingControllerTest {
                 .andExpect(content().string(containsString("$15.00")))
         ;
     }
+
+    //testing pagination
+
+    @Test
+    void shouldNotShowMoreThanOnePageIfTwelveListingsOrLess() throws Exception {
+
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("page=1")))
+                .andExpect(content().string(not(containsString("page=2"))))
+        ;
+    }
+
+    @Test
+    void shouldShowTwoPagesIfMoreThanTwelveListings() throws Exception {
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+        ListingWithCook listing2 = new ListingWithCook();
+        ListingWithCook listing3 = new ListingWithCook();
+        ListingWithCook listing4 = new ListingWithCook();
+        ListingWithCook listing5 = new ListingWithCook();
+        ListingWithCook listing6 = new ListingWithCook();
+        ListingWithCook listing7 = new ListingWithCook();
+        ListingWithCook listing8 = new ListingWithCook();
+        ListingWithCook listing9 = new ListingWithCook();
+        ListingWithCook listing10 = new ListingWithCook();
+        ListingWithCook listing11 = new ListingWithCook();
+        ListingWithCook listing12 = new ListingWithCook();
+        ListingWithCook listing13 = new ListingWithCook();
+
+        List<ListingWithCook> listings = List.of(listing, listing2, listing3, listing4, listing5, listing6,
+                listing7, listing8, listing9, listing10, listing11, listing12, listing13);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("page=2")));
+
+    }
+
 
 }
