@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <link rel="stylesheet" href="mealListing/search.css">
+    <link rel="stylesheet" href="mealListing/cookListing.css">
+    <link rel="stylesheet" href="mealListing/deleteModal.css">
+    <script th:src="@{/js/deleteModal.js}" defer></script>
+
+</head>
+<body>
+
+<!--reference: https://o7planning.org/11975/bootstrap-modal-->
+<div th:fragment="deleteModal">
+    <div class="modal" id="deleteModal" tabindex="-1">
+        <form class="modal-dialog modal-xl modal-dialog-centered" th:method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <!--                content actually viewable?-->
+            <div class="modal-content">
+                <div class="modal-header d-flex justify-content between">
+                    <h1>Delete listing?</h1>
+                </div>
+                <input type= "hidden" class="id" name="id">
+
+                <div class="tab-content" id="nav-tabContent">
+                    <div class="padding">
+                        <div class="center">
+                            <button type="submit" class="optionBtn">Yes</button>
+                            <button data-bs-dismiss="modal" class="optionBtn">No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+</div>
+</body>
+</html>

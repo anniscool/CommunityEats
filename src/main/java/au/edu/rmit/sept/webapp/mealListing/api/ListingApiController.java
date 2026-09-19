@@ -187,9 +187,18 @@ public class ListingApiController {
         return new ResponseEntity<>(headers, HttpStatus.FOUND);
     }
 
-    @PostMapping("/listings/{id}")
-    public int deleteListingById(@PathVariable("id") int id){
-        return listingRepository.deleteByListingId(id);
+    @PostMapping(value="/listing/delete/{id}")
+    public ResponseEntity<Void> deleteListingById(
+            @PathVariable int id ){
+
+        //find listing
+        Listing currListing = listingRepository.getListingById(id);
+        System.out.println("listing to delete: " + currListing);
+
+        listingRepository.deleteByListingId(id);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setLocation(URI.create("/cooklisting"));
+        return new ResponseEntity<>(headers, HttpStatus.FOUND);
     }
 
     @GetMapping("/listings/cook/{id}")

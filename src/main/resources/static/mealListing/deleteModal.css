@@ -1,0 +1,26 @@
+.optionBtn {
+    margin-top: 12px;
+    margin-bottom: 12px;
+    background-color: var(--mandarin);
+    width: 80px;
+    height: 50px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-family: 'Raleway', Arial, sans-serif;
+    border: #975820;
+}
+
+.optionBtn:hover{
+    background-color: #975820;
+}
+
+.center{
+    justify-content: center;
+    display: flex;
+    align-items: center;
+}
+
+.padding{
+    padding: 100px;
+}
