@@ -6,18 +6,21 @@ import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import java.awt.*;
 import java.util.Collection;
 
 import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
 
 
-@Controller
+//NOTE i have changed this into a rest controller, which means your redirects must go into the non-rest controller or use HttpServlet (which i dont recommend)
+@RestController
 @RequestMapping("/buyerDashboard")
 public class BuyerDashController {
 
@@ -46,13 +49,14 @@ public class BuyerDashController {
         model.addAttribute("buyer", buyer);
         model.addAttribute("pastOrders", pastOrders);
 
+        //change the return
         return "orderPickup/buyerDashboard.html";
     }
 
-    @PostMapping("/order/new")
-    public void placeNewOrder(@RequestBody Order order) {
+    @PostMapping(value = "/order/new", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
+    public void placeNewOrder(@ModelAttribute Order order) {
         System.out.println(order.toString());
-        //order = this.service.placeOrder(order);
+        //this.service.placeOrder(order);
         //return "redirect:/buyerDashboard";
     }
 
@@ -62,6 +66,7 @@ public class BuyerDashController {
      */
     public String delete(@PathVariable long id) {
         this.service.cancelOrder(id);
+        //change the return
         return "redirect:/buyerDashboard";
     }
 }

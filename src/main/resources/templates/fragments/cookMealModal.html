@@ -14,7 +14,7 @@
 <div th:fragment="cookMealModal">
     <div class="modal" id="cookMealModal" tabindex="-1">
         <form class="modal-dialog modal-xl modal-dialog-centered" enctype="multipart/form-data" th:method="POST">
-            <input type="hidden"th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
             <!--                content actually viewable?-->
             <div class="modal-content">
                 <input type= "hidden" class="id" name="id">
@@ -68,38 +68,38 @@
                                     <fieldset name="dietaryType" id="dietaryType"  >
                                         <ul class="rowTwo">
                                             <li>
-                                                <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" name="dietaryType" value="VEGETARIAN">
+                                                <label class="p2"  for="VEGETARIAN"><input type="checkbox" id="VEGETARIAN" name="dietaryType" value="VEGETARIAN">
                                                     Vegetarian
                                                 </label>
                                             </li>
                                             <li>
-                                                <label class="p2"  for="vegan"><input type="checkbox" id="vegan" name="dietaryType" value="VEGAN">
+                                                <label class="p2"  for="VEGAN"><input type="checkbox" id="VEGAN" name="dietaryType" value="VEGAN">
                                                     Vegan
                                                 </label>
                                             </li>
                                             <li>
-                                                <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" name="dietaryType" value="GLUTENFREE">
+                                                <label class="p2"  for="GLUTENFREE"><input type="checkbox" id="GLUTENFREE" name="dietaryType" value="GLUTENFREE">
                                                     Gluten Free
                                                 </label>
                                             </li>
                                             <li>
-                                                <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" name="dietaryType" value="DAIRYFREE">
+                                                <label class="p2"  for="DAIRYFREE"><input type="checkbox" id="DAIRYFREE" name="dietaryType" value="DAIRYFREE">
                                                     Dairy Free
                                                 </label>
 
                                             </li>
                                             <li>
-                                                <label class="p2"  for="halal"><input type="checkbox" id="halal" name="dietaryType" value="HALAL">
+                                                <label class="p2"  for="HALAL"><input type="checkbox" id="HALAL" name="dietaryType" value="HALAL">
                                                     Halal
                                                 </label>
                                             </li>
                                             <li>
-                                                <label class="p2" for="kosher"><input type="checkbox" id="kosher" name="dietaryType" value="KOSHER">
+                                                <label class="p2" for="KOSHER"><input type="checkbox" id="KOSHER" name="dietaryType" value="KOSHER">
                                                     Kosher
                                                 </label>
                                             </li>
                                             <li>
-                                                <label class="p2"  for="nutfree"><input type="checkbox" id="nutfree" name="dietaryType" value="NUTFREE">
+                                                <label class="p2"  for="NUTFREE"><input type="checkbox" id="NUTFREE" name="dietaryType" value="NUTFREE">
                                                     Nut free
                                                 </label>
                                             </li>
