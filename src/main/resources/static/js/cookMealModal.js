@@ -64,13 +64,12 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     modalCuisine.value=listingCuisine;
 
     console.log("listing dietary:" + listingDietary);
-    const modalChecklistGlutenFree = document.getElementById("glutenfree");
-    const modalChecklistNutFree = document.getElementById("nutfree");
-    const modalChecklistVegan = document.getElementById("vegan");
-    const modalChecklistVegetarian = document.getElementById("vegetarian");
-    const modalChecklistHalal = document.getElementById("halal");
-    const modalChecklistKosher = document.getElementById("kosher");
-    const modalChecklistDairyFree = document.getElementById("dairyfree");
+    const modalChecklistGlutenFree = document.getElementById("GLUTENFREE");
+    const modalChecklistNutFree = document.getElementById("NUTFREE");
+    const modalChecklistSoyFree = document.getElementById("SOYFREE");
+    const modalChecklistEggFree = document.getElementById("EGGFREE");
+    const modalChecklistDairyFree = document.getElementById("DAIRYFREE");
+    const modalChecklistLactoseFree = document.getElementById("LACTOSEFREE");
 
     try {
         //parses from json to string
@@ -80,12 +79,13 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         //get it into a normal format and remove []
         const parseAgain = JSON.parse(newParse).slice(1, -1);
         const removeQuotes = parseAgain.replace(/"/g, "");
-        console.log("remove: " + removeQuotes);
+        const removeExtraSpaces = removeQuotes.replace(/ /g, "");
+        console.log("remove: " + removeExtraSpaces);
 
         //split into array
-        const dietaryTypeList = removeQuotes.split(",");
+        const dietaryTypeList = removeExtraSpaces.split(",");
 
-        modalDietary.textContent=removeQuotes;
+        modalDietary.textContent=removeExtraSpaces;
 
         for (let i = 0; i < dietaryTypeList.length; i++) {
             const currDietaryType = dietaryTypeList[i];
@@ -93,23 +93,20 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
             if (currDietaryType === "GLUTENFREE") {
                 modalChecklistGlutenFree.checked = true;
             }
-            if (currDietaryType === "VEGAN") {
-                modalChecklistVegan.checked = true;
+            if (currDietaryType === "LACTOSEFREE") {
+                modalChecklistLactoseFree.checked = true;
             }
-            if (currDietaryType === "VEGETARIAN") {
-                modalChecklistVegetarian.checked = true;
+            if (currDietaryType === "SOYFREE") {
+                modalChecklistSoyFree.checked = true;
             }
-            if (currDietaryType === "HALAL") {
-                modalChecklistHalal.checked = true;
-            }
-            if (currDietaryType === "KOSHER") {
-                modalChecklistKosher.checked = true;
-            }
-            if (currDietaryType === "NUTFREE") {
-                modalChecklistNutFree.checked = true;
+            if (currDietaryType === "EGGFREE") {
+                modalChecklistEggFree.checked = true;
             }
             if (currDietaryType === "DAIRYFREE") {
                 modalChecklistDairyFree.checked = true;
+            }
+            if (currDietaryType === "NUTFREE"){
+                modalChecklistNutFree.checked = true;
             }
         }
 
