@@ -114,11 +114,31 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         console.log("error: ",e);
     }
 
-    //update image
+    //IMAGE UPDATING
+
+    //update image in api
     const modalImage = document.getElementById("listingImage");
+
+    //preload
     modalImage.src = listingImg;
 
+    //upload image in the view
+    const imgUpload = document.getElementById("imageFile");
+    const imagePlacement = document.getElementById("listingImage");
+
+    //if a new image has been uploaded
+    //https://stackoverflow.com/questions/4459379/preview-an-image-before-it-is-uploaded
+    imgUpload.onchange = evt => {
+        console.log("Reached img upload")
+        if (imagePlacement && imgUpload.files && imgUpload.files[0]){
+            console.log("Imgupload");
+            imagePlacement.src = URL.createObjectURL(imgUpload.files[0]);
+        }
+    }
+
     modalIngredients.value=listingIngredients.slice(1, -1);
+
+    // POSTING AND FORM
 
     const form = cookMealModal.querySelector("form");
 
@@ -132,3 +152,4 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     form.action = `/api/listing/${listingId}?${csrfParam}=${csrfToken}`;
 
 });
+
