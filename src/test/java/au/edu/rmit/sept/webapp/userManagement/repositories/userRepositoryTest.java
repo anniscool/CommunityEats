@@ -74,4 +74,35 @@ public class userRepositoryTest {
     void shouldReturnFalseIfEmailNotExists() {
         assertFalse(userRepository.searchUserByEmail("nobody@email.com"));
     }
+
+
+    @Test
+    void shouldUpdateCookProfileInDatabase() throws Exception {
+
+        User cook = new User();
+        cook.setFirstName("Old");
+        cook.setLastName("Cook");
+        cook.setEmail("cook@email.com");
+        cook.setPassword("hashedPassword");
+        cook.setUserType("cook");
+        cook.setPhoneNum("0412345678");
+        cook.setStreet("12 Collins St");
+        cook.setPostcode("3000");
+        cook.setState("VIC");
+
+        userRepository.insertUser(cook);
+
+        User saved = userRepository.findByEmail("cook@email.com");
+
+        saved.setFirstName("New");
+        saved.setCity("Melbourne");
+        saved.setBio("Updated bio");
+
+        userRepository.updateCookProfile(saved);
+
+        User updated = userRepository.findByEmail("cook@email.com");
+        assertEquals("New", updated.getFirstName());
+        assertEquals("Melbourne", updated.getCity());
+        assertEquals("Updated bio", updated.getBio());
+    }
 }

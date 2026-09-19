@@ -39,3 +39,23 @@ An image demonstrating the log for the above reading/searching meal listing test
 ### Meal Listings (retrieving meal listing details)
 An image demonstrating the log for the tests testing javascript in main.js (for searching/retrieving meal listing details) can be found below.
 ![FrontendSearchTest.java test log](../images/searchfrontendtests-results.png)
+
+### User Management: Controller tests (sign up, login, cookProfile, and buyerProfile)
+Sign up controller test: (signUpControllerTest.java)
+![img.png](../images/signUpControllerTestScreenshot.png)
+
+
+Cook profile controller test: (cookProfileControllerTest.java)
+![img_1.png](../images/cookProfileControllerTestsScreenshot.png)
+
+### User Management: Repository tests 
+User repository tests: (userRepositoryTest.java)
+![img_2.png](../images/userRepoTestsScreenshot.png)
+
+
+### Order and Pickup: Buyer Dashboard Controller Tests
+![../images/BuyerDashControllerTest.png](../images/BuyerDashControllerTest.png)
+
+### Order and Pickup: Buyer Dashboard Repository Tests
+![../images/BuyerDashRepoTest.png](../images/BuyerDashRepoTest.png)
+Please note: when the whole file is run, or when run through the command line, the tests are shown to fail. However, the tests pass when run individually.

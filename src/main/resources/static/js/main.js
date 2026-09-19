@@ -9,10 +9,13 @@ function hideFilter() {
 //function: this updates the meal modal content dynamically for the search.html page.
 //reference: https://getbootstrap.com/docs/5.0/components/modal/#varying-modal-content
 const mealModal = document.getElementById("mealModal");
+const checkoutSidebar = document.getElementById("offcanvasRight");
 
 mealModal.addEventListener('show.bs.modal', function (event) {
 
     //get the values to from the listing
+    const listingID = event.relatedTarget.getAttribute("data-bs-id");
+    console.log("listing id: " + listingID);
     const listingName = event.relatedTarget.getAttribute('data-bs-name');
     const listingPrice = parseFloat(event.relatedTarget.getAttribute('data-bs-price'));
     const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
@@ -100,4 +103,63 @@ mealModal.addEventListener('show.bs.modal', function (event) {
         modalDietary.appendChild(dietaryTag);
     }
 
+
+
+    // set up the checkout sidebar
+    const mealName = checkoutSidebar.querySelector('.name');
+    const mealID = checkoutSidebar.querySelector('.mealID');
+    const buyerID = checkoutSidebar.querySelector('.buyerID');
+    const mealCost = checkoutSidebar.querySelector('.cost');
+    const id = checkoutSidebar.querySelector('.id');
+    const selectedTime = checkoutSidebar.querySelector('.selectedTime');
+    const totalPrice = checkoutSidebar.querySelector('.totalPrice');
+    const orderQuantity = checkoutSidebar.querySelector('.orderQuantity');
+
+    const pickupTimes = listingPickupTimes.slice(1, -1).split(", ");
+    const selectDropdown = checkoutSidebar.querySelector('.form-select');
+
+    // get rid of the old times for the previous listing
+    selectDropdown.replaceChildren();
+    // dynamically populate with the times for this listing
+    pickupTimes.forEach(time => {
+        let option = document.createElement("option");
+        option.value = time;
+        option.textContent = time;
+        selectDropdown.appendChild(option);
+    })
+
+    orderQuantity.value = 1;
+    totalPrice.value = listingPrice * orderQuantity.value;
+    console.log("the total price is " + totalPrice.value);
+
+
+    //NOTE PLEASE CHANGE IT THIS IS HARD CODED !!!!! - anna
+    buyerID.value= 2;
+    mealID.value=parseInt(listingID);
+    console.log("meal Id on checkout: " + mealID);
+    mealName.textContent=listingName;
+    mealCost.textContent="Cost per serve: $" + String(listingPrice.toFixed(2));
+    id.value=listingID;
+    selectedTime.value=selectDropdown.value;
+    console.log("the value of id is " + id.value);
+    console.log("the selected time is " + selectDropdown.value);
+
+    selectDropdown.addEventListener("change", function () {
+        selectedTime.value=selectDropdown.value;
+        console.log("the selected time element is updated to " + selectedTime.value);
+    })
+
+    orderQuantity.addEventListener("change", (e) => {
+        totalPrice.value = listingPrice * orderQuantity.value;
+        console.log("the total price is updated to: " + totalPrice.value);
+    })
+
+    //get the csfr tokens
+    const csrfToken = document.querySelector('input[name="_csrf"]').value;
+    const csrfParam = document.querySelector('input[name="_csrf"]').getAttribute('name');
+
+    // submit the form
+    const form = mealModal.querySelector('form');
+    // form.action = `/buyerDashboard/order/new`;
+    form.action = `/buyerDashboard/order/new?${csrfParam}=${csrfToken}`;
 });
