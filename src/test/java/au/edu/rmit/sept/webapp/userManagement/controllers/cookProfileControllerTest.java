@@ -38,7 +38,7 @@ public class cookProfileControllerTest {
     private UserRepository userRepository;
 
     @Test
-    @WithMockUser(username = "johndoe@email.com")
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
     void shouldDisplayCookProfilePage() throws Exception {
 
         //builds a fake User object
@@ -57,7 +57,7 @@ public class cookProfileControllerTest {
 
 
     @Test
-    @WithMockUser(username = "johndoe@email.com")
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
     void shouldUpdateProfileOnValidSubmit() throws Exception {
 
         //represents user's current saved profile before updating
@@ -84,7 +84,7 @@ public class cookProfileControllerTest {
 
 
     @Test
-    @WithMockUser(username = "johndoe@email.com")
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
     void shouldRejectMissingFirstName() throws Exception {
 
         User existingCook = new User();
@@ -105,7 +105,7 @@ public class cookProfileControllerTest {
 
 
     @Test
-    @WithMockUser(username = "johndoe@email.com")
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
     void shouldRejectInvalidPhoneNumber() throws Exception {
 
         User existingCook = new User();
