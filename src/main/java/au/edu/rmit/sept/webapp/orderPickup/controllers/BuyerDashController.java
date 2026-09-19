@@ -34,7 +34,6 @@ public class BuyerDashController {
     @GetMapping
     String all(Model model) {
 
-        // need to get the user id tho
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
@@ -45,9 +44,6 @@ public class BuyerDashController {
         model.addAttribute("orders", orders);
         model.addAttribute("buyer", buyer);
         model.addAttribute("pastOrders", pastOrders);
-
-        // need to accept the user ID as a parameter - shouldn't be able to be modified
-        // get the order list by user ID
 
         return "orderPickup/buyerDashboard.html";
     }
