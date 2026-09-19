@@ -70,6 +70,8 @@
                 <div>
                     <label class="mealLabel">Dietary</label>
                     <p class="p2">Select all that apply</p>
+                    <input class="dietaryType" type="hidden">
+
                     <fieldset name = "dietaryType" id = "dietaryType" >
                         <ul class="row">
                             <li>
@@ -111,7 +113,16 @@
                     <label class="mealLabel">Ingredients <span style="color:darkred" >
                         *
                     </span></label>
+
+                    <div id="display" name="display" class="tagDisplay">
+                    </div>
+                    <input id="ingredientsInput" name="ingredientsInput" class="inputShortText">
+                    <div class="rightAlign">
+                        <button type="button" name="addIngredientsBtn" id="addIngredientsBtn" class="submitBtn">+ Add</button>
+                    </div>
+                    <!--
                     <textarea required name="ingredients" id="ingredients" placeholder="e.g flour, eggs, cream" class="inputLongText" type="text"></textarea>
+                    -->
                 </div>
 
                 <label>Pricing information</label>
@@ -184,16 +195,46 @@
                     </div>
                 </fieldset>
 
+                <!-- hidden list to post -->
+                <input type="hidden" class="ingredients" name="ingredients" id = ingredients>>
+
                 <div class="rightAlign">
                     <button class="submitBtn" type="submit">Publish</button>
                 </div>
             </form>
         </div>
+        <script>
+            const addIngredientsBtn = document.getElementById("addIngredientsBtn");
+            const ingredientsInput = document.getElementById("ingredientsInput");
+            const display = document.getElementById("display");
+            const ingredients = document.getElementById("ingredients");
+            const ingredientsList = [];
+            console.log("script running");
+
+            //wait for button click
+            addIngredientsBtn.addEventListener('click', () => {
+                    const createTag = document.createElement("span");
+                    const ingredient = ingredientsInput.value;
+                    console.log("listing: " + ingredient);
+
+                    ingredientsList.push(ingredient);
+
+                    if (ingredient !== ""){
+                        createTag.textContent=ingredient;
+                        createTag.className="tag";
+                    }
+                    display.appendChild(createTag);
+                    ingredients.value = ingredientsList;
+
+                //reset input
+                    ingredientsInput.value ="";
+                }
+            )
+        </script>
     </div>
 
 </main>
 
 </body>
-
 
 </html>

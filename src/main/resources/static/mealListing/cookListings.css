@@ -155,3 +155,25 @@
     visibility: visible;
     transition-delay: 0.3s;
 }
+
+.tag {
+    margin-right: 2px;
+    margin-top: 2px;
+    padding: 3px 10px;
+    background-color: #f5f0cc;
+    border: 1px solid #c9b965;
+    border-radius: 100px;
+    color: #5a5215;
+    font-size: 0.75rem;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.tagDisplay {
+    margin-bottom: 5px;
+    margin-top: 2px;
+    max-width: 800px;
+    width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}

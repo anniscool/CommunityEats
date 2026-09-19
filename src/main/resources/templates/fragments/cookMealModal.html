@@ -62,9 +62,8 @@
                                 <div>
                                     <label class="label">Dietary</label>
                                     <p class="p2">Select all that apply</p>
-                                    <div class="dietaryType">
+                                    <input class="dietaryType" type="hidden">
 
-                                    </div>
                                     <fieldset name="dietaryType" id="dietaryType"  >
                                         <ul class="rowTwo">
                                             <li>
@@ -151,8 +150,22 @@
 
                                 <div>
                                     <h6 class="label">Ingredients</h6>
+                                    <!-- dynamically add ingredients -->
+                                    <div id="display" name="display" class="tagDisplay">
+                                        <span class="tag"> other </span>
+                                    </div>
+
+                                    <input placeholder="Input your ingredients" type="text" id="ingredientsInput" name="ingredientsInput" class="inputShortText">
+                                    <input class="ingredients" type="hidden" id="ingredients" name="ingredients">
+                                    <div class="rightAlign">
+                                        <button type="button" class="editBtn" id="addIngredientsBtn" name="addIngredientsBtn">
+                                            + Add
+                                        </button>
+                                    </div>
+                                    <!--
                                     <textarea name="ingredients" id="ingredients"  class="inputLongText ingredients">
-                            </textarea>
+                                    </textarea>
+                                    -->
                                 </div>
 
                                 <!-- pickup/availability details -->

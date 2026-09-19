@@ -46,17 +46,18 @@ public class ListingApiController {
     private static Map<Integer, Listing> allListings = new HashMap<>();
 
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})
-    public int addListing(@ModelAttribute Listing listing, @RequestParam ("ingredients") String inputIngredients,
+    public int addListing(@ModelAttribute Listing listing,
                           @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
                           @RequestParam("imageFile") MultipartFile imageFile,
                           HttpServletResponse response)
             throws JsonProcessingException {
 
+        /*
         //Convert HTML Param into list to set listing
         List<String> ingredientsList = List.of(inputIngredients.split(","));
         System.out.println(ingredientsList);
         listing.setIngredients(ingredientsList);
-
+*/
         //if empty then assign NULL
         if (inputDietaryType == null){
             listing.setDietaryType(null);
@@ -94,7 +95,6 @@ public class ListingApiController {
             }
         }
 
-        System.out.println("listing repo add:" + listingRepository.addListing(listing));
         return listingRepository.addListing(listing);
 
     }
