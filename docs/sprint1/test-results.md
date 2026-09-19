@@ -35,3 +35,15 @@ An image demonstrating the log for the above reading/searching meal listing test
 ###  Meal Listings (retrieving/reading meal listings, searching/filtering/sorting meal listings): Repository Tests
 An image demonstrating the log for the above reading/searching meal listing tests (ListingRepositoryImpl) can be found below. All test cases pass as of 18/09/2026.
 ![ListingRepostiory test log](../images/listingRepositoryImpl_reading_meal_listings_tests_hannah.png)
+
+### User Management: Controller tests (sign up, login, cookProfile, and buyerProfile)
+Sign up controller test: (signUpControllerTest.java)
+![img.png](../images/signUpControllerTestScreenshot.png)
+
+
+Cook profile controller test: (cookProfileControllerTest.java)
+![img_1.png](../images/cookProfileControllerTestsScreenshot.png)
+
+### User Management: Repository tests 
+User repository tests: (userRepositoryTest.java)
+![img_2.png](../images/userRepoTestsScreenshot.png)
