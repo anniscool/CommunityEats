@@ -241,4 +241,24 @@ public class cookProfileControllerTest {
         assertEquals("3000", captor.getValue().getPostcode());
         assertEquals("VIC", captor.getValue().getState());
     }
+
+    //boundary test ; bio of exactly 300 chars is accepted
+    @Test
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void bio300CharsAccepted() throws Exception {
+
+        User existingCook = new User();
+
+        existingCook.setEmail("johndoe@email.com");
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(existingCook);
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "Jane")
+                        .param("lastName", "Doe")
+                        .param("phoneNum", "0412345678")
+                        .param("bio", "a".repeat(300)))
+                .andExpect(status().isOk());
+        verify(userRepository).updateCookProfile(any(User.class));
+
+    }
 }

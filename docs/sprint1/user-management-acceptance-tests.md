@@ -111,3 +111,23 @@ The structure of this file is: there is 1 table per user story, with the user st
 | 4     |              |                  |                |           |
 | 5     |              |                  |                |           |
 | 6     |              |                  |                |           |
+
+## [user story here]
+| Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
+|-------|--------------|------------------|----------------|-----------|
+| 1     |              |                  |                |           |
+| 2     |              |                  |                |           |
+| 3     |              |                  |                |           |
+| 4     |              |                  |                |           |
+| 5     |              |                  |                |           |
+| 6     |              |                  |                |           |
+
+## [user story here]
+| Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
+|-------|--------------|------------------|----------------|-----------|
+| 1     |              |                  |                |           |
+| 2     |              |                  |                |           |
+| 3     |              |                  |                |           |
+| 4     |              |                  |                |           |
+| 5     |              |                  |                |           |
+| 6     |              |                  |                |           |
