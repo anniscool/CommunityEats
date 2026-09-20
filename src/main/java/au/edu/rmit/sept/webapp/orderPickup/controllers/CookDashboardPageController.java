@@ -2,7 +2,7 @@ package au.edu.rmit.sept.webapp.orderPickup.controllers;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.CookStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
-import au.edu.rmit.sept.webapp.orderPickup.services.OrderService;
+import au.edu.rmit.sept.webapp.orderPickup.services.CookDashboardService;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,14 +15,14 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Controller
-public class OrderPageController {
-    private final OrderService orderService;
+public class CookDashboardPageController {
+    private final CookDashboardService cookDashboardService;
 
-    public OrderPageController(OrderService orderService) {
-        this.orderService = orderService;
+    public CookDashboardPageController(CookDashboardService cookDashboardService) {
+        this.cookDashboardService = cookDashboardService;
     }
 
-    @GetMapping("/order")
+    @GetMapping("/cookDashboard")
     public String showOrderDashboard(
             @RequestParam(defaultValue = "all") String filter, @RequestParam(defaultValue = "1") int cookID,
             Model model) {
@@ -31,18 +31,18 @@ public class OrderPageController {
         // gets the orders depending on the selected filter
         switch (filter) {
             case "new":
-                orders = orderService.getOrdersByCookIDAndStatus(cookID, CookStatus.NEW_ORDER);
+                orders = cookDashboardService.getOrdersByCookIDAndStatus(cookID, CookStatus.NEW_ORDER);
                 break;
 
             case "preparing":
-                orders = orderService.getOrdersByCookIDAndStatus(cookID, CookStatus.PREPARING);
+                orders = cookDashboardService.getOrdersByCookIDAndStatus(cookID, CookStatus.PREPARING);
                 break;
 
             case "ready":
-                orders = orderService.getOrdersByCookIDAndStatus(cookID, CookStatus.READY);
+                orders = cookDashboardService.getOrdersByCookIDAndStatus(cookID, CookStatus.READY);
                 break;
 
-            default: orders = orderService.getActiveOrdersByCookID(cookID);filter = "all";
+            default: orders = cookDashboardService.getActiveOrdersByCookID(cookID);filter = "all";
                 break;
         }
 
@@ -50,7 +50,7 @@ public class OrderPageController {
         loadOrderItems(orders);
 
         // gets the last ten completed or historical orders
-        List<Order> historyOrders = orderService.getLastTenHistoryOrders(cookID);
+        List<Order> historyOrders = cookDashboardService.getLastTenHistoryOrders(cookID);
         loadOrderItems(historyOrders);
 
         // gets today's date range for dashboard statistics
@@ -58,12 +58,12 @@ public class OrderPageController {
         LocalDateTime now = LocalDateTime.now();
 
         // dashboard counts
-        long activeOrderCount = orderService.getActiveOrderCount(cookID);
-        long newOrderCount = orderService.getOrderCountByCookStatus(cookID, CookStatus.NEW_ORDER);
-        long preparingOrderCount = orderService.getOrderCountByCookStatus(cookID, CookStatus.PREPARING);
-        long readyOrderCount = orderService.getOrderCountByCookStatus(cookID, CookStatus.READY);
-        long completedToday = orderService.getCompletedOrderCountBetween(cookID, startOfToday, now);
-        BigDecimal todayEarnings = orderService.getEarningsBetween(cookID, startOfToday, now);
+        long activeOrderCount = cookDashboardService.getActiveOrderCount(cookID);
+        long newOrderCount = cookDashboardService.getOrderCountByCookStatus(cookID, CookStatus.NEW_ORDER);
+        long preparingOrderCount = cookDashboardService.getOrderCountByCookStatus(cookID, CookStatus.PREPARING);
+        long readyOrderCount = cookDashboardService.getOrderCountByCookStatus(cookID, CookStatus.READY);
+        long completedToday = cookDashboardService.getCompletedOrderCountBetween(cookID, startOfToday, now);
+        BigDecimal todayEarnings = cookDashboardService.getEarningsBetween(cookID, startOfToday, now);
 
         // calculates the total shown in the order history tab
         BigDecimal historyTotal = historyOrders.stream()
@@ -86,13 +86,13 @@ public class OrderPageController {
         model.addAttribute("todayEarnings", todayEarnings);
         model.addAttribute("historyTotal", historyTotal);
 
-        return "orderPickup/order";
+        return "orderPickup/cookDashboard";
     }
 
     // loads the items belonging to each order
     private void loadOrderItems(List<Order> orders) {
         for (Order order : orders) {
-            order.setOrderItems(orderService.getItemsByOrderID(order.getId()));
+            order.setOrderItems(cookDashboardService.getItemsByOrderID(order.getId()));
         }
     }
 }

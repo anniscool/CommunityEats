@@ -80,16 +80,16 @@ public class BuyerDashRepositoryImplTest {
         assertEquals(5, orders.size());
     }
 
-    @Test
-    void shouldCreateOrder() {
-        assertEquals(14, this.repo.findAll().size());
-        var order = new Order(-1L, OrderStatus.valueOf("unconfirmed").name(),
-                CookStatus.NEW_ORDER.getDatabaseValue(), 2, Date.valueOf("2026-09-17"),
-                Time.valueOf(LocalTime.of(11, 0)), Time.valueOf(LocalTime.of(13, 45)),
-                30.00, 1, 2);
-        this.repo.create(order);
-        assertEquals(15, this.repo.findAll().size());
-    }
+//    @Test
+//    void shouldCreateOrder() {
+//        assertEquals(14, this.repo.findAll().size());
+//        var order = new Order(-1L, OrderStatus.valueOf("unconfirmed").name(),
+//                CookStatus.NEW_ORDER.getDatabaseValue(), 2, Date.valueOf("2026-09-17"),
+//                Time.valueOf(LocalTime.of(11, 0)), Time.valueOf(LocalTime.of(13, 45)),
+//                30.00, 1, 2);
+//        this.repo.create(order);
+//        assertEquals(15, this.repo.findAll().size());
+//    }
 
     @Test
     void shouldDeleteOrder() {

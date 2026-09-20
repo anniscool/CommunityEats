@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-public interface OrderService {
+public interface CookDashboardService {
 
     List<Order> getActiveOrdersByCookID(int cookID);
     List<Order> getOrdersByCookIDAndStatus(int cookID, CookStatus status);

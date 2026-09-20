@@ -2,7 +2,7 @@ package au.edu.rmit.sept.webapp.orderPickup.cookDashboard;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.CookStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
-import au.edu.rmit.sept.webapp.orderPickup.services.OrderService;
+import au.edu.rmit.sept.webapp.orderPickup.services.CookDashboardService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -29,17 +29,17 @@ class CookDashboardControllerTests {
     private MockMvc mockMvc;
 
     @MockBean
-    private OrderService orderService;
+    private CookDashboardService cookDashboardService;
 
     @Test
     void getActiveOrdersReturnsOk() throws Exception {
         int cookID = 1;
 
-        when(orderService.getActiveOrdersByCookID(cookID)).thenReturn(List.of());
+        when(cookDashboardService.getActiveOrdersByCookID(cookID)).thenReturn(List.of());
         mockMvc.perform(get("/api/orders/cook/{cookID}/active", cookID))
                 .andExpect(status().isOk()).andExpect(content().json("[]"));
 
-        verify(orderService).getActiveOrdersByCookID(cookID);
+        verify(cookDashboardService).getActiveOrdersByCookID(cookID);
     }
 
     @Test
@@ -47,11 +47,11 @@ class CookDashboardControllerTests {
         int cookID = 1;
         CookStatus status = CookStatus.values()[0];
 
-        when(orderService.getOrdersByCookIDAndStatus(cookID, status)).thenReturn(List.of());
+        when(cookDashboardService.getOrdersByCookIDAndStatus(cookID, status)).thenReturn(List.of());
         mockMvc.perform(get("/api/orders/cook/{cookID}/status/{status}", cookID,
                 status.name())).andExpect(status().isOk()).andExpect(content().json("[]"));
 
-        verify(orderService).getOrdersByCookIDAndStatus(cookID, status);
+        verify(cookDashboardService).getOrdersByCookIDAndStatus(cookID, status);
     }
 
     @Test
@@ -59,42 +59,42 @@ class CookDashboardControllerTests {
         long orderID = 1L;
         Order order = createOrder(orderID);
 
-        when(orderService.getOrderByID(orderID)).thenReturn(Optional.of(order));
+        when(cookDashboardService.getOrderByID(orderID)).thenReturn(Optional.of(order));
         mockMvc.perform(get("/api/orders/{orderID}", orderID)).andExpect(status().isOk());
 
-        verify(orderService).getOrderByID(orderID);
+        verify(cookDashboardService).getOrderByID(orderID);
     }
 
     @Test
     void getOrderByIDMissingOrderReturnsNotFound() throws Exception {
         long orderID = 999L;
 
-        when(orderService.getOrderByID(orderID)).thenReturn(Optional.empty());
+        when(cookDashboardService.getOrderByID(orderID)).thenReturn(Optional.empty());
         mockMvc.perform(get("/api/orders/{orderID}", orderID)).andExpect(status().isNotFound());
 
-        verify(orderService).getOrderByID(orderID);
+        verify(cookDashboardService).getOrderByID(orderID);
     }
 
     @Test
     void getOrderItemsReturnsOk() throws Exception {
         long orderID = 1L;
 
-        when(orderService.getItemsByOrderID(orderID)).thenReturn(List.of());
+        when(cookDashboardService.getItemsByOrderID(orderID)).thenReturn(List.of());
         mockMvc.perform(get("/api/orders/{orderID}/items", orderID))
                 .andExpect(status().isOk()).andExpect(content().json("[]"));
 
-        verify(orderService).getItemsByOrderID(orderID);
+        verify(cookDashboardService).getItemsByOrderID(orderID);
     }
 
     @Test
     void getActiveOrderCountReturnsCount() throws Exception {
         int cookID = 1;
 
-        when(orderService.getActiveOrderCount(cookID)).thenReturn(5L);
+        when(cookDashboardService.getActiveOrderCount(cookID)).thenReturn(5L);
         mockMvc.perform(get("/api/orders/cook/{cookID}/active/count", cookID))
                 .andExpect(status().isOk()).andExpect(content().string("5"));
 
-        verify(orderService).getActiveOrderCount(cookID);
+        verify(cookDashboardService).getActiveOrderCount(cookID);
     }
 
     @Test
@@ -102,11 +102,11 @@ class CookDashboardControllerTests {
         int cookID = 1;
         CookStatus status = CookStatus.values()[0];
 
-        when(orderService.getOrderCountByCookStatus(cookID, status)).thenReturn(3L);
+        when(cookDashboardService.getOrderCountByCookStatus(cookID, status)).thenReturn(3L);
         mockMvc.perform(get("/api/orders/cook/{cookID}/status/{status}/count", cookID,
                         status.name())).andExpect(status().isOk()).andExpect(content().string("3"));
 
-        verify(orderService).getOrderCountByCookStatus(cookID, status);
+        verify(cookDashboardService).getOrderCountByCookStatus(cookID, status);
     }
 
     @Test
@@ -115,11 +115,11 @@ class CookDashboardControllerTests {
         int cookID = 2;
         CookStatus status = CookStatus.values()[0];
 
-        when(orderService.updateCookStatus(orderID, cookID, status)).thenReturn(true);
+        when(cookDashboardService.updateCookStatus(orderID, cookID, status)).thenReturn(true);
         mockMvc.perform(put("/api/orders/{orderID}/cook/{cookID}/status", orderID, cookID)
                         .param("status", status.name()).with(csrf())).andExpect(status().isNoContent());
 
-        verify(orderService).updateCookStatus(orderID, cookID, status);
+        verify(cookDashboardService).updateCookStatus(orderID, cookID, status);
     }
 
     @Test
@@ -128,7 +128,7 @@ class CookDashboardControllerTests {
         int cookID = 2;
         CookStatus status = CookStatus.values()[0];
 
-        when(orderService.updateCookStatus(orderID, cookID, status)).thenReturn(false);
+        when(cookDashboardService.updateCookStatus(orderID, cookID, status)).thenReturn(false);
         mockMvc.perform(put("/api/orders/{orderID}/cook/{cookID}/status", orderID,
                         cookID).param("status", status.name()).with(csrf())).andExpect(status().isNotFound());
     }
@@ -138,11 +138,11 @@ class CookDashboardControllerTests {
         long orderID = 1L;
         int cookID = 2;
 
-        when(orderService.markOrderAsPickedUp(orderID, cookID)).thenReturn(true);
+        when(cookDashboardService.markOrderAsPickedUp(orderID, cookID)).thenReturn(true);
         mockMvc.perform(put("/api/orders/{orderID}/cook/{cookID}/pickup", orderID, cookID).with(csrf()))
                 .andExpect(status().isNoContent());
 
-        verify(orderService).markOrderAsPickedUp(orderID, cookID);
+        verify(cookDashboardService).markOrderAsPickedUp(orderID, cookID);
     }
 
     @Test
@@ -150,7 +150,7 @@ class CookDashboardControllerTests {
         long orderID = 999L;
         int cookID = 2;
 
-        when(orderService.markOrderAsPickedUp(orderID, cookID)).thenReturn(false);
+        when(cookDashboardService.markOrderAsPickedUp(orderID, cookID)).thenReturn(false);
         mockMvc.perform(put("/api/orders/{orderID}/cook/{cookID}/pickup", orderID, cookID).with(csrf()))
                 .andExpect(status().isNotFound());
     }
@@ -160,11 +160,11 @@ class CookDashboardControllerTests {
         long orderID = 1L;
         long itemID = 10L;
 
-        when(orderService.updateItemPrepared(itemID, orderID, true)).thenReturn(true);
+        when(cookDashboardService.updateItemPrepared(itemID, orderID, true)).thenReturn(true);
         mockMvc.perform(put("/api/orders/{orderID}/items/{itemID}/prepared", orderID, itemID)
                         .param("prepared", "true").with(csrf())).andExpect(status().isNoContent());
 
-        verify(orderService).updateItemPrepared(itemID, orderID, true);
+        verify(cookDashboardService).updateItemPrepared(itemID, orderID, true);
     }
 
     @Test
@@ -172,7 +172,7 @@ class CookDashboardControllerTests {
         long orderID = 1L;
         long itemID = 999L;
 
-        when(orderService.updateItemPrepared(itemID, orderID, true)).thenReturn(false);
+        when(cookDashboardService.updateItemPrepared(itemID, orderID, true)).thenReturn(false);
         mockMvc.perform(put("/api/orders/{orderID}/items/{itemID}/prepared", orderID, itemID)
                         .param("prepared", "true").with(csrf())).andExpect(status().isNotFound());
     }
@@ -183,12 +183,12 @@ class CookDashboardControllerTests {
         LocalDateTime start = LocalDateTime.of(2026, 9, 1, 0, 0);
         LocalDateTime end = LocalDateTime.of(2026, 10, 1, 0, 0);
 
-        when(orderService.getCompletedOrderCountBetween(cookID, start, end)).thenReturn(4L);
+        when(cookDashboardService.getCompletedOrderCountBetween(cookID, start, end)).thenReturn(4L);
         mockMvc.perform(get("/api/orders/cook/{cookID}/completed/count", cookID)
                         .param("start", start.toString()).param("end", end.toString()))
                 .andExpect(status().isOk()).andExpect(content().string("4"));
 
-        verify(orderService).getCompletedOrderCountBetween(cookID, start, end);
+        verify(cookDashboardService).getCompletedOrderCountBetween(cookID, start, end);
     }
 
     @Test
@@ -198,23 +198,23 @@ class CookDashboardControllerTests {
         LocalDateTime end = LocalDateTime.of(2026, 10, 1, 0, 0);
         BigDecimal earnings = new BigDecimal("250.50");
 
-        when(orderService.getEarningsBetween(cookID, start, end)).thenReturn(earnings);
+        when(cookDashboardService.getEarningsBetween(cookID, start, end)).thenReturn(earnings);
         mockMvc.perform(get("/api/orders/cook/{cookID}/earnings", cookID)
                         .param("start", start.toString()).param("end", end.toString()))
                 .andExpect(status().isOk()).andExpect(content().string("250.50"));
 
-        verify(orderService).getEarningsBetween(cookID, start, end);
+        verify(cookDashboardService).getEarningsBetween(cookID, start, end);
     }
 
     @Test
     void getOrderHistoryReturnsOk() throws Exception {
         int cookID = 1;
 
-        when(orderService.getLastTenHistoryOrders(cookID)).thenReturn(List.of());
+        when(cookDashboardService.getLastTenHistoryOrders(cookID)).thenReturn(List.of());
         mockMvc.perform(get("/api/orders/cook/{cookID}/history", cookID))
                 .andExpect(status().isOk()).andExpect(content().json("[]"));
 
-        verify(orderService).getLastTenHistoryOrders(cookID);
+        verify(cookDashboardService).getLastTenHistoryOrders(cookID);
     }
 
     private Order createOrder(long id) {

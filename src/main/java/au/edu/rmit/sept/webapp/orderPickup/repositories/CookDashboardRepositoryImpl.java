@@ -4,27 +4,23 @@ import au.edu.rmit.sept.webapp.orderPickup.models.CookStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderItem;
 
-import org.springframework.jdbc.UncategorizedSQLException;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import javax.sql.DataSource;
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class OrderRepositoryImpl implements OrderRepository {
-    private final DataSource source;
+public class CookDashboardRepositoryImpl implements CookDashboardRepository {
+    private final JdbcTemplate jdbcTemplate;
 
-    public OrderRepositoryImpl(DataSource source) {
-        this.source = source;
+    public CookDashboardRepositoryImpl(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
     }
 
     @Override
@@ -54,23 +50,7 @@ public class OrderRepositoryImpl implements OrderRepository {
             ORDER BY o.pickupDate ASC, o.pickupTime ASC;
             """;
 
-        List<Order> orders = new ArrayList<>();
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setInt(1, cookID);
-            stm.setInt(2, cookID);
-
-            try (ResultSet rs = stm.executeQuery()) {
-                while (rs.next()) {
-                    orders.add(mapOrder(rs));
-                }
-            }
-            return orders;
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error finding active orders", sql, e);
-        }
+        return jdbcTemplate.query(sql, (rs, rowNum) -> mapOrder(rs), cookID, cookID);
     }
 
     @Override
@@ -100,24 +80,7 @@ public class OrderRepositoryImpl implements OrderRepository {
             ORDER BY o.pickupDate ASC, o.pickupTime ASC;
             """;
 
-        List<Order> orders = new ArrayList<>();
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setInt(1, cookID);
-            stm.setInt(2, cookID);
-            stm.setString(3, status.getDatabaseValue());
-
-            try (ResultSet rs = stm.executeQuery()) {
-                while (rs.next()) {
-                    orders.add(mapOrder(rs));
-                }
-            }
-            return orders;
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error finding orders by cook status", sql, e);
-        }
+        return jdbcTemplate.query(sql, (rs, rowNum) -> mapOrder(rs), cookID, cookID, status.getDatabaseValue());
     }
 
     @Override
@@ -137,21 +100,8 @@ public class OrderRepositoryImpl implements OrderRepository {
                 WHERE o.id = ?;
                 """;
 
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setLong(1, orderID);
-
-            try (ResultSet rs = stm.executeQuery()) {
-                if (rs.next()) {
-                    return Optional.of(mapOrder(rs));
-                }
-            }
-            return Optional.empty();
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error finding order by ID", sql, e);
-        }
+        List<Order> orders = jdbcTemplate.query(sql, (rs, rowNum) -> mapOrder(rs), orderID);
+        return orders.stream().findFirst();
     }
 
     @Override
@@ -164,22 +114,7 @@ public class OrderRepositoryImpl implements OrderRepository {
                 ORDER BY id ASC;
                 """;
 
-        List<OrderItem> items = new ArrayList<>();
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setLong(1, orderID);
-
-            try (ResultSet rs = stm.executeQuery()) {
-                while (rs.next()) {
-                    items.add(mapOrderItem(rs));
-                }
-            }
-            return items;
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error finding order items", sql, e);
-        }
+        return jdbcTemplate.query(sql, (rs, rowNum) -> mapOrderItem(rs), orderID);
     }
 
     @Override
@@ -198,21 +133,8 @@ public class OrderRepositoryImpl implements OrderRepository {
               AND o.cookStatus NOT IN ('pickedUp', 'cancelled');
             """;
 
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setInt(1, cookID);
-
-            try (ResultSet rs = stm.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getLong(1);
-                }
-            }
-            return 0;
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error counting active orders", sql, e);
-        }
+        Long count = jdbcTemplate.queryForObject(sql, Long.class, cookID);
+        return count != null ? count : 0;
     }
 
     @Override
@@ -231,22 +153,8 @@ public class OrderRepositoryImpl implements OrderRepository {
               AND o.cookStatus = ?;
             """;
 
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setInt(1, cookID);
-            stm.setString(2, status.getDatabaseValue());
-
-            try (ResultSet rs = stm.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getLong(1);
-                }
-            }
-            return 0;
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error counting orders by cook status", sql, e);
-        }
+        Long count = jdbcTemplate.queryForObject(sql, Long.class, cookID, status.getDatabaseValue());
+        return count != null ? count : 0;
     }
 
     @Override
@@ -265,18 +173,7 @@ public class OrderRepositoryImpl implements OrderRepository {
               );
             """;
 
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setString(1, status.getDatabaseValue());
-            stm.setLong(2, orderID);
-            stm.setInt(3, cookID);
-
-            return stm.executeUpdate();
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error updating cook status", sql, e);
-        }
+        return jdbcTemplate.update(sql, status.getDatabaseValue(), orderID, cookID);
     }
 
     @Override
@@ -297,18 +194,7 @@ public class OrderRepositoryImpl implements OrderRepository {
           );
         """;
 
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setTimestamp(1, Timestamp.valueOf(completedAt));
-            stm.setLong(2, orderID);
-            stm.setInt(3, cookID);
-
-            return stm.executeUpdate();
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error marking order as picked up", sql, e);
-        }
+        return jdbcTemplate.update(sql, Timestamp.valueOf(completedAt), orderID, cookID);
     }
 
     @Override
@@ -321,18 +207,7 @@ public class OrderRepositoryImpl implements OrderRepository {
                   AND orderID = ?;
                 """;
 
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setBoolean(1, prepared);
-            stm.setLong(2, orderItemID);
-            stm.setLong(3, orderID);
-
-            return stm.executeUpdate();
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error updating item prepared status", sql, e);
-        }
+        return jdbcTemplate.update(sql, prepared, orderItemID, orderID);
     }
 
     @Override
@@ -354,24 +229,8 @@ public class OrderRepositoryImpl implements OrderRepository {
               AND o.completedAt < ?;
             """;
 
-
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setInt(1, cookID);
-            stm.setTimestamp(2, Timestamp.valueOf(start));
-            stm.setTimestamp(3, Timestamp.valueOf(end));
-
-            try (ResultSet rs = stm.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getLong(1);
-                }
-            }
-            return 0;
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error counting completed orders", sql, e);
-        }
+        Long count = jdbcTemplate.queryForObject(sql, Long.class, cookID, Timestamp.valueOf(start), Timestamp.valueOf(end));
+        return count != null ? count : 0;
     }
 
     @Override
@@ -393,24 +252,8 @@ public class OrderRepositoryImpl implements OrderRepository {
           AND o.completedAt < ?;
         """;
 
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setInt(1, cookID);
-            stm.setTimestamp(2, Timestamp.valueOf(start));
-            stm.setTimestamp(3, Timestamp.valueOf(end));
-
-            try (ResultSet rs = stm.executeQuery()) {
-                if (rs.next()) {
-                    BigDecimal earnings = rs.getBigDecimal(1);
-                    return earnings != null ? earnings : BigDecimal.ZERO;
-                }
-            }
-            return BigDecimal.ZERO;
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error calculating earnings", sql, e);
-        }
+        BigDecimal earnings = jdbcTemplate.queryForObject(sql, BigDecimal.class, cookID, Timestamp.valueOf(start), Timestamp.valueOf(end));
+        return earnings != null ? earnings : BigDecimal.ZERO;
     }
 
     @Override
@@ -443,23 +286,7 @@ public class OrderRepositoryImpl implements OrderRepository {
             LIMIT 10;
             """;
 
-        List<Order> orders = new ArrayList<>();
-        try (
-                Connection connection = source.getConnection();
-                PreparedStatement stm = connection.prepareStatement(sql)
-        ) {
-            stm.setInt(1, cookID);
-            stm.setInt(2, cookID);
-
-            try (ResultSet rs = stm.executeQuery()) {
-                while (rs.next()) {
-                    orders.add(mapOrder(rs));
-                }
-            }
-            return orders;
-        } catch (SQLException e) {
-            throw new UncategorizedSQLException("Error finding order history", sql, e);
-        }
+        return jdbcTemplate.query(sql, (rs, rowNum) -> mapOrder(rs), cookID, cookID);
     }
 
     // helper functions!!
