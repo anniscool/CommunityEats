@@ -15,11 +15,12 @@ The structure of this file is: there is 1 table per user story, with the user st
 
 ## [Cook: Edit Profile]
 # As a cook, I want to edit my profile, so that prospective buyers can get to know me and my food. (AC1)
-| Step | Step Details                                                                 | Expected Results                                  | Actual Results | Pass/Fail |
-|------|------------------------------------------------------------------------------|---------------------------------------------------|----------------|-----------|
-| 1    | Open localhost:8080/cookProfile                                              | Site should open                                  | As expected    | Pass      |
-| 2    | Edit the bio to "Passionate home cook who specialises in Vietnamese cuisine" | Expected that users enter valid inputs            | As expected    | Pass      |
-| 3    | Click "Save changes"                                                         | Changes are now updated and saved within database | As expected    | Pass      |
+| Step | Step Details                                                                 | Expected Results                                   | Actual Results | Pass/Fail |
+|------|------------------------------------------------------------------------------|----------------------------------------------------|----------------|-----------|
+| 1    | Open localhost:8080/cookProfile                                              | Site should open                                   | As expected    | Pass      |
+| 2    | Edit the bio to "Passionate home cook who specialises in Vietnamese cuisine" | Expected that users enter valid inputs             | As expected    | Pass      |
+| 3    | Click "Save changes"                                                         | Changes are now updated and saved within database  | As expected    | Pass      |
+| 4    | Reload localhost:8080/cookProfile                                            | Changes have been updated, and are visible on site | As expected    | Pass      |
 
 
 ## [User: Sign Up]
@@ -46,14 +47,14 @@ The structure of this file is: there is 1 table per user story, with the user st
 
 ## [Cook: Edit Profile]
 # As a cook, I want to edit my profile, so that prospective buyers can get to know me and my food. (AC2)
-| Step | Step Details                                                             | Expected Results         | Actual Results | Pass/Fail |
-|------|--------------------------------------------------------------------------|--------------------------|----------------|-----------|
-| 1    | Open localhost:8080                                                      | Site should open         | As expected    | Pass      |
-| 2    | Navigate to "Log in" via nav bar  (localhost:8080/login)                 | Page should open         | As expected    | Pass      |
-| 3    | Log in as a cook account (email = cook@test.com, password = password)    | Login is successful      | As expected    | Pass      |
-| 4    | Open "Cook edit profile" page (localhost:8080/cookProfile)               | Page should open         | As expected    | Pass      |
-| 5    | Write a new postcode in, '4890'                                          | No errors appear on page | As expected    | Pass      |
-| 6    | Don't press "Save changes" and reload the page, open h2 console database | Postcode is not updated  | As expected    | Pass      |
+| Step | Step Details                                                                   | Expected Results         | Actual Results | Pass/Fail |
+|------|--------------------------------------------------------------------------------|--------------------------|----------------|-----------|
+| 1    | Open localhost:8080                                                            | Site should open         | As expected    | Pass      |
+| 2    | Navigate to "Log in" via nav bar  (localhost:8080/login)                       | Page should open         | As expected    | Pass      |
+| 3    | Log in as a cook account (email = cook@test.com, password = password)          | Login is successful      | As expected    | Pass      |
+| 4    | Open "Cook edit profile" page (localhost:8080/cookProfile)                     | Page should open         | As expected    | Pass      |
+| 5    | Edit the bio and type "A passionate home cook, specialising in French cuisine" | No errors appear on page | As expected    | Pass      |
+| 6    | Don't press "Save changes" and reload the page, open h2 console database       | Bio is not updated       | As expected    | Pass      |
 
 ## [Cook: Edit Profile]
 # As a cook, I want to edit my profile, so that prospective buyers can get to know me and my food. (AC5)
@@ -66,7 +67,8 @@ The structure of this file is: there is 1 table per user story, with the user st
 | 5    | Delete the first name, last name, and phone number fields             | No errors appear on page yet                                                                                                                   | As expected    | Pass      |
 | 6    | Press "Save changes" and open h2 console database                     | Errors appear on page, "First name is required.", "Last name is required.", "Phone number is required.", and deletion is not saved to database | As expected    | Pass      |
 
-## [user story here]
+## [User: Sign Up]
+# As a new user, I want to sign up with my email, so that I can create an account. (AC4)
 | Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
 |-------|--------------|------------------|----------------|-----------|
 | 1     |              |                  |                |           |
@@ -77,7 +79,8 @@ The structure of this file is: there is 1 table per user story, with the user st
 | 6     |              |                  |                |           |
 
 
-## [user story here]
+## [Cook: Edit Profile]
+# As a cook, I want to edit my profile, so that prospective buyers can get to know me and my food. (AC3)
 | Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
 |-------|--------------|------------------|----------------|-----------|
 | 1     |              |                  |                |           |
@@ -88,7 +91,8 @@ The structure of this file is: there is 1 table per user story, with the user st
 | 6     |              |                  |                |           |
 
 
-## [user story here]
+## [Cook: Edit Profile]
+# As a cook, I want to edit my profile, so that prospective buyers can get to know me and my food. (AC4)
 | Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
 |-------|--------------|------------------|----------------|-----------|
 | 1     |              |                  |                |           |
