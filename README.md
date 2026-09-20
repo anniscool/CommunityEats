@@ -22,4 +22,8 @@ Alternatively, run via play button. Access on: http://localhost:8080/
 * Github Project Board: https://github.com/orgs/rmit-cosc2299/projects/105
 * Notion Board (for calendar, misc links, notes, and things that aren't able to be done on Project Board): https://app.notion.com/p/SEPT-Group-Project-P06-07-3ad281c6814b80bca646e8ffc4e78f31?source=copy_link
 
+## Use of AI
+- Figma Make was used to generate designs for the user interface. Note that although Figma Make created the design, the actual user interface was coded by hand.
+- ChatGPT was used to generate dummy data and the SQL insert statements (which can be found in src/main/resources/database/insert.sql)
+
 See [Instructions](INSTRUCTIONS.md)
