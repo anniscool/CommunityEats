@@ -16,12 +16,12 @@ import java.util.List;
 public class UserDetailsServiceImpl implements UserDetailsService {
 
     @Autowired
-    private ExistingUserRepository existingUserRepository;
+    private ReturningUserRepository returningUserRepository;
 
     //using the in built spring boot user details service to authenticate user login
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        ReturningUser foundUser = existingUserRepository.findUserByEmail(email);
+        ReturningUser foundUser = returningUserRepository.findExistingUserByEmail(email);
         if (foundUser == null) {
             throw new UsernameNotFoundException("User not found!");
         }

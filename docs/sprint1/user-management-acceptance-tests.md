@@ -114,34 +114,84 @@ The structure of this file is: there is 1 table per user story, with the user st
 | 4    | Open "Cook edit profile" page (localhost:8080/cookProfile)            | Page should open                                    | As expected    | Pass      |
 | 5    | Paste 301 characters into the bio field, press "Save changes"         | Error appears, "Bio must be 300 characters or less" | As expected    | Pass      |
 | 6    | Reload the page and open h2 console database                          | Bio is unchanged in the database                    | As expected    | Pass      |
+## [Returning User: Login]
+# As a returning user, I want to log into my account so that I can use the CommunityEats platform. (AC1)
+| Step  | Step Details                                       | Expected Results                   | Actual Results | Pass/Fail |
+|-------|----------------------------------------------------|------------------------------------|----------------|-----------|
+| 1     | Open localhost:8080                                | Homepage should be visible         | As expected    | Pass      |
+| 2     | Click "Login"                                      | Login page should be displayed     | As expected    | Pass      |
+| 3     | Enter email and password (cook@test.com, password) | Login is successful                | As expected    | Pass      |
+| 4     | Be directed to cook dashboard                      | User is directed to cook dashboard | As expected    | Pass      |
 
 
-## [user story here]
-| Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
-|-------|--------------|------------------|----------------|-----------|
-| 1     |              |                  |                |           |
-| 2     |              |                  |                |           |
-| 3     |              |                  |                |           |
-| 4     |              |                  |                |           |
-| 5     |              |                  |                |           |
-| 6     |              |                  |                |           |
+## [Returning User: Login]
+# As a returning user, I want to log into my account so that I can use the CommunityEats platform. (AC2)
+| Step  | Step Details                                          | Expected Results               | Actual Results | Pass/Fail |
+|-------|-------------------------------------------------------|--------------------------------|----------------|-----------|
+| 1     | Open localhost:8080                                   | Homepage should be visible     | As expected    | Pass      |
+| 2     | Click "Login"                                         | Login page should be displayed | As expected    | Pass      |
+| 3     | Enter email and  wrong password (cook@test.com, pass) | Login is unsuccessful          | As expected    | Pass      |
+| 4     | Enter correct details                                 | Login is successful            | As expected    | Pass      |
 
-## [user story here]
-| Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
-|-------|--------------|------------------|----------------|-----------|
-| 1     |              |                  |                |           |
-| 2     |              |                  |                |           |
-| 3     |              |                  |                |           |
-| 4     |              |                  |                |           |
-| 5     |              |                  |                |           |
-| 6     |              |                  |                |           |
 
-## [user story here]
-| Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
-|-------|--------------|------------------|----------------|-----------|
-| 1     |              |                  |                |           |
-| 2     |              |                  |                |           |
-| 3     |              |                  |                |           |
-| 4     |              |                  |                |           |
-| 5     |              |                  |                |           |
-| 6     |              |                  |                |           |
+## [Returning User: Login]
+# As a returning user, I want to log into my account so that I can use the CommunityEats platform. (AC3)
+| Step  | Step Details                                    | Expected Results               | Actual Results | Pass/Fail |
+|-------|-------------------------------------------------|--------------------------------|----------------|-----------|
+| 1     | Open localhost:8080                             | Homepage should be visible     | As expected    | Pass      |
+| 2     | Click "Login"                                   | Login page should be displayed | As expected    | Pass      |
+| 3     | Enter wrong email and password (cook, password) | Login is unsuccessful          | As expected    | Pass      |
+| 4     | Enter correct details                           | Login is successful            | As expected    | Pass      |
+
+
+## [Returning User: Login]
+# As a returning user, I want to log into my account so that I can use the CommunityEats platform. (AC4)
+| Step  | Step Details                                      | Expected Results               | Actual Results | Pass/Fail |
+|-------|---------------------------------------------------|--------------------------------|----------------|-----------|
+| 1     | Open localhost:8080                               | Homepage should be visible     | As expected    | Pass      |
+| 2     | Click "Login"                                     | Login page should be displayed | As expected    | Pass      |
+| 3     | Enter wrong email and wrong password (cook, pass) | Login is unsuccessful          | As expected    | Pass      |
+| 4     | Enter correct details                             | Login is successful            | As expected    | Pass      |
+
+## [Cook: Cuisine Specialities on Profile]
+# As a Cook I want to Add my cuisine specialities to my profile, So that Buyers know what cuisine I sell. (AC1)
+| Step | Step Details                 | Expected Results                          | Actual Results | Pass/Fail |
+|------|------------------------------|-------------------------------------------|----------------|-----------|
+| 1    | Open localhost:8080          | Homepage should be visible                | As expected    | Pass      |
+| 2    | Click "Login"                | Login page should be displayed            | As expected    | Pass      |
+| 3    | Login as Cook                | Login is successful                       | As expected    | Pass      |
+| 4    | Select cuisine from dropdown | Cuisine is selected                       | As expected    | Pass      |
+| 5    | Click "Save"                 | Selected cuisine is relflected on profile | As expected    | Pass      |
+
+## [Cook: Cuisine Specialities on Profile]
+# As a Cook I want to Add my cuisine specialities to my profile, So that Buyers know what cuisine I sell. (AC2)
+| Step | Step Details                 | Expected Results                              | Actual Results | Pass/Fail |
+|------|------------------------------|-----------------------------------------------|----------------|-----------|
+| 1    | Open localhost:8080          | Homepage should be visible                    | As expected    | Pass      |
+| 2    | Click "Login"                | Login page should be displayed                | As expected    | Pass      |
+| 3    | Login as Cook                | Login is successful                           | As expected    | Pass      |
+| 4    | Select cuisine from dropdown | Cuisine is selected                           | As expected    | Pass      |
+| 5    | Do not click "Save"          | Selected cuisine is not relflected on profile | As expected    | Pass      |
+
+## [User: Logout]
+# As a Logged-in user, I want to log out of my account, So that my account stays secure when I'm not using it. (AC1)
+| Step | Step Details                 | Expected Results                              | Actual Results | Pass/Fail |
+|------|------------------------------|-----------------------------------------------|----------------|-----------|
+| 1    | Open localhost:8080          | Homepage should be visible                    | As expected    | Pass      |
+| 2    | Click "Login"                | Login page should be displayed                | As expected    | Pass      |
+| 3    | Login as Cook                | Login is successful                           | As expected    | Pass      |
+| 4    | Select cuisine from dropdown | Cuisine is selected                           | As expected    | Pass      |
+
+## [User: Logout]
+# As a Logged-in user, I want to log out of my account, So that my account stays secure when I'm not using it. (AC2)
+| Step | Step Details                 | Expected Results             | Actual Results | Pass/Fail |
+|------|------------------------------|------------------------------|----------------|-----------|
+| 1    | Open localhost:8080          | Logout button is not visible | As expected    | Pass      |
+
+
+## [User: Logout]
+# As a Logged-in user, I want to log out of my account, So that my account stays secure when I'm not using it. (AC2)
+| Step | Step Details                               | Expected Results                              | Actual Results | Pass/Fail |
+|------|--------------------------------------------|-----------------------------------------------|----------------|-----------|
+| 1    | Open localhost:8080                        | Homepage should be visible                    | As expected    | Pass      |
+| 2    | Type /buyerDashboard to the end of the url | Login page should be displayed                | As expected    | Pass      |

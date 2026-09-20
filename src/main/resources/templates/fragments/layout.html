@@ -58,9 +58,10 @@
             </div>
             <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('ROLE_cook')">
                 <a href="/aboutUs">About Us</a>
-                <a href="/listing">Search Meals</a>
+                <a href="/listing">Add Listing</a>
+                <a href="/cookListings">Your Meals</a>
                 <a href="/cookProfile">Cook Profile</a>
-                <a href="/order">Cook Dashboard</a>
+                <a href="/cookDashboard">Cook Dashboard</a>
                 <form th:action="@{/logout}" method="post">
                     <button type="submit">Logout</button>
                 </form>
@@ -85,25 +86,52 @@
     </div>
 
 <!--    links -->
-    <div class="d-flex ">
-        <div class="pe-5">
-            <p class="text-white fw-bolder">Meal Listings</p>
-            <a href="/listing">Create Listing</a><br/>
-            <a href="/search">Search Listings</a>
+    <div sec:authorize="!isAuthenticated()">
+        <div class="d-flex ">
+
+            <div class="pe-5">
+                <p class="text-white fw-bolder">General</p>
+                <a href="/">Home</a><br/>
+                <a href="/aboutUs">About Us</a><br/>
+                <a href="/search">Search Listings</a><br/>
+            </div>
+
+            <div class="pe-5">
+                <p class="text-white fw-bolder">Join Now!</p>
+                <a href="/signup">Sign Up</a><br/>
+                <a href="/login">Log in</a><br/>
+            </div>
+
+
         </div>
 
-        <div class="pe-5">
-            <p class="text-white fw-bolder">Pickups and Orders</p>
-            <a href="/pickup">Pickups</a><br/>
-            <a href="/order">Your Orders</a><br/>
+    </div>
+
+    <div sec:authorize="hasRole('ROLE_buyer')">
+        <div class="d-flex ">
+
+            <div class="pe-5">
+                <p class="text-white fw-bolder">Buyer</p>
+                <a href="/buyerProfile">Buyer Profile</a>
+                <a href="/buyerDashboard">Buyer Dashboard</a>
+            </div>
+
         </div>
 
-        <div class="pe-5">
-            <p class="text-white fw-bolder">User Management</p>
-            <a href="/signup">Sign Up</a><br/>
-            <a href="/login">Log in</a><br/>
-        </div>
+    </div>
 
+    <div sec:authorize="hasRole('ROLE_cook')">
+        <div class="d-flex ">
+
+            <div class="pe-5">
+                <p class="text-white fw-bolder">Cook</p>
+                <a href="/listing">Add Listing</a>
+                <a href="/cookListings">Your Meals</a>
+                <a href="/cookProfile">Cook Profile</a>
+                <a href="/cookDashboard">Cook Dashboard</a>
+            </div>
+
+        </div>
 
     </div>
 
