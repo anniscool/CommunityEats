@@ -39,6 +39,10 @@ public class OrderWithMealCook extends Order {
         this.mealName = mealName;
     }
 
+    public OrderWithMealCook() {
+        // do nothing
+    }
+
 
     public OrderWithMealCook(long id, String orderStatus, String cookStatus, int quantity, Date pickupDate,
                              Time pickupTime, Time timePlaced, double total, int mealID, int buyerID, Time completedAt,

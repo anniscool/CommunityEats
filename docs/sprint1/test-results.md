@@ -67,8 +67,7 @@ Returning user repository tests: (returningUserRepositoryTest.java)
 ![../images/BuyerDashControllerTest.png](../images/BuyerDashControllerTest.png)
 
 ### Order and Pickup: Buyer Dashboard Repository Tests
-![../images/BuyerDashRepoTest.png](../images/BuyerDashRepoTest.png)
-Please note: when the whole file is run, or when run through the command line, the tests are shown to fail. However, the tests pass when run individually.
+![../images/BuyerDashRepoTests.png](../images/BuyerDashRepoTests.png)
 
 ### Order and Pickup: Cook Dashboard Repository Tests
 ![CookDashboardRepositoryTests.java](../images/cookDashboardRepositoryTestResults.png)

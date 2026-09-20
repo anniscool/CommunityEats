@@ -5,7 +5,9 @@ import au.edu.rmit.sept.webapp.orderPickup.models.Order;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderWithMealCook;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
@@ -49,6 +51,11 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
 
     @Override
     public List<Order> findAll() {
+//        String query = "SELECT * FROM Orders";
+//        return jdbcTemplate.query(query, new BeanPropertyRowMapper<Order>(Order.class));
+
+
+
         try {
             Connection connection = this.source.getConnection();
             PreparedStatement stm = connection.prepareStatement("SELECT * FROM Orders;");
@@ -222,6 +229,57 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
             return orders;
         } catch (SQLException e) {
             throw new RuntimeException("Error in get current orders", e);
+        }
+    }
+
+
+
+    // implement the row mappers
+
+    private static class OrderRowMapper implements RowMapper<Order> {
+        @Override
+        public Order mapRow(ResultSet rs, int rowNum) throws SQLException {
+            Order o = new Order();
+            o.setId(rs.getLong("id"));
+            o.setOrderStatus(OrderStatus.valueOf(rs.getString("orderStatus")));
+            o.setCookStatus(CookStatus.valueOf(rs.getString("cookStatus")));
+            o.setQuantity(rs.getInt("quantity"));
+            o.setPickupDate(rs.getDate("pickupDate"));
+            o.setPickupTime(rs.getTime("pickupTime"));
+            o.setTotal(rs.getDouble("total"));
+            o.setMealID(rs.getInt("mealID"));
+            o.setBuyerID(rs.getInt("buyerID"));
+
+            return o;
+        }
+    }
+
+
+    private static class OrderWithMealCookRowMapper implements RowMapper<OrderWithMealCook> {
+        @Override
+        public OrderWithMealCook mapRow(ResultSet rs, int rowNum) throws SQLException {
+            OrderWithMealCook o = new OrderWithMealCook();
+            o.setId(rs.getLong("id"));
+            o.setOrderStatus(OrderStatus.valueOf(rs.getString("orderStatus")));
+            o.setCookStatus(CookStatus.valueOf(rs.getString("cookStatus")));
+            o.setQuantity(rs.getInt("quantity"));
+            o.setPickupDate(rs.getDate("pickupDate"));
+            o.setPickupTime(rs.getTime("pickupTime"));
+            o.setTotal(rs.getDouble("total"));
+            o.setMealID(rs.getInt("mealID"));
+            o.setBuyerID(rs.getInt("buyerID"));
+
+            o.setFirstName(rs.getString("firstName"));
+            o.setLastName(rs.getString("lastName"));
+            o.setStreet(rs.getString("street"));
+            o.setCity(rs.getString("city"));
+            o.setPostcode(rs.getInt("postcode"));
+            o.setState(rs.getString("state"));
+
+            o.setPrice(rs.getDouble("price"));
+            o.setMealName(rs.getString("name"));
+
+            return o;
         }
     }
 

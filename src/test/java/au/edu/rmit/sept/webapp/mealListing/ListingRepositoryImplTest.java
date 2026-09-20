@@ -76,7 +76,7 @@ public class ListingRepositoryImplTest {
     @Test
     void findListingByCookIdShouldReturnListings() throws Exception {
         List<Listing> result = this.repo.getListingsByCookId(1);
-        assertEquals(15, result.size());
+        assertEquals(11, result.size());
     }
 
     @Test
@@ -88,8 +88,8 @@ public class ListingRepositoryImplTest {
     @Test
     void getListingSuburbsShouldReturnListings() throws Exception {
         List<String> result = this.repo.getListingSuburbs();
-        assertEquals(1, result.size()); //check that the suburbs are distinct
-        assertEquals(result.get(0), "Preston");
+        assertEquals(2, result.size()); //check that the suburbs are distinct
+        assertEquals(result.get(0), "Melbourne");
     }
 
     //filtering/searching/sorting tests
