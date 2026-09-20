@@ -34,7 +34,8 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     private Order extractOrder(ResultSet rs) throws SQLException {
         return new Order(rs.getInt("id"), rs.getString("orderStatus"), rs.getString("cookStatus"),
                 rs.getInt("quantity"), rs.getDate("pickupDate"), rs.getTime("pickupTime"),
-                rs.getTime("timePlaced"), rs.getFloat("total"), rs.getInt("mealID"), rs.getInt("buyerID"));
+                rs.getTime("timePlaced"), rs.getFloat("total"), rs.getInt("mealID"),
+                rs.getInt("buyerID"));
     }
 
     private OrderWithMealCook extractOrderDetails(ResultSet rs) throws SQLException {

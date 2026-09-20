@@ -80,7 +80,6 @@ public class BuyerDashControllerTest {
     @Test
     @WithMockUser(username = "buyer@test.com", roles="buyer")
     void shouldListAllCurrentOrderDetails() throws Exception {
-
         // builds a fake User object
         User buyer = new User();
         buyer.setEmail("buyer@test.com");

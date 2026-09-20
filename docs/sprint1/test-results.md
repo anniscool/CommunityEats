@@ -41,16 +41,27 @@ An image demonstrating the log for the tests testing javascript in main.js (for 
 
 ### User Management: Controller tests (sign up, login, cookProfile, and buyerProfile)
 Sign up controller test: (signUpControllerTest.java)
-![img.png](../images/signUpControllerTestScreenshot.png)
-
+![img.png](../images/signUpControllerTestsScreenshot.png)
 
 Cook profile controller test: (cookProfileControllerTest.java)
-![img_1.png](../images/cookProfileControllerTestsScreenshot.png)
+![img.png](../images/cookProfileControllerTestScreenshot.png)
+
+Login Controller test: (loginControllerTest.java)
+![Login Controller Test](../images/LoginControllerTest.png)
+
+Buyer Profile Controller Test: (buyerProfileControllerTests.java)
+![Buyer Profile Controller Test](../images/BuyerProfileControllerTests.png)
 
 ### User Management: Repository tests 
 User repository tests: (userRepositoryTest.java)
-![img_2.png](../images/userRepoTestsScreenshot.png)
+![img.png](../images/userRepoTestsScreenshot.png)
 
+User Details Service test: (UserDetailsServiceImplTest.java)
+![User Details Service Test](../images/UserDetailsServiceImplTest.png)
+
+Returning user repository tests: (returningUserRepositoryTest.java)
+![Should Find User Test](../images/ReturningUserRepoTest_ShouldFindUser.png)
+![Should Update Buyer Profile Test](../images/ReturningUserRepoTest_ShouldUpdateBuyerProfile.png)
 
 ### Order and Pickup: Buyer Dashboard Controller Tests
 ![../images/BuyerDashControllerTest.png](../images/BuyerDashControllerTest.png)
@@ -58,3 +69,9 @@ User repository tests: (userRepositoryTest.java)
 ### Order and Pickup: Buyer Dashboard Repository Tests
 ![../images/BuyerDashRepoTest.png](../images/BuyerDashRepoTest.png)
 Please note: when the whole file is run, or when run through the command line, the tests are shown to fail. However, the tests pass when run individually.
+
+### Order and Pickup: Cook Dashboard Repository Tests
+![CookDashboardRepositoryTests.java](../images/cookDashboardRepositoryTestResults.png)
+
+### Order and Pickup: Cook Dashboard Controller Tests
+![CookDashboardControllerTests.java](../images/cookDashboardControllerTestResults.png)

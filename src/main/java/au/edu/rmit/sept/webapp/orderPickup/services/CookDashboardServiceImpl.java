@@ -3,7 +3,7 @@ package au.edu.rmit.sept.webapp.orderPickup.services;
 import au.edu.rmit.sept.webapp.orderPickup.models.CookStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderItem;
-import au.edu.rmit.sept.webapp.orderPickup.repositories.OrderRepository;
+import au.edu.rmit.sept.webapp.orderPickup.repositories.CookDashboardRepository;
 
 import org.springframework.stereotype.Service;
 
@@ -13,16 +13,16 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class OrderServiceImpl implements OrderService {
-    private final OrderRepository orderRepository;
+public class CookDashboardServiceImpl implements CookDashboardService {
+    private final CookDashboardRepository cookDashboardRepository;
 
-    public OrderServiceImpl(OrderRepository orderRepository) {
-        this.orderRepository = orderRepository;
+    public CookDashboardServiceImpl(CookDashboardRepository cookDashboardRepository) {
+        this.cookDashboardRepository = cookDashboardRepository;
     }
 
     @Override
     public List<Order> getActiveOrdersByCookID(int cookID) {
-        return orderRepository.findActiveOrdersByCookID(cookID);
+        return cookDashboardRepository.findActiveOrdersByCookID(cookID);
     }
 
     @Override
@@ -30,7 +30,7 @@ public class OrderServiceImpl implements OrderService {
         if (status == null) {
             throw new IllegalArgumentException("Cook status cannot be null");
         }
-        return orderRepository.findByCookIDAndStatus(cookID, status);
+        return cookDashboardRepository.findByCookIDAndStatus(cookID, status);
     }
 
     @Override
@@ -38,7 +38,7 @@ public class OrderServiceImpl implements OrderService {
         if (orderID <= 0) {
             throw new IllegalArgumentException("Order ID must be greater than 0");
         }
-        return orderRepository.findById(orderID);
+        return cookDashboardRepository.findById(orderID);
     }
 
     @Override
@@ -46,12 +46,12 @@ public class OrderServiceImpl implements OrderService {
         if (orderID <= 0) {
             throw new IllegalArgumentException("Order ID must be greater than 0");
         }
-        return orderRepository.findItemsByOrderID(orderID);
+        return cookDashboardRepository.findItemsByOrderID(orderID);
     }
 
     @Override
     public long getActiveOrderCount(int cookID) {
-        return orderRepository.countActiveOrders(cookID);
+        return cookDashboardRepository.countActiveOrders(cookID);
     }
 
     @Override
@@ -59,7 +59,7 @@ public class OrderServiceImpl implements OrderService {
         if (status == null) {
             throw new IllegalArgumentException("Cook status cannot be null");
         }
-        return orderRepository.countByCookStatus(cookID, status);
+        return cookDashboardRepository.countByCookStatus(cookID, status);
     }
 
     @Override
@@ -72,7 +72,7 @@ public class OrderServiceImpl implements OrderService {
             throw new IllegalArgumentException("Cook status cannot be null");
         }
 
-        int rowsUpdated = orderRepository.updateCookStatus(orderID, cookID, status);
+        int rowsUpdated = cookDashboardRepository.updateCookStatus(orderID, cookID, status);
         return rowsUpdated > 0;
     }
 
@@ -83,7 +83,7 @@ public class OrderServiceImpl implements OrderService {
         }
         LocalDateTime completedAt = LocalDateTime.now();
 
-        int rowsUpdated = orderRepository.markAsPickedUp(orderID, cookID, completedAt);
+        int rowsUpdated = cookDashboardRepository.markAsPickedUp(orderID, cookID, completedAt);
         return rowsUpdated > 0;
     }
 
@@ -98,7 +98,7 @@ public class OrderServiceImpl implements OrderService {
             throw new IllegalArgumentException("Order ID must be greater than 0");
         }
 
-        int rowsUpdated = orderRepository.updateItemPrepared(orderItemID, orderID, prepared);
+        int rowsUpdated = cookDashboardRepository.updateItemPrepared(orderItemID, orderID, prepared);
         return rowsUpdated > 0;
     }
 
@@ -106,14 +106,14 @@ public class OrderServiceImpl implements OrderService {
     public long getCompletedOrderCountBetween(int cookID, LocalDateTime start, LocalDateTime end) {
         validateDateRange(start, end);
 
-        return orderRepository.countCompletedBetween(cookID, start, end);
+        return cookDashboardRepository.countCompletedBetween(cookID, start, end);
     }
 
     @Override
     public BigDecimal getEarningsBetween(int cookID, LocalDateTime start, LocalDateTime end) {
         validateDateRange(start, end);
 
-        BigDecimal earnings = orderRepository.getEarningsBetween(cookID, start, end);
+        BigDecimal earnings = cookDashboardRepository.getEarningsBetween(cookID, start, end);
 
         // prevent null being returned if there are no completed orders.
         return earnings != null ? earnings : BigDecimal.ZERO;
@@ -121,7 +121,7 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<Order> getLastTenHistoryOrders(int cookID) {
-        return orderRepository.findLastTenHistoryOrders(cookID);
+        return cookDashboardRepository.findLastTenHistoryOrders(cookID);
     }
 
     private void validateDateRange(LocalDateTime start, LocalDateTime end) {

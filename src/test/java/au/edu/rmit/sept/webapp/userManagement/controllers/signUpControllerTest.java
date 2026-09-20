@@ -313,9 +313,88 @@ public class signUpControllerTest {
         assertPasswordRejected("Password12");
     }
 
+    //boundary test; password of exactly 8 chars is accepted
+    @Test
+    void password8CharsAccepted() throws Exception {
 
+        when(userRepository.searchUserByEmail("newcook@email.com")).thenReturn(false);
+        when(passwordEncoder.encode("Pass123!")).thenReturn("hashedPassword");
 
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", "newcook@email.com")
+                        .param("password", "Pass123!")
+                        .param("confirmPassword", "Pass123!")
+                        .param("userType", "buyer") //cook requires additional address fields, which aren't being sent currently
+                        .param("phoneNum", "0456899786")
+                        .param("agreeTerms", "true"))
+                .andExpect(status().is3xxRedirection()) //verifies a redirection occurred; 3xxx redirect is HTTP status code for redirects
+                .andExpect(redirectedUrl("/login"));
 
+        verify(userRepository).insertUser(any(User.class));
+    }
+
+    //helper function for phoneNum tests
+
+    private void assertSignupPhoneRejected(String phone) throws Exception {
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", "newcook@email.com")
+                        .param("password", "Password1!")
+                        .param("confirmPassword", "Password1!")
+                        .param("userType", "buyer")
+                        .param("phoneNum", phone)
+                        .param("agreeTerms", "true"))
+                .andExpect(status().isOk()) //no redirect occurs
+                .andExpect(content().string(containsString("Enter a valid 10-digit Australian phone number.")));
+
+        verify(userRepository, never()).insertUser(any(User.class));
+    }
+
+    //boundary test; 9 digits is 1 digit too short
+    @Test
+    void signupPhone9DigitsRejected() throws Exception {
+        assertSignupPhoneRejected("045689978");
+    }
+
+    //boundary test; 11 digits is 1 digit too long
+    @Test
+    void signupPhone11DigitsRejected() throws Exception {
+        assertSignupPhoneRejected("04568997867");
+    }
+
+    //email tests
+
+    //helper function for email
+    private void assertEmailRejected(String email) throws Exception {
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", email)
+                        .param("password", "Password1!")
+                        .param("confirmPassword", "Password1!")
+                        .param("userType", "buyer")
+                        .param("phoneNum", "0412345678")
+                        .param("agreeTerms", "true"))
+                .andExpect(status().isOk()) //no redirect occurs
+                .andExpect(content().string(containsString("Must be a valid email.")));
+
+        verify(userRepository, never()).insertUser(any(User.class));
+
+    }
+
+    @Test
+    void emailWithoutDomainSuffixRejected() throws Exception {
+        assertEmailRejected("1@2");
+    }
+
+    @Test
+    void emailNotEndingInDotComRejected() throws Exception {
+        assertEmailRejected("user@email.org");
+    }
 
 
 }
