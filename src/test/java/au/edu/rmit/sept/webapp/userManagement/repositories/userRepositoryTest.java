@@ -97,6 +97,9 @@ public class userRepositoryTest {
         saved.setFirstName("New");
         saved.setCity("Melbourne");
         saved.setBio("Updated bio");
+        saved.setStreet("1 New St");
+        saved.setPostcode("3001");
+        saved.setState("NSW");
 
         userRepository.updateCookProfile(saved);
 
@@ -104,5 +107,31 @@ public class userRepositoryTest {
         assertEquals("New", updated.getFirstName());
         assertEquals("Melbourne", updated.getCity());
         assertEquals("Updated bio", updated.getBio());
+        assertEquals("1 New St", updated.getStreet());
+        assertEquals("3001", updated.getPostcode());
+        assertEquals("NSW", updated.getState());
+    }
+
+    @Test
+    void shouldStoreCookAddressOnInsert() {
+
+        User cook = new User();
+        cook.setFirstName("Addr");
+        cook.setLastName("Cook");
+        cook.setEmail("addrcook@email.com");
+        cook.setPassword("hashedPassword");
+        cook.setUserType("cook");
+        cook.setPhoneNum("0412345678");
+        cook.setStreet("12 Collins St");
+        cook.setPostcode("3000");
+        cook.setState("VIC");
+
+        userRepository.insertUser(cook);
+
+        User found = userRepository.findByEmail("addrcook@email.com");
+        assertEquals("12 Collins St", found.getStreet());
+        assertEquals("3000", found.getPostcode());
+        assertEquals("VIC", found.getState());
+
     }
 }

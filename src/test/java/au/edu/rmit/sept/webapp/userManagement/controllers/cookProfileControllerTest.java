@@ -21,6 +21,9 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+import org.mockito.ArgumentCaptor;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -210,5 +213,32 @@ public class cookProfileControllerTest {
     void buyerShouldNotAccessCookProfile() throws Exception {
         mvc.perform(get(URL))
                 .andExpect(status().isForbidden());
+    }
+
+    //address fields are passed through to repository
+    @Test
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void addressFieldsShouldBeSavedOnUpdate() throws Exception {
+
+        User existingCook = new User();
+
+        existingCook.setEmail("johndoe@email.com");
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(existingCook);
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "Jane")
+                        .param("lastName", "Doe")
+                        .param("phoneNum", "0412345678")
+                        .param("street", "12 Collins St")
+                        .param("postcode", "3000")
+                        .param("state", "VIC"))
+                .andExpect(status().isOk());
+
+        ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
+        verify(userRepository).updateCookProfile(captor.capture());
+
+        assertEquals("12 Collins St", captor.getValue().getStreet());
+        assertEquals("3000", captor.getValue().getPostcode());
+        assertEquals("VIC", captor.getValue().getState());
     }
 }

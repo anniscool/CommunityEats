@@ -42,15 +42,15 @@ An image demonstrating the log for the tests testing javascript in main.js (for 
 
 ### User Management: Controller tests (sign up, login, cookProfile, and buyerProfile)
 Sign up controller test: (signUpControllerTest.java)
-![img.png](../images/signUpControllerTestScreenshot.png)
+![img.png](../images/signupControllerTestsScreenshot.png)
 
 
 Cook profile controller test: (cookProfileControllerTest.java)
-![img_1.png](../images/cookProfileControllerTestsScreenshot.png)
+![img.png](../images/cookProfileControllerTestsScreenshot.png)
 
 ### User Management: Repository tests 
 User repository tests: (userRepositoryTest.java)
-![img_2.png](../images/userRepoTestsScreenshot.png)
+![img.png](../images/userRepoTestsScreenshot.png)
 
 
 ### Order and Pickup: Buyer Dashboard Controller Tests
