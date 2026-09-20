@@ -13,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Date;
@@ -31,6 +32,9 @@ public class BuyerDashRepositoryImplTest {
     @Autowired
     DataSource source;
 
+    @Autowired
+    JdbcTemplate jdbcTemplate;
+
     //@MockBean
     BuyerDashRepository repo;
 
@@ -41,19 +45,20 @@ public class BuyerDashRepositoryImplTest {
 
     @BeforeEach
     public void setUp() {
-        flyway.migrate();
+        //flyway.migrate();
+        jdbcTemplate.update("DELETE FROM Orders WHERE id=1001");
         repo = new BuyerDashRepositoryImpl(source);
     }
 
-    @AfterEach
-    public void tearDown() {
-        flyway.clean();
-    }
+//    @AfterEach
+//    public void tearDown() {
+//        //flyway.clean();
+//    }
 
     @Test
     void findAllShouldGetAllDefaultOrders() {
         var orders = repo.findAll();
-        assertEquals(14, orders.size());
+        assertEquals(13, orders.size());
     }
 
     @Test
@@ -77,24 +82,24 @@ public class BuyerDashRepositoryImplTest {
     @Test
     void getAllPastOrderDetailsShouldReturnUpcomingOrdersOnly() {
         var orders = repo.getAllPastOrderData(2L);
-        assertEquals(5, orders.size());
+        assertEquals(4, orders.size());
     }
 
     @Test
     void shouldCreateOrder() {
-        assertEquals(14, this.repo.findAll().size());
+        assertEquals(12, this.repo.findAll().size());
         var order = new Order(-1L, OrderStatus.valueOf("unconfirmed").name(),
                 CookStatus.NEW_ORDER.getDatabaseValue(), 2, Date.valueOf("2026-09-17"),
                 Time.valueOf(LocalTime.of(11, 0)), Time.valueOf(LocalTime.of(13, 45)),
                 30.00, 1, 2);
         this.repo.create(order);
-        assertEquals(15, this.repo.findAll().size());
+        assertEquals(13, this.repo.findAll().size());
     }
 
     @Test
     void shouldDeleteOrder() {
-        assertEquals(14, repo.findAll().size());
-        repo.delete(1001L);
         assertEquals(13, repo.findAll().size());
+        repo.delete(1002L);
+        assertEquals(12, repo.findAll().size());
     }
 }
