@@ -40,8 +40,10 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const modalDietary = cookMealModal.querySelector('.dietaryType');
     const modalIngredients = cookMealModal.querySelector('.ingredients');
     const modalPortions = cookMealModal.querySelector('.portions');
-    //const modalPickupDate = cookMealModal.querySelector('.pickupDate');
-    //const modalPickupTimes = cookMealModal.querySelector('.pickupTimes');
+
+    const modalPickupDate = cookMealModal.querySelector('.pickupDate');
+    //change to TIMES in sprint 2
+    const modalPickupTime = cookMealModal.querySelector('.pickupTime');
 
     //address
     const modalAddress = cookMealModal.querySelector('.address');
@@ -49,6 +51,19 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const modalCityAddress = cookMealModal.querySelector('.cityAddress');
     const modalStateAddress = cookMealModal.querySelector('.stateAddress');
     const modalPostcodeAddress = cookMealModal.querySelector('.postcodeAddress');
+
+
+    //parse pick up times
+    //parses from json to string
+    //CHANGE IN SPRINT 2 , this method is hard coded
+    const parsePickupTime = JSON.parse(listingPickupTimes);
+    const parsePickupTimeCharCode = String.fromCharCode(...parsePickupTime);
+    console.log("pickup time parse:" + parsePickupTimeCharCode);
+    //get it into a normal format and remove []
+    const parsePickupRemoveSlice = JSON.parse(parsePickupTimeCharCode).slice(1, -1);
+    const removeQuotesTime = parsePickupRemoveSlice.replace(/"/g, "");
+    const removeExtraSpacePickup = removeQuotesTime.replace(/ /g, "");
+
 
     //update modal content
     modalId.value= listingId;
@@ -62,6 +77,8 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     modalAddress.value=listingStreetAddress + ", " + listingCityAddress + ", " + listingStateAddress + " " + listingPostcodeAddress;
     modalPortions.value=listingPortions;
     modalCuisine.value=listingCuisine;
+    modalPickupDate.value=listingPickupDate;
+    modalPickupTime.value=removeExtraSpacePickup;
 
     //console.log("listing dietary:" + listingDietary);
     const modalChecklistGlutenFree = document.getElementById("GLUTENFREE");

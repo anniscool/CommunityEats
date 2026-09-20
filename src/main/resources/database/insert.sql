@@ -16,6 +16,21 @@ VALUES (
             'Melbourne',
            3072,
            'VIC'
+       ),
+       (
+            'suzycooks@test.com',
+           '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC',              -- note: maps to password
+           'Suzy', NULL, 'Cooks',
+           '0412345677',
+           'cook',
+           0, FALSE,
+           'Home cook specialising in Vietnamese food. Cooking for 2+ years, love sharing family recipes.',
+           'Vietnamese',
+           4.7,
+           '100 Swanston St',
+            'Melbourne',
+           3000,
+           'VIC'
        );
 
 -- Buyer
@@ -52,11 +67,11 @@ VALUES
     ('Green Curry Chicken', 'Thai green curry with chicken, eggplant and Thai basil, served with jasmine rice.', '/images/mealListingImages/greenCurryChicken.jpg', 'THAI', '["GLUTENFREE", "DAIRYFREE", "LACTOSEFREE", "EGGFREE", "NUTFREE"]', '["Chicken", "Green curry paste", "Coconut milk", "Eggplant", "Thai basil", "Rice"]', 15.50, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 2, '["18:00:00"]', 4.6, 1),
     ('Tom Yum Soup', 'Hot and sour Thai soup with prawns, mushrooms and lemongrass.', '/images/mealListingImages/tomYumSoup.jpg', 'THAI', '["DAIRYFREE", "LACTOSEFREE", "EGGFREE", "NUTFREE", "GLUTENFREE"]', '["Prawns", "Lemongrass", "Mushroom", "Lime leaves", "Chili", "Fish sauce"]', 12.00, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 2, '["18:30:00"]', 4.2, 1),
     ('Mango Sticky Rice', 'Sweet coconut sticky rice with fresh mango slices.', '/images/mealListingImages/mangoStickyRice.jpg', 'THAI', '["GLUTENFREE", "EGGFREE", "NUTFREE", "DAIRYFREE", "LACTOSEFREE", "SOYFREE"]', '["Glutinous rice", "Coconut milk", "Mango", "Sugar"]', 9.00, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 3, '["12:00:00", "17:00:00"]', 4.9, 1),
-    ('Pho Bo', 'Vietnamese beef noodle soup with fresh herbs and bean sprouts.', '/images/mealListingImages/phoBo.jpg', 'VIETNAMESE', '["DAIRYFREE", "LACTOSEFREE", "EGGFREE", "NUTFREE", "GLUTENFREE"]', '["Rice noodles", "Beef", "Beef broth", "Bean sprouts", "Basil", "Lime"]', 14.00, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 1, '["19:00:00"]', 4.7, 1),
-    ('Banh Mi', 'Vietnamese baguette with grilled pork, pickled vegetables and coriander.', '/images/mealListingImages/banhMi.jpg', 'VIETNAMESE', '["DAIRYFREE", "LACTOSEFREE", "NUTFREE"]', '["Baguette", "Pork", "Carrot", "Daikon", "Coriander"]', 10.50, 1, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 1, '["12:15:00", "12:45:00"]', 4.8, 1),
-    ('Vietnamese Spring Rolls', 'Fresh rice paper rolls with prawn, vermicelli and herbs, served with a peanut dipping sauce.', '/images/mealListingImages/vietnameseSpringRolls.jpg', 'VIETNAMESE', '["GLUTENFREE", "DAIRYFREE", "LACTOSEFREE", "EGGFREE"]', '["Rice paper", "Prawn", "Vermicelli noodles", "Lettuce", "Mint", "Peanut sauce"]', 11.00, 3, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 2, '["17:30:00"]', 4.5, 1),
-    ('Bun Cha', 'Grilled pork patties with rice vermicelli, herbs and dipping sauce.', '/images/mealListingImages/bunCha.jpg', 'VIETNAMESE', '["DAIRYFREE", "LACTOSEFREE", "EGGFREE", "NUTFREE"]', '["Pork mince", "Rice vermicelli", "Lettuce", "Herbs", "Fish sauce"]', 14.50, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 3, '["18:00:00", "18:30:00"]', 4.3, 1),
-    ('Vietnamese Iced Coffee Flan', 'Silky egg custard flan topped with coffee and sugar.', '/images/mealListingImages/vietnameseIcedCoffeeFlan.jpg', 'VIETNAMESE', '["GLUTENFREE", "NUTFREE", "SOYFREE"]', '["Eggs", "Milk", "Coffee", "Sugar"]', 8.00, 4, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 3, '["13:00:00"]', 4.9, 1);
+    ('Pho Bo', 'Vietnamese beef noodle soup with fresh herbs and bean sprouts.', '/images/mealListingImages/phoBo.jpg', 'VIETNAMESE', '["DAIRYFREE", "LACTOSEFREE", "EGGFREE", "NUTFREE", "GLUTENFREE"]', '["Rice noodles", "Beef", "Beef broth", "Bean sprouts", "Basil", "Lime"]', 14.00, 2, TRUE, '100 Swanston St', 'Melbourne', 'VIC', 3000, CURRENT_DATE() + 1, '["19:00:00"]', 4.7, 2),
+    ('Banh Mi', 'Vietnamese baguette with grilled pork, pickled vegetables and coriander.', '/images/mealListingImages/banhMi.jpg', 'VIETNAMESE', '["DAIRYFREE", "LACTOSEFREE", "NUTFREE"]', '["Baguette", "Pork", "Carrot", "Daikon", "Coriander"]', 10.50, 1, TRUE, '100 Swanston St', 'Melbourne', 'VIC', 3000, CURRENT_DATE() + 1, '["12:15:00", "12:45:00"]', 4.8, 2),
+    ('Vietnamese Spring Rolls', 'Fresh rice paper rolls with prawn, vermicelli and herbs, served with a peanut dipping sauce.', '/images/mealListingImages/vietnameseSpringRolls.jpg', 'VIETNAMESE', '["GLUTENFREE", "DAIRYFREE", "LACTOSEFREE", "EGGFREE"]', '["Rice paper", "Prawn", "Vermicelli noodles", "Lettuce", "Mint", "Peanut sauce"]', 11.00, 3, TRUE, '100 Swanston St', 'Melbourne', 'VIC', 3000, CURRENT_DATE() + 2, '["17:30:00"]', 4.5, 2),
+    ('Bun Cha', 'Grilled pork patties with rice vermicelli, herbs and dipping sauce.', '/images/mealListingImages/bunCha.jpg', 'VIETNAMESE', '["DAIRYFREE", "LACTOSEFREE", "EGGFREE", "NUTFREE"]', '["Pork mince", "Rice vermicelli", "Lettuce", "Herbs", "Fish sauce"]', 14.50, 2, TRUE, '100 Swanston St', 'Melbourne', 'VIC', 3000, CURRENT_DATE() + 3, '["18:00:00", "18:30:00"]', 4.3, 1),
+    ('Vietnamese Iced Coffee Flan', 'Silky egg custard flan topped with coffee and sugar.', '/images/mealListingImages/vietnameseIcedCoffeeFlan.jpg', 'VIETNAMESE', '["GLUTENFREE", "NUTFREE", "SOYFREE"]', '["Eggs", "Milk", "Coffee", "Sugar"]', 8.00, 4, TRUE, '100 Swanston St', 'Melbourne', 'VIC', 3000, CURRENT_DATE() + 3, '["13:00:00"]', 4.9, 2);
 -- =====================================================
 -- DUMMY ORDERS
 -- =====================================================
