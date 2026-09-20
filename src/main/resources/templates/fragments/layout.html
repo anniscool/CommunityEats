@@ -60,7 +60,7 @@
             <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('ROLE_cook')">
                 <a href="/aboutUs">About Us</a>
                 <a href="/listing">Add Listing</a>
-                <a href="/cookListing">Your Meals</a>
+                <a href="/cooklisting">Your Meals</a>
                 <a href="/cookProfile">Cook Profile</a>
                 <a href="/cookDashboard">Cook Dashboard</a>
                 <form th:action="@{/logout}" method="post">
@@ -129,7 +129,7 @@
             <div class="pe-5">
                 <p class="text-white fw-bolder">Cook</p>
                 <a class="d-block" href="/listing">Add Listing</a>
-                <a class="d-block" href="/cookListing">Your Meals</a>
+                <a class="d-block" href="/cooklisting">Your Meals</a>
                 <a class="d-block" href="/cookProfile">Cook Profile</a>
                 <a class="d-block" href="/cookDashboard">Cook Dashboard</a>
             </div>
