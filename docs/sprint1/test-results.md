@@ -43,7 +43,6 @@ An image demonstrating the log for the tests testing javascript in main.js (for 
 Sign up controller test: (signUpControllerTest.java)
 ![img.png](../images/signUpControllerTestsScreenshot.png)
 
-
 Cook profile controller test: (cookProfileControllerTest.java)
 ![img.png](../images/cookProfileControllerTestScreenshot.png)
 
@@ -70,3 +69,9 @@ Returning user repository tests: (returningUserRepositoryTest.java)
 ### Order and Pickup: Buyer Dashboard Repository Tests
 ![../images/BuyerDashRepoTest.png](../images/BuyerDashRepoTest.png)
 Please note: when the whole file is run, or when run through the command line, the tests are shown to fail. However, the tests pass when run individually.
+
+### Order and Pickup: Cook Dashboard Repository Tests
+![CookDashboardRepositoryTests.java](../images/cookDashboardRepositoryTestResults.png)
+
+### Order and Pickup: Cook Dashboard Controller Tests
+![CookDashboardControllerTests.java](../images/cookDashboardControllerTestResults.png)

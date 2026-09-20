@@ -129,8 +129,14 @@
 
                 <div class="card mb-3" th:each="past : ${pastOrders}">
                     <div class="card-header align-items-center">
-                        <div class="hstack justify-content-between">
+                        <div class="hstack gap-3 justify-content-between">
                             <p th:text="'ORD-' + ${past.id}">ORDER ID</p>
+                            <div class="status px-3 py-2 rounded-4 me-auto" th:classappend="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted} ? 'bg-success-subtle' : 'bg-danger-subtle'">
+                                <div class="spinner-grow spinner-grow-sm text-success" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="d-inline" th:text="${past.orderStatus}">Confirmed</p>
+                            </div>
                             <p th:text="${past.pickupDate} + ', ' + ${past.pickupTime}">3/12/2025, 12:00 PM</p>
                         </div>
                     </div>
