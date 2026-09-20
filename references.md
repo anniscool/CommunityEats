@@ -75,3 +75,26 @@ Anna’s references:
 - https://mkyong.com/spring-boot/spring-boot-file-upload-example/
 - https://www.youtube.com/watch?v=4O3jwbhWk4w
 - https://medium.com/@dulanjayasandaruwan1998/uploading-images-in-a-spring-boot-project-a-step-by-step-guide-8a55248ea520
+
+# Fevie’s references
+- https://docs.spring.io/spring-framework/reference/data-access/jdbc/core.html
+- https://docs.spring.io/spring-data/relational/reference/jdbc/query-methods.html
+- Seb’s Web App Notes
+- https://docs.oracle.com/javase/8/docs/api/java/sql/ResultSet.html
+- https://docs.oracle.com/javase/8/docs/api/java/sql/PreparedStatement.html
+- https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+- https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/UncategorizedSQLException.html
+- https://projectlombok.org/features/constructor
+- https://www.baeldung.com/java-dao-pattern
+- https://www.baeldung.com/java-jdbc
+- https://stackoverflow.com/questions/8066501/how-should-i-use-try-with-resources-with-jdbc
+- https://h2database.com/html/commands.html
+- https://h2database.com/html/functions.html
+- https://stackoverflow.com/questions/71792871/how-to-start-writing-unit-tests-for-springbootthe-proper-way
+- https://medium.com/@sheikarbaz5/spring-boot-with-tdd-test-driven-development-part-i-be1b90da51e
+- https://livebook.manning.com/book/spring-boot-in-action/chapter-4
+- https://rieckpil.de/things-i-wish-i-knew-when-i-started-testing-spring-boot-applications/
+- https://engineering.zalando.com/posts/2023/11/mastering-testing-efficiency-in-spring-boot-optimization-strategies-and-best-practices.html
+- https://rieckpil.de/spring-boot-testing-from-unit-to-end-to-end-testing/
+- https://www.wimdeblauwe.com/blog/2025/07/30/how-i-test-production-ready-spring-boot-applications/
+- https://www.geeksforgeeks.org/software-engineering/acceptance-testing-software-testing/
