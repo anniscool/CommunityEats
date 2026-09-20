@@ -18,12 +18,8 @@ public class Order {
     private Date pickupDate;
     private Time pickupTime;
     private Time timePlaced;
-<<<<<<< HEAD
     private double total;
     private Time completedAt;
-=======
-    private Double total;
->>>>>>> 13853952adfa33dc1c1c6147bb64faeb03eef0c4
 
     // FOREIGN KEYS
     private int mealID;
