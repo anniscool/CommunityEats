@@ -8,6 +8,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.ToString;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
@@ -23,6 +24,7 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.RequestBuilder;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.print.attribute.standard.Media;
 import java.util.ArrayList;
@@ -36,6 +38,7 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
 
 @WebMvcTest(value = ListingApiController.class, excludeAutoConfiguration = {SecurityAutoConfiguration.class})
 public class ListingApiControllerTest {
@@ -59,6 +62,9 @@ public class ListingApiControllerTest {
 
 
     final int mealId = 1;
+
+    //image path
+
 
     @BeforeEach
     public void addRepo(){
@@ -131,6 +137,8 @@ public class ListingApiControllerTest {
                 )
                 //expect redirection
                         .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/listing/success"));
+
+
     }
 
     @Test
@@ -169,6 +177,35 @@ public class ListingApiControllerTest {
                 .andExpect(status().is4xxClientError());
     }
 
+    @Test
+    public void deleteListingTest() throws Exception {
+        //expect to be redirected to cooklisting
+    mockMvc.perform(post("/api/listing/delete/1")).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/cooklisting"));
+
+    }
+
+    /*
+    @Test
+    public void updateListingTest() throws Exception {
+        MockMultipartFile mockMultipartFile = new MockMultipartFile("imageFile", "TwinPeaksPie.png", MediaType.IMAGE_JPEG_VALUE, "TwinPeaksPie".getBytes());
+        String newName = "Apple Pie";
+
+        mockMvc.perform(multipart("/api/listing/1")
+                .file(mockMultipartFile)
+                .param("name", newName)
+                .param("description", "Delicious")
+                .param("dietaryType", "NUTFREE")
+                .param("cuisineType", "AMERICAN")
+                .param("ingredients", "Cherry")
+                .param("price", "10.0")
+                .param("portions", "4")
+                .param("streetAddress", "Double R Diner, Main St")
+                .param("cityAddress", "Twin Peaks")
+                .param("postcodeAddress", "6000")
+                .param("stateAddress", "WA")
+        ).andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/cooklisting"));
+    }
+*/
     /*
     @Test
     public void updateListingTest() throws Exception {

@@ -63,7 +63,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     modalPortions.value=listingPortions;
     modalCuisine.value=listingCuisine;
 
-    console.log("listing dietary:" + listingDietary);
+    //console.log("listing dietary:" + listingDietary);
     const modalChecklistGlutenFree = document.getElementById("GLUTENFREE");
     const modalChecklistNutFree = document.getElementById("NUTFREE");
     const modalChecklistSoyFree = document.getElementById("SOYFREE");
@@ -86,6 +86,13 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         const dietaryTypeList = removeExtraSpaces.split(",");
 
         modalDietary.textContent=removeExtraSpaces;
+
+        //set all false
+        modalChecklistNutFree.checked=false;
+        modalChecklistGlutenFree.checked=false;
+        modalChecklistDairyFree.checked=false;
+        modalChecklistEggFree.checked=false;
+        modalChecklistSoyFree.checked=false;
 
         for (let i = 0; i < dietaryTypeList.length; i++) {
             const currDietaryType = dietaryTypeList[i];
@@ -137,9 +144,62 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     }
 
     modalIngredients.value=listingIngredients.slice(1, -1);
+    //https://stackoverflow.com/questions/65169790/add-dynamic-tags-in-js
+    //https://stackoverflow.com/questions/65681406/posting-javascript-array-in-html-table
+    //tag display area
+    const display = document.getElementById("display");
+
+    //to remove tags when we click off
+    display.innerHTML = "";
+
+    //dynamically populate tags
+
+    //clean up list
+    const sliceIngredientBracket = listingIngredients.slice(1, -1);
+
+    //TEMP but this is the valid array
+    const ingredientsList = sliceIngredientBracket.split(",");
+
+    //console.log("ingredients list :" + ingredientsList);
+    for (let i = 0; i < ingredientsList.length; i++){
+        console.log("curr ingredient: " + ingredientsList);
+        const createTag = document.createElement("span");
+        //remove trailiing white space at the start
+        const ingredient = ingredientsList[i].trimStart();
+        createTag.textContent=ingredient;
+        createTag.className="tag";
+        display.appendChild(createTag);
+    }
+
+    //Dynamically create tags (UI) and retrieve from the database
+
+    const addIngredientsBtn = document.getElementById("addIngredientsBtn");
+    const ingredientsInput = document.getElementById("ingredientsInput");
+    const ingredients = document.getElementById("ingredients");
+
+    console.log("script running");
+
+    //wait for button click
+    addIngredientsBtn.addEventListener('click', () => {
+            const createTag = document.createElement("span");
+            const ingredient = ingredientsInput.value;
+            console.log("listing: " + ingredient);
+
+            ingredientsList.push(ingredient);
+
+            if (ingredient !== ""){
+                createTag.textContent=ingredient;
+                createTag.className="tag";
+            }
+            display.appendChild(createTag);
+            ingredients.value = ingredientsList;
+
+            //reset input
+            ingredientsInput.value ="";
+        }
+    )
 
     // POSTING AND FORM
-
     const form = cookMealModal.querySelector("form");
 
     //let javascript set the route

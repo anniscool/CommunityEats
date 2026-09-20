@@ -283,12 +283,19 @@ public class OrderRepositoryImpl implements OrderRepository {
     public int markAsPickedUp(long orderID, int cookID, LocalDateTime completedAt) {
 
         String sql = """
-                UPDATE Orders
-                SET cookStatus = 'PICKED_UP',
-                    completedAt = ?
-                WHERE id = ?
-                  AND cookID = ?;
-                """;
+        UPDATE Orders
+        SET cookStatus = 'pickedUp',
+            completedAt = ?
+        WHERE id = ?
+          AND EXISTS (
+              SELECT 1
+              FROM OrderItems oi
+              JOIN Listings l
+                  ON l.id = oi.listingID
+              WHERE oi.orderID = Orders.id
+                AND l.cookID = ?
+          );
+        """;
 
         try (
                 Connection connection = source.getConnection();
@@ -460,7 +467,7 @@ public class OrderRepositoryImpl implements OrderRepository {
     // repetitive so helper function is used to keep implementation clean
     private Order mapOrder(ResultSet rs) throws SQLException {
         return new Order(
-                rs.getInt("id"),
+                rs.getLong("id"),
                 rs.getString("orderStatus"),
                 rs.getString("cookStatus"),
 
@@ -475,7 +482,8 @@ public class OrderRepositoryImpl implements OrderRepository {
                 // order can now contain multiple listings,
                 // so there is no single mealID anymore.
                 rs.getInt("mealID"),
-                rs.getInt("buyerID")
+                rs.getInt("buyerID"),
+                rs.getTime("completedAt")
         );
     }
 

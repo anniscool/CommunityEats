@@ -37,7 +37,7 @@ public class ListingControllerTest {
     @MockBean //mock this cuz we aren't using a service
     listingRepository repository;
 
-    //TODO: anna's tests
+    //anna's tests are in listingApiControllerTest, as her tasks focus on altering data whereas hannahs focus on fetching
 
     //SEARCH.HTML TESTS:
     //model tests
@@ -273,7 +273,7 @@ public class ListingControllerTest {
 
     @Test
     void shouldShowTwoPagesIfMoreThanTwelveListings() throws Exception {
-        //create a random listing
+        //create 13 listings so that pagination occurs
         ListingWithCook listing = new ListingWithCook();
         ListingWithCook listing2 = new ListingWithCook();
         ListingWithCook listing3 = new ListingWithCook();

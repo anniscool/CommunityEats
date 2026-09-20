@@ -41,6 +41,8 @@ public class Listing {
     private LocalDate dateReleased;
     private double mealRating;
 
+    //status
+
     //Cook ID ??
     private int cookID;
 }

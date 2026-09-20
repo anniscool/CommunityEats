@@ -20,7 +20,7 @@ public class User {
     private String lastName;
 
     @NotBlank(message = "Email is required.")
-    @Email(message = "Must be a valid email.")
+    @Pattern(regexp = "^$|^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.com$", message = "Must be a valid email.")
     private String email;
 
     @NotBlank(message = "Password is required.")

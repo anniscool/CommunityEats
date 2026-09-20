@@ -81,6 +81,18 @@ public class BuyerDashControllerTest {
     @WithMockUser(username = "buyer@test.com", roles="buyer")
     void shouldListAllCurrentOrderDetails() throws Exception {
 
+<<<<<<< HEAD
+        LocalTime startTime = LocalTime.of(11, 00);
+        LocalTime endTime = LocalTime.of(12, 00);
+        LocalTime nowTime = LocalTime.now();
+
+        Collection<Order> allOrders = List.of(
+                new Order(1, "unconfirmed", "newOrder", 2, Date.valueOf("2026-09-15"), Time.valueOf(startTime),
+                        Time.valueOf(endTime), 14.50, 1, 2, Time.valueOf(nowTime)),
+                new Order(1, "unconfirmed", "newOrder", 2, Date.valueOf("2026-09-19"), Time.valueOf(startTime),
+                        Time.valueOf(endTime), 14.50, 2, 1, Time.valueOf(nowTime)));
+        when(this.service.getAllOrders()).thenReturn(allOrders);
+=======
         // builds a fake User object
         User buyer = new User();
         buyer.setEmail("buyer@test.com");
@@ -98,6 +110,7 @@ public class BuyerDashControllerTest {
                 new OrderWithMealCook(2, "accepted", "preparing", 2, Date.valueOf("2026-09-15"), Time.valueOf(pickup), Time.valueOf(placed), 25.00, 2, 2,
                         "Maria", "Santos", "22 Rosewood Street", "Melbourne", "VIC", 3072, 32.00, "Pork Sinigang"));
         when(this.service.getAllCurrentOrderDetailsByBuyerID(2L)).thenReturn(allOrders);
+>>>>>>> 13853952adfa33dc1c1c6147bb64faeb03eef0c4
 
         mvc.perform(get(URL)).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Chicken")))             // meal 1

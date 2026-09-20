@@ -133,13 +133,13 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     console.log("the total price is " + totalPrice.value);
 
 
-    //NOTE PLEASE CHANGE IT THIS IS HARD CODED !!!!! - anna
+    // change hardcoded values in the controller
     buyerID.value= 2;
     mealID.value=parseInt(listingID);
     console.log("meal Id on checkout: " + mealID);
     mealName.textContent=listingName;
     mealCost.textContent="Cost per serve: $" + String(listingPrice.toFixed(2));
-    id.value=listingID;
+    id.value=BigInt(123456789);                             // this is the mock order id which must be a long in Java
     selectedTime.value=selectDropdown.value;
     console.log("the value of id is " + id.value);
     console.log("the selected time is " + selectDropdown.value);
