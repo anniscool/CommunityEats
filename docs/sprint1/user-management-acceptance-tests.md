@@ -4,14 +4,14 @@ The structure of this file is: there is 1 table per user story, with the user st
 
 ## [User: Sign Up]
 # As a new user, I want to sign up with my email, so that I can create an account. (AC1)
-| Step | Step Details                                         | Expected Results                                                                     | Actual Results | Pass/Fail |
-|------|------------------------------------------------------|--------------------------------------------------------------------------------------|----------------|-----------|
-| 1    | Open localhost:8080                                  | Site should open                                                                     | As expected    | Pass      |
-| 2    | Click "Sign up" tab from navbar                      | Page should open                                                                     | As expected    | Pass      |
-| 3    | Enter all required details                           | Expected that users enter valid inputs.                                              | As expected    | Pass      |
-| 4    | Select checkbox to agree to terms and privacy policy | Expected that users select checkbox                                                  | As expected    | Pass      |
-| 5    | Click "Create my account"                            | Users should be redirected to login page                                             | As expected    | Pass      |
-| 6    | Login with the email and password made during signup | Should be redirected to cook dashboard or buyer dashboard depending on role selected | As expected    | Pass      |
+| Step | Step Details                                                                                                                                                             | Expected Results                                                                     | Actual Results | Pass/Fail |
+|------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|----------------|-----------|
+| 1    | Open localhost:8080                                                                                                                                                      | Site should open                                                                     | As expected    | Pass      |
+| 2    | Click "Sign up" tab from navbar                                                                                                                                          | Page should open                                                                     | As expected    | Pass      |
+| 3    | Enter these inputs: first name = "John", last name = "Doe", email = "johndoe@hotmail.com", phone number = "0412345678", password = "Password1!", tick "Sign up as buyer" | Expected that users enter valid inputs.                                              | As expected    | Pass      |
+| 4    | Select checkbox to agree to terms and privacy policy                                                                                                                     | Expected that users select checkbox                                                  | As expected    | Pass      |
+| 5    | Click "Create my account"                                                                                                                                                | Users should be redirected to login page                                             | As expected    | Pass      |
+| 6    | Login with the email and password made during signup                                                                                                                     | Should be redirected to cook dashboard or buyer dashboard depending on role selected | As expected    | Pass      |
 
 ## [Cook: Edit Profile]
 # As a cook, I want to edit my profile, so that prospective buyers can get to know me and my food. (AC1)
@@ -25,25 +25,25 @@ The structure of this file is: there is 1 table per user story, with the user st
 
 ## [User: Sign Up]
 # As a new user, I want to sign up with my email, so that I can create an account. (AC2)
-| Step | Step Details                                                              | Expected Results                                                                             | Actual Results | Pass/Fail |
-|------|---------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|----------------|-----------|
-| 1    | Open localhost:8080                                                       | Site should open                                                                             | As expected    | Pass      |
-| 2    | Click "Sign up" tab from navbar                                           | Page should open                                                                             | As expected    | Pass      |
-| 3    | Sign up with en email that is already in use, rest of inputs remain valid | No errors appears on page yet                                                                | As expected    | Pass      |
-| 4    | Click "Create my account"                                                 | An error should appear, "An account with this email already exists". Account is not created. | As expected    | Pass      |
-| 5    | Use a new email that is not currently in use                              | No errors appear on page                                                                     | As expected    | Pass      |
-| 6    | Click "Create my account"                                                 | Account creation is successful upon use of a new email.                                      | As expected    | Pass      |
+| Step | Step Details                                                                                                                                                        | Expected Results                                                                             | Actual Results | Pass/Fail |
+|------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|----------------|-----------|
+| 1    | Open localhost:8080                                                                                                                                                 | Site should open                                                                             | As expected    | Pass      |
+| 2    | Click "Sign up" tab from navbar                                                                                                                                     | Page should open                                                                             | As expected    | Pass      |
+| 3    | Enter these inputs: first name = "John", last name = "Doe", email = "buyer@test.com", phone number = "0412345678", password = "Password1!", tick "Sign up as buyer" | No errors appears on page yet                                                                | As expected    | Pass      |
+| 4    | Click "Create my account"                                                                                                                                           | An error should appear, "An account with this email already exists". Account is not created. | As expected    | Pass      |
+| 5    | Use a new email that is not currently in use  (email = "johndoe@hotmail.com")                                                                                       | No errors appear on page                                                                     | As expected    | Pass      |
+| 6    | Click "Create my account"                                                                                                                                           | Account creation is successful upon use of a new email.                                      | As expected    | Pass      |
 
 ## [User: Sign Up]
 # As a new user, I want to sign up with my email, so that I can create an account. (AC3)
-| Step | Step Details                                                                                 | Expected Results                                                                                        | Actual Results | Pass/Fail |
-|------|----------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|----------------|-----------|
-| 1    | Open localhost:8080                                                                          | Site should open                                                                                        | As expected    | Pass      |
-| 2    | Click "Sign up" tab from navbar                                                              | Page should open                                                                                        | As expected    | Pass      |
-| 3    | Sign up with valid inputs, and for password and confirm password fields enter "weakpassword" | No errors appear on page yet                                                                            | As expected    | Pass      |
-| 4    | Click "Create my account"                                                                    | An error should appear, "Password must contain an uppercase letter, a number, and a special character." | As expected    | Pass      |
-| 5    | Re-type a new password that is strong, "Password1!"                                          | No errors appear on page                                                                                | As expected    | Pass      |
-| 6    | Click "Create my account"                                                                    | Account creation is succesful upon strong password.                                                     | As expected    | Pass      |
+| Step | Step Details                                                                                                                                                               | Expected Results                                                                                        | Actual Results | Pass/Fail |
+|------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------|----------------|-----------|
+| 1    | Open localhost:8080                                                                                                                                                        | Site should open                                                                                        | As expected    | Pass      |
+| 2    | Click "Sign up" tab from navbar                                                                                                                                            | Page should open                                                                                        | As expected    | Pass      |
+| 3    | Enter these inputs: first name = "John", last name = "Doe", email = "johndoe@hotmail.com", phone number = "0412345678", password = "weakpassword", tick "Sign up as buyer" | No errors appear on page yet                                                                            | As expected    | Pass      |
+| 4    | Click "Create my account"                                                                                                                                                  | An error should appear, "Password must contain an uppercase letter, a number, and a special character." | As expected    | Pass      |
+| 5    | Re-type a new password that is strong, "Password1!"                                                                                                                        | No errors appear on page                                                                                | As expected    | Pass      |
+| 6    | Click "Create my account"                                                                                                                                                  | Account creation is succesful upon strong password.                                                     | As expected    | Pass      |
 
 ## [Cook: Edit Profile]
 # As a cook, I want to edit my profile, so that prospective buyers can get to know me and my food. (AC2)
@@ -69,38 +69,37 @@ The structure of this file is: there is 1 table per user story, with the user st
 
 ## [User: Sign Up]
 # As a new user, I want to sign up with my email, so that I can create an account. (AC4)
-| Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
-|-------|--------------|------------------|----------------|-----------|
-| 1     |              |                  |                |           |
-| 2     |              |                  |                |           |
-| 3     |              |                  |                |           |
-| 4     |              |                  |                |           |
-| 5     |              |                  |                |           |
-| 6     |              |                  |                |           |
+| Step | Step Details                                                                                                                                                       | Expected Results                               | Actual Results | Pass/Fail |
+|------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------|----------------|-----------|
+| 1    | Open localhost:8080                                                                                                                                                | Site should open                               | As expected    | Pass      |
+| 2    | Click "Sign up" tab from navbar                                                                                                                                    | Page should open                               | As expected    | Pass      |
+| 3    | Enter these inputs: first name = "John", last name = "Doe", email = "invalid@email", phone number = "0412345678", password = "Password1!", tick "Sign up as buyer" | Expected that users enter valid inputs.        | As expected    | Pass      |
+| 4    | Select checkbox to agree to terms and privacy policy                                                                                                               | Expected that users select checkbox            | As expected    | Pass      |
+| 5    | Click "Create my account"                                                                                                                                          | Error appears on page, "Must be a valid email" | As expected    | Pass      |
+                                                                                                                                                                    
 
 
 ## [Cook: Edit Profile]
 # As a cook, I want to edit my profile, so that prospective buyers can get to know me and my food. (AC3)
-| Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
-|-------|--------------|------------------|----------------|-----------|
-| 1     |              |                  |                |           |
-| 2     |              |                  |                |           |
-| 3     |              |                  |                |           |
-| 4     |              |                  |                |           |
-| 5     |              |                  |                |           |
-| 6     |              |                  |                |           |
+| Step | Step Details                                                          | Expected Results                                                     | Actual Results | Pass/Fail |
+|------|-----------------------------------------------------------------------|----------------------------------------------------------------------|----------------|-----------|
+| 1    | Open localhost:8080                                                   | Site should open                                                     | As expected    | Pass      |
+| 2    | Navigate to "Log in" via nav bar  (localhost:8080/login)              | Page should open                                                     | As expected    | Pass      |
+| 3    | Log in as a cook account (email = cook@test.com, password = password) | Login is successful                                                  | As expected    | Pass      |
+| 4    | Open "Cook edit profile" page (localhost:8080/cookProfile)            | Page should open                                                     | As expected    | Pass      |
+| 5    | Delete the bio, and press "Save changes"                              | Changes should save; bio is now deleted from database and website UI | As expected    | Pass      |
+
 
 
 ## [Cook: Edit Profile]
 # As a cook, I want to edit my profile, so that prospective buyers can get to know me and my food. (AC4)
-| Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
-|-------|--------------|------------------|----------------|-----------|
-| 1     |              |                  |                |           |
-| 2     |              |                  |                |           |
-| 3     |              |                  |                |           |
-| 4     |              |                  |                |           |
-| 5     |              |                  |                |           |
-| 6     |              |                  |                |           |
+| Step | Step Details                                                          | Expected Results                       | Actual Results | Pass/Fail |
+|------|-----------------------------------------------------------------------|----------------------------------------|----------------|-----------|
+| 1    | Open localhost:8080                                                   | Site should open                       | As expected    | Pass      |
+| 2    | Navigate to "Log in" via nav bar  (localhost:8080/login)              | Page should open                       | As expected    | Pass      |
+| 3    | Log in as a cook account (email = cook@test.com, password = password) | Login is successful                    | As expected    | Pass      |
+| 4    | Open "Cook edit profile" page (localhost:8080/cookProfile)            | Page should open                       | As expected    | Pass      |
+| 6    | Paste 301 characters into the bio field, press "Save changes"         | Only 300 characters get saved, not 301 | As expected    | Pass      |
 
 
 ## [user story here]
