@@ -48,7 +48,7 @@ public class SecurityConfig {
                         //currently granting access to pages regardless of role
                         //will finalise this based on team discussion
                         .requestMatchers("/", "/aboutUs", "/signup", "/login", "/search").permitAll() //all of these pages can be accessed by anyone
-                        .requestMatchers("/listing", "/order", "/cookProfile").hasRole("cook")//pages that only cook can access
+                        .requestMatchers("/listing", "/cooklisting", "/order", "/cookProfile").hasRole("cook")//pages that only cook can access
                         .requestMatchers("/buyerProfile", "/buyerDashboard").hasRole("buyer") //pages only buyers can access
                         .anyRequest().permitAll()
                 )
