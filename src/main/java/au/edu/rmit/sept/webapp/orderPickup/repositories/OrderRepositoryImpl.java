@@ -283,12 +283,19 @@ public class OrderRepositoryImpl implements OrderRepository {
     public int markAsPickedUp(long orderID, int cookID, LocalDateTime completedAt) {
 
         String sql = """
-                UPDATE Orders
-                SET cookStatus = 'PICKED_UP',
-                    completedAt = ?
-                WHERE id = ?
-                  AND cookID = ?;
-                """;
+        UPDATE Orders
+        SET cookStatus = 'pickedUp',
+            completedAt = ?
+        WHERE id = ?
+          AND EXISTS (
+              SELECT 1
+              FROM OrderItems oi
+              JOIN Listings l
+                  ON l.id = oi.listingID
+              WHERE oi.orderID = Orders.id
+                AND l.cookID = ?
+          );
+        """;
 
         try (
                 Connection connection = source.getConnection();
