@@ -57,7 +57,7 @@ public class UserRepositoryImpl implements UserRepository {
 
         Integer postcode = (user.getPostcode() == null || user.getPostcode().isBlank()) ? null : Integer.parseInt(user.getPostcode());
 
-        String updateQuery = "update users set firstName = ?, lastName = ?, city = ?, phoneNum = ?, bio = ?, street = ?, postcode = ?, state = ? where email = ?";
+        String updateQuery = "update users set firstName = ?, lastName = ?, city = ?, phoneNum = ?, bio = ?, street = ?, postcode = ?, state = ?, cuisines = ? where email = ?";
         return jdbcTemplate.update(updateQuery,
                 user.getFirstName(),
                 user.getLastName(),
@@ -67,6 +67,7 @@ public class UserRepositoryImpl implements UserRepository {
                 user.getStreet(),
                 postcode,
                 user.getState(),
+                user.getCuisines(),
                 user.getEmail());
 
     }

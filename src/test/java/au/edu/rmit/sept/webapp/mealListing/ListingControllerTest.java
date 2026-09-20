@@ -7,6 +7,11 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.mockito.Mockito.mock;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+import static org.hamcrest.Matchers.*;
+
 
 import java.sql.Time;
 import java.time.LocalTime;
@@ -29,45 +34,38 @@ public class ListingControllerTest {
     @Autowired
     private MockMvc mvc;
 
-    /*
-    @MockBean
-    ListingServiceImpl service;
-    */
-
     @MockBean //mock this cuz we aren't using a service
     listingRepository repository;
 
+    //anna's tests are in listingApiControllerTest, as her tasks focus on altering data whereas hannahs focus on fetching
 
-    //SEARCH.HTML TESTS: testing the frontend contains expected sections
+    //SEARCH.HTML TESTS:
+    //model tests
     @Test
-    void shouldDisplaySearchBar() throws Exception {
+    public void testSearchViewIsReturned() throws Exception {
+        List<ListingWithCook> listings = List.of();
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class))).thenReturn(listings);
+
+        List<String> suburbs = List.of();
+        when(this.repository.getListingSuburbs()).thenReturn(suburbs);
+
         mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Search meal listings...")))
-        ;
+                .andExpect(model().attributeExists("userSearch"))
+                .andExpect(model().attribute("allMealListings", listings))
+                .andExpect(model().attribute("listingSuburbs", suburbs))
+                .andExpect(view().name("mealListing/search.html"));
     }
 
     @Test
-    void shouldDisplayFilteringOptions() throws Exception {
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Filter")))
-            .andExpect(content().string(containsString("Reset")));
-        ;
-    }
+    void shouldAddSuburbsToModel() throws Exception {
+        List<ListingWithCook> listings = List.of();
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class))).thenReturn(listings);
 
-    @Test
-    void shouldDisplaySortOptions() throws Exception {
-        mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("Sort")))
-            .andExpect(content().string(containsString("Pickup date (asc)")))
-            .andExpect(content().string(containsString("Meal Rating (desc)")))
-            .andExpect(content().string(containsString("Price")))
-        ;
-    }
+        List<String> suburbs = List.of("Preston", "Melton");
+        when(this.repository.getListingSuburbs()).thenReturn(suburbs);
 
-    @Test
-    void shouldDisplaySearchResults() throws Exception {
         mvc.perform(get("/search")).andExpect(status().isOk())
-            .andExpect(content().string(containsString("results found")));
+                .andExpect(model().attribute("listingSuburbs", suburbs));
     }
 
     //TESTING FRONTEND OF SEARCH.HTML AFTER RECEIVING DATA
@@ -132,7 +130,7 @@ public class ListingControllerTest {
                 .andExpect(content().string(containsString("0 results found")));
     }
 
-    //TESTING SEARCH.HTML MODALS
+    //FRONTEND TESTING SEARCH.HTML MODALS
     @Test
     void modalShouldShowNoDetailsIfNone() throws Exception {
         List<ListingWithCook> listings = List.of(new ListingWithCook()); //empty listing
@@ -154,9 +152,7 @@ public class ListingControllerTest {
             .andExpect(content().string(containsString("No cook description")))
             .andExpect(content().string(containsString("Cost per serve: undefined")))
             .andExpect(content().string(containsString("Unknown cook name")))
-
         ;
-
     }
 
     @Test
@@ -174,10 +170,6 @@ public class ListingControllerTest {
         testPickupTimes.add("17:00:00");
 
         LocalDate dateReleased = LocalDate.of(2026, 10, 10);
-
-        ArrayList<String> testChefCuisines = new ArrayList<String>();
-        testChefCuisines.add("FILIPINO");
-        testChefCuisines.add("VIETNAMESE");
 
         //create a random listing
         ListingWithCook listing = new ListingWithCook();
@@ -200,7 +192,7 @@ public class ListingControllerTest {
         //chef details
         listing.setFirstName("Layla");
         listing.setLastName("Vu");
-        listing.setCuisines(testChefCuisines);
+        listing.setCuisines("FILIPINO");
         listing.setRating(3.0);
         listing.setBio("This is cook bio");
 
@@ -233,7 +225,7 @@ public class ListingControllerTest {
     void shouldFormatPriceToTwoDecimalPlaces() throws Exception {
         //create a random listing
         ListingWithCook listing = new ListingWithCook();
-        listing.setPrice(15.90);
+        listing.setPrice(15.9);
 
         List<ListingWithCook> listings = List.of(listing);
 
@@ -244,5 +236,68 @@ public class ListingControllerTest {
             .andExpect(content().string(containsString("$15.90")))
         ;
     }
+
+    @Test
+    void shouldFormatWholeNumToTwoDecimalPlaces() throws Exception {
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+        listing.setPrice(15);
+
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("$15.00")))
+        ;
+    }
+
+    //testing pagination
+
+    @Test
+    void shouldNotShowMoreThanOnePageIfTwelveListingsOrLess() throws Exception {
+
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("page=1")))
+                .andExpect(content().string(not(containsString("page=2"))))
+        ;
+    }
+
+    @Test
+    void shouldShowTwoPagesIfMoreThanTwelveListings() throws Exception {
+        //create 13 listings so that pagination occurs
+        ListingWithCook listing = new ListingWithCook();
+        ListingWithCook listing2 = new ListingWithCook();
+        ListingWithCook listing3 = new ListingWithCook();
+        ListingWithCook listing4 = new ListingWithCook();
+        ListingWithCook listing5 = new ListingWithCook();
+        ListingWithCook listing6 = new ListingWithCook();
+        ListingWithCook listing7 = new ListingWithCook();
+        ListingWithCook listing8 = new ListingWithCook();
+        ListingWithCook listing9 = new ListingWithCook();
+        ListingWithCook listing10 = new ListingWithCook();
+        ListingWithCook listing11 = new ListingWithCook();
+        ListingWithCook listing12 = new ListingWithCook();
+        ListingWithCook listing13 = new ListingWithCook();
+
+        List<ListingWithCook> listings = List.of(listing, listing2, listing3, listing4, listing5, listing6,
+                listing7, listing8, listing9, listing10, listing11, listing12, listing13);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("page=2")));
+
+    }
+
 
 }

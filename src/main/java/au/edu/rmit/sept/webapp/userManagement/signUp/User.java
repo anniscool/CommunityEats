@@ -20,11 +20,12 @@ public class User {
     private String lastName;
 
     @NotBlank(message = "Email is required.")
-    @Email(message = "Must be a valid email.")
+    @Pattern(regexp = "^$|^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\\\.[A-Za-z0-9-]+)*\\\\.com$", message = "Must be a valid email.")
     private String email;
 
     @NotBlank(message = "Password is required.")
     @Size(min = 8, message = "Password must be at least 8 characters.")
+    @Pattern(regexp = "^(?=.*[0-9])(?=.*[A-Z])(?=.*[^A-Za-z0-9]).*$", message = "Password must contain an uppercase letter, a number, and a special character.")
     private String password;
 
 
@@ -35,7 +36,7 @@ public class User {
     private String userType;
 
     @NotBlank(message = "Phone number is required")
-    @Pattern(regexp = "^0[0-9]{9}$", message = "Enter a valid 10-digit Australian phone number")
+    @Pattern(regexp = "^0[0-9]{9}$", message = "Enter a valid 10-digit Australian phone number.")
     private String phoneNum;
 
     //fields for cook profile begin here:

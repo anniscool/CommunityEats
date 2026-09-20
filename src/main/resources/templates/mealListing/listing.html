@@ -70,42 +70,39 @@
                 <div>
                     <label class="mealLabel">Dietary</label>
                     <p class="p2">Select all that apply</p>
+                    <input class="dietaryType" type="hidden">
+
                     <fieldset name = "dietaryType" id = "dietaryType" >
                         <ul class="row">
                             <li>
-                                <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" name="dietaryType" value="VEGETARIAN">
-                                    Vegetarian
+                                <label class="p2"  for="LACTOSEFREE"><input type="checkbox" id="LACTOSEFREE" name="dietaryType" value="LACTOSEFREE">
+                                    Lactose Free
                                 </label>
                             </li>
                             <li>
-                                <label class="p2"  for="vegan"><input type="checkbox" id="vegan" name="dietaryType" value="VEGAN">
-                                    Vegan
+                                <label class="p2"  for="EGGFREE"><input type="checkbox" id="EGGFREE" name="dietaryType" value="EGGFREE">
+                                    Egg free
                                 </label>
                             </li>
                             <li>
-                                <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" name="dietaryType" value="GLUTENFREE">
+                                <label class="p2"  for="GLUTENFREE"><input type="checkbox" id="GLUTENFREE" name="dietaryType" value="GLUTENFREE">
                                     Gluten Free
                                 </label>
                             </li>
                             <li>
-                                <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" name="dietaryType" value="DAIRYFREE">
+                                <label class="p2"  for="DAIRYFREE"><input type="checkbox" id="DAIRYFREE" name="dietaryType" value="DAIRYFREE">
                                     Dairy Free
                                 </label>
 
                             </li>
                             <li>
-                                <label class="p2"  for="halal"><input type="checkbox" id="halal" name="dietaryType" value="HALAL">
-                                    Halal
+                                <label class="p2"  for="SOYFREE"><input type="checkbox" id="SOYFREE" name="dietaryType" value="SOYFREE">
+                                    Soy Free
                                 </label>
                             </li>
                             <li>
-                                <label class="p2" for="kosher"><input type="checkbox" id="kosher" name="dietaryType" value="KOSHER">
-                                    Kosher
-                                </label>
-                            </li>
-                            <li>
-                                <label class="p2"  for="nutfree"><input type="checkbox" id="nutfree" name="dietaryType" value="NUTFREE">
-                                    Nut free
+                                <label class="p2"  for="NUTFREE"><input type="checkbox" id="NUTFREE" name="dietaryType" value="NUTFREE">
+                                    Nut Free
                                 </label>
                             </li>
                         </ul>
@@ -116,7 +113,16 @@
                     <label class="mealLabel">Ingredients <span style="color:darkred" >
                         *
                     </span></label>
+
+                    <div id="display" name="display" class="tagDisplay">
+                    </div>
+                    <input id="ingredientsInput" name="ingredientsInput" class="inputShortText">
+                    <div class="rightAlign">
+                        <button type="button" name="addIngredientsBtn" id="addIngredientsBtn" class="submitBtn">+ Add</button>
+                    </div>
+                    <!--
                     <textarea required name="ingredients" id="ingredients" placeholder="e.g flour, eggs, cream" class="inputLongText" type="text"></textarea>
+                    -->
                 </div>
 
                 <label>Pricing information</label>
@@ -189,16 +195,46 @@
                     </div>
                 </fieldset>
 
+                <!-- hidden list to post -->
+                <input type="hidden" class="ingredients" name="ingredients" id = ingredients>>
+
                 <div class="rightAlign">
                     <button class="submitBtn" type="submit">Publish</button>
                 </div>
             </form>
         </div>
+        <script>
+            const addIngredientsBtn = document.getElementById("addIngredientsBtn");
+            const ingredientsInput = document.getElementById("ingredientsInput");
+            const display = document.getElementById("display");
+            const ingredients = document.getElementById("ingredients");
+            const ingredientsList = [];
+            console.log("script running");
+
+            //wait for button click
+            addIngredientsBtn.addEventListener('click', () => {
+                    const createTag = document.createElement("span");
+                    const ingredient = ingredientsInput.value;
+                    console.log("listing: " + ingredient);
+
+                    ingredientsList.push(ingredient);
+
+                    if (ingredient !== ""){
+                        createTag.textContent=ingredient;
+                        createTag.className="tag";
+                    }
+                    display.appendChild(createTag);
+                    ingredients.value = ingredientsList;
+
+                //reset input
+                    ingredientsInput.value ="";
+                }
+            )
+        </script>
     </div>
 
 </main>
 
 </body>
-
 
 </html>

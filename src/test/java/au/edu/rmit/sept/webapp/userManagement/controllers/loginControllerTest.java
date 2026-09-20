@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.userManagement;
+package au.edu.rmit.sept.webapp.userManagement.controllers;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

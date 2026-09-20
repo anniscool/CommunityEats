@@ -24,10 +24,4 @@ public class ReturningUserRepositoryImpl implements ReturningUserRepository{
         return jdbcTemplate.update(update, buyer.getFirstName(), buyer.getLastName(), buyer.getPhoneNum(), buyer.getEmail());
     }
 
-    @Override
-    public int updateCuisineSpeciality(User buyer) {
-        String update = "UPDATE users SET cuisines = ? WHERE email = ?";
-        return  jdbcTemplate.update(update, buyer.getCuisines(), buyer.getEmail());
-    }
-
 }

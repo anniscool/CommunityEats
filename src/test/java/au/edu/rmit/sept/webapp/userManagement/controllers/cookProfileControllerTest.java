@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.userManagement.logIn;
+package au.edu.rmit.sept.webapp.userManagement.controllers;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.when;
@@ -21,6 +21,9 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+import org.mockito.ArgumentCaptor;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -37,8 +40,45 @@ public class cookProfileControllerTest {
     @MockBean
     private UserRepository userRepository;
 
+
+    //helper method: submits profile form with given phone number and expects a validation error
+    private void assertPhoneRejected(String phone) throws Exception {
+
+        User existingCook = new User();
+        existingCook.setEmail("johndoe@email.com");
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(existingCook);
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "Jane")
+                        .param("lastName", "Doe")
+                        .param("phoneNum", phone))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Enter a valid 10-digit Australian phone number.")));
+
+        verify(userRepository, never()).updateCookProfile(any(User.class));
+    }
+
+    private void assertProfileFieldRejected(String field, String value, String expectedError) throws Exception {
+
+        User existingCook = new User();
+        existingCook.setEmail("johndoe@email.com");
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(existingCook);
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "Jane")
+                        .param("lastName", "Doe")
+                        .param("phoneNum", "0412345678")
+                        .param(field, value))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(expectedError)));
+
+        verify(userRepository, never()).updateCookProfile(any(User.class));
+
+    }
+
+
     @Test
-    @WithMockUser(username = "johndoe@email.com")
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
     void shouldDisplayCookProfilePage() throws Exception {
 
         //builds a fake User object
@@ -57,7 +97,7 @@ public class cookProfileControllerTest {
 
 
     @Test
-    @WithMockUser(username = "johndoe@email.com")
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
     void shouldUpdateProfileOnValidSubmit() throws Exception {
 
         //represents user's current saved profile before updating
@@ -84,7 +124,7 @@ public class cookProfileControllerTest {
 
 
     @Test
-    @WithMockUser(username = "johndoe@email.com")
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
     void shouldRejectMissingFirstName() throws Exception {
 
         User existingCook = new User();
@@ -105,7 +145,7 @@ public class cookProfileControllerTest {
 
 
     @Test
-    @WithMockUser(username = "johndoe@email.com")
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
     void shouldRejectInvalidPhoneNumber() throws Exception {
 
         User existingCook = new User();
@@ -122,5 +162,83 @@ public class cookProfileControllerTest {
 
         verify(userRepository, never()).updateCookProfile(any(User.class));
 
+    }
+
+    //boundary test, 9 digits is 1 digit too short
+    @Test
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void phoneNumber9DigitsRejected() throws Exception {
+        assertPhoneRejected("041234567");
+    }
+
+    //boundary test, 11 digits is one too long
+    @Test
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void phoneNumber11DigitsRejected() throws Exception {
+        assertPhoneRejected("04123456789");
+    }
+
+
+    //boundary - postcode is 3 digits isntead of 4
+    @Test
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void postcode3DigitsRejected() throws Exception {
+        assertProfileFieldRejected("postcode", "300", "Enter a valid 4 digit postcode.");
+    }
+
+    //boundary - postcode is 5 digits isntead of 4
+    @Test
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void postcode5DigitsRejected() throws Exception {
+        assertProfileFieldRejected("postcode", "30000", "Enter a valid 4 digit postcode.");
+    }
+
+    //boundary - bio is 301 chars
+    @Test
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void bio301CharsRejected() throws Exception {
+        assertProfileFieldRejected("bio", "a".repeat(301), "Bio must be 300 characters or less.");
+    }
+
+    //negative test - if cook is not logged in they should be redirected
+    @Test
+    void anonUserRedirectedToLogin() throws Exception {
+        mvc.perform(get(URL))
+                .andExpect(status().is3xxRedirection());
+    }
+
+    //buyer should not be allowed to open cook profile
+    @Test
+    @WithMockUser(username = "buyer@email.com", roles = "buyer")
+    void buyerShouldNotAccessCookProfile() throws Exception {
+        mvc.perform(get(URL))
+                .andExpect(status().isForbidden());
+    }
+
+    //address fields are passed through to repository
+    @Test
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void addressFieldsShouldBeSavedOnUpdate() throws Exception {
+
+        User existingCook = new User();
+
+        existingCook.setEmail("johndoe@email.com");
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(existingCook);
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "Jane")
+                        .param("lastName", "Doe")
+                        .param("phoneNum", "0412345678")
+                        .param("street", "12 Collins St")
+                        .param("postcode", "3000")
+                        .param("state", "VIC"))
+                .andExpect(status().isOk());
+
+        ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
+        verify(userRepository).updateCookProfile(captor.capture());
+
+        assertEquals("12 Collins St", captor.getValue().getStreet());
+        assertEquals("3000", captor.getValue().getPostcode());
+        assertEquals("VIC", captor.getValue().getState());
     }
 }

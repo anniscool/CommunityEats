@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.userManagement.logIn;
+package au.edu.rmit.sept.webapp.userManagement.profiles;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -55,6 +55,16 @@ public class cookProfileController {
             hasError = true;
         }
 
+        if (formCook.getPostcode() != null && !formCook.getPostcode().matches("^$|^[0-9]{4}$")) {
+            model.addAttribute("postcodeError", "Enter a valid 4 digit postcode.");
+            hasError = true;
+        }
+
+        if (formCook.getBio() != null && formCook.getBio().length() > 300) {
+            model.addAttribute("bioError", "Bio must be 300 characters or less.");
+            hasError = true;
+        }
+
         if (hasError) {
             model.addAttribute("cook", formCook);
             return "user/cookProfile.html";
@@ -65,11 +75,30 @@ public class cookProfileController {
         cook.setCity(formCook.getCity());
         cook.setPhoneNum(formCook.getPhoneNum());
         cook.setBio(formCook.getBio());
+        cook.setStreet(formCook.getStreet());
+        cook.setPostcode(formCook.getPostcode());
+        cook.setState(formCook.getState());
+        cook.setCuisines(formCook.getCuisines());
 
         userRepository.updateCookProfile(cook);
 
         model.addAttribute("cook", cook);
         return "user/cookProfile.html";
     }
+
+//    @PostMapping("/cookProfile/")
+//    public String updateCuisineSpeciality(@ModelAttribute User formCook, Model model) {
+//
+//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+//        String email = authentication.getName();
+//        User cook = userRepository.findByEmail(email);
+//
+//        cook.setCuisines(formCook.getCuisines());
+//
+//        userRepository.updateCuisineSpeciality(cook);
+//        model.addAttribute("cook", cook);
+//
+//        return "user/cookProfile.html";
+//    }
 
 }

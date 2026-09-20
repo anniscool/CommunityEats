@@ -76,8 +76,29 @@
     padding: 0;
 }
 
+.deleteBtn{
+    width: 75px;
+    background-color: darkred;
+    height: auto;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-family: 'Raleway', Arial, sans-serif;
+    border: #470202;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.deleteBtn:hover {
+    background-color: #470202;
+}
+
 .rightAlign{
     margin-top: 12px;
+    gap: 4px;
     justify-content: flex-end;
     display: flex;
 }
@@ -154,4 +175,26 @@
     opacity: 1;
     visibility: visible;
     transition-delay: 0.3s;
+}
+
+.tag {
+    margin-right: 2px;
+    margin-top: 2px;
+    padding: 3px 10px;
+    background-color: #f5f0cc;
+    border: 1px solid #c9b965;
+    border-radius: 100px;
+    color: #5a5215;
+    font-size: 0.75rem;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.tagDisplay {
+    margin-bottom: 5px;
+    margin-top: 2px;
+    max-width: 800px;
+    width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }

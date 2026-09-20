@@ -24,7 +24,7 @@
                     <div class="modal-header d-flex justify-content between align-content-center">
 
                         <div class="p-0 m-0">
-                            <h4 class="p-0 m-0 fw-bold name" style="font-family: 'Playfair Display';">Untitled Meal</h4>
+                            <h4 id="mealModalName" class="p-0 m-0 fw-bold name" style="font-family: 'Playfair Display';">Untitled Meal</h4>
                             <div class="d-flex">
                                 <p class="tag cuisine">Other cuisine</p>
 
@@ -33,7 +33,7 @@
                             </div>
                         </div>
 
-                        <p type="button" class="fs-1 close ms-auto p-0 m-0" data-bs-dismiss="modal">&times;</p>
+                        <p type="button" class="fs-1 close ms-auto p-0 m-0" data-bs-dismiss="modal" id="exitModal">&times;</p>
                     </div>
 
 <!--                body-->
@@ -46,7 +46,7 @@
 
                             <div class="d-flex justify-content-evenly">
                                 <div class="pt-2 pe-2 mw-75 ">
-                                    <h6 class="label">Dietary</h6>
+                                    <h6 class="label">Dietary Restrictions</h6>
                                     <div class="dietary">
 
                                     </div>
@@ -75,7 +75,7 @@
                             <div>
 
                                 <!-- 3 different columns-->
-                                <div class="row">
+                                <div class="row align-content-center">
                                     <div class="col border-end border-1">
                                         <p class="label">Pickup Date</p>
                                         <p><span class="pickupDate">Date unknown</span></p>
@@ -103,6 +103,8 @@
                                         <p class="p-0 m-0 small">★★★★★  <span class="fw-bold cookRating">4.9</span> (28)</p>
                                     </div>
 
+                                    <p class="pb-1 small ">Cuisine specialties: <span class="cookCuisines">No specialties listed</span></p>
+
                                     <p class="cookBio">No cook description.</p>
                                 </div>
                             </div>
@@ -116,7 +118,6 @@
                         </div>
 
 
-<!--                        idk why but the first one opens by default -->
                         <button class="btn dashboardPrimaryBtn" type="button"
                                 data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"
                                 aria-controls="offcanvasRight">Order Now</button>
@@ -131,32 +132,30 @@
                             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                         </div>
                         <div class="offcanvas-body">
-                            <form method="POST" action="#">
+                            <form th:method="POST" action="@{/buyerDashboard/order/new}"  id="checkout">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
                                 <div class="vstack justify-content-between">
                                     <h6 class="name">Meal Title</h6>
-                                    <div class="hstack justify-content-between my-3">
+                                    <div class="hstack justify-content-between my-3 gap-3">
                                         <label class="me-auto">Quantity
-                                            <input type="number" min="1" max="portions" value="1" class="form-control">
+                                            <input type="number" min="1" max="*{portions}" value="1" name="quantity" id="quantity" class="form-control orderQuantity">
                                         </label>
-                                        <button class="rounded-pill p-2">-</button>
-                                        <button class="rounded-pill p-2">+</button>
+                                        <p class="cost">Per serve: $</p>
                                     </div>
                                     <label>Pickup Time
-                                        <input type="time" class="form-control">
+<!--                                        <input type="time" class="form-control">-->
+                                        <select id="pickupTime" class="form-select">
+<!--                                            dynamically populate with pickup times-->
+                                        </select>
                                     </label>
-
                                     <hr>
-
-                                    <h6>Finalize Payment</h6>
-                                    <div class="hstack">
-                                        <label>Card Number
-                                            <input type="text" maxlength="16" class="form-control w-75">
-                                        </label>
-                                        <label>CVV
-                                            <input type="password" maxlength="3" class="form-control w-25">
-                                        </label>
-                                    </div>
-
+                                    <label><b>Total Price:</b> $
+                                        <input type="number" step="0.01" id ="total" name="total" readonly class="totalPrice">
+                                    </label>
+                                    <input type= "hidden" class="id" name="id">
+                                    <input type= "hidden" class="mealID" name="mealID" id="mealID">
+                                    <input type="hidden" class="buyerID" name="buyerID" id="buyerID">
+                                    <input type= "hidden" class="selectedTime" name="selectedTime">
                                     <button class="btn bg-success text-white m-3" type="submit">Confirm Order</button>
                                 </div>
                             </form>

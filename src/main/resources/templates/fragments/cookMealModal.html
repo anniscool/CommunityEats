@@ -14,7 +14,7 @@
 <div th:fragment="cookMealModal">
     <div class="modal" id="cookMealModal" tabindex="-1">
         <form class="modal-dialog modal-xl modal-dialog-centered" enctype="multipart/form-data" th:method="POST">
-            <input type="hidden"th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
             <!--                content actually viewable?-->
             <div class="modal-content">
                 <input type= "hidden" class="id" name="id">
@@ -62,45 +62,40 @@
                                 <div>
                                     <label class="label">Dietary</label>
                                     <p class="p2">Select all that apply</p>
-                                    <div class="dietaryType">
+                                    <input class="dietaryType" type="hidden">
 
-                                    </div>
                                     <fieldset name="dietaryType" id="dietaryType"  >
                                         <ul class="rowTwo">
                                             <li>
-                                                <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" name="dietaryType" value="VEGETARIAN">
-                                                    Vegetarian
+                                                <label class="p2"  for="LACTOSEFREE"><input type="checkbox" id="LACTOSEFREE" name="dietaryType" value="LACTOSEFREE">
+                                                    Lactose Free
                                                 </label>
                                             </li>
                                             <li>
-                                                <label class="p2"  for="vegan"><input type="checkbox" id="vegan" name="dietaryType" value="VEGAN">
-                                                    Vegan
+                                                <label class="p2"  for="EGGFREE"><input type="checkbox" id="EGGFREE" name="dietaryType" value="EGGFREE">
+                                                    Egg Free
                                                 </label>
                                             </li>
                                             <li>
-                                                <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" name="dietaryType" value="GLUTENFREE">
+                                                <label class="p2"  for="GLUTENFREE"><input type="checkbox" id="GLUTENFREE" name="dietaryType" value="GLUTENFREE">
                                                     Gluten Free
                                                 </label>
                                             </li>
                                             <li>
-                                                <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" name="dietaryType" value="DAIRYFREE">
+                                                <label class="p2"  for="DAIRYFREE"><input type="checkbox" id="DAIRYFREE" name="dietaryType" value="DAIRYFREE">
                                                     Dairy Free
                                                 </label>
 
                                             </li>
                                             <li>
-                                                <label class="p2"  for="halal"><input type="checkbox" id="halal" name="dietaryType" value="HALAL">
-                                                    Halal
+                                                <label class="p2"  for="NUTFREE"><input type="checkbox" id="NUTFREE" name="dietaryType" value="NUTFREE">
+                                                    Nut Free
                                                 </label>
+
                                             </li>
                                             <li>
-                                                <label class="p2" for="kosher"><input type="checkbox" id="kosher" name="dietaryType" value="KOSHER">
-                                                    Kosher
-                                                </label>
-                                            </li>
-                                            <li>
-                                                <label class="p2"  for="nutfree"><input type="checkbox" id="nutfree" name="dietaryType" value="NUTFREE">
-                                                    Nut free
+                                                <label class="p2"  for="SOYFREE"><input type="checkbox" id="SOYFREE" name="dietaryType" value="SOYFREE">
+                                                    Soy Free
                                                 </label>
                                             </li>
                                         </ul>
@@ -155,8 +150,22 @@
 
                                 <div>
                                     <h6 class="label">Ingredients</h6>
+                                    <!-- dynamically add ingredients -->
+                                    <div id="display" name="display" class="tagDisplay">
+                                        <span class="tag"> other </span>
+                                    </div>
+
+                                    <input placeholder="Input your ingredients" type="text" id="ingredientsInput" name="ingredientsInput" class="inputShortText">
+                                    <input type="hidden" class="ingredients" id="ingredients" name="ingredients">
+                                    <div class="rightAlign">
+                                        <button type="button" class="editBtn" id="addIngredientsBtn" name="addIngredientsBtn">
+                                            + Add
+                                        </button>
+                                    </div>
+                                    <!--
                                     <textarea name="ingredients" id="ingredients"  class="inputLongText ingredients">
-                            </textarea>
+                                    </textarea>
+                                    -->
                                 </div>
 
                                 <!-- pickup/availability details -->
@@ -271,6 +280,5 @@
         </div>
 
     </div>
-
 </body>
 </html>

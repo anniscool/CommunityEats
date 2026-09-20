@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.userManagement;
+package au.edu.rmit.sept.webapp.userManagement.controllers;
 
 
 import static org.hamcrest.Matchers.containsString;
@@ -45,6 +45,25 @@ public class signUpControllerTest {
     @MockBean
     private PasswordEncoder passwordEncoder;
 
+    //helper method to submit signup with given password and expect a strength error
+    private void assertPasswordRejected(String password) throws Exception {
+
+        mvc.perform(post(URL).with(csrf())
+                .param("firstName", "New")
+                .param("lastName", "Cook")
+                .param("email", "newcook@email.com")
+                .param("password", password)
+                .param("confirmPassword", password)
+                .param("userType", "buyer") //cook requires additional address fields, which aren't being sent currently
+                .param("phoneNum", "0456899786")
+                .param("agreeTerms", "true"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Password must contain an uppercase letter, a number, and a special character.")));
+
+        verify(userRepository, never()).insertUser(any(User.class));
+    }
+
+
     @Test
     void shouldDisplaySignUpForm() throws Exception {
         mvc.perform(get(URL)).andExpect(status().isOk()).andExpect(content().string(containsString("Join the table")));
@@ -57,15 +76,15 @@ public class signUpControllerTest {
         when(userRepository.searchUserByEmail("newcook@email.com")).thenReturn(false);
 
         //pretend the password also gets hashed; pretend "password123" returns "hashedPassword" upon hashing
-        when(passwordEncoder.encode("password123")).thenReturn("hashedPassword");
+        when(passwordEncoder.encode("Password1!")).thenReturn("hashedPassword");
 
         //simulating a browser submitting the signup form via POST
         mvc.perform(post(URL).with(csrf())
                 .param("firstName", "New")
                 .param("lastName", "Cook")
                 .param("email", "newcook@email.com")
-                .param("password", "password123")
-                .param("confirmPassword", "password123")
+                .param("password", "Password1!")
+                .param("confirmPassword", "Password1!")
                 .param("userType", "buyer") //cook requires additional address fields, which aren't being sent currently
                 .param("phoneNum", "0456899786")
                 .param("agreeTerms", "true"))
@@ -86,8 +105,8 @@ public class signUpControllerTest {
                 .param("firstName", "New")
                 .param("lastName", "Cook")
                 .param("email", "newcook@email.com")
-                .param("password", "password123")
-                .param("confirmPassword", "passowrd123")
+                .param("password", "Password1!")
+                .param("confirmPassword", "Passowrd1!")
                 .param("userType", "buyer")
                 .param("phoneNum", "0456899786")
                 .param("agreeTerms", "true"))
@@ -108,8 +127,8 @@ public class signUpControllerTest {
                         .param("firstName", "New")
                         .param("lastName", "Cook")
                         .param("email", "newcook@email.com")
-                        .param("password", "password123")
-                        .param("confirmPassword", "password123")
+                        .param("password", "Password1!")
+                        .param("confirmPassword", "Password1!")
                         .param("userType", "buyer")
                         .param("phoneNum", "0456899786")
                         .param("agreeTerms", "true"))
@@ -130,8 +149,8 @@ public class signUpControllerTest {
                         .param("firstName", "New")
                         .param("lastName", "Cook")
                         .param("email", "newcook@email.com")
-                        .param("password", "password123")
-                        .param("confirmPassword", "password123")
+                        .param("password", "Password1!")
+                        .param("confirmPassword", "Password1!")
                         .param("userType", "cook")
                         .param("phoneNum", "0456899786")
                         .param("agreeTerms", "true"))
@@ -156,8 +175,8 @@ public class signUpControllerTest {
                         .param("firstName", "New")
                         .param("lastName", "Cook")
                         .param("email", "newcook@email.com")
-                        .param("password", "password123")
-                        .param("confirmPassword", "password123")
+                        .param("password", "Password1!")
+                        .param("confirmPassword", "Password1!")
                         .param("userType", "cook")
                         .param("phoneNum", "0456899786")
                         .param("agreeTerms", "true")
@@ -175,14 +194,14 @@ public class signUpControllerTest {
     void passwordShouldBeHashedBeforeSaving() throws Exception {
 
         when(userRepository.searchUserByEmail("newcook@email.com")).thenReturn(false);
-        when(passwordEncoder.encode("password123")).thenReturn("hashedPassword");
+        when(passwordEncoder.encode("Password1!")).thenReturn("hashedPassword");
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "New")
                         .param("lastName", "Cook")
                         .param("email", "newcook@email.com")
-                        .param("password", "password123")
-                        .param("confirmPassword", "password123")
+                        .param("password", "Password1!")
+                        .param("confirmPassword", "Password1!")
                         .param("userType", "buyer") //cook requires additional address fields, which aren't being sent currently
                         .param("phoneNum", "0456899786")
                         .param("agreeTerms", "true"))
@@ -203,8 +222,8 @@ public class signUpControllerTest {
                         .param("firstName", "New")
                         .param("lastName", "Cook")
                         .param("email", "notanemail")
-                        .param("password", "password123")
-                        .param("confirmPassword", "password123")
+                        .param("password", "Password1!")
+                        .param("confirmPassword", "Password1!")
                         .param("userType", "buyer")
                         .param("phoneNum", "0456899786")
                         .param("agreeTerms", "true"))
@@ -223,8 +242,8 @@ public class signUpControllerTest {
                         .param("firstName", "New")
                         .param("lastName", "Cook")
                         .param("email", "newcook@email.com")
-                        .param("password", "pass1")
-                        .param("confirmPassword", "pass1")
+                        .param("password", "Pass1!")
+                        .param("confirmPassword", "Pass1!")
                         .param("userType", "buyer")
                         .param("phoneNum", "0456899786")
                         .param("agreeTerms", "true"))
@@ -243,8 +262,8 @@ public class signUpControllerTest {
                         .param("firstName", "New")
                         .param("lastName", "Cook")
                         .param("email", "newcook@email.com")
-                        .param("password", "password123")
-                        .param("confirmPassword", "password123")
+                        .param("password", "Password1!")
+                        .param("confirmPassword", "Password1!")
                         .param("userType", "buyer")
                         .param("phoneNum", "0456899786"))
                 .andExpect(status().isOk()) //no redirect occurs
@@ -253,8 +272,99 @@ public class signUpControllerTest {
         verify(userRepository, never()).insertUser(any(User.class));
     }
 
+    //boundary test - password of 7 chars instead of 8
+    @Test
+    void passwordSevenCharsShouldBeRejected() throws Exception {
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", "newcook@email.com")
+                        .param("password", "Pass12!")
+                        .param("confirmPassword", "Pass12!")
+                        .param("userType", "buyer")
+                        .param("phoneNum", "0456899786")
+                        .param("agreeTerms", "true"))
+                .andExpect(status().isOk()) //no redirect occurs
+                .andExpect(content().string(containsString("Password must be at least 8 characters.")));
+
+        verify(userRepository, never()).insertUser(any(User.class));
+
+    }
 
 
+
+    //no number in password
+    @Test
+    void passwordWithoutNumberFails() throws Exception {
+        assertPasswordRejected("Password!");
+    }
+
+    //no uppercase
+    @Test
+    void passwordWithoutUppercaseFails() throws Exception {
+        assertPasswordRejected("password1!");
+    }
+
+
+    //no special char
+    @Test
+    void passwordWithoutSpecialCharFails() throws Exception {
+        assertPasswordRejected("Password12");
+    }
+
+    //boundary test; password of exactly 8 chars is accepted
+    @Test
+    void password8CharsAccepted() throws Exception {
+
+        when(userRepository.searchUserByEmail("newcook@email.com")).thenReturn(false);
+        when(passwordEncoder.encode("Pass123!")).thenReturn("hashedPassword");
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", "newcook@email.com")
+                        .param("password", "Pass123!")
+                        .param("confirmPassword", "Pass123!")
+                        .param("userType", "buyer") //cook requires additional address fields, which aren't being sent currently
+                        .param("phoneNum", "0456899786")
+                        .param("agreeTerms", "true"))
+                .andExpect(status().is3xxRedirection()) //verifies a redirection occurred; 3xxx redirect is HTTP status code for redirects
+                .andExpect(redirectedUrl("/login"));
+
+        verify(userRepository).insertUser(any(User.class));
+    }
+
+    //helper function for phoneNum tests
+
+    private void assertSignupPhoneRejected(String phone) throws Exception {
+
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", "newcook@email.com")
+                        .param("password", "Password1!")
+                        .param("confirmPassword", "Password!")
+                        .param("userType", "buyer")
+                        .param("phoneNum", phone)
+                        .param("agreeTerms", "true"))
+                .andExpect(status().isOk()) //no redirect occurs
+                .andExpect(content().string(containsString("Enter a valid 10-digit Australian phone number.")));
+
+        verify(userRepository, never()).insertUser(any(User.class));
+    }
+
+    //boundary test; 9 digits is 1 digit too short
+    @Test
+    void signupPhone9DigitsRejected() throws Exception {
+        assertSignupPhoneRejected("045689978");
+    }
+
+    //boundary test; 11 digits is 1 digit too long
+    @Test
+    void signupPhone11DigitsRejected() throws Exception {
+        assertSignupPhoneRejected("04568997867");
+    }
 
 
 }

@@ -48,9 +48,9 @@
 
                     <!-- Filtering  button -->
                     <div class="d-flex mx-2">
-                        <button type="button" class="btn dashboardPrimaryBtn" onclick="hideFilter()">Filter</button>
+                        <button type="button" class="btn dashboardPrimaryBtn" onclick="hideFilter()" id="filterResultsButton">Filter Results</button>
 <!--                    go straight to controller w no form parameters attached -->
-                        <a th:href="@{/search}" class="ms-2 btn dashboardPrimaryBtn">Reset</a>
+                        <a th:href="@{/search}" class="ms-2 btn dashboardPrimaryBtn">Reset Filters</a>
                     </div>
                 </div>
 
@@ -93,38 +93,27 @@
 
                             <!-- dietary restrictions filtering -->
                             <div class="col filterSection border-end border-1">
-                                <h6>Dietary</h6>
+                                <h6>Dietary Restrictions</h6>
 
                                 <fieldset id="dietaryType" >
-
-                                    <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" th:field="*{dietaryType}" value="VEGETARIAN">
-                                        Vegetarian
+                                    <label class="p2"  for="lactosefree"><input type="checkbox" id="lactosefree" th:field="*{dietaryType}" value="LACTOSEFREE">
+                                        Lactose Free
                                     </label>
-
-                                    <label class="p2"  for="vegan"><input type="checkbox" id="vegan"th:field="*{dietaryType}" value="VEGAN">
-                                        Vegan
-                                    </label>
-
                                     <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" th:field="*{dietaryType}" value="GLUTENFREE">
                                         Gluten Free
                                     </label>
-
                                     <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" nth:field="*{dietaryType}" value="DAIRYFREE">
                                         Dairy Free
                                     </label>
-
-                                    <label class="p2"  for="halal"><input type="checkbox" id="halal" th:field="*{dietaryType}" value="HALAL">
-                                        Halal
-                                    </label>
-
-                                    <label class="p2" for="kosher"><input type="checkbox" id="kosher" th:field="*{dietaryType}" value="KOSHER">
-                                        Kosher
-                                    </label>
-
                                     <label class="p2"  for="nutfree"><input type="checkbox" id="nutfree" th:field="*{dietaryType}" value="NUTFREE">
                                         Nut free
                                     </label>
-
+                                    <label class="p2"  for="eggfree"><input type="checkbox" id="eggfree" th:field="*{dietaryType}" value="EGGFREE">
+                                        Egg Free
+                                    </label>
+                                    <label class="p2"  for="soyfree"><input type="checkbox" id="soyfree" th:field="*{dietaryType}" value="SOYFREE">
+                                        Soy Free
+                                    </label>
                                 </fieldset>
 
                             </div>
@@ -190,10 +179,12 @@
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
 
                 <!-- wrapper div to put col on, so that margin around mealCards doesn't mess up bootstrap-->
-                <div class="col" th:each="listing : ${allMealListings}">
+                <div class="col" th:each="listing : ${pagedMealListings.content}">
                     <div class="mealCard border border-1 rounded-2" >
                         <a data-bs-toggle="modal" data-bs-target="#mealModal"
-                           th:attr="data-bs-name=${listing.name},
+                           th:id="${listing.id}"
+                           th:attr="data-bs-id=${listing.id},
+                                    data-bs-name=${listing.name},
                                     data-bs-price=${listing.price},
                                     data-bs-description=${listing.description},
                                     data-bs-ingredients=${listing.ingredients},
@@ -245,20 +236,33 @@
             </div>
         </div>
 
+<!--        //baeldung pagination-->
+<!--        <div th:if="${pagedMealListings.totalPages > 0}" class="pagination"-->
+<!--             th:each="pageNumber : ${pageNumbers}">-->
+
+<!--            <a th:href="@{/search(size=${pagedMealListings.size}, page=${pageNumber})}"-->
+<!--               th:text="${pageNumber}"-->
+<!--               th:class="${(pageNumber==pagedMealListings.number + 1)} ? 'active' : ''"></a>-->
+<!--        </div>-->
+
         <!-- get meal modal template -->
         <div th:replace="~{fragments/mealModal :: mealModal}"></div>
 
-        <!-- hardcoded pagination from bootstrap -->
+        <!-- hardcoded pagination from bootstrap combined with baeldung pagination-->
         <nav class="bg-transparent p-2" aria-label="Meal Listing Pagination">
-            <ul class="pagination justify-content-center ">
-                <li class="page-item disabled">
-                    <a class="page-link" href="#" tabindex="-1">Previous</a>
-                </li>
-                <li class="page-item"><a class="page-link text-dark" href="#">1</a></li>
-                <li class="page-item"><a class="page-link text-dark" href="#">2</a></li>
-                <li class="page-item"><a class="page-link text-dark" href="#">3</a></li>
-                <li class="page-item">
-                    <a class="page-link text-dark" href="#">Next</a>
+            <ul th:if="${pagedMealListings.totalPages > 0}" class="pagination justify-content-center ">
+
+                <li th:each="pageNumber : ${pageNumbers}" class="page-item">
+                    <a th:href="@{/search(size=${pagedMealListings.size}, page=${pageNumber},
+                       search=${userSearch.search},
+                       cuisineType=${userSearch.cuisineType},
+                       dietaryType=${userSearch.dietaryType},
+                       minPrice=${userSearch.minPrice},
+                       maxPrice=${userSearch.maxPrice},
+                       suburb=${userSearch.suburb},
+                       sort=${userSearch.sort})}"
+                       th:text="${pageNumber}"
+                       th:class="${(pageNumber==pagedMealListings.number + 1)} ? 'paginationActive page-link text-dark' : 'page-link text-dark'"></a>
                 </li>
             </ul>
         </nav>

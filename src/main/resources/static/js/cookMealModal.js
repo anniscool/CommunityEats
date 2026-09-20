@@ -63,14 +63,13 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     modalPortions.value=listingPortions;
     modalCuisine.value=listingCuisine;
 
-    console.log("listing dietary:" + listingDietary);
-    const modalChecklistGlutenFree = document.getElementById("glutenfree");
-    const modalChecklistNutFree = document.getElementById("nutfree");
-    const modalChecklistVegan = document.getElementById("vegan");
-    const modalChecklistVegetarian = document.getElementById("vegetarian");
-    const modalChecklistHalal = document.getElementById("halal");
-    const modalChecklistKosher = document.getElementById("kosher");
-    const modalChecklistDairyFree = document.getElementById("dairyfree");
+    //console.log("listing dietary:" + listingDietary);
+    const modalChecklistGlutenFree = document.getElementById("GLUTENFREE");
+    const modalChecklistNutFree = document.getElementById("NUTFREE");
+    const modalChecklistSoyFree = document.getElementById("SOYFREE");
+    const modalChecklistEggFree = document.getElementById("EGGFREE");
+    const modalChecklistDairyFree = document.getElementById("DAIRYFREE");
+    const modalChecklistLactoseFree = document.getElementById("LACTOSEFREE");
 
     try {
         //parses from json to string
@@ -80,12 +79,20 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         //get it into a normal format and remove []
         const parseAgain = JSON.parse(newParse).slice(1, -1);
         const removeQuotes = parseAgain.replace(/"/g, "");
-        console.log("remove: " + removeQuotes);
+        const removeExtraSpaces = removeQuotes.replace(/ /g, "");
+        console.log("remove: " + removeExtraSpaces);
 
         //split into array
-        const dietaryTypeList = removeQuotes.split(",");
+        const dietaryTypeList = removeExtraSpaces.split(",");
 
-        modalDietary.textContent=removeQuotes;
+        modalDietary.textContent=removeExtraSpaces;
+
+        //set all false
+        modalChecklistNutFree.checked=false;
+        modalChecklistGlutenFree.checked=false;
+        modalChecklistDairyFree.checked=false;
+        modalChecklistEggFree.checked=false;
+        modalChecklistSoyFree.checked=false;
 
         for (let i = 0; i < dietaryTypeList.length; i++) {
             const currDietaryType = dietaryTypeList[i];
@@ -93,23 +100,20 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
             if (currDietaryType === "GLUTENFREE") {
                 modalChecklistGlutenFree.checked = true;
             }
-            if (currDietaryType === "VEGAN") {
-                modalChecklistVegan.checked = true;
+            if (currDietaryType === "LACTOSEFREE") {
+                modalChecklistLactoseFree.checked = true;
             }
-            if (currDietaryType === "VEGETARIAN") {
-                modalChecklistVegetarian.checked = true;
+            if (currDietaryType === "SOYFREE") {
+                modalChecklistSoyFree.checked = true;
             }
-            if (currDietaryType === "HALAL") {
-                modalChecklistHalal.checked = true;
-            }
-            if (currDietaryType === "KOSHER") {
-                modalChecklistKosher.checked = true;
-            }
-            if (currDietaryType === "NUTFREE") {
-                modalChecklistNutFree.checked = true;
+            if (currDietaryType === "EGGFREE") {
+                modalChecklistEggFree.checked = true;
             }
             if (currDietaryType === "DAIRYFREE") {
                 modalChecklistDairyFree.checked = true;
+            }
+            if (currDietaryType === "NUTFREE"){
+                modalChecklistNutFree.checked = true;
             }
         }
 
@@ -117,12 +121,85 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         console.log("error: ",e);
     }
 
-    //update image
+    //IMAGE UPDATING
+
+    //update image in api
     const modalImage = document.getElementById("listingImage");
+
+    //preload
     modalImage.src = listingImg;
 
-    modalIngredients.value=listingIngredients.slice(1, -1);
+    //upload image in the view
+    const imgUpload = document.getElementById("imageFile");
+    const imagePlacement = document.getElementById("listingImage");
 
+    //if a new image has been uploaded
+    //https://stackoverflow.com/questions/4459379/preview-an-image-before-it-is-uploaded
+    imgUpload.onchange = evt => {
+        console.log("Reached img upload")
+        if (imagePlacement && imgUpload.files && imgUpload.files[0]){
+            console.log("Imgupload");
+            imagePlacement.src = URL.createObjectURL(imgUpload.files[0]);
+        }
+    }
+
+    modalIngredients.value=listingIngredients.slice(1, -1);
+    //https://stackoverflow.com/questions/65169790/add-dynamic-tags-in-js
+    //https://stackoverflow.com/questions/65681406/posting-javascript-array-in-html-table
+    //tag display area
+    const display = document.getElementById("display");
+
+    //to remove tags when we click off
+    display.innerHTML = "";
+
+    //dynamically populate tags
+
+    //clean up list
+    const sliceIngredientBracket = listingIngredients.slice(1, -1);
+
+    //TEMP but this is the valid array
+    const ingredientsList = sliceIngredientBracket.split(",");
+
+    //console.log("ingredients list :" + ingredientsList);
+    for (let i = 0; i < ingredientsList.length; i++){
+        console.log("curr ingredient: " + ingredientsList);
+        const createTag = document.createElement("span");
+        //remove trailiing white space at the start
+        const ingredient = ingredientsList[i].trimStart();
+        createTag.textContent=ingredient;
+        createTag.className="tag";
+        display.appendChild(createTag);
+    }
+
+    //Dynamically create tags (UI) and retrieve from the database
+
+    const addIngredientsBtn = document.getElementById("addIngredientsBtn");
+    const ingredientsInput = document.getElementById("ingredientsInput");
+    const ingredients = document.getElementById("ingredients");
+
+    console.log("script running");
+
+    //wait for button click
+    addIngredientsBtn.addEventListener('click', () => {
+            const createTag = document.createElement("span");
+            const ingredient = ingredientsInput.value;
+            console.log("listing: " + ingredient);
+
+            ingredientsList.push(ingredient);
+
+            if (ingredient !== ""){
+                createTag.textContent=ingredient;
+                createTag.className="tag";
+            }
+            display.appendChild(createTag);
+            ingredients.value = ingredientsList;
+
+            //reset input
+            ingredientsInput.value ="";
+        }
+    )
+
+    // POSTING AND FORM
     const form = cookMealModal.querySelector("form");
 
     //let javascript set the route
@@ -135,3 +212,4 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     form.action = `/api/listing/${listingId}?${csrfParam}=${csrfToken}`;
 
 });
+
