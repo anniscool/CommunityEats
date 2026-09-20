@@ -27,8 +27,10 @@
                                     type="button" role="tab" aria-controls="nav-home" aria-selected="true">Meal Information</button>
                             <button class="nav-link" id="nav-location" data-bs-toggle="tab" data-bs-target="#location"
                                     type="button" role="tab" aria-controls="nav-location" aria-selected="false">Location Information</button>
+                            <!--
                             <button class="nav-link" id="nav-pickupInfo" data-bs-toggle="tab" data-bs-target="#pickupInfo"
                                     type="button" role="tab" aria-controls="nav-pickupInfo" aria-selected="false">Pickup Information</button>
+                                    -->
                         </div>
                     </nav>
 
@@ -42,7 +44,7 @@
                         <div class="row">
 
                             <div>
-                                <input name="name" id="name" type="text" class="inputShortText name" style="font-family: 'Playfair Display';" placeholder="Meal name">
+                                <input name="name" id="name" type="text" class="inputShortText name" style="font-family: 'Playfair Display';" placeholder="Meal name" pattern="^[A-Za-z ]{1,25}$">
                                 <!--
                                 <div class="d-flex">
                                     <p class="p-0 m-0">★★★★★  <span class="fw-bold small">4.9</span> <span class="small">(28)</span></p>
@@ -102,15 +104,6 @@
                                     </fieldset>
                                 </div>
 
-                                <!--
-                                <div class="pt-2">
-                                    <h6 class="label"></h6>
-                                    <div class="d-flex">
-                                        <p class="tag cuisine"></p>
-                                        <p class="tag"></p>
-                                    </div>
-                                </div>
-                                -->
                             </div>
 
                             <div class="col-8 p-2">
@@ -155,7 +148,7 @@
                                         <span class="tag"> other </span>
                                     </div>
 
-                                    <input placeholder="Input your ingredients" type="text" id="ingredientsInput" name="ingredientsInput" class="inputShortText">
+                                    <input placeholder="Input your ingredients" type="text" id="ingredientsInput" name="ingredientsInput" class="inputShortText" pattern="^[A-Za-z]+(?: +[A-Za-z]+)*$">
                                     <input type="hidden" class="ingredients" id="ingredients" name="ingredients">
                                     <div class="rightAlign">
                                         <button type="button" class="editBtn" id="addIngredientsBtn" name="addIngredientsBtn">
@@ -181,8 +174,20 @@
                                         <p class="label">Portions</p>
                                         <input name="portions" id="portions"  class="inputShortText portions" value="placeholder">
                                     </div>
+                                    <!-- 2 different columns -->
+                                    <div class="row">
+                                        <div class="col border-end border-1">
+                                            <label class="label">Pickup Date</label>
+                                            <input type="date" class="pickupDate" id="pickupDate" name="pickupDate">
 
+                                        </div>
 
+                                        <div class="col border-end border-1">
+                                            <label class="label">Pickup Time</label>
+                                            <input type="time" class="pickupTime" id="pickupTime" name="pickupTime">
+                                        </div>
+
+                                    </div>
                                 </div>
 
                             </div>
@@ -193,7 +198,7 @@
                         <h1>Location</h1>
                         <div class="col">
                             <p>Current Location</p>
-                            <input type="text" name="address" id="address" class="inputShortText address" disabled>
+                            <input type="text" name="address" id="address" class="inputShortText address"  disabled>
                         </div>
 
                         <fieldset>
@@ -203,11 +208,11 @@
                                         Address Line 1
                                         <span style="color:darkred" >*</span>
                                     </label>
-                                    <input name="streetAddress" id="streetAddress" type="text" class="inputShortText streetAddress" placeholder="123 Main St" >
+                                    <input name="streetAddress" id="streetAddress" type="text" class="inputShortText streetAddress" placeholder="123 Main St" pattern="^[A-Za-z0-9 ,]{1,100}$" >
                                 </div>
                                 <div>
                                     <label class="label">City/Suburb<span style="color:darkred" >*</span></label>
-                                    <input placeholder="Melbourne" name = "cityAddress" id = "cityAddress" type="text" class="inputShortText cityAddress" >
+                                    <input placeholder="Melbourne" name = "cityAddress" id = "cityAddress" type="text" class="inputShortText cityAddress" pattern="^[A-Za-z ]{1,100}$" >
                                 </div>
                             </div>
 
@@ -216,7 +221,7 @@
                                     <label class="label">
                                         Postcode <span style="color:darkred" >*</span>
                                     </label>
-                                    <input placeholder="eg 3000" name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText postcodeAddress" >
+                                    <input placeholder="eg 3000" name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText postcodeAddress" pattern="\d{4}" >
                                 </div>
                                 <div>
                                     <label class="label">
@@ -238,32 +243,26 @@
                             </div>
                         </fieldset>
                         </div>
-
+                    <!--
                     <div class="tab-pane fade modal-body" id="pickupInfo">
                         <h1>Pickup Information</h1>
-                            <!-- 2 different columns-->
+                            <! 2 different columns
                             <div class="row">
                                 <div class="col border-end border-1">
-                                    <p class="label">Pickup Date</p>
-                                    <p><span class="pickupDate">26/09/2026</span></p>
+                                    <label class="label">Pickup Date</label>
+                                    <input type="date" class="pickupDate" id="pickupDate">
 
                                 </div>
 
                                 <div class="col border-end border-1">
-                                    <p class="label">Pickup Times</p>
-                                    <!-- TODO: decide if we show pickup times here, or if that's done later on in order stage -->
-                                    <p class="pickupTimes">19:00</p>
-                                    <p class="pickupTimes">20:00</p>
-
+                                    <label class="label">Pickup Time</label>
+                                    <input type="time" class="pickupTime" id="pickupTime">
                                 </div>
 
                             </div>
-                            <input type="date">
-                            <input type="time">
-                            <div class="rightAlign">
-                                <button class="editBtn">+ Add</button>
-                            </div>
                     </div>
+                    -->
+
                 </div>
 
 

@@ -93,8 +93,8 @@ public class SearchFrontendTest {
 //        HtmlElement mealModalName = clickMealListing.getHtmlElementById("mealModalName");
 //
 //        assertTrue(mealModalName.getTextContent().contains("Chicken Adobo"));
-////        assertTrue(mealListing1.getTextContent().contains("Chicken Adobo")
-////            && mealModal.getTextContent().contains("Chicken Adobo"));
+//        assertTrue(mealListing1.getTextContent().contains("Chicken Adobo")
+//            && mealModal.getTextContent().contains("Chicken Adobo"));
 //
 //        //click x button of that meal listing modal
 //        HtmlElement exitButton = clickMealListing.getFirstByXPath("//p[@data-bs-dismiss='modal']");

@@ -16,7 +16,6 @@ deleteModal.addEventListener('show.bs.modal', function (event) {
     //const csrfToken = document.querySelector('input[name="_csrf"]').value;
     //const csrfParam = document.querySelector('input[name="_csrf"]').getAttribute('name');
 
-
     form.action = `/api/listing/delete/${id}`;
 });
 
