@@ -42,11 +42,11 @@ An image demonstrating the log for the tests testing javascript in main.js (for 
 
 ### User Management: Controller tests (sign up, login, cookProfile, and buyerProfile)
 Sign up controller test: (signUpControllerTest.java)
-![img.png](../images/signupControllerTestsScreenshot.png)
+![img.png](../images/signUpControllerTestsScreenshot.png)
 
 
 Cook profile controller test: (cookProfileControllerTest.java)
-![img.png](../images/cookProfileControllerTestsScreenshot.png)
+![img.png](../images/cookProfileControllerTestScreenshot.png)
 
 ### User Management: Repository tests 
 User repository tests: (userRepositoryTest.java)
