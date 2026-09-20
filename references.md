@@ -53,18 +53,9 @@
 - https://spring.io/guides/gs/validating-form-input
 - https://medium.com/@gauravshah97/crud-operations-using-spring-boot-jdbctemplate-and-mysql-aa9cc7855025
 
-# shravani's references:
-- https://spring.io/guides/gs/handling-form-submission
-- https://www.thymeleaf.org/doc/tutorials/2.1/thymeleafspring.html
-- https://www.baeldung.com/thymeleaf-in-spring-mvc 
-- https://www.w3schools.com/howto/howto_css_hero_image.asp 
-- https://docs.spring.io/spring-security/reference/getting-spring-security.html
-- https://docs.spring.io/spring-security/reference/servlet/configuration/java.html
-- https://www.baeldung.com/spring-security-registration-password-encoding-bcrypt 
-- https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html 
-- https://www.geeksforgeeks.org/java/spring-rowmapper-interface-with-example/
-- https://www.baeldung.com/spring-jdbc-jdbctemplate
-- https://www.baeldung.com/mockito-argumentcaptor
-- https://medium.com/@AlexanderObregon/handling-form-submissions-with-spring-boot-using-thymeleaf-30dd41dda76d
-- https://spring.io/guides/gs/validating-form-input
-- https://medium.com/@gauravshah97/crud-operations-using-spring-boot-jdbctemplate-and-mysql-aa9cc7855025
+# Ananya's References
+- https://www.baeldung.com/spring-mvc-thymeleaf-conditional-css-classes
+- https://www.baeldung.com/thymeleaf-enums
+- https://www.geeksforgeeks.org/java/time-class-in-java-sql/
+- https://stackoverflow.com/questions/38700790/how-to-return-an-html-page-from-a-restful-controller-in-spring-boot
+- https://docs.spring.io/spring-security/reference/servlet/test/mockmvc/authentication.html
