@@ -59,3 +59,19 @@
 - https://www.geeksforgeeks.org/java/time-class-in-java-sql/
 - https://stackoverflow.com/questions/38700790/how-to-return-an-html-page-from-a-restful-controller-in-spring-boot
 - https://docs.spring.io/spring-security/reference/servlet/test/mockmvc/authentication.html
+
+# Annabell's References
+Anna’s references:
+
+- https://stackoverflow.com/questions/68235570/spring-sending-object-from-view-to-a-controller
+- https://medium.com/@gauravshah97/crud-operations-using-spring-boot-jdbctemplate-and-mysql-aa9cc7855025
+- https://stackoverflow.com/questions/68235570/spring-sending-object-from-view-to-a-controller
+- https://stackoverflow.com/questions/4459379/preview-an-image-before-it-is-uploaded
+- https://stackoverflow.com/questions/65169790/add-dynamic-tags-in-js
+- https://stackoverflow.com/questions/65681406/posting-javascript-array-in-html-table
+- https://stackoverflow.com/questions/49956208/spring-controller-testing-with-mockmvc-post-method
+- https://stackoverflow.com/questions/31862575/how-to-pass-date-objects-as-request-parameters-through-spring-mockmvc
+- https://stackoverflow.com/questions/36568518/testing-form-posts-through-mockmvc
+- https://mkyong.com/spring-boot/spring-boot-file-upload-example/
+- https://www.youtube.com/watch?v=4O3jwbhWk4w
+- https://medium.com/@dulanjayasandaruwan1998/uploading-images-in-a-spring-boot-project-a-step-by-step-guide-8a55248ea520

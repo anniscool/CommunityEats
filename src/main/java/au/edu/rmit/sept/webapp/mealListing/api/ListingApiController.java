@@ -15,6 +15,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -130,7 +131,7 @@ public class ListingApiController {
     public ResponseEntity<Void> updateListing(
                             @PathVariable int id,
                             @ModelAttribute Listing listing,
-                            @RequestParam(value = "pickupTime") LocalTime inputPickupTime,
+                            @RequestParam(value = "pickupTime") @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss") LocalTime inputPickupTime,
                             @RequestParam ("ingredients") String inputIngredients,
                             @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
                             @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response)
