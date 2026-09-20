@@ -7,7 +7,7 @@
 - https://www.geeksforgeeks.org/advance-java/advanced-java/ 
 - https://getbootstrap.com/docs/5.0/components/modal/#varying-modal-content
 
-# Avi’s references:
+# Bhargavi’s references:
 - https://virtual7.de/en/blog/spring-security-authentication-using-locally-stored-h2-database/
 - https://coderanch.com/t/752043/databases/RowMapper-work
 - https://medium.com/@ihor.polataiko/spring-security-guide-part-4-out-of-the-box-implementations-http-basic-with-userdetailsservice-9ec3360c66ed
