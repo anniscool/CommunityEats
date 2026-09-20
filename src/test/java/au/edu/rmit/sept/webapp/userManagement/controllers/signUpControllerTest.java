@@ -344,7 +344,7 @@ public class signUpControllerTest {
                         .param("lastName", "Cook")
                         .param("email", "newcook@email.com")
                         .param("password", "Password1!")
-                        .param("confirmPassword", "Password!")
+                        .param("confirmPassword", "Password1!")
                         .param("userType", "buyer")
                         .param("phoneNum", phone)
                         .param("agreeTerms", "true"))
@@ -364,6 +364,36 @@ public class signUpControllerTest {
     @Test
     void signupPhone11DigitsRejected() throws Exception {
         assertSignupPhoneRejected("04568997867");
+    }
+
+    //email tests
+
+    //helper function for email
+    private void assertEmailRejected(String email) throws Exception {
+        mvc.perform(post(URL).with(csrf())
+                        .param("firstName", "New")
+                        .param("lastName", "Cook")
+                        .param("email", email)
+                        .param("password", "Password1!")
+                        .param("confirmPassword", "Password1!")
+                        .param("userType", "buyer")
+                        .param("phoneNum", "0412345678")
+                        .param("agreeTerms", "true"))
+                .andExpect(status().isOk()) //no redirect occurs
+                .andExpect(content().string(containsString("Must be a valid email.")));
+
+        verify(userRepository, never()).insertUser(any(User.class));
+
+    }
+
+    @Test
+    void emailWithoutDomainSuffixRejected() throws Exception {
+        assertEmailRejected("1@2");
+    }
+
+    @Test
+    void emailNotEndingInDotComRejected() throws Exception {
+        assertEmailRejected("user@email.org");
     }
 
 

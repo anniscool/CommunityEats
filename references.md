@@ -32,3 +32,19 @@
 - https://stackoverflow.com/questions/45442950/how-to-assert-that-all-values-in-a-collection-have-a-certain-property
 - https://www.baeldung.com/spring-thymeleaf-pagination
 - https://stackoverflow.com/questions/52982246/spring-thymeleaf-throws-cannot-create-a-session-after-the-response-has-been-com
+
+# shravani's references:
+- https://spring.io/guides/gs/handling-form-submission
+- https://www.thymeleaf.org/doc/tutorials/2.1/thymeleafspring.html
+- https://www.baeldung.com/thymeleaf-in-spring-mvc 
+- https://www.w3schools.com/howto/howto_css_hero_image.asp 
+- https://docs.spring.io/spring-security/reference/getting-spring-security.html
+- https://docs.spring.io/spring-security/reference/servlet/configuration/java.html
+- https://www.baeldung.com/spring-security-registration-password-encoding-bcrypt 
+- https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html 
+- https://www.geeksforgeeks.org/java/spring-rowmapper-interface-with-example/
+- https://www.baeldung.com/spring-jdbc-jdbctemplate
+- https://www.baeldung.com/mockito-argumentcaptor
+- https://medium.com/@AlexanderObregon/handling-form-submissions-with-spring-boot-using-thymeleaf-30dd41dda76d
+- https://spring.io/guides/gs/validating-form-input
+- https://medium.com/@gauravshah97/crud-operations-using-spring-boot-jdbctemplate-and-mysql-aa9cc7855025
