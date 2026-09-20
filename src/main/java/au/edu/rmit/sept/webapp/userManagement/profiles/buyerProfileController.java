@@ -47,7 +47,7 @@ public class buyerProfileController {
         }
 
         //checking if first name contains any digits or whitespace
-        if (user.getFirstName().matches(".*\\d.*") || user.getFirstName().matches(".*\\\\s.*")) {
+        if (user.getFirstName().matches(".*\\d.*") || user.getFirstName().matches(".*\\s.*")) {
             model.addAttribute("firstNameError", "First name cannot include any digits or whitespace");
             error = true;
         }
@@ -59,7 +59,7 @@ public class buyerProfileController {
         }
 
         //checking if last name contains any digits or whitespace
-        if (user.getLastName().matches(".*\\d.*") || user.getLastName().matches(".*\\\\s.*")) {
+        if (user.getLastName().matches(".*\\d.*") || user.getLastName().matches(".*\\s.*")) {
             model.addAttribute("lastNameError", "Last name cannot include any digits or whitespace");
             error = true;
         }
