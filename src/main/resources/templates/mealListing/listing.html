@@ -19,7 +19,7 @@
                     <label class="mealLabel">Meal name <span style="color:darkred">
                         *
                     </span></label>
-                    <input name="name" id="name" placeholder="e.g Pasta" class="inputShortText" type="text" required>
+                    <input name="name" id="name" placeholder="e.g Pasta" class="inputShortText" type="text" pattern="^[A-Za-z ]{1,25}$" required>
                 </div>
                 <label class="mealLabel">Images <span style="color:darkred">
                         *
@@ -116,7 +116,7 @@
 
                     <div id="display" name="display" class="tagDisplay">
                     </div>
-                    <input id="ingredientsInput" name="ingredientsInput" class="inputShortText">
+                    <input id="ingredientsInput" name="ingredientsInput" class="inputShortText" pattern="^[A-Za-z]+(?: +[A-Za-z]+)*$">
                     <div class="rightAlign">
                         <button type="button" name="addIngredientsBtn" id="addIngredientsBtn" class="submitBtn">+ Add</button>
                     </div>
@@ -151,11 +151,11 @@
                                 Address Line 1
                                 <span style="color:darkred" >*</span>
                             </label>
-                            <input name="streetAddress" id="streetAddress" type="text" class="streetAddress inputShortText" required>
+                            <input name="streetAddress" id="streetAddress" type="text" class="inputShortText streetAddress" placeholder="123 Main St" pattern="^[A-Za-z0-9 ]{1,100}$" >
                         </div>
                         <div>
                             <label class="mealLabel">City/Suburb<span style="color:darkred" >*</span></label>
-                            <input name = "cityAddress" id = "cityAddress" type="text" class="cityAddress inputShortText" required>
+                            <input name = "cityAddress" id = "cityAddress" type="text" class="cityAddress inputShortText" pattern="^[A-Za-z ]{1,100}$" required>
                         </div>
                     </div>
 
@@ -164,7 +164,7 @@
                             <label class="mealLabel">
                                 Postcode <span style="color:darkred" >*</span>
                             </label>
-                            <input name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText postcodeAddress" required>
+                            <input name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText postcodeAddress" pattern="\d{4}" required>
                         </div>
                         <div>
                             <label class="mealLabel">
@@ -185,18 +185,17 @@
 
                     </div>
                 </fieldset>
-                <!-- pickup times, should be multiple -->
-                <label>Pick up times</label>
-                <p>This can be inputted later</p>
+                <!-- CHANGE IN SPRINT 2 pickup times, should be multiple -->
+                <label>Pick up time</label>
                 <fieldset>
                     <div class="row">
-                        <input class="inputShortText" type="date">
-                        <input class="inputShortText" type="time">
+                        <input class="inputShortText" type="date" id="pickupDate" name="pickupDate" required>
+                        <input class="inputShortText" type="time" id="pickupTime" name="pickupTime" required>
                     </div>
                 </fieldset>
 
                 <!-- hidden list to post -->
-                <input type="hidden" class="ingredients" name="ingredients" id = ingredients>>
+                <input type="hidden" class="ingredients" name="ingredients" id = ingredients>
 
                 <div class="rightAlign">
                     <button class="submitBtn" type="submit">Publish</button>
@@ -230,6 +229,7 @@
                     ingredientsInput.value ="";
                 }
             )
+
         </script>
     </div>
 

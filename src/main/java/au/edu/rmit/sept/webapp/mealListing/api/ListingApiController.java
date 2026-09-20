@@ -8,6 +8,8 @@ makes the url from the saved image. ref = https://medium.com/@dulanjayasandaruwa
 package au.edu.rmit.sept.webapp.mealListing.api;
 
 import au.edu.rmit.sept.webapp.mealListing.internal.*;
+import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import com.fasterxml.jackson.core.JsonProcessingException;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -16,6 +18,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,11 +30,9 @@ import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-
+import java.sql.Time;
+import java.time.LocalTime;
+import java.util.*;
 
 
 @RestController
@@ -39,31 +41,38 @@ public class ListingApiController {
     private final static String uploadDirectory = "src/main/resources/static/images/mealListingImages";
 
     @Autowired
-    //private listingService listingService;
     listingRepository listingRepository;
 
-    //hannah: is this used? if not, delete
-    private static Map<Integer, Listing> allListings = new HashMap<>();
+    @Autowired
+    private ReturningUserRepository userRepo;
 
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})
     public int addListing(@ModelAttribute Listing listing,
+                          @RequestParam(value = "pickupTime") String inputPickupTime,
                           @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
                           @RequestParam("imageFile") MultipartFile imageFile,
                           HttpServletResponse response)
             throws JsonProcessingException {
+        //retrieve userid
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User cook = userRepo.findUserByEmail(email);
+        System.out.println("cookid: " + cook.getId());
+        listing.setCookID(cook.getId());
 
-        /*
-        //Convert HTML Param into list to set listing
-        List<String> ingredientsList = List.of(inputIngredients.split(","));
-        System.out.println(ingredientsList);
-        listing.setIngredients(ingredientsList);
-*/
+        System.out.println("pickup times: " + inputPickupTime);
+
         //if empty then assign NULL
         if (inputDietaryType == null){
             listing.setDietaryType(null);
         } else {
             listing.setDietaryType(inputDietaryType);
         }
+
+        //change in sprint 2
+        List<String> pickupList = new ArrayList<>();
+        pickupList.add(inputPickupTime);
+        listing.setPickupTimes(pickupList);
 
         //checks if file was posted
         if (imageFile != null && !imageFile.isEmpty()){
@@ -121,70 +130,89 @@ public class ListingApiController {
     public ResponseEntity<Void> updateListing(
                             @PathVariable int id,
                             @ModelAttribute Listing listing,
+                            @RequestParam(value = "pickupTime") LocalTime inputPickupTime,
                             @RequestParam ("ingredients") String inputIngredients,
                             @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
                             @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response)
             throws JsonProcessingException {
         //FUTURE ME implement a checker for the user
 
+        //retrieve userid
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User cook = userRepo.findUserByEmail(email);
+        System.out.println("cookid to update: " + cook.getId());
 
-        //find listing
-        Listing currListing = listingRepository.getListingById(id);
-        System.out.println("currlisting: " + currListing);
+        //change in sprint 2
+        List<String> pickupList = new ArrayList<>();
+        pickupList.add(inputPickupTime.toString());
+        listing.setPickupTimes(pickupList);
 
-
-        //Convert HTML Param into list to set listing
-        List<String> ingredientsList = List.of(inputIngredients.split(","));
-        currListing.setIngredients(ingredientsList);
-
-        //Set with the current listing info
-        currListing.setName(listing.getName());
-        currListing.setDescription(listing.getDescription());
-        currListing.setPortions(listing.getPortions());
-        currListing.setPrice(listing.getPrice());
-        currListing.setMealRating(listing.getMealRating());
-        currListing.setStreetAddress(listing.getStreetAddress());
-        currListing.setCityAddress(listing.getCityAddress());
-        currListing.setStateAddress(listing.getStateAddress());
-        currListing.setPostcodeAddress(listing.getPostcodeAddress());
-
-        //if empty then assign NULL
-        if (inputDietaryType == null){
-            currListing.setDietaryType(null);
+        //if cook id != the cookID on listings, redirect
+        if (cook.getId() != listing.getCookID()){
+            HttpHeaders headers = new HttpHeaders();
+            headers.setLocation(URI.create("/cooklisting"));
+            return new ResponseEntity<>(headers, HttpStatus.FOUND);
         } else {
-            currListing.setDietaryType(inputDietaryType);
-        }
 
-        //checks if file was posted
-        if (imageFile != null && !imageFile.isEmpty()){
-            try {
-                File directory = new File(uploadDirectory);
-                if (!directory.exists()){
-                    directory.mkdirs();
-                }
-                //generate a unique filename to avoid conflicts
-                String uniqueId = UUID.randomUUID()+ "_" + imageFile.getOriginalFilename();
-                //pass the filepath
-                Path filePath = Paths.get(uploadDirectory).resolve(uniqueId);
-                Files.write(filePath, imageFile.getBytes());
+            //find listing
+            Listing currListing = listingRepository.getListingById(id);
+            System.out.println("currlisting: " + currListing);
 
-                //fixing up filepath so that spring knows where the images are
-                String result = filePath.toString().replace('\\', '/');
-                result = result.replace("src/main/resources/static/", ""); //cant just change the upload directory - need this here
 
-                //save img link to listing
-                currListing.setImg(result);
+            //Convert HTML Param into list to set listing
+            List<String> ingredientsList = List.of(inputIngredients.split(","));
+            currListing.setIngredients(ingredientsList);
 
-                //System.out.println("saved to: " + filePath.toAbsolutePath());
+            //Set with the current listing info
+            currListing.setName(listing.getName());
+            currListing.setDescription(listing.getDescription());
+            currListing.setPortions(listing.getPortions());
+            currListing.setPrice(listing.getPrice());
+            currListing.setMealRating(listing.getMealRating());
+            currListing.setStreetAddress(listing.getStreetAddress());
+            currListing.setCityAddress(listing.getCityAddress());
+            currListing.setStateAddress(listing.getStateAddress());
+            currListing.setPostcodeAddress(listing.getPostcodeAddress());
 
-            } catch (IOException e) {
-                e.printStackTrace();
+            //if empty then assign NULL
+            if (inputDietaryType == null){
+                currListing.setDietaryType(null);
+            } else {
+                currListing.setDietaryType(inputDietaryType);
             }
+
+            //checks if file was posted
+            if (imageFile != null && !imageFile.isEmpty()){
+                try {
+                    File directory = new File(uploadDirectory);
+                    if (!directory.exists()){
+                        directory.mkdirs();
+                    }
+                    //generate a unique filename to avoid conflicts
+                    String uniqueId = UUID.randomUUID()+ "_" + imageFile.getOriginalFilename();
+                    //pass the filepath
+                    Path filePath = Paths.get(uploadDirectory).resolve(uniqueId);
+                    Files.write(filePath, imageFile.getBytes());
+
+                    //fixing up filepath so that spring knows where the images are
+                    String result = filePath.toString().replace('\\', '/');
+                    result = result.replace("src/main/resources/static/", ""); //cant just change the upload directory - need this here
+
+                    //save img link to listing
+                    currListing.setImg(result);
+
+                    //System.out.println("saved to: " + filePath.toAbsolutePath());
+
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+            listingRepository.updateListing(currListing);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setLocation(URI.create("/cooklisting"));
+            return new ResponseEntity<>(headers, HttpStatus.FOUND);
         }
-        listingRepository.updateListing(currListing);
-        HttpHeaders headers = new HttpHeaders();
-        headers.setLocation(URI.create("/cooklisting"));
-        return new ResponseEntity<>(headers, HttpStatus.FOUND);
     }
 
     @PostMapping(value="/listing/delete/{id}")

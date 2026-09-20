@@ -27,6 +27,8 @@ import org.springframework.test.web.servlet.RequestBuilder;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.print.attribute.standard.Media;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -67,10 +69,16 @@ public class ListingApiControllerTest {
 
 
     @BeforeEach
-    public void addRepo(){
+    public void addRepo() throws JsonProcessingException {
         MockMultipartFile mockMultipartFile = new MockMultipartFile("imageFile", "test.png", MediaType.IMAGE_JPEG_VALUE, "test".getBytes());
         Listing priorListing = new Listing();
         List<String> ingredientsTest = new ArrayList<>();
+        List<String> pickupTimeTest = new ArrayList<>();
+
+        LocalDate currentDate = LocalDate.now();
+        LocalTime currentTime = LocalTime.now();
+
+        pickupTimeTest.add(currentTime.toString());
 
         ingredientsTest.add("Flour");
         priorListing.setName("Test");
@@ -83,7 +91,8 @@ public class ListingApiControllerTest {
         priorListing.setStateAddress("VIC");
         priorListing.setIngredients(ingredientsTest);
         priorListing.setCuisineType(CuisineType.AUSTRALIAN);
-
+        priorListing.setPickupTimes(pickupTimeTest);
+        priorListing.setPickupDate(currentDate);
         listingRepository.addListing(priorListing);
     }
 
@@ -96,23 +105,6 @@ public class ListingApiControllerTest {
     public void getListingsTest() throws Exception {
         mockMvc.perform(get("/api/listings")).andExpect(status().isOk());
     }
-
-    //removed this method from controller we could probably delete this test
-//    @Test
-//    public void getListingsAndCooksTest() throws Exception {
-//        mockMvc.perform(get("/api/listings/listingsAndCooks")
-//                .param("name", mealName)
-//                .param("description", mealName)
-//                .param("dietaryType", "NUTFREE")
-//                .param("cuisineType", "AMERICAN")
-//                .param("ingredients", "Cherry")
-//                .param("price", "10.0")
-//                .param("portions", "4")
-//                .param("streetAddress", "Double R Diner, Main St")
-//                .param("cityAddress", "Twin Peaks")
-//                .param("postcodeAddress", "6000")
-//                .param("stateAddress", "WA")).andExpect(status().isOk());
-//    }
 
     @Test
     //https://stackoverflow.com/questions/49956208/spring-controller-testing-with-mockmvc-post-method
@@ -165,6 +157,8 @@ public class ListingApiControllerTest {
                         .param("cityAddress", "Twin Peaks")
                         .param("postcodeAddress", "6000")
                         .param("stateAddress", "WA")
+                        .param("pickupTime", "19:00")
+                        .param("pickupDate", "20/09/2026")
                 )
                 //expect fails
                 .andExpect(status().is4xxClientError());
