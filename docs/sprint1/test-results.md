@@ -48,10 +48,22 @@ Sign up controller test: (signUpControllerTest.java)
 Cook profile controller test: (cookProfileControllerTest.java)
 ![img_1.png](../images/cookProfileControllerTestsScreenshot.png)
 
+Login Controller test: (loginControllerTest.java)
+![Login Controller Test](../images/LoginControllerTest.png)
+
+Buyer Profile Controller Test: (buyerProfileControllerTests.java)
+![Buyer Profile Controller Test](../images/BuyerProfileControllerTests.png)
+
 ### User Management: Repository tests 
 User repository tests: (userRepositoryTest.java)
 ![img_2.png](../images/userRepoTestsScreenshot.png)
 
+User Details Service test: (UserDetailsServiceImplTest.java)
+![User Details Service Test](../images/UserDetailsServiceImplTest.png)
+
+Returning user repository tests: (returningUserRepositoryTest.java)
+![Should Find User Test](../images/ReturningUserRepoTest_ShouldFindUser.png)
+![Should Update Buyer Profile Test](../images/ReturningUserRepoTest_ShouldUpdateBuyerProfile.png)
 
 ### Order and Pickup: Buyer Dashboard Controller Tests
 ![../images/BuyerDashControllerTest.png](../images/BuyerDashControllerTest.png)
