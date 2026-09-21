@@ -31,3 +31,8 @@
 .total {
     background-color: var(--primary-bg);
 }
+
+.mainContent {
+    display: flex;
+    flex-direction: row;
+}
