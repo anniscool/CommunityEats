@@ -1,10 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/admin/adminDashboard.css">
+    <title>Admin Dashboard</title>
 </head>
 <body>
+
+<main>
+    <div layout:fragment="content">
+
+        <div class="header">
+            <h1>Welcome Back, Admin!</h1>
+            <h4>Check out user and meal listings on the platform!</h4>
+        </div>
+
+        <nav>
+            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#users"
+                        type="button" role="tab" aria-controls="nav-home" aria-selected="true">Platform Users</button>
+                <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#mealListings"
+                        type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Meal Listings</button>
+            </div>
+        </nav>
+
+        <div class="tab-content" id="nav-tabContent">
+
+            <!--            For the Users Display -->
+            <div class="tab-pane fade show active" id="users" role="tabpanel" aria-labelledby="nav-home-tab">
+
+
+
+            </div>
+
+
+            <!--            For the Meal Listings -->
+            <div class="tab-pane fade" id="mealListings" role="tabpanel" aria-labelledby="nav-profile-tab">
+
+
+
+            </div>
+        </div>
+    </div>
+</main>
 
 </body>
 </html>
