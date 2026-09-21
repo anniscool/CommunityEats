@@ -4,3 +4,4 @@
 - Solution has been reviewed by product owner
 - Non-functional requirements have been addressed in the solution
 - No remaining bugs and issues
+- Pull request must be made before merging code to main
