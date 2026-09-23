@@ -6,9 +6,12 @@ import java.util.List;
 public interface reviewRatingsRepository {
     int addReviewRating(ReviewRating reviewRatings);
     List<ReviewRating> getAllReviewRatings();
-    ReviewRating getReviewRatingByMealId(int id);
     String updateReviewRating(ReviewRating reviewRating);
     int deleteReviewRatingById(int id);
-    List<ReviewRating> getListingsByCookId(int id);
+    List<ReviewRating> getReviewRatingByCookId(int id);
+    List<ReviewRating> getReviewRatingByBuyerId(int id);
+    List<ReviewRating> getReviewRatingsByMealId(int id);
+    ReviewRating getReviewRatingById(int id);
+
 }
 
