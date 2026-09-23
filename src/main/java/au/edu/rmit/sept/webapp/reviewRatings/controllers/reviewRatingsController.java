@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.reviewRatings.web;
+package au.edu.rmit.sept.webapp.reviewRatings.controllers;
 
 import org.springframework.stereotype.Controller;
 

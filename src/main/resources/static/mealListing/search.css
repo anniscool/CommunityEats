@@ -31,6 +31,12 @@
     margin: 0;
 }
 
+h3 {
+    color: var(--dark-green);
+    font-family: 'Raleway', Arial, sans-serif;
+    font-weight: bold;
+}
+
 /*meal listing item*/
 .mealCard {
     padding-left: 0px;
@@ -94,4 +100,8 @@
     background-color: var(--peach);
     color: #ffffff;
     border: 1px solid var(--peach);
+}
+
+a:hover {
+    text-decoration: underline;
 }
