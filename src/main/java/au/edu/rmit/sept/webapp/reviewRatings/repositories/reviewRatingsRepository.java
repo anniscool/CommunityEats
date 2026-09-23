@@ -9,8 +9,8 @@ public interface reviewRatingsRepository {
     int addReviewRating(ReviewRating reviewRatings);
     List<ReviewRating> getAllReviewRatings();
     String updateReviewRating(ReviewRating reviewRating);
-    //dont need this
-    //int deleteReviewRatingById(int id);
+    void deleteRatingById(int id);
+    void deleteReviewById(int id);
     List<ReviewRating> getReviewRatingByCookId(int id);
     List<ReviewRating> getReviewRatingByBuyerId(int id);
     List<ReviewRating> getReviewRatingsByMealId(int id);
