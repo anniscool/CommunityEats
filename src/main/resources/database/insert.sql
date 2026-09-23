@@ -53,8 +53,6 @@ VALUES (
     );
 
 -- ===== LISTINGS (all belonging to cookID = 1, Maria) =====
-
--- ===== LISTINGS (all belonging to cookID = 1, Maria) =====
 INSERT INTO listings (name, description, img, cuisineType, dietaryType, ingredients, price, portions, isActive, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, mealRating, cookID)
 VALUES
     ('Chicken Adobo', 'Classic Filipino braised chicken in soy sauce, vinegar and garlic, served with steamed rice.', '/images/mealListingImages/chickenAdobo.jpg', 'FILIPINO', '["LACTOSEFREE", "EGGFREE", "NUTFREE", "DAIRYFREE"]', '["Chicken thigh", "Soy sauce", "Vinegar", "Garlic", "Bay leaves", "Rice"]', 14.50, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 1, '["12:00:00", "18:00:00"]', 4.8, 1),
@@ -226,3 +224,19 @@ VALUES
     -- =================================================
     (1010, 3, 'Pancit Bihon', 2, 13.00, TRUE),
     (1010, 5, 'Beef Kare-Kare', 1, 17.50, FALSE);
+
+-- reviews data
+INSERT INTO Reviews (rating, review, datePosted, orderItemID, buyerID) VALUES
+   (5, 'Absolutely delicious! The chicken was tender and full of flavour.', '2026-09-12', 1, 2),
+   (4, 'Really tasty and comforting. The portion was generous too.', '2026-09-13', 2, 3),
+   (3, 'Good overall, although I thought it could have used a little more flavour.', '2026-09-14', 3, 2),
+   (2, 'The lumpia was a bit greasy and not as crispy as I expected.', '2026-09-15', 4, 3),
+   (1, 'Unfortunately, this was not enjoyable. The food was quite cold when I received it.', '2026-09-15', 5, 2),
+   (5, 'Fantastic lumpia! Crispy, flavourful, and tasted freshly made.', '2026-09-16', 6, 3),
+   (4, 'The adobo was very good. I would happily order it again.', '2026-09-16', 7, 3),
+   (5, 'One of my favourite meals so far. Really rich and satisfying.', '2026-09-17', 8, 2),
+   (3, 'Nice pad thai, but the noodles were slightly too soft for my preference.', '2026-09-17', 9, 3),
+   (4, 'Sweet and enjoyable dessert. The mango flavour was especially nice.', '2026-09-18', 10, 3),
+   (2, 'The flavour was okay, but the portion was smaller than I expected.', '2026-09-18', 11, 2),
+   (5, 'Excellent lumpia. Crispy outside and really tasty filling.', '2026-09-19', 12, 2),
+   (4, 'The pancit was delicious and had a good balance of vegetables and noodles.', '2026-09-19', 13, 3);

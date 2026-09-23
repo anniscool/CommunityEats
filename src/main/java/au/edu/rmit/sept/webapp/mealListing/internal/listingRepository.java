@@ -20,4 +20,5 @@ public interface listingRepository {
     int deleteByListingId(int id);
     List<Listing> getListingsByCookId(int id);
     List<String> getListingSuburbs();
+    List<String> getListingCuisines();
 }
