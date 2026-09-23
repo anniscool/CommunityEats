@@ -5,7 +5,7 @@ import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 
 import java.util.List;
 
-public interface reviewRatingsRepository {
+public interface ReviewRatingsRepository {
     int addReviewRating(ReviewRating reviewRatings);
     List<ReviewRating> getAllReviewRatings();
     String updateReviewRating(ReviewRating reviewRating);

@@ -1,6 +1,5 @@
 package au.edu.rmit.sept.webapp.reviewRatings.repositories;
 
-import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
 import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
@@ -8,12 +7,10 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.List;
-import java.util.ArrayList;
 
 @Repository
-public class reviewRatingsRepositoryImpl implements reviewRatingsRepository {
+public class reviewRatingsRepositoryImpl implements ReviewRatingsRepository {
     @Autowired
     JdbcTemplate jdbcTemplate;
 
