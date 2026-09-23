@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/admin/adminDashboard.css">
+    <link rel="stylesheet" href="/mealListing/search.css">
     <title>Admin Dashboard</title>
 </head>
 <body>
@@ -81,6 +82,27 @@
 
             <!--            For the Meal Listings -->
             <div class="tab-pane fade" id="mealListings" role="tabpanel" aria-labelledby="nav-profile-tab">
+
+                <h5 th:if="${listings == null or listings.empty}">No meal listings have been made yet.</h5>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3" th:unless="${listings == null or listings.empty}">
+                    <div class="col" th:each="listing : ${listings}">
+                        <div class="mealCard border border-1 rounded-2">
+                            <div class="overflow-hidden ratio ratio-16x9">
+                                <img th:src="${listing.img}" class="img-fluid object-fit-cover" alt="Meal listing image">
+
+                            </div>
+                            <div class="p-3">
+                                <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';" th:text="${listing.name}"></p>
+                                <div class="d-flex justify-content-between">
+                                    <p class="label" th:text="${listing.cuisineType}">Cuisine</p>
+                                    <p class="label" th:text="'$' + ${#numbers.formatDecimal(listing.price, 1, 2)}"></p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
 
 
