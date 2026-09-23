@@ -1,5 +1,7 @@
-package au.edu.rmit.sept.webapp.reviewRatings.internal;
+package au.edu.rmit.sept.webapp.reviewRatings.repositories;
 
+
+import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 
 import java.util.List;
 
