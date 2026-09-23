@@ -1,5 +1,6 @@
 package au.edu.rmit.sept.webapp.reviewRatings.repositories;
 
+import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
 import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
@@ -9,23 +10,17 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
+import java.util.ArrayList;
 
 @Repository
 public class reviewRatingsRepositoryImpl implements reviewRatingsRepository {
     @Autowired
     JdbcTemplate jdbcTemplate;
 
-      @Override
+    @Override
     public int addReviewRating(ReviewRating reviewRatings) {
 
           return 1;
-    }
-
-    @Override
-    public List<ReviewRating> getAllReviewRatings() {
-        List<ReviewRating> result = List.of();
-
-        return result;
     }
 
     @Override
@@ -34,31 +29,43 @@ public class reviewRatingsRepositoryImpl implements reviewRatingsRepository {
     }
 
     @Override
+    public List<ReviewRating> getAllReviewRatings() {
+        String selectQuery = "select * from reviews";
+        List<ReviewRating> result = jdbcTemplate.query(selectQuery, BeanPropertyRowMapper.newInstance(ReviewRating.class));
+
+        return result;
+    }
+
+    @Override
     public List<ReviewRating> getReviewRatingByCookId(int id) {
-        List<ReviewRating> result = List.of();
+        String selectByIdQuery = "select * from reviews where cookId = ?";
+        List<ReviewRating> result = jdbcTemplate.query(selectByIdQuery, BeanPropertyRowMapper.newInstance(ReviewRating.class), id);
 
         return result;
     }
 
     @Override
     public List<ReviewRating> getReviewRatingByBuyerId(int id) {
-        List<ReviewRating> result = List.of();
+        String selectByIdQuery = "select * from reviews where buyerId = ?";
+        List<ReviewRating> result = jdbcTemplate.query(selectByIdQuery, BeanPropertyRowMapper.newInstance(ReviewRating.class), id);
 
         return result;
     }
 
     @Override
     public List<ReviewRating> getReviewRatingsByMealId(int id) {
-        List<ReviewRating> result = List.of();
+        String selectByIdQuery = "select * from reviews where listingId = ?";
+        List<ReviewRating> result = jdbcTemplate.query(selectByIdQuery, BeanPropertyRowMapper.newInstance(ReviewRating.class), id);
 
         return result;
     }
 
     @Override
     public ReviewRating getReviewRatingById(int id) {
-        ReviewRating review = new ReviewRating();
+        String selectQuery = "select * from reviews where id = ?";
+        ReviewRating result = jdbcTemplate.queryForObject(selectQuery, BeanPropertyRowMapper.newInstance(ReviewRating.class), id);
 
-        return review;
+        return result;
     }
 
 
@@ -83,7 +90,8 @@ public class reviewRatingsRepositoryImpl implements reviewRatingsRepository {
         }
 
         // get the rating found
-        ReviewRating review = allResults.getFirst();
+        //EDIT: using getFirst() doesn't work so i've replaced this with get(0)
+        ReviewRating review = allResults.get(0);
 
         // get the dates to be compared
         // only if the review is submitted within the previous week, let the user delete it

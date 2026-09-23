@@ -20,5 +20,8 @@ CREATE TABLE IF NOT EXISTS Reviews(
     buyerID INT NOT NULL,
     FOREIGN KEY  (buyerID) REFERENCES Users(id) ON DELETE CASCADE,
 
+    cookID INT NOT NULL,
+    FOREIGN KEY  (cookID) REFERENCES Users(id) ON DELETE CASCADE,
+
     UNIQUE (orderItemID)
 );
