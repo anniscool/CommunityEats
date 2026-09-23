@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/reviewApi") //needs to have different name than the mealListing api
 public class reviewRatingsApiController {
 
     @Autowired
