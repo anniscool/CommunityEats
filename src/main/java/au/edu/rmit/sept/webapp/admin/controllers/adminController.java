@@ -8,7 +8,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
+
+import au.edu.rmit.sept.webapp.mealListing.internal.ListingWithCook;
+import au.edu.rmit.sept.webapp.mealListing.internal.SearchFilterSort;
 import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
 
 @Controller
@@ -26,7 +28,7 @@ public class adminController {
 
         List<User> users = adminRepository.findAllUsers();
 
-        List<Listing> listings = listingRepository.getAllListings();
+        List<ListingWithCook> listings = listingRepository.getListingsAndCooks(new SearchFilterSort());
 
         model.addAttribute("users", users);
 

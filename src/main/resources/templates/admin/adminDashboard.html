@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/admin/adminDashboard.css">
     <link rel="stylesheet" href="/mealListing/search.css">
+    <script th:src="@{/js/main.js}" defer></script>
     <title>Admin Dashboard</title>
 </head>
 <body>
@@ -88,6 +89,30 @@
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3" th:unless="${listings == null or listings.empty}">
                     <div class="col" th:each="listing : ${listings}">
                         <div class="mealCard border border-1 rounded-2">
+                            <a data-bs-toggle="modal" data-bs-target="#mealModal"
+                               th:id="${listing.id}"
+                               th:attr="data-bs-id=${listing.id},
+                               data-bs-name=${listing.name},
+                               data-bs-price=${listing.price},
+                               data-bs-description=${listing.description},
+                               data-bs-ingredients=${listing.ingredients},
+                               data-bs-cuisine=${listing.cuisineType},
+                               data-bs-dietary=${listing.dietaryType},
+                               data-bs-streetAddress=${listing.streetAddress},
+                               data-bs-cityAddress=${listing.cityAddress},
+                               data-bs-postcodeAddress=${listing.postcodeAddress},
+                               data-bs-stateAddress=${listing.stateAddress},
+                               data-bs-portions=${listing.portions},
+                               data-bs-pickupDate=${listing.pickupDate},
+                               data-bs-image=${listing.img},
+                               data-bs-mealRating=${listing.mealRating},
+                               data-bs-cookFirstName=${listing.firstName},
+                               data-bs-cookLastName=${listing.lastName},
+                               data-bs-cookBio=${listing.bio},
+                               data-bs-cookRating=${listing.rating},
+                               data-bs-cookCuisines=${listing.cuisines},
+                               data-bs-pickupTimes=${listing.pickupTimes}">
+
                             <div class="overflow-hidden ratio ratio-16x9">
                                 <img th:src="${listing.img}" class="img-fluid object-fit-cover" alt="Meal listing image">
 
@@ -100,9 +125,12 @@
 
                                 </div>
                             </div>
+                            </a>
                         </div>
                     </div>
                 </div>
+
+                <div th:replace="~{fragments/mealModal :: mealModal}"></div>
 
 
 
