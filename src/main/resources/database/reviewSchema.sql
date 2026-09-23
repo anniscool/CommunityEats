@@ -5,9 +5,11 @@ CREATE TABLE IF NOT EXISTS Reviews(
     review TEXT,
     datePosted DATE NOT NULL DEFAULT (CURRENT_DATE()),
 
-    orderID INT,
-    FOREIGN KEY (orderID) REFERENCES Orders(id) ON DELETE CASCADE,
+    orderItemID BIGINT NOT NULL,
+    FOREIGN KEY (orderItemID) REFERENCES OrderItems(id) ON DELETE CASCADE,
 
-    buyerID INT,
-    FOREIGN KEY  (buyerID) REFERENCES Users(id) ON DELETE CASCADE
+    buyerID INT NOT NULL,
+    FOREIGN KEY  (buyerID) REFERENCES Users(id) ON DELETE CASCADE,
+
+    UNIQUE (orderItemID)
 );

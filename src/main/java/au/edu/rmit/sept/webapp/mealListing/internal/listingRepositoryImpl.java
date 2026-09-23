@@ -252,6 +252,14 @@ public class listingRepositoryImpl implements listingRepository{
     }
 
     @Override
+    public List<String> getListingCuisines() {
+        String query = "select distinct cuisineType from listings";
+        List<String> results = jdbcTemplate.queryForList(query, String.class);
+        return results;
+    }
+
+
+    @Override
     public Listing getListingById(int id) {
         String selectByIdQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, dateReleased from listings where id = ?";
         Listing listing = jdbcTemplate.queryForObject(selectByIdQuery, BeanPropertyRowMapper.newInstance(Listing.class), id);
