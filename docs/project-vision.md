@@ -53,8 +53,8 @@ Many local communities have limited takeaway options, with most choices consisti
 
 ### Extension (Subject to change)
 #### Geolocation
-1. Google Maps
-2. Open Street Map
+1. Dietary preferences filtering
+2. Community dining events
 
 #### Notification and Messaging
 1. spring-boot-starter-websocket
@@ -67,3 +67,4 @@ Many local communities have limited takeaway options, with most choices consisti
 | 17/8 | Adding dependencies details                    | Annabell |
 | 28/8 | Revised User Roles to reflect signed-in status | Ananya   |
 | 16/9 | Updating dependencies                          | Annabell |
+| 21/9 | Updated extension features                     | Shravani |

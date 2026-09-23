@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/admin/adminDashboard.css">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<main>
+    <div layout:fragment="content">
+
+        <div class="header">
+            <h1>Welcome Back, Admin!</h1>
+            <h4>Check out Users and Meal Listings on the Platform!</h4>
+        </div>
+
+        <nav>
+            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#users"
+                        type="button" role="tab" aria-controls="nav-home" aria-selected="true">Platform Users</button>
+                <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#mealListings"
+                        type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Meal Listings</button>
+            </div>
+        </nav>
+
+        <div class="tab-content" id="nav-tabContent">
+
+            <!--            For the Users Display -->
+            <div class="tab-pane fade show active" id="users" role="tabpanel" aria-labelledby="nav-home-tab">
+                <h5 th:if="${users == null or users.empty}">No Current Users</h5>
+
+                <div class="card mb-3" th:each="user : ${users}">
+                    <div class="card-header align-items-center">
+                        <div class="hstack gap-3 justify-content-between">
+                            <h5 th:text="${user.firstName + ' ' + user.lastName}">User's Name</h5>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class = "mainContent">
+                            <div class="col-3">
+                                <p>Email: <span th:text="${user.email}">User Email</span></p>
+                            </div>
+                            <div class="col-6">
+                                <p>Phone: <span th:text="${user.phoneNum}">User Phone Number</span></p>
+                            </div>
+                        </div>
+                        <div class = "mainContent">
+                            <p>User Type: <span th:text="${user.userType}">User Type</span></p>
+                        </div>
+                        <div class = "col-3">
+                            <select class="inputShortText" id="userType" name="userType">
+                                <option value="buyer">Buyer</option>
+                                <option value="cook">Cook</option>
+                            </select>
+                        </div>
+<!--                        <div>-->
+<!--                            <div class="col-6">-->
+<!--                                <p>Strikes:</p>-->
+<!--                                <p th:text="${user.strikes}">Strikes</p>-->
+<!--                            </div>-->
+<!--                            <div class="col-6">-->
+<!--                                <p>Status:</p>-->
+<!--                                <p th:text="${user.isBanned}">User Status</p>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                        <div>-->
+<!--                            <p>Date Joined:</p>-->
+<!--                            <p th:text="${user.dateJoined}">Date Joined</p>-->
+<!--                        </div>-->
+                    </div>
+                </div>
+
+
+
+
+            </div>
+
+
+            <!--            For the Meal Listings -->
+            <div class="tab-pane fade" id="mealListings" role="tabpanel" aria-labelledby="nav-profile-tab">
+
+
+
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
