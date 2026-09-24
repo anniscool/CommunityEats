@@ -53,8 +53,6 @@ VALUES (
     );
 
 -- ===== LISTINGS (all belonging to cookID = 1, Maria) =====
-
--- ===== LISTINGS (all belonging to cookID = 1, Maria) =====
 INSERT INTO listings (name, description, img, cuisineType, dietaryType, ingredients, price, portions, isActive, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, mealRating, cookID)
 VALUES
     ('Chicken Adobo', 'Classic Filipino braised chicken in soy sauce, vinegar and garlic, served with steamed rice.', '/images/mealListingImages/chickenAdobo.jpg', 'FILIPINO', '["LACTOSEFREE", "EGGFREE", "NUTFREE", "DAIRYFREE"]', '["Chicken thigh", "Soy sauce", "Vinegar", "Garlic", "Bay leaves", "Rice"]', 14.50, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 1, '["12:00:00", "18:00:00"]', 4.8, 1),
@@ -72,81 +70,33 @@ VALUES
     ('Vietnamese Spring Rolls', 'Fresh rice paper rolls with prawn, vermicelli and herbs, served with a peanut dipping sauce.', '/images/mealListingImages/vietnameseSpringRolls.jpg', 'VIETNAMESE', '["GLUTENFREE", "DAIRYFREE", "LACTOSEFREE", "EGGFREE"]', '["Rice paper", "Prawn", "Vermicelli noodles", "Lettuce", "Mint", "Peanut sauce"]', 11.00, 3, TRUE, '100 Swanston St', 'Melbourne', 'VIC', 3000, CURRENT_DATE() + 2, '["17:30:00"]', 4.5, 2),
     ('Bun Cha', 'Grilled pork patties with rice vermicelli, herbs and dipping sauce.', '/images/mealListingImages/bunCha.jpg', 'VIETNAMESE', '["DAIRYFREE", "LACTOSEFREE", "EGGFREE", "NUTFREE"]', '["Pork mince", "Rice vermicelli", "Lettuce", "Herbs", "Fish sauce"]', 14.50, 2, TRUE, '100 Swanston St', 'Melbourne', 'VIC', 3000, CURRENT_DATE() + 3, '["18:00:00", "18:30:00"]', 4.3, 1),
     ('Vietnamese Iced Coffee Flan', 'Silky egg custard flan topped with coffee and sugar.', '/images/mealListingImages/vietnameseIcedCoffeeFlan.jpg', 'VIETNAMESE', '["GLUTENFREE", "NUTFREE", "SOYFREE"]', '["Eggs", "Milk", "Coffee", "Sugar"]', 8.00, 4, TRUE, '100 Swanston St', 'Melbourne', 'VIC', 3000, CURRENT_DATE() + 3, '["13:00:00"]', 4.9, 2);
+
 -- =====================================================
 -- DUMMY ORDERS
 -- =====================================================
 
 INSERT INTO Orders
-(id, orderStatus, cookStatus, quantity, pickupDate, pickupTime,
- timePlaced, total, completedAt, mealID, buyerID)
+(id, orderStatus, cookStatus, quantity, pickupDate, pickupTime, timePlaced, total, completedAt, mealID, buyerID)
 VALUES
-    -- Jack orders 2 Chicken Adobo
-    (1001, 'accepted',    'preparing', 2,
-     '2026-09-18', '12:30:00', '10:15:00',
-     29.00, NULL, 1, 2),
+-- Completed
+(1001, 'accepted', 'pickedUp', 2, '2026-09-10', '12:30:00', '10:15:00', 29.00, '2026-09-10 12:38:00', 1, 2),
+(1002, 'accepted', 'pickedUp', 1, '2026-09-11', '13:00:00', '10:30:00', 15.00, '2026-09-11 13:06:00', 2, 3),
+(1003, 'accepted', 'pickedUp', 3, '2026-09-12', '18:30:00', '14:45:00', 39.00, '2026-09-12 18:37:00', 3, 2),
+(1004, 'accepted', 'pickedUp', 3, '2026-09-13', '17:30:00', '11:20:00', 34.50, '2026-09-13 17:42:00', 4, 3),
+(1005, 'accepted', 'pickedUp', 2, '2026-09-14', '19:00:00', '12:10:00', 35.00, '2026-09-14 19:08:00', 5, 2),
+(1006, 'accepted', 'pickedUp', 2, '2026-09-15', '19:30:00', '11:45:00', 32.00, '2026-09-15 19:38:00', 6, 3),
+(1007, 'accepted', 'pickedUp', 3, '2026-09-16', '18:30:00', '12:10:00', 36.00, '2026-09-16 18:42:00', 7, 2),
+(1008, 'accepted', 'pickedUp', 2, '2026-09-17', '19:00:00', '15:00:00', 24.50, '2026-09-17 19:12:00', 11, 3),
+(1009, 'accepted', 'pickedUp', 2, '2026-09-18', '18:00:00', '13:20:00', 25.50, '2026-09-18 18:09:00', 13, 2),
 
-    -- Sylvia orders 1 Pork Sinigang
-    (1002, 'accepted',    'ready', 1,
-     '2026-09-18', '13:00:00', '10:30:00',
-     15.00, NULL, 2, 3),
+-- Active / pending
+(1010, 'accepted', 'preparing', 1, CURRENT_DATE() + 1, '18:00:00', '11:15:00', 15.50, NULL, 8, 2),
+(1011, 'accepted', 'ready', 1, CURRENT_DATE() + 1, '18:30:00', '12:30:00', 12.00, NULL, 9, 3),
+(1012, 'unconfirmed', 'newOrder', 2, CURRENT_DATE() + 2, '17:00:00', '16:00:00', 18.00, NULL, 10, 2),
+(1013, 'accepted', 'preparing', 1, CURRENT_DATE() + 2, '19:00:00', '10:00:00', 14.00, NULL, 11, 3),
 
-    -- Jack previously ordered 3 Pancit Bihon
-    (1003, 'accepted',    'pickedUp', 3,
-     '2026-09-17', '18:30:00', '16:45:00',
-     39.00, '2026-09-17 18:35:00', 3, 2),
-
-    -- Sylvia has a pending Lumpia order
-    (1004, 'unconfirmed', 'newOrder', 1,
-     '2026-09-19', '17:00:00', '09:20:00',
-     10.00, NULL, 4, 3),
-
-    -- Jack had a Beef Kare-Kare order rejected
-    (1005, 'rejected',    'cancelled', 2,
-     '2026-09-18', '19:00:00', '11:10:00',
-     35.00, NULL, 5, 2),
-
-    -- Sylvia orders Lumpia + Chicken Adobo
-    (1006, 'accepted',    'preparing', 4,
-     '2026-09-18', '17:30:00', '12:05:00',
-     49.00, NULL, 4, 3),
-
-    -- Jack orders 2 Sisig
-    (1007, 'accepted',    'ready', 2,
-     '2026-09-18', '19:30:00', '11:45:00',
-     32.00, NULL, 6, 2),
-
-    -- Sylvia places an unconfirmed Pad Thai + Mango Sticky Rice order
-    (1008, 'unconfirmed', 'newOrder', 3,
-     '2026-09-20', '12:00:00', '12:10:00',
-     36.00, NULL, 7, 3),
-
-    -- Jack previously picked up Pork Sinigang + Lumpia
-    (1009, 'accepted',    'pickedUp', 2,
-     '2026-09-16', '19:30:00', '17:00:00',
-     25.00, '2026-09-16 19:42:00', 2, 2),
-
-    -- Sylvia orders Pancit Bihon + Beef Kare-Kare
-    (1010, 'accepted',    'preparing', 3,
-     '2026-09-18', '18:00:00', '13:20:00',
-     43.50, NULL, 3, 3),
-
-    (1011, 'accepted',    'preparing', 2,
-     '2026-12-30', '19:30:00', '17:00:00',
-     25.00, '2026-09-16 19:42:00', 2, 2),
-
-    (1012, 'accepted',    'preparing', 2,
-     '2026-12-30', '19:30:00', '17:00:00',
-     25.00, '2026-09-16 19:42:00', 2, 3),
-
-    (1013, 'unconfirmed',    'newOrder', 2,
-    '2026-12-30', '19:30:00', '17:00:00',
-    32.00, NULL, 6, 2),
-
-    (1014, 'unconfirmed',    'newOrder', 2,
-    '2026-12-30', '19:30:00', '17:00:00',
-    32.00, NULL, 6, 3);
-
-
+-- Rejected
+(1014, 'rejected', 'cancelled', 1, CURRENT_DATE() + 1, '19:00:00', '09:00:00', 17.50, NULL, 5, 2);
 -- =====================================================
 -- DUMMY ORDER ITEMS
 -- =====================================================
@@ -154,75 +104,48 @@ VALUES
 INSERT INTO OrderItems
 (orderID, listingID, itemName, quantity, unitPrice, prepared)
 VALUES
+-- Completed orders
+(1001, 1,  'Chicken Adobo',            2, 14.50, TRUE),
+(1002, 2,  'Pork Sinigang',            1, 15.00, TRUE),
+(1003, 3,  'Pancit Bihon',             3, 13.00, TRUE),
+(1004, 4,  'Lumpia Shanghai',          2, 10.00, TRUE),
+(1004, 1,  'Chicken Adobo',            1, 14.50, TRUE),
+(1005, 5,  'Beef Kare-Kare',           2, 17.50, TRUE),
+(1006, 6,  'Sisig',                    2, 16.00, TRUE),
+(1007, 7,  'Pad Thai',                 2, 13.50, TRUE),
+(1007, 10, 'Mango Sticky Rice',        1, 9.00,  TRUE),
+(1008, 11, 'Pho Bo',                   1, 14.00, TRUE),
+(1008, 12, 'Banh Mi',                  1, 10.50, TRUE),
+(1009, 13, 'Vietnamese Spring Rolls',  1, 11.00, TRUE),
+(1009, 14, 'Bun Cha',                  1, 14.50, TRUE),
 
-    -- =================================================
-    -- Order 1001
-    -- 2 x Chicken Adobo @ $14.50 = $29.00
-    -- =================================================
-    (1001, 1, 'Chicken Adobo', 2, 14.50, FALSE),
+-- Active / pending / rejected orders
+(1010, 8,  'Green Curry Chicken',      1, 15.50, FALSE),
+(1011, 9,  'Tom Yum Soup',             1, 12.00, TRUE),
+(1012, 10, 'Mango Sticky Rice',        2, 9.00,  FALSE),
+(1013, 11, 'Pho Bo',                   1, 14.00, FALSE),
+(1014, 5,  'Beef Kare-Kare',           1, 17.50, FALSE);
 
-    -- =================================================
-    -- Order 1002
-    -- 1 x Pork Sinigang @ $15.00 = $15.00
-    -- =================================================
-    (1002, 2, 'Pork Sinigang', 1, 15.00, TRUE),
 
-    -- =================================================
-    -- Order 1003
-    -- 3 x Pancit Bihon @ $13.00 = $39.00
-    -- =================================================
-    (1003, 3, 'Pancit Bihon', 3, 13.00, TRUE),
+-- =====================================================
+-- DUMMY REVIEWS
+-- Only completed/picked-up order items are reviewed.
+-- OrderItem IDs 1-13 correspond to the completed items above.
+-- =====================================================
 
-    -- =================================================
-    -- Order 1004
-    -- 1 x Lumpia Shanghai @ $10.00 = $10.00
-    -- =================================================
-    (1004, 4, 'Lumpia Shanghai', 1, 10.00, FALSE),
-
-    -- =================================================
-    -- Order 1005
-    -- 2 x Beef Kare-Kare @ $17.50 = $35.00
-    -- =================================================
-    (1005, 5, 'Beef Kare-Kare', 2, 17.50, FALSE),
-
-    -- =================================================
-    -- Order 1006
-    -- 2 x Lumpia Shanghai @ $10.00 = $20.00
-    -- 2 x Chicken Adobo @ $14.50 = $29.00
-    -- Total = $49.00
-    -- =================================================
-    (1006, 4, 'Lumpia Shanghai', 2, 10.00, TRUE),
-    (1006, 1, 'Chicken Adobo', 2, 14.50, FALSE),
-
-    -- =================================================
-    -- Order 1007
-    -- 2 x Sisig @ $16.00 = $32.00
-    -- =================================================
-    (1007, 6, 'Sisig', 2, 16.00, TRUE),
-
-    -- =================================================
-    -- Order 1008
-    -- 2 x Pad Thai @ $13.50 = $27.00
-    -- 1 x Mango Sticky Rice @ $9.00 = $9.00
-    -- Total = $36.00
-    -- =================================================
-    (1008, 7, 'Pad Thai', 2, 13.50, FALSE),
-    (1008, 10, 'Mango Sticky Rice', 1, 9.00, FALSE),
-
-    -- =================================================
-    -- Order 1009
-    -- 1 x Pork Sinigang @ $15.00
-    -- 1 x Lumpia Shanghai @ $10.00
-    -- Total = $25.00
-    -- =================================================
-    (1009, 2, 'Pork Sinigang', 1, 15.00, TRUE),
-    (1009, 4, 'Lumpia Shanghai', 1, 10.00, TRUE),
-
-    -- =================================================
-    -- Order 1010
-    -- 2 x Pancit Bihon @ $13.00 = $26.00
-    -- 1 x Beef Kare-Kare @ $17.50 = $17.50
-    -- Total = $43.50
-    -- =================================================
-    (1010, 3, 'Pancit Bihon', 2, 13.00, TRUE),
-    (1010, 5, 'Beef Kare-Kare', 1, 17.50, FALSE);
+INSERT INTO Reviews
+(rating, review, datePosted, orderID, orderItemID, listingID, buyerID)
+VALUES
+    (5, 'Absolutely delicious! The chicken was tender and full of flavour.', '2026-09-11', 1001, 1, 1, 2),
+    (4, 'Really tasty and comforting. The portion was generous too.', '2026-09-12', 1002, 2, 2, 3),
+    (3, 'Good overall, although it could have used a little more flavour.', '2026-09-13', 1003, 3, 3, 2),
+    (2, 'The lumpia was a bit greasy and not as crispy as expected.', '2026-09-14', 1004, 4, 4, 3),
+    (5, 'The adobo was very good. I would happily order it again.', '2026-09-14', 1004, 5, 1, 3),
+    (4, 'The beef was tender and the peanut sauce was delicious.', '2026-09-15', 1005, 6, 5, 2),
+    (5, 'Really tasty and full of flavour. I would order this again.', '2026-09-16', 1006, 7, 6, 3),
+    (3, 'Nice pad thai, but the noodles were slightly too soft.', '2026-09-17', 1007, 8, 7, 2),
+    (4, 'Sweet and enjoyable dessert. The mango flavour was especially nice.', '2026-09-17', 1007, 9, 10, 2),
+    (5, 'The pho was delicious and tasted very fresh.', '2026-09-18', 1008, 10, 11, 3),
+    (4, 'Great banh mi with fresh vegetables and plenty of flavour.', '2026-09-18', 1008, 11, 12, 3),
+    (5, 'Fresh, flavourful and really enjoyable.', '2026-09-19', 1009, 12, 13, 2),
+    (4, 'The pork was delicious and the herbs added a lot of flavour.', '2026-09-19', 1009, 13, 14, 2);

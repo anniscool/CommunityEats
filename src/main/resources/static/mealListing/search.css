@@ -31,6 +31,12 @@
     margin: 0;
 }
 
+h3 {
+    color: var(--dark-green);
+    font-family: 'Raleway', Arial, sans-serif;
+    font-weight: bold;
+}
+
 /*meal listing item*/
 .mealCard {
     padding-left: 0px;
@@ -79,4 +85,23 @@
 
 .paginationActive {
     background-color: var(--peach);
+}
+
+/*nav in meal modal*/
+#stepTab .nav-link {
+    color: #5a5215;
+    background-color: #f5f0cc;
+    margin-left: 2px;
+    margin-right: 2px;
+    border: 1px solid #c9b965;
+}
+
+#stepTab .nav-link.active {
+    background-color: var(--peach);
+    color: #ffffff;
+    border: 1px solid var(--peach);
+}
+
+a:hover {
+    text-decoration: underline;
 }
