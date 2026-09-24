@@ -24,4 +24,10 @@ public class AdminRepositoryImpl implements AdminRepository {
         String findUser = "SELECT * FROM users WHERE email = ?";
         return jdbcTemplate.queryForObject(findUser, new BeanPropertyRowMapper<>(User.class), email);
     }
+
+    @Override
+    public int deleteUser(int id) {
+        String query = "DELETE FROM users WHERE id = ?";
+        return jdbcTemplate.update(query, id);
+    }
 }

@@ -43,4 +43,10 @@ public class adminController {
         listingRepository.deleteByListingId(id);
         return "redirect:/adminDashboard";
     }
+
+    @PostMapping("/admin/user/delete/{id}")
+    public String deleteUser(@PathVariable int id) {
+        adminRepository.deleteUser(id);
+        return "redirect:/adminDashboard";
+    }
 }
