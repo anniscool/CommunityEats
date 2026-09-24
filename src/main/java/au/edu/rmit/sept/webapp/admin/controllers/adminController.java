@@ -36,4 +36,11 @@ public class adminController {
 
         return "admin/adminDashboard.html";
     }
+
+    //delete an inappropriate meal listing
+    @PostMapping("/admin/listing/delete/{id}")
+    public String deleteListing(@PathVariable int id) {
+        listingRepository.deleteByListingId(id);
+        return "redirect:/adminDashboard";
+    }
 }

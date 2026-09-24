@@ -16,6 +16,13 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     //get the values to from the listing
     const listingID = event.relatedTarget.getAttribute("data-bs-id");
     console.log("listing id: " + listingID);
+
+    //if the admin delete button exists on this page, hook it up to this listing's id
+    const deleteForm = document.getElementById('deleteListingForm');
+    if (deleteForm) {
+        deleteForm.action = '/admin/listing/delete/' + listingID;
+    }
+
     const listingName = event.relatedTarget.getAttribute('data-bs-name');
     const listingPrice = parseFloat(event.relatedTarget.getAttribute('data-bs-price'));
     const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
@@ -159,7 +166,9 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     const csrfParam = document.querySelector('input[name="_csrf"]').getAttribute('name');
 
     // submit the form
-    const form = mealModal.querySelector('form');
-    // form.action = `/buyerDashboard/order/new`;
-    form.action = `/buyerDashboard/order/new?${csrfParam}=${csrfToken}`;
+    const form = mealModal.querySelector('#checkout');
+    if (form) {
+        form.action = `/buyerDashboard/order/new?${csrfParam}=${csrfToken}`;
+    }
+
 });
