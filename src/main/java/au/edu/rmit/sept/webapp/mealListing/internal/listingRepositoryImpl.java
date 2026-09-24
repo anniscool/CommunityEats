@@ -76,11 +76,11 @@ public class listingRepositoryImpl implements listingRepository{
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User cook = userRepo.findUserByEmail(email);
-        System.out.println("cookid: " + cook.getId());
+        //System.out.println("cookid: " + cook.getId());
 
         ObjectMapper objectMapper = new ObjectMapper();
         String jsonPickupTime = objectMapper.writeValueAsString(listing.getPickupTimes());
-        System.out.println("JSON pick up time: " + jsonPickupTime);
+        //System.out.println("JSON pick up time: " + jsonPickupTime);
 
 
         //Ingredients input is empty
@@ -250,6 +250,14 @@ public class listingRepositoryImpl implements listingRepository{
         List<String> results = jdbcTemplate.queryForList(query, String.class);
         return results;
     }
+
+    @Override
+    public List<String> getListingCuisines() {
+        String query = "select distinct cuisineType from listings";
+        List<String> results = jdbcTemplate.queryForList(query, String.class);
+        return results;
+    }
+
 
     @Override
     public Listing getListingById(int id) {
