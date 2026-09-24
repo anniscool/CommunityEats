@@ -57,12 +57,87 @@ public class adminControllerTests {
         return listing;
     }
 
-//    @Test
-//    @WithMockUser(username = "admin@test.com", roles = "admin")
-//    void shouldDisplayAllListingsAsCards() throws Exception {
-//
-//        when(adminRepository.findAllUsers()).thenReturn(Collections.emptyList());
-//        when(listingRepository.getListingsAndCooks(any(SearchFilterSort.class)))
-//    }
+    //positive test- listings have been made and are visible to admin
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayAllListingsAsCards() throws Exception {
+
+        when(adminRepository.findAllUsers()).thenReturn(Collections.emptyList());
+        when(listingRepository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(List.of(buildListing(1, "Chicken Adobo"), buildListing(2, "Pad Thai")));
+
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Chicken Adobo")))
+                .andExpect(content().string(containsString("Pad Thai")));
+    }
+
+    //no listings have been made, admin sees 'No listings' message
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayNoListingsMessageWhenEmpty() throws Exception {
+
+        when(adminRepository.findAllUsers()).thenReturn(Collections.emptyList());
+        when(listingRepository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(Collections.emptyList());
+
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("No meal listings have been made yet.")));
+    }
+
+    //negative test case - users who aren't logged in can't be shown admin dashboard
+    @Test
+    void anonUserRedirectedToLogin() throws Exception {
+        mvc.perform(get(URL))
+                .andExpect(status().is3xxRedirection());
+    }
+
+    //buyer shouldn't be allowed to view admin dashboard
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles = "buyer")
+    void buyerCantAccessAdminDash() throws Exception {
+        mvc.perform(get(URL))
+                .andExpect(status().isForbidden());
+    }
+
+    //cook can't access admin dashboard
+    @Test
+    @WithMockUser(username = "cook@test.com", roles = "cook")
+    void cookCantAccessAdminDash() throws Exception {
+        mvc.perform(get(URL))
+                .andExpect(status().isForbidden());
+    }
+
+    //positive - admin deleting a listing calls repo and redirects back to dashboard
+    //FLAG: potentially may want to refactor this behaviour [is it annoying if u keep getting redirected after deleting a listing..]
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDeleteListing() throws Exception {
+
+        mvc.perform(post("/admin/listing/delete/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+        verify(listingRepository).deleteByListingId(1);
+    }
+
+    //negative - buyers shouldn't be allowed to delete a listing
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles = "buyer")
+    void buyerCantDeleteListing() throws Exception {
+
+        mvc.perform(post("/admin/listing/delete/{id}", 1).with(csrf()))
+                .andExpect(status().isForbidden());
+        verify(listingRepository, never()).deleteByListingId(anyInt());
+    }
+
+    //negative - anon users shouldn't be allowed to delete a listing
+    @Test
+    void anonCantDeleteListing() throws Exception {
+        mvc.perform(post("/admin/listing/delete/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection());
+        verify(listingRepository, never()).deleteByListingId(anyInt());
+    }
+
 
 }
