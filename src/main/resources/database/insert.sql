@@ -127,25 +127,19 @@ VALUES
 (1014, 5,  'Beef Kare-Kare',           1, 17.50, FALSE);
 
 
--- =====================================================
--- DUMMY REVIEWS
--- Only completed/picked-up order items are reviewed.
--- OrderItem IDs 1-13 correspond to the completed items above.
--- =====================================================
-
 INSERT INTO Reviews
-(rating, review, datePosted, orderID, orderItemID, listingID, buyerID)
+(rating, review, datePosted, orderID, orderItemID, listingID, buyerID, cookID)
 VALUES
-    (5, 'Absolutely delicious! The chicken was tender and full of flavour.', '2026-09-11', 1001, 1, 1, 2),
-    (4, 'Really tasty and comforting. The portion was generous too.', '2026-09-12', 1002, 2, 2, 3),
-    (3, 'Good overall, although it could have used a little more flavour.', '2026-09-13', 1003, 3, 3, 2),
-    (2, 'The lumpia was a bit greasy and not as crispy as expected.', '2026-09-14', 1004, 4, 4, 3),
-    (5, 'The adobo was very good. I would happily order it again.', '2026-09-14', 1004, 5, 1, 3),
-    (4, 'The beef was tender and the peanut sauce was delicious.', '2026-09-15', 1005, 6, 5, 2),
-    (5, 'Really tasty and full of flavour. I would order this again.', '2026-09-16', 1006, 7, 6, 3),
-    (3, 'Nice pad thai, but the noodles were slightly too soft.', '2026-09-17', 1007, 8, 7, 2),
-    (4, 'Sweet and enjoyable dessert. The mango flavour was especially nice.', '2026-09-17', 1007, 9, 10, 2),
-    (5, 'The pho was delicious and tasted very fresh.', '2026-09-18', 1008, 10, 11, 3),
-    (4, 'Great banh mi with fresh vegetables and plenty of flavour.', '2026-09-18', 1008, 11, 12, 3),
-    (5, 'Fresh, flavourful and really enjoyable.', '2026-09-19', 1009, 12, 13, 2),
-    (4, 'The pork was delicious and the herbs added a lot of flavour.', '2026-09-19', 1009, 13, 14, 2);
+    (5, 'Absolutely delicious! The chicken was tender and full of flavour.', '2026-09-11', 1001, 1, 1, 2, 1),
+    (4, 'Really tasty and comforting. The portion was generous too.', '2026-09-12', 1002, 2, 2, 3, 1),
+    (3, 'Good overall, although it could have used a little more flavour.', '2026-09-13', 1003, 3, 3, 2, 1),
+    (2, 'The lumpia was a bit greasy and not as crispy as expected.', '2026-09-14', 1004, 4, 4, 3, 1),
+    (5, 'The adobo was very good. I would happily order it again.', '2026-09-14', 1004, 5, 1, 3, 1),
+    (4, 'The beef was tender and the peanut sauce was delicious.', '2026-09-15', 1005, 6, 5, 2, 1),
+    (5, 'Really tasty and full of flavour. I would order this again.', '2026-09-16', 1006, 7, 6, 3, 1),
+    (3, 'Nice pad thai, but the noodles were slightly too soft.', '2026-09-17', 1007, 8, 7, 2, 1),
+    (4, 'Sweet and enjoyable dessert. The mango flavour was especially nice.', '2026-09-17', 1007, 9, 10, 2, 1),
+    (5, 'The pho was delicious and tasted very fresh.', '2026-09-18', 1008, 10, 11, 3, 2),
+    (4, 'Great banh mi with fresh vegetables and plenty of flavour.', '2026-09-18', 1008, 11, 12, 3, 2),
+    (5, 'Fresh, flavourful and really enjoyable.', '2026-09-19', 1009, 12, 13, 2, 2),
+    (4, 'The pork was delicious and the herbs added a lot of flavour.', '2026-09-19', 1009, 13, 14, 2, 1);
