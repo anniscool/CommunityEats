@@ -11,7 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import au.edu.rmit.sept.webapp.mealListing.internal.*;
-import au.edu.rmit.sept.webapp.reviewRatings.repositories.reviewRatingsRepositoryImpl;
+import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepositoryImpl;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -32,7 +32,7 @@ import java.time.LocalDate;
 
 public class reviewRatingsRepositoryImplTest {
     @Autowired
-    reviewRatingsRepositoryImpl repo;
+    ReviewRatingsRepositoryImpl repo;
 
     //hannah's tests (for 'get' methods - ie, grabbing values from database)
     @Test

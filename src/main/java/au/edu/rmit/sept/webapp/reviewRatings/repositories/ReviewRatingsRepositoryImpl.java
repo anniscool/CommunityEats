@@ -10,7 +10,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Repository
-public class reviewRatingsRepositoryImpl implements ReviewRatingsRepository {
+public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
     @Autowired
     JdbcTemplate jdbcTemplate;
 
