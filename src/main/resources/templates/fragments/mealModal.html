@@ -129,7 +129,7 @@
                         <div sec:authorize="hasRole('admin')">
                             <form id="deleteListingForm" method="post" onsubmit="return confirm('Delete this listing permanently?');">
                                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
-                                <button class="btn deleteBtn" type="submit">Delete</button>
+                                <button class="btn btn-danger" type="submit">Delete</button>
                             </form>
                         </div>
                     </div>
