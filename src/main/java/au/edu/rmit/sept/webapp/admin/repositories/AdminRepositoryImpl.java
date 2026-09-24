@@ -16,7 +16,18 @@ public class AdminRepositoryImpl implements AdminRepository {
     @Override
     public List<User> findAllUsers() {
         String query = "SELECT * FROM users";
-        List<User> users = jdbcTemplate.query(query, new BeanPropertyRowMapper<>(User.class));
-        return users;
+        return jdbcTemplate.query(query, new BeanPropertyRowMapper<>(User.class));
+    }
+
+    @Override
+    public User findUserByEmail(String email) {
+        String findUser = "SELECT * FROM users WHERE email = ?";
+        return jdbcTemplate.queryForObject(findUser, new BeanPropertyRowMapper<>(User.class), email);
+    }
+
+    @Override
+    public int deleteUser(int id) {
+        String query = "DELETE FROM users WHERE id = ?";
+        return jdbcTemplate.update(query, id);
     }
 }

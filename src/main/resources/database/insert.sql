@@ -52,6 +52,12 @@ VALUES (
         0, FALSE
     );
 
+-- Admin
+INSERT INTO USERS (email, password, firstName, lastName, phoneNum, userType)
+VALUES (
+        'admin@test.com', '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC', 'Admin', 'User', '0489766098', 'admin'
+       );
+
 -- ===== LISTINGS (all belonging to cookID = 1, Maria) =====
 INSERT INTO listings (name, description, img, cuisineType, dietaryType, ingredients, price, portions, isActive, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, mealRating, cookID)
 VALUES
