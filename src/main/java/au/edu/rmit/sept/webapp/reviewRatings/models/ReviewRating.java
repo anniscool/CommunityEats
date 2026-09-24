@@ -1,10 +1,9 @@
-package au.edu.rmit.sept.webapp.reviewRatings.internal;
+package au.edu.rmit.sept.webapp.reviewRatings.models;
 
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Getter
 @Setter

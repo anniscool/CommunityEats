@@ -1,5 +1,6 @@
-package au.edu.rmit.sept.webapp.reviewRatings.internal;
+package au.edu.rmit.sept.webapp.reviewRatings.repositories;
 
+import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
