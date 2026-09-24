@@ -14,14 +14,10 @@ import au.edu.rmit.sept.webapp.mealListing.internal.*;
 import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepositoryImpl;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.transaction.annotation.Transactional;
 
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import java.util.ArrayList;
 import java.util.List;
@@ -78,6 +74,49 @@ public class reviewRatingsRepositoryImplTest {
         for (int i = 0 ; i < results.size(); i++) {
             assertEquals(results.get(i).getBuyerId(), 2);
         }
+    }
+
+    @Test
+    void shouldDeleteReviewById() {
+        assertEquals(13, repo.getAllReviewRatings().size());
+        repo.deleteReviewById(13);
+        assertNull(repo.getReviewRatingById(13).getReview());
+        assertEquals(13, repo.getAllReviewRatings().size());
+    }
+
+    @Test
+    void shouldNotDeleteReviewByIdOlderThanWeekOld() {
+        assertEquals(13, repo.getAllReviewRatings().size());
+        assertThrows(RuntimeException.class, () -> repo.deleteReviewById(1));
+        assertEquals(13, repo.getAllReviewRatings().size());
+    }
+
+    @Test
+    void shouldNotDeleteReviewByInvalidId() {
+        assertEquals(13, repo.getAllReviewRatings().size());
+        assertThrows(RuntimeException.class, () -> repo.deleteReviewById(-200));
+        assertEquals(13, repo.getAllReviewRatings().size());
+    }
+
+    @Test
+    void shouldDeleteRatingById() {
+        assertEquals(13, repo.getAllReviewRatings().size());
+        repo.deleteRatingById(13);
+        assertEquals(12, repo.getAllReviewRatings().size());
+    }
+
+    @Test
+    void shouldNotDeleteRatingByIdOlderThanWeekOld() {
+        assertEquals(13, repo.getAllReviewRatings().size());
+        assertThrows(RuntimeException.class, () -> repo.deleteRatingById(1));
+        assertEquals(13, repo.getAllReviewRatings().size());
+    }
+
+    @Test
+    void shouldNotDeleteRatingByInvalidId() {
+        assertEquals(13, repo.getAllReviewRatings().size());
+        assertThrows(RuntimeException.class, () -> repo.deleteRatingById(-200));
+        assertEquals(13, repo.getAllReviewRatings().size());
     }
 
 }

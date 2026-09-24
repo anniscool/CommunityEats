@@ -69,7 +69,30 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
     @Override
     // delete the corresponding review & rating ENTIRELY
     public void deleteRatingById(int id) {
-          String query = "DELETE FROM Reviews WHERE id = ?;";
+          String query = "SELECT * FROM Reviews WHERE id = ?;";
+          List<ReviewRating> allResults = jdbcTemplate.query(query, new BeanPropertyRowMapper<>(ReviewRating.class), id);
+
+          // if the review doesn't exist, don't do anything
+          if (allResults.isEmpty()) {
+            throw new RuntimeException("Review not found: " + id);
+          }
+
+          // get the rating found
+          ReviewRating review = allResults.get(0);
+
+          // get the dates to be compared
+          // only if the review is submitted within the previous week, let the user delete it
+          LocalDate currentDate = LocalDate.now();
+          LocalDate reviewed = review.getDatePosted();
+
+          // if the review has been posted more than a week ago, don't let them delete
+          if (reviewed.plusWeeks(1).isBefore(currentDate)) {
+            throw new RuntimeException("Review delete opportunity has expired: " + review.getDatePosted());
+          }
+
+          // it is ok for customers to delete their review
+          // deletes the entire thing
+          query = "DELETE FROM Reviews WHERE id = ?;";
           jdbcTemplate.update(query, id);
     }
 
@@ -87,7 +110,6 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
         }
 
         // get the rating found
-        //EDIT: using getFirst() doesn't work so i've replaced this with get(0)
         ReviewRating review = allResults.get(0);
 
         // get the dates to be compared
@@ -103,7 +125,7 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
         // it is ok for customers to delete their review
         // JUST clears the REVIEW
             // ratings MUST remain
-        query = "UPDATE FROM Reviews SET review = NULL WHERE id = ?;";
+        query = "UPDATE Reviews SET review = NULL WHERE id = ?;";
         jdbcTemplate.update(query, id);
     }
 

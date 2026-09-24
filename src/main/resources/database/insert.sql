@@ -142,4 +142,4 @@ VALUES
     (5, 'The pho was delicious and tasted very fresh.', '2026-09-18', 1008, 10, 11, 3, 2),
     (4, 'Great banh mi with fresh vegetables and plenty of flavour.', '2026-09-18', 1008, 11, 12, 3, 2),
     (5, 'Fresh, flavourful and really enjoyable.', '2026-09-19', 1009, 12, 13, 2, 2),
-    (4, 'The pork was delicious and the herbs added a lot of flavour.', '2026-09-19', 1009, 13, 14, 2, 1);
+    (4, 'The pork was delicious and the herbs added a lot of flavour.', CURRENT_DATE() - 1, 1009, 13, 14, 2, 1);
