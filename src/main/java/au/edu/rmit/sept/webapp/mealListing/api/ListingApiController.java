@@ -153,6 +153,7 @@ public class ListingApiController {
         Listing currListing = listingRepository.getListingById(id);
 
         //if cook id != the cookID on listings, redirect
+        //if currListing remains unchanged
         if (currListing == null || cook.getId() != listing.getCookId()){
             System.out.println("cook id: " + cook.getId() + " listing cook id: " + listing.getCookId());
             HttpHeaders headers = new HttpHeaders();

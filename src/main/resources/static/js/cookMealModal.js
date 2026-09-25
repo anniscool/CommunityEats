@@ -144,19 +144,15 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     }
 
     //IMAGE UPDATING
-
     //update image in api
     const modalImage = document.getElementById("listingImage");
-
     //preload
     modalImage.src = listingImg;
-
     //upload image in the view
     const imgUpload = document.getElementById("imageFile");
     const imagePlacement = document.getElementById("listingImage");
 
-    //if a new image has been uploaded
-    //https://stackoverflow.com/questions/4459379/preview-an-image-before-it-is-uploaded
+    //if a new image has been uploaded, then dynamically uplaod the new image
     imgUpload.onchange = evt => {
         console.log("Reached img upload")
         if (imagePlacement && imgUpload.files && imgUpload.files[0]){
@@ -165,47 +161,48 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         }
     }
 
+    // working but comment out to experiment
     modalIngredients.value=listingIngredients.slice(1, -1);
-    //https://stackoverflow.com/questions/65169790/add-dynamic-tags-in-js
-    //https://stackoverflow.com/questions/65681406/posting-javascript-array-in-html-table
+
     //tag display area
     const display = document.getElementById("display");
 
     //to remove tags when we click off
     display.innerHTML = "";
 
-    //dynamically populate tags
+    /* Dynamically populate tags */
 
     //clean up list
+
     const sliceIngredientBracket = listingIngredients.slice(1, -1);
 
-    //TEMP but this is the valid array
-    const ingredientsList = sliceIngredientBracket.split(",");
+    //TEMP but this is the valid array  -> trim white space using map
+    let ingredientsList = sliceIngredientBracket.split(",").map(item => item.trim());
 
-    //console.log("ingredients list :" + ingredientsList);
     for (let i = 0; i < ingredientsList.length; i++){
         console.log("curr ingredient: " + ingredientsList);
         const createTag = document.createElement("span");
         //remove trailiing white space at the start
         const ingredient = ingredientsList[i].trimStart();
+
         createTag.textContent=ingredient;
         createTag.className="tag";
         display.appendChild(createTag);
     }
 
-    //Dynamically create tags (UI) and retrieve from the database
 
+    //Dynamically create tags (UI) and retrieve from the database
     const addIngredientsBtn = document.getElementById("addIngredientsBtn");
     const ingredientsInput = document.getElementById("ingredientsInput");
-    const ingredients = document.getElementById("ingredients");
+    let ingredients = document.getElementById("ingredients");
 
     console.log("script running");
 
     //wait for button click
     addIngredientsBtn.addEventListener('click', () => {
             const createTag = document.createElement("span");
-            const ingredient = ingredientsInput.value;
-            console.log("listing: " + ingredient);
+            const ingredient = ingredientsInput.value.trim();
+            //console.log("listing: " + ingredient);
 
             ingredientsList.push(ingredient);
 
@@ -213,13 +210,38 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
                 createTag.textContent=ingredient;
                 createTag.className="tag";
             }
+            else {
+                return;
+            }
             display.appendChild(createTag);
-            ingredients.value = ingredientsList;
-
+            ingredients.value = ingredientsList.join(', ');
+            modalIngredients.value = ingredientsList.join(', ');
             //reset input
             ingredientsInput.value ="";
         }
     )
+
+    //delete items by clicking on them
+    //retrieve the elements within the div
+    const displayTagElements = display.querySelectorAll('*');
+
+    //look into the display div for each item, remove if clicked on
+    displayTagElements.forEach((item) => {
+        item.addEventListener('click', (e) => {
+            const currTag = e.target.textContent.trim();
+            const index = ingredientsList.includes(currTag);
+            console.log("index of ignredient: " + index);
+
+            ingredientsList = ingredientsList.filter(ingredient => ingredient !== currTag);
+            ingredients.value = ingredientsList.join(', ');
+            modalIngredients.value = ingredientsList.join(', ');
+            console.log("updatedIngredients: " + ingredientsList);
+            console.log("val removed: " + currTag);
+            ingredients = ingredientsList;
+            e.target.remove();
+        })
+    });
+
 
     // POSTING AND FORM
     const form = cookMealModal.querySelector("form");
