@@ -139,5 +139,64 @@ public class adminControllerTests {
         verify(listingRepository, never()).deleteByListingId(anyInt());
     }
 
+    //ADMIN STRIKES TESTCASES
+
+    //positive test case; admin giving a strike calls repo and redirects
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldAddStrikeToUser() throws Exception {
+
+        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+        verify(adminRepository).addStrike(1);
+    }
+
+    //negative - buyers cant give strikes
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles = "buyer")
+    void buyersCantStrike() throws Exception {
+
+        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
+                .andExpect(status().isForbidden());
+        verify(adminRepository, never()).addStrike(anyInt());
+    }
+
+    //negative - cooks can't strike users
+    @Test
+    @WithMockUser(username = "cook@test.com", roles = "cook")
+    void cooksCantStrike() throws Exception {
+
+        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
+                .andExpect(status().isForbidden());
+        verify(adminRepository, never()).addStrike(anyInt());
+    }
+
+    //negative - anon cant strike users
+    @Test
+    void anonCantStrike() throws Exception {
+
+        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection());
+        verify(adminRepository, never()).addStrike(anyInt());
+    }
+
+    //deleting a listing should also strike the cook who posted it
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void deletingListStrikesCook() throws Exception {
+
+
+        //get listing #1 and make the author cook #42
+        when(listingRepository.getCookIdByListingId(1)).thenReturn(42);
+
+        mvc.perform(post("/admin/listing/delete/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+
+        verify(listingRepository).deleteByListingId(1);
+        verify(adminRepository).addStrike(42);
+    }
+
 
 }
