@@ -155,6 +155,15 @@
     grid-template-columns: 1fr 1fr;
 }
 
+.rowDateTime{
+    display: grid;
+    gap:20px;
+    /*splits into 3 parts*/
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
 .hoverImage {
     text-align: center;
     justify-content: center;
@@ -197,4 +206,44 @@
     width: 100%;
     overflow-wrap: break-word;
     word-break: break-word;
+}
+
+.inputDateTime {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    border: 1px solid #e0ddd4;
+    border-radius: 8px;
+    background: var(--offwhite-yellow);
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    justify-content: center;
+    display: flex;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.deleteBtnSmall{
+    width: 30px;
+    background-color: darkred;
+    height: auto;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-family: 'Raleway', Arial, sans-serif;
+    border: #470202;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.deleteBtn:hover {
+    background-color: #470202;
 }

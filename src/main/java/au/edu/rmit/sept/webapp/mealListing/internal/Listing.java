@@ -36,7 +36,7 @@ public class Listing {
     private String stateAddress;
 
     //extra
-    private LocalDate pickupDate;
+    private List<String> pickupDate;
     private List<String> pickupTimes; //temporary for now, store as LocalTime laters
     private LocalDate dateReleased;
     private double mealRating;

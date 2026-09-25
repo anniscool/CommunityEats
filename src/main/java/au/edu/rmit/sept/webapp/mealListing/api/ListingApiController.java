@@ -132,6 +132,7 @@ public class ListingApiController {
     public ResponseEntity<Void> updateListing(
                             @PathVariable int id,
                             @ModelAttribute Listing listing,
+                            @RequestParam(value = "pickupDate") @DateTimeFormat(pattern = "YYYY:mm") String inputPickupDate,
                             @RequestParam(value = "pickupTime") @DateTimeFormat(pattern="HH:mm") String inputPickupTime,
                             @RequestParam ("ingredients") String inputIngredients,
                             @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
@@ -145,9 +146,14 @@ public class ListingApiController {
         User cook = userRepo.findUserByEmail(email);
         //System.out.println("cookid to update: " + cook.getId());
 
-        //change in sprint 2
-        List<String> pickupList = new ArrayList<>();
-        pickupList.add(inputPickupTime.toString());
+        List<String> pickupTimeList = new ArrayList<>();
+        pickupTimeList.add(inputPickupTime.toString());
+
+        List<String> pickupDateList = new ArrayList<>();
+        pickupDateList.add(inputPickupDate.toString());
+
+        System.out.println("UPDATE PICKUP TIMES: " + pickupTimeList);
+        System.out.println("UPDATE PICKUP DATE: " + pickupDateList);
 
         //find listing
         Listing currListing = listingRepository.getListingById(id);
@@ -179,10 +185,8 @@ public class ListingApiController {
             currListing.setPostcodeAddress(listing.getPostcodeAddress());
 
             //add pickup time and date
-            currListing.setPickupTimes(pickupList);
-            currListing.setPickupDate(listing.getPickupDate());
-
-            System.out.println("pickup list currlisting: " + pickupList);
+            currListing.setPickupTimes(pickupTimeList);
+            currListing.setPickupDate(pickupDateList);
 
             //if empty then assign NULL
             if (inputDietaryType == null){

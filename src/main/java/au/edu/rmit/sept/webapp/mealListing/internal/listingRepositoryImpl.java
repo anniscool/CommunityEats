@@ -274,6 +274,9 @@ public class listingRepositoryImpl implements listingRepository{
         String jsonPickupTime = objectMapper.writeValueAsString(listing.getPickupTimes());
         System.out.println("JSON pick up time update: " + jsonPickupTime);
 
+        String jsonPickupDate = objectMapper.writeValueAsString(listing.getPickupDate());
+        System.out.println("JSON pick up date update: " + jsonPickupDate);
+
         String updateQuery = "update listings set name = ?, description = ?, img = ?, cuisineType = ?, dietaryType = ?, ingredients = ?, price = ?, portions = ?,  streetAddress = ?, cityAddress = ?, stateAddress = ?, postcodeAddress = ?, pickupDate = ?, pickupTimes=? where id = ?";
             try {
                 String jsonIngredients = objectMapper.writeValueAsString(listing.getIngredients());
@@ -282,7 +285,7 @@ public class listingRepositoryImpl implements listingRepository{
                 String jsonDietaryType = objectMapper.writeValueAsString(listing.getDietaryType());
                 //System.out.println("JSON dietary type:" + jsonDietaryType);
 
-                jdbcTemplate.update(updateQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), listing.getPickupDate(), jsonPickupTime, listing.getId());
+                jdbcTemplate.update(updateQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), jsonPickupDate, jsonPickupTime, listing.getId());
 
             } catch (JsonProcessingException e) {
                 throw new RuntimeException(e);

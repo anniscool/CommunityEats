@@ -76,11 +76,13 @@ public class ListingApiControllerTest {
         Listing priorListing = new Listing();
         List<String> ingredientsTest = new ArrayList<>();
         List<String> pickupTimeTest = new ArrayList<>();
+        List<String> pickupDateTest = new ArrayList<>();
 
         LocalDate currentDate = LocalDate.now();
         LocalTime currentTime = LocalTime.now();
 
         pickupTimeTest.add(currentTime.toString());
+        pickupDateTest.add(currentDate.toString());
 
         ingredientsTest.add("Flour");
         priorListing.setName("Test");
@@ -94,7 +96,7 @@ public class ListingApiControllerTest {
         priorListing.setIngredients(ingredientsTest);
         priorListing.setCuisineType(CuisineType.AUSTRALIAN);
         priorListing.setPickupTimes(pickupTimeTest);
-        priorListing.setPickupDate(currentDate);
+        priorListing.setPickupDate(pickupDateTest);
         priorListing.setCookId(123);
         listingRepository.addListing(priorListing);
     }

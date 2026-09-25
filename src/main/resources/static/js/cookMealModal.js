@@ -1,19 +1,13 @@
 //refactored from hannah's code
 //function: this updates the meal modal content dynamically for the cookListings.html page.
 //reference: https://getbootstrap.com/docs/5.0/components/modal/#varying-modal-content
-
 //Due to id, this is not secure so should probably aim to transfer this to Java
 const cookMealModal = document.getElementById("cookMealModal");
 
 cookMealModal.addEventListener('show.bs.modal', function (event) {
-
     //get the values to from the listing
     const listingId = event.relatedTarget.getAttribute('data-bs-id');
     const listingCookId = event.relatedTarget.getAttribute('data-bs-cookId');
-
-    console.log("listing id: " + listingId);
-    console.log("listing cook id: " + listingCookId);
-
     const listingName = event.relatedTarget.getAttribute('data-bs-name');
     const listingPrice = event.relatedTarget.getAttribute('data-bs-price');
     const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
@@ -28,6 +22,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const listingStateAddress = event.relatedTarget.getAttribute('data-bs-stateAddress');
 
     const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
+
     const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
     const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
 
@@ -42,10 +37,6 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const modalIngredients = cookMealModal.querySelector('.ingredients');
     const modalPortions = cookMealModal.querySelector('.portions');
 
-    const modalPickupDate = cookMealModal.querySelector('.pickupDate');
-    //change to TIMES in sprint 2
-    const modalPickupTime = cookMealModal.querySelector('.pickupTime');
-
     //address
     const modalAddress = cookMealModal.querySelector('.address');
     const modalStreetAddress = cookMealModal.querySelector('.streetAddress');
@@ -53,19 +44,151 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const modalStateAddress = cookMealModal.querySelector('.stateAddress');
     const modalPostcodeAddress = cookMealModal.querySelector('.postcodeAddress');
 
+    const displayPickup = document.getElementById('displayPickup');
 
-    //parse pick up times
-    //parses from json to string
-    //CHANGE IN SPRINT 2 , this method is hard coded
+    //parsing pickup time and date to string
     const parsePickupTime = JSON.parse(listingPickupTimes);
-    const parsePickupTimeCharCode = String.fromCharCode(...parsePickupTime);
-    console.log("pickup time parse:" + parsePickupTimeCharCode);
-    //get it into a normal format and remove []
-    const parsePickupRemoveSlice = JSON.parse(parsePickupTimeCharCode).slice(1, -1);
-    const removeQuotesTime = parsePickupRemoveSlice.replace(/"/g, "");
-    const removeExtraSpacePickup = removeQuotesTime.replace(/ /g, "");
 
-    console.log("final parse: " + removeExtraSpacePickup);
+    const parsePickupTimeCharCode = String.fromCharCode(...parsePickupTime);
+    let parseTime = JSON.parse(parsePickupTimeCharCode);
+    parseTime = parseTime.slice(1, -1);
+    parseTime = parseTime.replace(/"/g, "");
+
+    const timeList = parseTime.split(",");
+    console.log("final parse: " + timeList);
+
+    //parse pickup dates
+    const parsePickupDate = JSON.parse(listingPickupDate);
+    const parsePickupDateCharCode = String.fromCharCode(...parsePickupDate);
+
+    //array
+    let parseDate = parsePickupDateCharCode.replace(/\[/g, "");
+    parseDate = parseDate.replace(/]/g, "");
+    parseDate = parseDate.replace(/"/g, "");
+    parseDate = parseDate.replace(/ /g, "");
+    //rid of all backslashes
+    parseDate = parseDate.replace(/\\/g, "");
+
+    const dateList = parseDate.split(",");
+    console.log("pickup date list:" + dateList);
+
+
+    //mutable element
+    let pickupDateElement = document.getElementById('pickupDate');
+    let pickupTimeElement = document.getElementById('pickupTime');
+
+
+    //to remove tags when we click off
+    displayPickup.innerHTML = "";
+
+    /* Dynamically populate pickup date time */
+    for (let i = 0; i < dateList.length; i++){
+        //Div to display the date and time
+        const createDivRow = document.createElement('div');
+        createDivRow.className = "rowDateTime";
+
+        //Delete button for the pickup date time
+        const createDeleteBtn = document.createElement('button');
+        createDeleteBtn.type = "button";
+        createDeleteBtn.className = "deleteBtnSmall";
+        createDeleteBtn.textContent = "⌫";
+
+        displayPickup.appendChild(createDivRow);
+        displayPickup.appendChild(createDeleteBtn);
+
+        const createDateInput = document.createElement("input");
+        createDateInput.className="inputDateTime";
+        createDateInput.readOnly = true;
+        createDateInput.type = "date";
+
+        const createTimeInput = document.createElement("input");
+        createTimeInput.className="inputDateTime";
+        createTimeInput.readOnly = true;
+        createTimeInput.type = "time";
+
+        const date = dateList[i];
+        const time = timeList[i];
+
+        createDateInput.value=String(date);
+        createTimeInput.value=String(time.trim());
+
+        createDivRow.appendChild(createDateInput);
+        createDivRow.appendChild(createTimeInput);
+        createDivRow.appendChild(createDeleteBtn);
+
+    }
+
+    //retrict min date, if the month is over 2 digits then dont add 0, otherwise add it
+    //as months start at 0, we have to add a +1
+    const currMonth = parseInt(new Date().getMonth() + 1);
+    if (currMonth > 9){
+        const minDate =  new Date().getFullYear() + "-" + currMonth + "-" + new Date().getDate();
+        console.log("min date: " + minDate);
+        pickupDateElement.min = minDate;
+    } else {
+        const minDate =  new Date().getFullYear() + "-" + "0" +  currMonth + "-" + new Date().getDate();
+        console.log("min date: " + minDate);
+        pickupDateElement.min = minDate;
+    }
+
+    //Dynamically create tags (UI) and retrieve from the database
+    const addDateTimeBtn = document.getElementById("addPickup");
+    const dateInput = document.getElementById("pickupDateInput");
+    const timeInput = document.getElementById("pickupTimeInput");
+
+    pickupDateElement.value = dateList.join(',');
+    pickupTimeElement.value = timeList.join(',');
+
+    //wait for button click
+    addDateTimeBtn.addEventListener('click', () => {
+        //Div to display the date and time
+        const createDivRow = document.createElement('div');
+        createDivRow.className = "rowDateTime";
+
+        //Delete button for the pickup date time
+        const createDeleteBtn = document.createElement('button');
+        createDeleteBtn.type = "button";
+        createDeleteBtn.className = "deleteBtnSmall";
+        createDeleteBtn.textContent = "⌫";
+
+        displayPickup.appendChild(createDivRow);
+        displayPickup.appendChild(createDeleteBtn);
+
+        const createDateInput = document.createElement("input");
+        createDateInput.className="inputDateTime";
+        createDateInput.readOnly = true;
+        createDateInput.type = "date";
+
+        const createTimeInput = document.createElement("input");
+        createTimeInput.className="inputDateTime";
+        createTimeInput.readOnly = true;
+        createTimeInput.type = "time";
+
+            if (dateInput.value !== "" && timeInput.value !== ""){
+                const date = dateInput.value ;
+                const time = timeInput.value.trim();
+                console.log("curr time: " + time);
+
+                createDateInput.value=String(date);
+                createTimeInput.value=String(time);
+
+                createDivRow.appendChild(createDateInput);
+                createDivRow.appendChild(createTimeInput);
+                createDivRow.appendChild(createDeleteBtn);
+                dateList.push(dateInput.value);
+                timeList.push(timeInput.value);
+            }
+            else {
+                return;
+            }
+            pickupDateElement.value = dateList.join(',');
+            pickupTimeElement.value = timeList.join(',');
+
+            //reset input
+            timeInput.value =null;
+            dateInput.value = null;
+        }
+    )
 
     //update modal content
     modalId.value= listingId;
@@ -80,8 +203,6 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     modalAddress.value=listingStreetAddress + ", " + listingCityAddress + ", " + listingStateAddress + " " + listingPostcodeAddress;
     modalPortions.value=listingPortions;
     modalCuisine.value=listingCuisine;
-    modalPickupDate.value=listingPickupDate;
-    modalPickupTime.value=removeExtraSpacePickup;
 
     //console.log("listing dietary:" + listingDietary);
     const modalChecklistGlutenFree = document.getElementById("GLUTENFREE");
@@ -90,8 +211,6 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const modalChecklistEggFree = document.getElementById("EGGFREE");
     const modalChecklistDairyFree = document.getElementById("DAIRYFREE");
     const modalChecklistLactoseFree = document.getElementById("LACTOSEFREE");
-
-
 
     try {
         //parses from json to string
@@ -151,7 +270,6 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     //upload image in the view
     const imgUpload = document.getElementById("imageFile");
     const imagePlacement = document.getElementById("listingImage");
-
     //if a new image has been uploaded, then dynamically uplaod the new image
     imgUpload.onchange = evt => {
         console.log("Reached img upload")
@@ -160,25 +278,17 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
             imagePlacement.src = URL.createObjectURL(imgUpload.files[0]);
         }
     }
-
-    // working but comment out to experiment
     modalIngredients.value=listingIngredients.slice(1, -1);
-
     //tag display area
     const display = document.getElementById("display");
-
     //to remove tags when we click off
     display.innerHTML = "";
-
     /* Dynamically populate tags */
-
     //clean up list
 
     const sliceIngredientBracket = listingIngredients.slice(1, -1);
-
     //TEMP but this is the valid array  -> trim white space using map
     let ingredientsList = sliceIngredientBracket.split(",").map(item => item.trim());
-
     for (let i = 0; i < ingredientsList.length; i++){
         console.log("curr ingredient: " + ingredientsList);
         const createTag = document.createElement("span");
@@ -190,13 +300,10 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         display.appendChild(createTag);
     }
 
-
     //Dynamically create tags (UI) and retrieve from the database
     const addIngredientsBtn = document.getElementById("addIngredientsBtn");
     const ingredientsInput = document.getElementById("ingredientsInput");
     let ingredients = document.getElementById("ingredients");
-
-    console.log("script running");
 
     //wait for button click
     addIngredientsBtn.addEventListener('click', () => {
@@ -224,7 +331,6 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     //delete items by clicking on them
     //retrieve the elements within the div
     const displayTagElements = display.querySelectorAll('*');
-
     //look into the display div for each item, remove if clicked on
     displayTagElements.forEach((item) => {
         item.addEventListener('click', (e) => {
@@ -242,18 +348,13 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         })
     });
 
-
     // POSTING AND FORM
     const form = cookMealModal.querySelector("form");
-
-    //let javascript set the route
 
     //get the csfr tokens
     const csrfToken = document.querySelector('input[name="_csrf"]').value;
     const csrfParam = document.querySelector('input[name="_csrf"]').getAttribute('name');
 
-
     form.action = `/api/listing/${listingId}?${csrfParam}=${csrfToken}`;
-
 });
 

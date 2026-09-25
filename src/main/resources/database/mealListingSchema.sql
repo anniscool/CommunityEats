@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS Listings(
     stateAddress VARCHAR(3) not null,
 
     dateReleased TIMESTAMP DEFAULT CURRENT_TIMESTAMP(),
-    pickupDate DATE,
+    pickupDate JSON,
     pickupTimes JSON,-- store as array so buyer can pick later on
     mealRating FLOAT DEFAULT 0,
     cookId INT,

@@ -203,6 +203,15 @@
             </form>
         </div>
         <script>
+
+            //control minimum dates
+            const pickupDateElement = document.getElementById('pickupDate');
+
+            //retrict min date
+            const minDate =  new Date().getFullYear() + "-" + + "0" + parseInt(new Date().getMonth() + 1 ) + "-" + new Date().getDate();
+            console.log("min date: " + minDate);
+            pickupDateElement.min=minDate;
+
             const addIngredientsBtn = document.getElementById("addIngredientsBtn");
             const ingredientsInput = document.getElementById("ingredientsInput");
             const display = document.getElementById("display");
