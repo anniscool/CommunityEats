@@ -32,6 +32,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Time;
+import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.*;
 
@@ -59,7 +60,7 @@ public class ListingApiController {
         String email = authentication.getName();
         User cook = userRepo.findUserByEmail(email);
         System.out.println("cookid: " + cook.getId());
-        listing.setCookID(cook.getId());
+        listing.setCookId(cook.getId());
 
         System.out.println("pickup times: " + inputPickupTime);
 
@@ -131,10 +132,10 @@ public class ListingApiController {
     public ResponseEntity<Void> updateListing(
                             @PathVariable int id,
                             @ModelAttribute Listing listing,
-                            @RequestParam(value = "pickupTime") @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss") LocalTime inputPickupTime,
+                            @RequestParam(value = "pickupTime") @DateTimeFormat(pattern="HH:mm") String inputPickupTime,
                             @RequestParam ("ingredients") String inputIngredients,
                             @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
-                            @RequestParam("imageFile") MultipartFile imageFile, HttpServletResponse response)
+                            @RequestParam("imageFile") MultipartFile imageFile)
             throws JsonProcessingException {
         //FUTURE ME implement a checker for the user
 
@@ -142,24 +143,24 @@ public class ListingApiController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User cook = userRepo.findUserByEmail(email);
-        System.out.println("cookid to update: " + cook.getId());
+        //System.out.println("cookid to update: " + cook.getId());
 
         //change in sprint 2
         List<String> pickupList = new ArrayList<>();
         pickupList.add(inputPickupTime.toString());
-        listing.setPickupTimes(pickupList);
+
+        //find listing
+        Listing currListing = listingRepository.getListingById(id);
 
         //if cook id != the cookID on listings, redirect
-        if (cook.getId() != listing.getCookID()){
+        if (currListing == null || cook.getId() != listing.getCookId()){
+            System.out.println("cook id: " + cook.getId() + " listing cook id: " + listing.getCookId());
             HttpHeaders headers = new HttpHeaders();
             headers.setLocation(URI.create("/cooklisting"));
             return new ResponseEntity<>(headers, HttpStatus.FOUND);
         } else {
 
-            //find listing
-            Listing currListing = listingRepository.getListingById(id);
             System.out.println("currlisting: " + currListing);
-
 
             //Convert HTML Param into list to set listing
             List<String> ingredientsList = List.of(inputIngredients.split(","));
@@ -175,6 +176,12 @@ public class ListingApiController {
             currListing.setCityAddress(listing.getCityAddress());
             currListing.setStateAddress(listing.getStateAddress());
             currListing.setPostcodeAddress(listing.getPostcodeAddress());
+
+            //add pickup time and date
+            currListing.setPickupTimes(pickupList);
+            currListing.setPickupDate(listing.getPickupDate());
+
+            System.out.println("pickup list currlisting: " + pickupList);
 
             //if empty then assign NULL
             if (inputDietaryType == null){
@@ -209,6 +216,7 @@ public class ListingApiController {
                     e.printStackTrace();
                 }
             }
+
             listingRepository.updateListing(currListing);
             HttpHeaders headers = new HttpHeaders();
             headers.setLocation(URI.create("/cooklisting"));

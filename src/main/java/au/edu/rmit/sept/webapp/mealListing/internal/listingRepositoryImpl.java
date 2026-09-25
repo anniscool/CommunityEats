@@ -71,7 +71,7 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Override
     public int addListing(Listing listing) throws JsonProcessingException {
-        String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, cookID) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, cookId) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         //retrieve userid
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
@@ -269,17 +269,12 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Override
     public String updateListing(Listing listing) throws JsonProcessingException {
-
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String email = authentication.getName();
-        User user = userRepository.findByEmail(email);
-
+        System.out.println("update listing reached");
         ObjectMapper objectMapper = new ObjectMapper();
         String jsonPickupTime = objectMapper.writeValueAsString(listing.getPickupTimes());
         System.out.println("JSON pick up time update: " + jsonPickupTime);
 
-
-        String updateQuery = "update listings set name = ?, description = ?, img = ?, cuisineType = ?, dietaryType = ?, ingredients = ?, price = ?, portions = ?,  streetAddress = ?, cityAddress = ?, stateAddress = ?, postcodeAddress = ? pickupDate = ?, pickupTimes=? where id = ?";
+        String updateQuery = "update listings set name = ?, description = ?, img = ?, cuisineType = ?, dietaryType = ?, ingredients = ?, price = ?, portions = ?,  streetAddress = ?, cityAddress = ?, stateAddress = ?, postcodeAddress = ?, pickupDate = ?, pickupTimes=? where id = ?";
             try {
                 String jsonIngredients = objectMapper.writeValueAsString(listing.getIngredients());
                 //System.out.println("JSON ingredients: " + jsonIngredients);
@@ -292,7 +287,8 @@ public class listingRepositoryImpl implements listingRepository{
             } catch (JsonProcessingException e) {
                 throw new RuntimeException(e);
             }
-            return "redirect:/cooklisting";
+
+        return "redirect:/cooklisting";
     }
 
     @Override
@@ -303,7 +299,7 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Override
     public List<Listing> getListingsByCookId(int id){
-        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, dateReleased from listings where COOKID=?";
+        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, dateReleased, cookId from listings where COOKId=?";
         //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
         List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class){
             @Override

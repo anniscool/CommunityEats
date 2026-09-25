@@ -62,8 +62,12 @@ public class listingController {
 
     @GetMapping("/delete")
     public String deleteListing(Model model){
-        //TODO: change in the future int, but since we just have one cook we use 1
-        model.addAttribute("cookMealListings", listingRepository.getListingsByCookId(1));
+        //retrieve userid
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User cook = userRepo.findUserByEmail(email);
+
+        model.addAttribute("cookMealListings", listingRepository.getListingsByCookId(cook.getId()));
         return "fragments/listingDelete.html";
     }
 

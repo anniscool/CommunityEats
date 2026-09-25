@@ -9,17 +9,17 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
 
     //get the values to from the listing
     const listingId = event.relatedTarget.getAttribute('data-bs-id');
+    const listingCookId = event.relatedTarget.getAttribute('data-bs-cookId');
+
     console.log("listing id: " + listingId);
+    console.log("listing cook id: " + listingCookId);
+
     const listingName = event.relatedTarget.getAttribute('data-bs-name');
     const listingPrice = event.relatedTarget.getAttribute('data-bs-price');
     const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
     const listingDescription = event.relatedTarget.getAttribute('data-bs-description');
     const listingImg = event.relatedTarget.getAttribute("data-bs-image");
-
-    console.log("LISTING IMG:" + listingImg);
-
     let listingDietary = event.relatedTarget.getAttribute('data-bs-dietary');
-
     const listingIngredients = event.relatedTarget.getAttribute('data-bs-ingredients');
 
     const listingStreetAddress = event.relatedTarget.getAttribute('data-bs-streetAddress');
@@ -33,6 +33,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
 
     //get modal content
     const modalId = cookMealModal.querySelector('.id');
+    const modalCookId = cookMealModal.querySelector('.cookId');
     const modalName = cookMealModal.querySelector('.name');
     const modalPrice = cookMealModal.querySelector('.price');
     const modalCuisine = cookMealModal.querySelector('.cuisineType');
@@ -64,9 +65,11 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const removeQuotesTime = parsePickupRemoveSlice.replace(/"/g, "");
     const removeExtraSpacePickup = removeQuotesTime.replace(/ /g, "");
 
+    console.log("final parse: " + removeExtraSpacePickup);
 
     //update modal content
     modalId.value= listingId;
+    modalCookId.value= listingCookId;
     modalName.value=listingName;
     modalPrice.value=listingPrice;
     modalDescription.value=listingDescription;
@@ -87,6 +90,8 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const modalChecklistEggFree = document.getElementById("EGGFREE");
     const modalChecklistDairyFree = document.getElementById("DAIRYFREE");
     const modalChecklistLactoseFree = document.getElementById("LACTOSEFREE");
+
+
 
     try {
         //parses from json to string

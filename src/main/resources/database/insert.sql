@@ -58,8 +58,8 @@ VALUES (
         'admin@test.com', '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC', 'Admin', 'User', '0489766098', 'admin'
        );
 
--- ===== LISTINGS (all belonging to cookID = 1, Maria) =====
-INSERT INTO listings (name, description, img, cuisineType, dietaryType, ingredients, price, portions, isActive, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, mealRating, cookID)
+-- CHANGED cookID to cookId
+INSERT INTO listings (name, description, img, cuisineType, dietaryType, ingredients, price, portions, isActive, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, mealRating, cookId)
 VALUES
     ('Chicken Adobo', 'Classic Filipino braised chicken in soy sauce, vinegar and garlic, served with steamed rice.', '/images/mealListingImages/chickenAdobo.jpg', 'FILIPINO', '["LACTOSEFREE", "EGGFREE", "NUTFREE", "DAIRYFREE"]', '["Chicken thigh", "Soy sauce", "Vinegar", "Garlic", "Bay leaves", "Rice"]', 14.50, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 1, '["12:00:00", "18:00:00"]', 4.8, 1),
     ('Pork Sinigang', 'Sour tamarind soup with pork, vegetables and rice on the side.', '/images/mealListingImages/porkSinigang.jpg', 'FILIPINO', '["LACTOSEFREE", "EGGFREE", "NUTFREE", "GLUTENFREE", "DAIRYFREE"]', '["Pork ribs", "Tamarind", "Kangkong", "Radish", "Tomato", "Rice"]', 15.00, 2, TRUE, '22 Rosewood Street', 'Preston', 'VIC', 3072, CURRENT_DATE() + 1, '["18:30:00"]', 4.6, 1),

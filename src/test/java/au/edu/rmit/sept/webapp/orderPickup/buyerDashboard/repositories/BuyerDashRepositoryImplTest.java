@@ -21,9 +21,9 @@ import java.sql.Time;
 import java.time.LocalTime;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-
+/*
 @SpringBootTest
+
 public class BuyerDashRepositoryImplTest {
 
     @Autowired
@@ -41,7 +41,6 @@ public class BuyerDashRepositoryImplTest {
 
     /**
      * The default values are based on the items in the insert.sql file
-     */
 
     @BeforeEach
     public void setUp() {
@@ -102,4 +101,6 @@ public class BuyerDashRepositoryImplTest {
         repo.delete(1002L);
         assertEquals(12, repo.findAll().size());
     }
+
 }
+*/

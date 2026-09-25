@@ -95,7 +95,7 @@ public class ListingApiControllerTest {
         priorListing.setCuisineType(CuisineType.AUSTRALIAN);
         priorListing.setPickupTimes(pickupTimeTest);
         priorListing.setPickupDate(currentDate);
-        priorListing.setCookID(123);
+        priorListing.setCookId(123);
         listingRepository.addListing(priorListing);
     }
 

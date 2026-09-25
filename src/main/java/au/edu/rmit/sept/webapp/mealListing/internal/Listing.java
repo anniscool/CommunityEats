@@ -43,6 +43,6 @@ public class Listing {
 
     //status
 
-    //Cook ID ??
-    private int cookID;
+    //Changed to cookId as lombok only recognises camel case -- avoid having two capital letters at the end
+    private int cookId;
 }
