@@ -3,6 +3,7 @@ package au.edu.rmit.sept.webapp.mealListing.web;
 import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -33,6 +34,9 @@ public class listingController {
 
     @Autowired
     private ReturningUserRepository userRepo;
+
+    @Autowired
+    private ReviewRatingService reviewRatingService;
 
     //routes cooks to their profile page which has their listings
 
