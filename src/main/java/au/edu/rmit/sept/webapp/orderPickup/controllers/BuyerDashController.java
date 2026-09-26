@@ -17,6 +17,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.awt.*;
 import java.sql.Time;
+import java.util.ArrayList;
 import java.util.Collection;
 
 import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
@@ -47,8 +48,11 @@ public class BuyerDashController {
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
 
-        Collection<OrderWithMealCook> orders = service.getAllCurrentOrderDetailsByBuyerID((long) buyer.getId());
-        Collection<OrderWithMealCook> pastOrders = service.getAllPastOrderDetailsByBuyerID((long) buyer.getId());
+//        Collection<OrderWithMealCook> orders = service.getAllCurrentOrderDetailsByBuyerID((long) buyer.getId());
+//        Collection<OrderWithMealCook> pastOrders = service.getAllPastOrderDetailsByBuyerID((long) buyer.getId());
+
+        Collection<OrderWithMealCook> orders = service.getOrderDetails(buyer.getId(), true);
+        Collection<OrderWithMealCook> pastOrders = service.getOrderDetails(buyer.getId(), false);
 
         model.addAttribute("orders", orders);
         model.addAttribute("buyer", buyer);

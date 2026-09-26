@@ -20,6 +20,10 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
         else if (authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_buyer"))) {
             redirectURL += "/buyerDashboard";
         }
+
+        else if (authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_admin"))) {
+            redirectURL += "/adminDashboard";
+        }
         response.sendRedirect(redirectURL);
     }
 }

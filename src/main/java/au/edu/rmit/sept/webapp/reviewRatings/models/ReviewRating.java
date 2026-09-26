@@ -15,6 +15,8 @@ public class ReviewRating {
     private double rating;
     private int cookId;
     private int buyerId;
-    private long orderItemID;
+    private int orderId;
+    private long orderItemId;
+    private int listingId;
     private LocalDate datePosted;
 }
