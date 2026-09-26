@@ -228,7 +228,6 @@ class CookDashboardControllerTests {
                 Time.valueOf("14:00:00"),
                 35.50,
                 1,
-                2,
                 null
         );
     }
