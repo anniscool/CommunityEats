@@ -50,7 +50,8 @@ public class ListingApiController {
 
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})
     public int addListing(@ModelAttribute Listing listing,
-                          @RequestParam(value = "pickupTime") String inputPickupTime,
+                          @RequestParam(value = "pickupDate") @DateTimeFormat(pattern = "YYYY:mm") String inputPickupDate,
+                          @RequestParam(value = "pickupTime") @DateTimeFormat(pattern="HH:mm") String inputPickupTime,
                           @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
                           @RequestParam("imageFile") MultipartFile imageFile,
                           HttpServletResponse response)
@@ -59,8 +60,14 @@ public class ListingApiController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User cook = userRepo.findUserByEmail(email);
-        System.out.println("cookid: " + cook.getId());
+        //System.out.println("cookid: " + cook.getId());
         listing.setCookId(cook.getId());
+
+        List<String> pickupTimeList = new ArrayList<>();
+        pickupTimeList.add(inputPickupTime.toString());
+
+        List<String> pickupDateList = new ArrayList<>();
+        pickupDateList.add(inputPickupDate.toString());
 
         System.out.println("pickup times: " + inputPickupTime);
 
@@ -71,10 +78,9 @@ public class ListingApiController {
             listing.setDietaryType(inputDietaryType);
         }
 
-        //change in sprint 2
-        List<String> pickupList = new ArrayList<>();
-        pickupList.add(inputPickupTime);
-        listing.setPickupTimes(pickupList);
+        //add pickup time and date
+        listing.setPickupTimes(pickupTimeList);
+        listing.setPickupDate(pickupDateList);
 
         //checks if file was posted
         if (imageFile != null && !imageFile.isEmpty()){
@@ -105,9 +111,7 @@ public class ListingApiController {
 
             }
         }
-
         return listingRepository.addListing(listing);
-
     }
 
     @GetMapping("/listings")

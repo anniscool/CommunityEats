@@ -80,28 +80,27 @@ public class listingRepositoryImpl implements listingRepository{
 
         ObjectMapper objectMapper = new ObjectMapper();
         String jsonPickupTime = objectMapper.writeValueAsString(listing.getPickupTimes());
-        //System.out.println("JSON pick up time: " + jsonPickupTime);
+        System.out.println("JSON pick up time update: " + jsonPickupTime);
 
+        String jsonPickupDate = objectMapper.writeValueAsString(listing.getPickupDate());
+        System.out.println("JSON pick up date update: " + jsonPickupDate);
 
         //Ingredients input is empty
         if (listing.getIngredients().isEmpty()){
-            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType(), null, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(),  listing.getStateAddress(), listing.getPostcodeAddress(), listing.getPickupDate(), jsonPickupTime, cook.getId());
+            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), listing.getDietaryType(), null, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(),  listing.getStateAddress(), listing.getPostcodeAddress(), jsonPickupDate , jsonPickupTime, cook.getId());
         }
 
         if (listing.getDietaryType().isEmpty()){
-            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), null, null, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), listing.getPickupDate(), jsonPickupTime, cook.getId());
+            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), null, null, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), jsonPickupDate, jsonPickupTime, cook.getId());
         }
 
         else {
             try {
                 String jsonIngredients = objectMapper.writeValueAsString(listing.getIngredients());
                 System.out.println("JSON ingredients: " + jsonIngredients);
-
                 String jsonDietaryType = objectMapper.writeValueAsString(listing.getDietaryType());
                 System.out.println("JSON dietary type:" + jsonDietaryType);
-
-
-                return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getStateAddress(),listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), listing.getPickupDate(), jsonPickupTime, cook.getId());
+                return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getStateAddress(),listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), jsonPickupDate, jsonPickupTime, cook.getId());
             } catch (JsonProcessingException e) {
                 throw new RuntimeException(e);
             }

@@ -14,7 +14,7 @@
         <div class="parent">
             <h1>List a new meal</h1>
             <label>Fill in the details of your new listing!</label>
-            <form method="post" th:action="@{/api/listing}" th:object="${Listing}" enctype="multipart/form-data">
+            <form name="listingForm" id="listingForm" method="post" th:action="@{/api/listing}" th:object="${Listing}" enctype="multipart/form-data">
                 <div>
                     <label class="mealLabel">Meal name <span style="color:darkred">
                         *
@@ -118,7 +118,7 @@
                     </div>
                     <input id="ingredientsInput" name="ingredientsInput" class="inputShortText" pattern="^[A-Za-z]+(?: +[A-Za-z]+)*$">
                     <div class="rightAlign">
-                        <button type="button" name="addIngredientsBtn" id="addIngredientsBtn" class="submitBtn">+ Add</button>
+                        <button type="button" name="addIngredientsBtn" id="addIngredientsBtn" class="smallerBtn">+ Add</button>
                     </div>
                     <!--
                     <textarea required name="ingredients" id="ingredients" placeholder="e.g flour, eggs, cream" class="inputLongText" type="text"></textarea>
@@ -186,11 +186,30 @@
                     </div>
                 </fieldset>
                 <!-- CHANGE IN SPRINT 2 pickup times, should be multiple -->
-                <label>Pick up time</label>
+                <label>Pick up date time</label>
                 <fieldset>
+                    <div class="center displayPickup" id="displayPickup" name="displayPickup">
+                        <!-- hidden inputs -->
+                        <input type="hidden" class="pickupDate" id="pickupDate" name="pickupDate">
+                        <input type="hidden" class="pickupTime" id="pickupTime" name="pickupTime">
+                    </div>
+
                     <div class="row">
-                        <input class="inputShortText" type="date" id="pickupDate" name="pickupDate" required>
-                        <input class="inputShortText" type="time" id="pickupTime" name="pickupTime" required>
+                        <div>
+                            <label for="pickupDateInput" class="mealLabel">
+                                Pickup date <span style="color:darkred" >*</span>
+                            </label>
+                            <input name="pickupDateInput" id="pickupDateInput" type="date" class="inputShortText pickupDateInput"   >
+                        </div>
+                        <div>
+                            <label for="pickupTimeInput" class="mealLabel">Pickup time<span style="color:darkred" >*</span></label>
+                            <input name = "pickupTimeInput" id = "pickupTimeInput" class="pickupTimeInput inputShortText" type="time">
+                        </div>
+                    </div>
+                    <div class="rightAlign">
+                        <button type="button" class="smallerBtn" id="addPickup" name="addPickup">
+                            + Add
+                        </button>
                     </div>
                 </fieldset>
 
@@ -198,20 +217,11 @@
                 <input type="hidden" class="ingredients" name="ingredients" id = ingredients>
 
                 <div class="rightAlign">
-                    <button class="submitBtn" type="submit">Publish</button>
+                    <button id="submitBtn" name="submitBtn" class="submitBtn" type="submit">Publish</button>
                 </div>
             </form>
         </div>
         <script>
-
-            //control minimum dates
-            const pickupDateElement = document.getElementById('pickupDate');
-
-            //retrict min date
-            const minDate =  new Date().getFullYear() + "-" + + "0" + parseInt(new Date().getMonth() + 1 ) + "-" + new Date().getDate();
-            console.log("min date: " + minDate);
-            pickupDateElement.min=minDate;
-
             const addIngredientsBtn = document.getElementById("addIngredientsBtn");
             const ingredientsInput = document.getElementById("ingredientsInput");
             const display = document.getElementById("display");
@@ -238,6 +248,135 @@
                     ingredientsInput.value ="";
                 }
             )
+
+            //Date time inputs
+            const displayPickup = document.getElementById('displayPickup');
+
+            //mutable element
+            let pickupDateElement = document.getElementById('pickupDate');
+            let pickupTimeElement = document.getElementById('pickupTime');
+
+            //empty array for date and time
+            let dateList = [];
+            let timeList = [];
+
+            //Dynamically create tags (UI) and retrieve from the database
+            const addDateTimeBtn = document.getElementById("addPickup");
+            const dateInput = document.getElementById("pickupDateInput");
+            const timeInput = document.getElementById("pickupTimeInput");
+
+            //retrict min date, if the month is over 2 digits then dont add 0, otherwise add it
+            //as months start at 0, we have to add a +1
+            const currMonth = parseInt(new Date().getMonth() + 1);
+            if (currMonth > 9){
+                const minDate =  new Date().getFullYear() + "-" + currMonth + "-" + new Date().getDate();
+                dateInput.min = minDate;
+            } else {
+                const minDate =  new Date().getFullYear() + "-" + "0" +  currMonth + "-" + new Date().getDate();
+                dateInput.min = minDate;
+            }
+
+            //wait for button click
+            addDateTimeBtn.addEventListener('click', () => {
+                    //Div to display the date and time
+                    const createDivRow = document.createElement('div');
+                    createDivRow.className = "rowDateTime";
+
+                    //Delete button for the pickup date time
+                    const createDeleteBtn = document.createElement('button');
+                    createDeleteBtn.type = "button";
+                    createDeleteBtn.className = "deleteBtnSmall";
+                    createDeleteBtn.textContent = "⌫";
+
+                    displayPickup.appendChild(createDivRow);
+
+                    const createDateInput = document.createElement("input");
+                    createDateInput.className="inputDateTime";
+                    createDateInput.readOnly = true;
+                    createDateInput.type = "date";
+
+                    const createTimeInput = document.createElement("input");
+                    createTimeInput.className="inputDateTime";
+                    createTimeInput.readOnly = true;
+                    createTimeInput.type = "time";
+
+                    if (dateInput.value !== "" && timeInput.value !== ""){
+                        const date = dateInput.value ;
+                        const time = timeInput.value.trim();
+                        console.log("curr time: " + time);
+
+                        createDateInput.value=String(date);
+                        createTimeInput.value=String(time);
+
+                        createDivRow.appendChild(createDateInput);
+                        createDivRow.appendChild(createTimeInput);
+                        createDivRow.appendChild(createDeleteBtn);
+                        dateList.push(dateInput.value);
+                        timeList.push(timeInput.value);
+                    }
+                    else {
+                        return;
+                    }
+                    pickupDateElement.value = dateList.join(',');
+                    pickupTimeElement.value = timeList.join(',');
+
+                    //reset input
+                    timeInput.value =null;
+                    dateInput.value = null;
+
+                    //if not saved but clicked remove button
+                    //event listener when the delete btn is clicked
+                    createDeleteBtn.addEventListener('click', (e) => {
+                        //get parent element of the delete btn
+                        const currDiv = e.target.parentElement;
+                        const currDateTime = currDiv.children;
+
+                        // element 0 = date, element 1 = time
+                        const currDate = currDateTime.item(0).value;
+                        //white space issue
+                        const currTime = currDateTime.item(1).value.trim();
+
+                        //console.log("currTime:" + currTime);
+                        const partOfDateList = dateList.includes(currDate);
+                        const partOfTimeList = timeList.includes(currTime);
+
+                        //console.log("timeList:" + timeList);
+                        //console.log("curr date time: " + currDate + " " + currTime);
+                        //console.log("partOfDateList: " + partOfDateList);
+                        //console.log("partOfTimeList: " + partOfTimeList);
+
+                        if (partOfDateList && partOfTimeList){
+                            dateList = dateList.filter(cDate => cDate !== currDate);
+                            timeList = timeList.filter(cTime => cTime !== currTime);
+
+                            pickupDateElement.value = dateList.join(',');
+                            pickupTimeElement.value = timeList.join(',');
+                            //console.log("updated dates: " + dateList);
+                            //console.log("updated times: " + timeList);
+                            //console.log("val removed: " + currDate + " " + currTime);
+                            currDiv.remove();
+                        }
+                    })
+
+                }
+            )
+
+            //ensure form doesnt submit if no pickup date times are entered
+            const form = document.getElementById("listingForm");
+            //console.log("submitBtn:" + submitBtn);
+
+            //trim as white space could go under the radar as empty
+            let dateElementInput = pickupDateElement.value.trim();
+            let timeElementInput = pickupTimeElement.value.trim();
+            //console.log("date input date time input: " + dateElementInput + "," + timeElementInput);
+
+            form.addEventListener('submit', (e) => {
+                if (dateElementInput === "" || timeElementInput === ""){
+                    //stop form from posting
+                    e.preventDefault();
+                    alert("Pickup date times have not been added");
+                }
+            });
 
         </script>
     </div>
