@@ -54,7 +54,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     parseTime = parseTime.slice(1, -1);
     parseTime = parseTime.replace(/"/g, "");
 
-    const timeList = parseTime.split(",");
+    let timeList = parseTime.split(", ");
     console.log("final parse: " + timeList);
 
     //parse pickup dates
@@ -69,14 +69,13 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     //rid of all backslashes
     parseDate = parseDate.replace(/\\/g, "");
 
-    const dateList = parseDate.split(",");
+    let dateList = parseDate.split(",");
     console.log("pickup date list:" + dateList);
 
 
     //mutable element
     let pickupDateElement = document.getElementById('pickupDate');
     let pickupTimeElement = document.getElementById('pickupTime');
-
 
     //to remove tags when we click off
     displayPickup.innerHTML = "";
@@ -110,31 +109,71 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         const time = timeList[i];
 
         createDateInput.value=String(date);
-        createTimeInput.value=String(time.trim());
+        createTimeInput.value=String(time);
 
         createDivRow.appendChild(createDateInput);
         createDivRow.appendChild(createTimeInput);
         createDivRow.appendChild(createDeleteBtn);
 
-    }
+            //event listener when the delete btn is clicked
+            createDeleteBtn.addEventListener('click', (e) => {
 
-    //retrict min date, if the month is over 2 digits then dont add 0, otherwise add it
-    //as months start at 0, we have to add a +1
-    const currMonth = parseInt(new Date().getMonth() + 1);
-    if (currMonth > 9){
-        const minDate =  new Date().getFullYear() + "-" + currMonth + "-" + new Date().getDate();
-        console.log("min date: " + minDate);
-        pickupDateElement.min = minDate;
-    } else {
-        const minDate =  new Date().getFullYear() + "-" + "0" +  currMonth + "-" + new Date().getDate();
-        console.log("min date: " + minDate);
-        pickupDateElement.min = minDate;
+                console.log("date list length: " + dateList.length);
+                //cannot delete if only one pickup time
+                if (dateList.length === 1 && timeList.length === 1){
+                    alert("Must have at least one pickup date and time")
+
+                }
+                else {
+                    //get parent element of the delete btn
+                    const currDiv = e.target.parentElement;
+                    const currDateTime = currDiv.children;
+
+                    // element 0 = date, element 1 = time
+                    const currDate = currDateTime.item(0).value;
+                    //white space issue
+                    const currTime = currDateTime.item(1).value.trim();
+
+                    console.log("currTime:" + currTime);
+
+                    const partOfDateList = dateList.includes(currDate);
+                    const partOfTimeList = timeList.includes(currTime);
+
+                    console.log("timeList:" + timeList);
+
+                    console.log("curr date time: " + currDate + " " + currTime);
+                    console.log("partOfDateList: " + partOfDateList);
+                    console.log("partOfTimeList: " + partOfTimeList);
+
+                    if (partOfDateList && partOfTimeList){
+                        dateList = dateList.filter(cDate => cDate !== currDate);
+                        timeList = timeList.filter(cTime => cTime !== currTime);
+
+                        pickupDateElement.value = dateList.join(',');
+                        pickupTimeElement.value = timeList.join(',');
+                        console.log("updated dates: " + dateList);
+                        console.log("updated times: " + timeList);
+                        console.log("val removed: " + currDate + " " + currTime);
+                        currDiv.remove();
+                    }}
+                })
     }
 
     //Dynamically create tags (UI) and retrieve from the database
     const addDateTimeBtn = document.getElementById("addPickup");
     const dateInput = document.getElementById("pickupDateInput");
     const timeInput = document.getElementById("pickupTimeInput");
+
+    //retrict min date, if the month is over 2 digits then dont add 0, otherwise add it
+    //as months start at 0, we have to add a +1
+    const currMonth = parseInt(new Date().getMonth() + 1);
+    if (currMonth > 9){
+        const minDate =  new Date().getFullYear() + "-" + currMonth + "-" + new Date().getDate();
+        dateInput.min = minDate;
+    } else {
+        const minDate =  new Date().getFullYear() + "-" + "0" +  currMonth + "-" + new Date().getDate();
+        dateInput.min = minDate;
+    }
 
     pickupDateElement.value = dateList.join(',');
     pickupTimeElement.value = timeList.join(',');
@@ -152,7 +191,6 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         createDeleteBtn.textContent = "⌫";
 
         displayPickup.appendChild(createDivRow);
-        displayPickup.appendChild(createDeleteBtn);
 
         const createDateInput = document.createElement("input");
         createDateInput.className="inputDateTime";
@@ -187,6 +225,41 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
             //reset input
             timeInput.value =null;
             dateInput.value = null;
+
+        //if not saved but clicked remove button
+        //event listener when the delete btn is clicked
+        createDeleteBtn.addEventListener('click', (e) => {
+            //get parent element of the delete btn
+            const currDiv = e.target.parentElement;
+            const currDateTime = currDiv.children;
+
+            // element 0 = date, element 1 = time
+            const currDate = currDateTime.item(0).value;
+            //white space issue
+            const currTime = currDateTime.item(1).value.trim();
+
+            //console.log("currTime:" + currTime);
+            const partOfDateList = dateList.includes(currDate);
+            const partOfTimeList = timeList.includes(currTime);
+
+            //console.log("timeList:" + timeList);
+            //console.log("curr date time: " + currDate + " " + currTime);
+            //console.log("partOfDateList: " + partOfDateList);
+            //console.log("partOfTimeList: " + partOfTimeList);
+
+            if (partOfDateList && partOfTimeList){
+                dateList = dateList.filter(cDate => cDate !== currDate);
+                timeList = timeList.filter(cTime => cTime !== currTime);
+
+                pickupDateElement.value = dateList.join(',');
+                pickupTimeElement.value = timeList.join(',');
+                //console.log("updated dates: " + dateList);
+                //console.log("updated times: " + timeList);
+                //console.log("val removed: " + currDate + " " + currTime);
+                currDiv.remove();
+            }
+        })
+
         }
     )
 
@@ -216,12 +289,12 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         //parses from json to string
         const parse = JSON.parse(listingDietary);
         const newParse = String.fromCharCode(...parse);
-        console.log("listing parse:" + newParse);
+        //console.log("listing parse:" + newParse);
         //get it into a normal format and remove []
         const parseAgain = JSON.parse(newParse).slice(1, -1);
         const removeQuotes = parseAgain.replace(/"/g, "");
         const removeExtraSpaces = removeQuotes.replace(/ /g, "");
-        console.log("remove: " + removeExtraSpaces);
+        //console.log("remove: " + removeExtraSpaces);
 
         //split into array
         const dietaryTypeList = removeExtraSpaces.split(",");
@@ -237,7 +310,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
 
         for (let i = 0; i < dietaryTypeList.length; i++) {
             const currDietaryType = dietaryTypeList[i];
-            console.log("CurrDietaryType: " + i + " " + currDietaryType );
+            //console.log("CurrDietaryType: " + i + " " + currDietaryType );
             if (currDietaryType === "GLUTENFREE") {
                 modalChecklistGlutenFree.checked = true;
             }
@@ -289,8 +362,9 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const sliceIngredientBracket = listingIngredients.slice(1, -1);
     //TEMP but this is the valid array  -> trim white space using map
     let ingredientsList = sliceIngredientBracket.split(",").map(item => item.trim());
+
     for (let i = 0; i < ingredientsList.length; i++){
-        console.log("curr ingredient: " + ingredientsList);
+        //console.log("curr ingredient: " + ingredientsList);
         const createTag = document.createElement("span");
         //remove trailiing white space at the start
         const ingredient = ingredientsList[i].trimStart();
@@ -336,13 +410,12 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         item.addEventListener('click', (e) => {
             const currTag = e.target.textContent.trim();
             const index = ingredientsList.includes(currTag);
-            console.log("index of ignredient: " + index);
-
+            //console.log("index of ignredient: " + index);
             ingredientsList = ingredientsList.filter(ingredient => ingredient !== currTag);
             ingredients.value = ingredientsList.join(', ');
             modalIngredients.value = ingredientsList.join(', ');
-            console.log("updatedIngredients: " + ingredientsList);
-            console.log("val removed: " + currTag);
+            //console.log("updatedIngredients: " + ingredientsList);
+            //console.log("val removed: " + currTag);
             ingredients = ingredientsList;
             e.target.remove();
         })
