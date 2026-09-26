@@ -65,13 +65,32 @@ if (mealModal && checkoutSidebar) {
         const modalIngredients = mealModal.querySelector('.ingredients');
         const modalAddress = mealModal.querySelector('.address');
         const modalPortions = mealModal.querySelector('.portions');
-        const modalPickupDate = mealModal.querySelector('.pickupDate');
+        //const modalPickupDate = mealModal.querySelector('.pickupDate');
         const modalCookName = mealModal.querySelector('.cookName');
         const modalCookBio = mealModal.querySelector('.cookBio');
         const modalCookRating = mealModal.querySelector('.cookRating');
         const modalCookCuisines = mealModal.querySelector(".cookCuisines");
-        const modalPickupTimes = mealModal.querySelector('.pickupTimes');
+        //const modalPickupTimes = mealModal.querySelector('.pickupTimes');
         const modalMealRating = mealModal.querySelector('.mealRating');
+        const modalPickupDateTime = mealModal.querySelector('.pickupDateTime');
+
+        //parse date and time, i'm not sure of a better method because at the moment this is hardcoded -- anna
+        let parseDate = JSON.parse(listingPickupDate);
+        parseDate = String.fromCharCode(...parseDate);
+        //array
+        parseDate = parseDate.replace(/\[/g, "");
+        parseDate = parseDate.replace(/]/g, "");
+        parseDate = parseDate.replace(/"/g, "");
+        parseDate = parseDate.replace(/ /g, "");
+        //rid of all backslashes
+        parseDate = parseDate.replace(/\\/g, "");
+
+        let dateList = parseDate.split(",");
+
+        let parseTime = listingPickupTimes.slice(1, -1);
+
+        let timeList = parseTime.split(",");
+        console.log("timeList: " + timeList);
 
         //update modal content
         modalName.textContent = listingName;
@@ -83,9 +102,21 @@ if (mealModal && checkoutSidebar) {
         modalIngredients.textContent = listingIngredients.slice(1, -1);
         modalAddress.textContent = listingStreetAddress + ", " + listingCityAddress + " " + listingPostcodeAddress + ", " + listingStateAddress;
         modalPortions.textContent = listingPortions;
-        modalPickupDate.textContent = listingPickupDate;
-        modalPickupTimes.textContent = listingPickupTimes.slice(1, -1);
+        //modalPickupDate.textContent = listingPickupDate;
+        //modalPickupTimes.textContent = listingPickupTimes.slice(1, -1);
         modalMealRating.textContent = listingMealRating;
+
+        //pickup times list per index
+        for (let i = 0; i < dateList.length;i++){
+            const displayPickup = document.getElementById("displayPickup");
+            const createDateTime = document.createElement("p");
+            //parse to dd/mm/yy format
+            let currDate = new Date(dateList[i]);
+
+            createDateTime.textContent = currDate.toLocaleDateString() + " " + timeList[i];
+            displayPickup.appendChild(createDateTime);
+        }
+
 
         //update image
         const modalImage = document.getElementById("listingImage");
