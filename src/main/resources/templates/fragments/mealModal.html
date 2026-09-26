@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="mealListing/search.css">
     <script th:src="@{/js/main.js}" defer></script>
     <style>
+
     </style>
 
 </head>
@@ -43,7 +44,7 @@
                                     <button class="nav-link" id="cookDetailTabID" data-bs-toggle="tab" data-bs-target="#cookDetailTab">Cook Details</button>
                                 </li>
                                 <li class="nav-item">
-                                    <button class="nav-link" id="ReviewsTabID" data-bs-toggle="tab" data-bs-target="#ReviewsTab">Reviews</button>
+                                    <button class="nav-link" id="ReviewsTabID" data-bs-toggle="tab" data-bs-target="#reviewsTab">Reviews</button>
                                 </li>
                             </ul>
 
@@ -140,8 +141,13 @@
 
                         <div class="tab-pane fade" id="reviewsTab">
 
-                            <div class="p-20"> <!-- TODO: when backend implemented, make this th:if-->
-                                <p>There are no reviews for this meal listing.</p>
+                            <h3 class="text-center">Ratings and Reviews</h3>
+                            <p>Overall meal rating: <span class="mealRating2"></span></p>
+
+                            <div class="p-20 "> <!-- TODO: when backend implemented, make this th:if-->
+                                <div class="reviews">
+                                    <p>There are no reviews for this meal listing.</p>
+                                </div>
                             </div>
 
                         </div>

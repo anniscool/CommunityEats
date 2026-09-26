@@ -13,32 +13,29 @@ const checkoutSidebar = document.getElementById("offcanvasRight");
 
 mealModal.addEventListener('show.bs.modal', function (event) {
 
+    // hannah's meal listing stuff ---------------------------------------------------------
+
     //get the values to from the listing
     const listingID = event.relatedTarget.getAttribute("data-bs-id");
-    console.log("listing id: " + listingID);
     const listingName = event.relatedTarget.getAttribute('data-bs-name');
     const listingPrice = parseFloat(event.relatedTarget.getAttribute('data-bs-price'));
     const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
     const listingDescription = event.relatedTarget.getAttribute('data-bs-description');
-
     //get listingDietary as an array. first remove json brackets at start and end. then split
     let listingDietary = event.relatedTarget.getAttribute('data-bs-dietary').slice(1, -1);
     listingDietary = listingDietary.split(',');
     //console.log("listing dietary array is " + listingDietary);
-
     const listingIngredients = event.relatedTarget.getAttribute('data-bs-ingredients');
     const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
     const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
     const listingImg = event.relatedTarget.getAttribute("data-bs-image");
     const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
     const listingMealRating = event.relatedTarget.getAttribute("data-bs-mealRating");
-
     //address stuff
     const listingStreetAddress = event.relatedTarget.getAttribute("data-bs-streetAddress");
     const listingCityAddress = event.relatedTarget.getAttribute("data-bs-cityAddress");
     const listingStateAddress = event.relatedTarget.getAttribute("data-bs-stateAddress");
     const listingPostcodeAddress = event.relatedTarget.getAttribute("data-bs-postcodeAddress");
-
     //cook information
     const cookFirstName = event.relatedTarget.getAttribute("data-bs-cookFirstName");
     const cookLastName = event.relatedTarget.getAttribute("data-bs-cookLastName");
@@ -63,6 +60,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     const modalCookCuisines = mealModal.querySelector(".cookCuisines");
     const modalPickupTimes = mealModal.querySelector('.pickupTimes');
     const modalMealRating = mealModal.querySelector('.mealRating');
+    const modalMealRating2 = mealModal.querySelector('.mealRating2');
 
     //update modal content
     modalName.textContent=listingName;
@@ -77,6 +75,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     modalPickupDate.textContent=listingPickupDate;
     modalPickupTimes.textContent=listingPickupTimes.slice(1, -1);
     modalMealRating.textContent=listingMealRating;
+    modalMealRating2.textContent=listingMealRating;
 
     //update image
     const modalImage = document.getElementById("listingImage");
@@ -90,20 +89,69 @@ mealModal.addEventListener('show.bs.modal', function (event) {
 
     //update dietary type
     //remove previous children if another modal was opened
-    modalDietary.replaceChildren();
+   modalDietary.replaceChildren();
     for (let i = 0 ; i < listingDietary.length; i++) {
         let dietaryTag = document.createElement("p");
 
         //style the tag and add the text content
         dietaryTag.className = 'tag d-inline-block me-1';
         dietaryTag.textContent = listingDietary[i];
-        console.log("dietary type is " + listingDietary[i]);
+        //console.log("dietary type is " + listingDietary[i]);
 
         //add it to dom
         modalDietary.appendChild(dietaryTag);
     }
 
+    //sprint 2: dealing with reviews
+    let reviews = event.relatedTarget.getAttribute("data-bs-reviews");
+    const modalReviews = mealModal.querySelector('.reviews');
 
+
+    modalReviews.replaceChildren("There are no reviews for this meal listing.");
+    //if theres reviews, only then should content be changed
+    if (reviews !== null) {
+        modalReviews.replaceChildren();
+        //reviews = reviews.slice(1, -1);
+        //console.log("reviews is "+ reviews);
+        reviews = JSON.parse(reviews); //parse json into object so can be used for array
+
+        //make one big div
+        let bigReviewDiv = document.createElement("div");
+        bigReviewDiv.className = "bigReviewDiv";
+        //make top div with overall rating + number of reviews + stars
+
+        //create each review here
+        for (const item of reviews) {
+            let review = document.createElement("div");
+            review.className = "eachReview d-flex";
+
+            let reviewInfo = document.createElement("div");
+            reviewInfo.className = "reviewInfo pe-5";
+            let reviewName = document.createElement("p");
+            reviewName.className = "label";
+            reviewName.textContent = item.buyerFirstName + " " + item.buyerLastName;
+
+            let reviewDate = document.createElement("p");
+            reviewDate.className="fs-6";
+            reviewDate.textContent = item.datePosted;
+
+            reviewInfo.appendChild(reviewName);
+            reviewInfo.appendChild(reviewDate);
+
+
+            let reviewText = document.createElement("p");
+            reviewText.textContent = item.review;
+
+
+            review.appendChild(reviewInfo);
+            review.appendChild(reviewText);
+            bigReviewDiv.appendChild(review);
+        }
+
+        modalReviews.appendChild(bigReviewDiv);  //add all the stuff to dom
+    }
+
+    // ananya's checkout stuff ---------------------------------------------------------
 
     // set up the checkout sidebar
     const mealName = checkoutSidebar.querySelector('.name');
@@ -130,28 +178,28 @@ mealModal.addEventListener('show.bs.modal', function (event) {
 
     orderQuantity.value = 1;
     totalPrice.value = listingPrice * orderQuantity.value;
-    console.log("the total price is " + totalPrice.value);
+    //console.log("the total price is " + totalPrice.value);
 
 
     // change hardcoded values in the controller
     buyerID.value= 2;
     mealID.value=parseInt(listingID);
-    console.log("meal Id on checkout: " + mealID);
+    //console.log("meal Id on checkout: " + mealID);
     mealName.textContent=listingName;
     mealCost.textContent="Cost per serve: $" + String(listingPrice.toFixed(2));
     id.value=BigInt(123456789);                             // this is the mock order id which must be a long in Java
     selectedTime.value=selectDropdown.value;
-    console.log("the value of id is " + id.value);
-    console.log("the selected time is " + selectDropdown.value);
+    //console.log("the value of id is " + id.value);
+    //console.log("the selected time is " + selectDropdown.value);
 
     selectDropdown.addEventListener("change", function () {
         selectedTime.value=selectDropdown.value;
-        console.log("the selected time element is updated to " + selectedTime.value);
+        //console.log("the selected time element is updated to " + selectedTime.value);
     })
 
     orderQuantity.addEventListener("change", (e) => {
         totalPrice.value = listingPrice * orderQuantity.value;
-        console.log("the total price is updated to: " + totalPrice.value);
+        //console.log("the total price is updated to: " + totalPrice.value);
     })
 
     //get the csfr tokens
