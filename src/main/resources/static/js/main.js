@@ -75,7 +75,22 @@ if (mealModal && checkoutSidebar) {
     const modalMealRating2 = mealModal.querySelector('.mealRating2');
     const modalNumReviews = mealModal.querySelector('.numReviews');
 
-    //update modal content
+    //parse date and time, i'm not sure of a better method because at the moment this is hardcoded -- anna
+    let parseDate = JSON.parse(listingPickupDate);
+    parseDate = String.fromCharCode(...parseDate);
+    //array
+    parseDate = parseDate.replace(/\[/g, "");
+    parseDate = parseDate.replace(/]/g, "");
+    parseDate = parseDate.replace(/"/g, "");
+    parseDate = parseDate.replace(/ /g, "");
+    //rid of all backslashes
+    parseDate = parseDate.replace(/\\/g, "");
+    let dateList = parseDate.split(",");
+    let parseTime = listingPickupTimes.slice(1, -1);
+    let timeList = parseTime.split(",");
+    console.log("timeList: " + timeList);
+
+        //update modal content
     modalName.textContent=listingName;
     modalPrice.textContent="Cost per serve: $" + listingPrice.toFixed(2);
     modalCuisine.textContent=listingCuisine;
@@ -85,12 +100,22 @@ if (mealModal && checkoutSidebar) {
     modalIngredients.textContent=listingIngredients.slice(1, -1);
     modalAddress.textContent= listingStreetAddress + ", " + listingCityAddress + " " + listingPostcodeAddress + ", " + listingStateAddress;
     modalPortions.textContent=listingPortions;
-    modalPickupDate.textContent=listingPickupDate;
-    modalPickupTimes.textContent=listingPickupTimes.slice(1, -1);
+    //modalPickupDate.textContent=listingPickupDate;
+    //modalPickupTimes.textContent=listingPickupTimes.slice(1, -1);
     modalMealRating.textContent=listingMealRating;
     modalMealRating2.textContent=listingMealRating;
 
-    //update image
+    //pickup times list per index
+    for (let i = 0; i < dateList.length;i++){
+        const displayPickup = document.getElementById("displayPickup");
+        const createDateTime = document.createElement("p");
+        //parse to dd/mm/yy format
+        let currDate = new Date(dateList[i]);
+        createDateTime.textContent = currDate.toLocaleDateString() + " " + timeList[i];
+        displayPickup.appendChild(createDateTime);
+    }
+
+        //update image
     const modalImage = document.getElementById("listingImage");
     modalImage.src = listingImg;
 
