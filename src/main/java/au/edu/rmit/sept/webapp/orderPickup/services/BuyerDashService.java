@@ -15,7 +15,9 @@ public interface BuyerDashService {
     public void placeOrder(Order order);
     public void cancelOrder(long orderID);
 
-    public Collection<OrderWithMealCook> getAllOrderDetailsByBuyerID(long buyerID);
-    public Collection<OrderWithMealCook> getAllPastOrderDetailsByBuyerID(long buyerID);
-    public Collection<OrderWithMealCook> getAllCurrentOrderDetailsByBuyerID(long buyerID);
+    public Collection<OrderWithMealCook> getOrderDetails(int buyerID, boolean isCurrent);
+
+//    public Collection<OrderWithMealCook> getAllOrderDetailsByBuyerID(long buyerID);
+//    public Collection<OrderWithMealCook> getAllPastOrderDetailsByBuyerID(long buyerID);
+//    public Collection<OrderWithMealCook> getAllCurrentOrderDetailsByBuyerID(long buyerID);
 }

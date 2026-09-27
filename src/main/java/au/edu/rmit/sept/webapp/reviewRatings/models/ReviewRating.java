@@ -15,6 +15,12 @@ public class ReviewRating {
     private double rating;
     private int cookId;
     private int buyerId;
-    private long orderItemID;
+    private int orderId;
+    private long orderItemId;
+    private int listingId;
     private LocalDate datePosted;
+
+    //these are received via join
+    private String buyerFirstName;
+    private String buyerLastName;
 }
