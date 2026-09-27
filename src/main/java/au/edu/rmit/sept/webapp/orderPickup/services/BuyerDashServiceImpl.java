@@ -45,17 +45,22 @@ public class BuyerDashServiceImpl implements BuyerDashService {
     }
 
     @Override
-    public Collection<OrderWithMealCook> getAllOrderDetailsByBuyerID(long buyerID) {
-        return repository.getAllOrderData(buyerID);
+    public Collection<OrderWithMealCook> getOrderDetails(int buyerID, boolean isCurrent) {
+        return repository.getAllOrderDetails(buyerID, isCurrent);
     }
 
-    @Override
-    public Collection<OrderWithMealCook> getAllPastOrderDetailsByBuyerID(long buyerID) {
-        return repository.getAllPastOrderData(buyerID);
-    }
-
-    @Override
-    public Collection<OrderWithMealCook> getAllCurrentOrderDetailsByBuyerID(long buyerID) {
-        return repository.getAllCurrentOrderData(buyerID);
-    }
+//    @Override
+//    public Collection<OrderWithMealCook> getAllOrderDetailsByBuyerID(long buyerID) {
+//        return repository.getAllOrderData(buyerID);
+//    }
+//
+//    @Override
+//    public Collection<OrderWithMealCook> getAllPastOrderDetailsByBuyerID(long buyerID) {
+//        return repository.getAllPastOrderData(buyerID);
+//    }
+//
+//    @Override
+//    public Collection<OrderWithMealCook> getAllCurrentOrderDetailsByBuyerID(long buyerID) {
+//        return repository.getAllCurrentOrderData(buyerID);
+//    }
 }

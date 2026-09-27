@@ -82,55 +82,55 @@ VALUES
 -- =====================================================
 
 INSERT INTO Orders
-(id, orderStatus, cookStatus, quantity, pickupDate, pickupTime, timePlaced, total, completedAt, mealID, buyerID)
+(id, orderStatus, cookStatus, quantity, pickupDate, pickupTime, timePlaced, total, completedAt, buyerID)
 VALUES
 -- Completed
-(1001, 'accepted', 'pickedUp', 2, '2026-09-10', '12:30:00', '10:15:00', 29.00, '2026-09-10 12:38:00', 1, 2),
-(1002, 'accepted', 'pickedUp', 1, '2026-09-11', '13:00:00', '10:30:00', 15.00, '2026-09-11 13:06:00', 2, 3),
-(1003, 'accepted', 'pickedUp', 3, '2026-09-12', '18:30:00', '14:45:00', 39.00, '2026-09-12 18:37:00', 3, 2),
-(1004, 'accepted', 'pickedUp', 3, '2026-09-13', '17:30:00', '11:20:00', 34.50, '2026-09-13 17:42:00', 4, 3),
-(1005, 'accepted', 'pickedUp', 2, '2026-09-14', '19:00:00', '12:10:00', 35.00, '2026-09-14 19:08:00', 5, 2),
-(1006, 'accepted', 'pickedUp', 2, '2026-09-15', '19:30:00', '11:45:00', 32.00, '2026-09-15 19:38:00', 6, 3),
-(1007, 'accepted', 'pickedUp', 3, '2026-09-16', '18:30:00', '12:10:00', 36.00, '2026-09-16 18:42:00', 7, 2),
-(1008, 'accepted', 'pickedUp', 2, '2026-09-17', '19:00:00', '15:00:00', 24.50, '2026-09-17 19:12:00', 11, 3),
-(1009, 'accepted', 'pickedUp', 2, '2026-09-18', '18:00:00', '13:20:00', 25.50, '2026-09-18 18:09:00', 13, 2),
+(1001, 'accepted', 'pickedUp', 2, '2026-09-10', '12:30:00', '10:15:00', 29.00, '2026-09-10 12:38:00', 2),
+(1002, 'accepted', 'pickedUp', 1, '2026-09-11', '13:00:00', '10:30:00', 15.00, '2026-09-11 13:06:00', 3),
+(1003, 'accepted', 'pickedUp', 3, '2026-09-12', '18:30:00', '14:45:00', 39.00, '2026-09-12 18:37:00', 2),
+(1004, 'accepted', 'pickedUp', 3, '2026-09-13', '17:30:00', '11:20:00', 34.50, '2026-09-13 17:42:00', 3),
+(1005, 'accepted', 'pickedUp', 2, '2026-09-14', '19:00:00', '12:10:00', 35.00, '2026-09-14 19:08:00', 2),
+(1006, 'accepted', 'pickedUp', 2, '2026-09-15', '19:30:00', '11:45:00', 32.00, '2026-09-15 19:38:00', 3),
+(1007, 'accepted', 'pickedUp', 3, '2026-09-16', '18:30:00', '12:10:00', 36.00, '2026-09-16 18:42:00', 2),
+(1008, 'accepted', 'pickedUp', 1, '2026-09-17', '19:00:00', '15:00:00', 24.50, '2026-09-17 19:12:00', 3),
+(1009, 'accepted', 'pickedUp', 2, '2026-09-18', '18:00:00', '13:20:00', 25.50, '2026-09-18 18:09:00', 2),
 
 -- Active / pending
-(1010, 'accepted', 'preparing', 1, CURRENT_DATE() + 1, '18:00:00', '11:15:00', 15.50, NULL, 8, 2),
-(1011, 'accepted', 'ready', 1, CURRENT_DATE() + 1, '18:30:00', '12:30:00', 12.00, NULL, 9, 3),
-(1012, 'unconfirmed', 'newOrder', 2, CURRENT_DATE() + 2, '17:00:00', '16:00:00', 18.00, NULL, 10, 2),
-(1013, 'accepted', 'preparing', 1, CURRENT_DATE() + 2, '19:00:00', '10:00:00', 14.00, NULL, 11, 3),
+(1010, 'accepted',    'preparing',   1, CURRENT_DATE() + 1, '18:00:00', '11:15:00', 15.50, NULL, 2),
+(1011, 'accepted',    'ready',       1, CURRENT_DATE() + 1, '18:30:00', '12:30:00', 12.00, NULL, 3),
+(1012, 'unconfirmed', 'newOrder',    2, CURRENT_DATE() + 2, '17:00:00', '16:00:00', 18.00, NULL, 2),
+(1013, 'accepted',    'preparing',   1, CURRENT_DATE() + 2, '19:00:00', '10:00:00', 14.00, NULL, 3),
 
 -- Rejected
-(1014, 'rejected', 'cancelled', 1, CURRENT_DATE() + 1, '19:00:00', '09:00:00', 17.50, NULL, 5, 2);
+(1014, 'rejected', 'cancelled', 1, CURRENT_DATE() + 1, '19:00:00', '09:00:00', 17.50, NULL, 2);
 -- =====================================================
 -- DUMMY ORDER ITEMS
 -- =====================================================
 
 INSERT INTO OrderItems
-(orderID, listingID, itemName, quantity, unitPrice, prepared)
+(orderID, listingID, buyerID, itemName, quantity, unitPrice, prepared)
 VALUES
 -- Completed orders
-(1001, 1,  'Chicken Adobo',            2, 14.50, TRUE),
-(1002, 2,  'Pork Sinigang',            1, 15.00, TRUE),
-(1003, 3,  'Pancit Bihon',             3, 13.00, TRUE),
-(1004, 4,  'Lumpia Shanghai',          2, 10.00, TRUE),
-(1004, 1,  'Chicken Adobo',            1, 14.50, TRUE),
-(1005, 5,  'Beef Kare-Kare',           2, 17.50, TRUE),
-(1006, 6,  'Sisig',                    2, 16.00, TRUE),
-(1007, 7,  'Pad Thai',                 2, 13.50, TRUE),
-(1007, 10, 'Mango Sticky Rice',        1, 9.00,  TRUE),
-(1008, 11, 'Pho Bo',                   1, 14.00, TRUE),
-(1008, 12, 'Banh Mi',                  1, 10.50, TRUE),
-(1009, 13, 'Vietnamese Spring Rolls',  1, 11.00, TRUE),
-(1009, 14, 'Bun Cha',                  1, 14.50, TRUE),
+(1001, 1,  2, 'Chicken Adobo',            2, 14.50, TRUE),
+(1002, 2,  3,  'Pork Sinigang',            1, 15.00, TRUE),
+(1003, 3,  2,  'Pancit Bihon',             3, 13.00, TRUE),
+(1004, 4,  3,  'Lumpia Shanghai',          2, 10.00, TRUE),
+(1004, 1,  3, 'Chicken Adobo',            1, 14.50, TRUE),
+(1005, 5,  2, 'Beef Kare-Kare',           2, 17.50, TRUE),
+(1006, 6,  3, 'Sisig',                    2, 16.00, TRUE),
+(1007, 7,  2, 'Pad Thai',                 2, 13.50, TRUE),
+(1007, 10, 2,'Mango Sticky Rice',        1, 9.00,  TRUE),
+(1008, 11, 3,'Pho Bo',                   1, 14.00, TRUE),
+(1008, 12, 3,'Banh Mi',                  1, 10.50, TRUE),
+(1009, 13, 2,'Vietnamese Spring Rolls',  1, 11.00, TRUE),
+(1009, 14, 2, 'Bun Cha',                  1, 14.50, TRUE),
 
 -- Active / pending / rejected orders
-(1010, 8,  'Green Curry Chicken',      1, 15.50, FALSE),
-(1011, 9,  'Tom Yum Soup',             1, 12.00, TRUE),
-(1012, 10, 'Mango Sticky Rice',        2, 9.00,  FALSE),
-(1013, 11, 'Pho Bo',                   1, 14.00, FALSE),
-(1014, 5,  'Beef Kare-Kare',           1, 17.50, FALSE);
+(1010, 8, 2, 'Green Curry Chicken',      1, 15.50, FALSE),
+(1011, 9,  3,'Tom Yum Soup',             1, 12.00, TRUE),
+(1012, 10, 2, 'Mango Sticky Rice',       2, 9.00,  FALSE),
+(1013, 11, 3,'Pho Bo',                   1, 14.00, FALSE),
+(1014, 5, 2, 'Beef Kare-Kare',           1, 17.50, FALSE);
 
 
 INSERT INTO Reviews

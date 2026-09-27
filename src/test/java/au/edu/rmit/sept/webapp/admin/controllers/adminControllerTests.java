@@ -139,6 +139,7 @@ public class adminControllerTests {
         verify(listingRepository, never()).deleteByListingId(anyInt());
     }
 
+
     //ADMIN STRIKES TESTCASES
 
     //positive test case; admin giving a strike calls repo and redirects
@@ -196,6 +197,18 @@ public class adminControllerTests {
 
         verify(listingRepository).deleteByListingId(1);
         verify(adminRepository).addStrike(42);
+    }
+
+
+    //deleting a non existent meal listing id doesn't throw an error
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void deletingNonExistentListingStillRedirects() throws Exception {
+
+        mvc.perform(post("/admin/listing/delete/{id}", 9999).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+        verify(listingRepository).deleteByListingId(9999);
     }
 
 
