@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import javax.sql.DataSource;
 
@@ -19,19 +20,14 @@ import static org.junit.jupiter.api.Assertions.*;
 public class returningUserRepositoryTests {
 
     @Autowired
-    private Flyway flyway;
+    private JdbcTemplate jdbcTemplate;
 
     @Autowired
     ReturningUserRepository repo;
 
     @BeforeEach
-    public void setUp() {
-        flyway.migrate();
-    }
-
-    @AfterEach
-    public void tearDown() {
-        flyway.clean();
+    void setUp() {
+        jdbcTemplate.update("DELETE FROM users WHERE email LIKE '%@email.com'");
     }
 
     @Test

@@ -15,7 +15,8 @@
 ### Backlog from sprint 1
 - Buyers being able to order from multiple different cooks in the same order
 - Cooks being able to select multiple specialities 
-- pagination of meal listings in search 
+- Update status frontend button functionality for cookDashboard
+- Order History modal pop-up (clickable order history)
 
 ### Updates from Sprint 1
 - Extension tasks that were created in sprint 1 (such as showing meal listing location on map, reset password) were removed, as we hadn't confirmed these with Dale

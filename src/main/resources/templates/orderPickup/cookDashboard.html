@@ -117,7 +117,7 @@
                     <!-- order filters -->
                     <div class="d-flex flex-wrap gap-2 mb-4">
 
-                        <a th:href="@{/order(filter='all', cookID=${cookID})}" class="orderFilter"
+                        <a th:href="@{/cookDashboard(filter='all', cookID=${cookID})}" class="orderFilter"
                            th:classappend="${filter == 'all'} ? ' active'">
                             All Active
                             <span class="filterCount" th:text="${activeOrderCount}">
@@ -125,7 +125,7 @@
                             </span>
                         </a>
 
-                        <a th:href="@{/order(filter='new', cookID=${cookID})}" class="orderFilter"
+                        <a th:href="@{/cookDashboard(filter='new', cookID=${cookID})}" class="orderFilter"
                            th:classappend="${filter == 'new'} ? ' active'">
                             New
                             <span class="filterCount" th:text="${newOrderCount}">
@@ -133,7 +133,7 @@
                             </span>
                         </a>
 
-                        <a th:href="@{/order(filter='preparing', cookID=${cookID})}" class="orderFilter"
+                        <a th:href="@{/cookDashboard(filter='preparing', cookID=${cookID})}" class="orderFilter"
                            th:classappend="${filter == 'preparing'} ? ' active'">
                             Preparing
                             <span class="filterCount" th:text="${preparingOrderCount}">
@@ -141,7 +141,7 @@
                             </span>
                         </a>
 
-                        <a th:href="@{/order(filter='ready', cookID=${cookID})}" class="orderFilter"
+                        <a th:href="@{/cookDashboard(filter='ready', cookID=${cookID})}" class="orderFilter"
                            th:classappend="${filter == 'ready'} ? ' active'">
                             Ready
                             <span class="filterCount" th:text="${readyOrderCount}">

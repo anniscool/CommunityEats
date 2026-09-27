@@ -7,7 +7,7 @@
 - https://www.geeksforgeeks.org/advance-java/advanced-java/ 
 - https://getbootstrap.com/docs/5.0/components/modal/#varying-modal-content
 
-# Avi’s references:
+# Bhargavi’s references:
 - https://virtual7.de/en/blog/spring-security-authentication-using-locally-stored-h2-database/
 - https://coderanch.com/t/752043/databases/RowMapper-work
 - https://medium.com/@ihor.polataiko/spring-security-guide-part-4-out-of-the-box-implementations-http-basic-with-userdetailsservice-9ec3360c66ed
@@ -32,6 +32,10 @@
 - https://stackoverflow.com/questions/45442950/how-to-assert-that-all-values-in-a-collection-have-a-certain-property
 - https://www.baeldung.com/spring-thymeleaf-pagination
 - https://stackoverflow.com/questions/52982246/spring-thymeleaf-throws-cannot-create-a-session-after-the-response-has-been-com
+- https://www.baeldung.com/htmlunit
+- https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html
+- https://htmlunit.sourceforge.io/webclient.html
+- https://htmlunit.sourceforge.io/apidocs/org/htmlunit/html/HtmlPage.html
 
 # shravani's references:
 - https://spring.io/guides/gs/handling-form-submission
@@ -48,3 +52,49 @@
 - https://medium.com/@AlexanderObregon/handling-form-submissions-with-spring-boot-using-thymeleaf-30dd41dda76d
 - https://spring.io/guides/gs/validating-form-input
 - https://medium.com/@gauravshah97/crud-operations-using-spring-boot-jdbctemplate-and-mysql-aa9cc7855025
+
+# Ananya's References
+- https://www.baeldung.com/spring-mvc-thymeleaf-conditional-css-classes
+- https://www.baeldung.com/thymeleaf-enums
+- https://www.geeksforgeeks.org/java/time-class-in-java-sql/
+- https://stackoverflow.com/questions/38700790/how-to-return-an-html-page-from-a-restful-controller-in-spring-boot
+- https://docs.spring.io/spring-security/reference/servlet/test/mockmvc/authentication.html
+
+# Annabell's References
+Anna’s references:
+
+- https://stackoverflow.com/questions/68235570/spring-sending-object-from-view-to-a-controller
+- https://medium.com/@gauravshah97/crud-operations-using-spring-boot-jdbctemplate-and-mysql-aa9cc7855025
+- https://stackoverflow.com/questions/68235570/spring-sending-object-from-view-to-a-controller
+- https://stackoverflow.com/questions/4459379/preview-an-image-before-it-is-uploaded
+- https://stackoverflow.com/questions/65169790/add-dynamic-tags-in-js
+- https://stackoverflow.com/questions/65681406/posting-javascript-array-in-html-table
+- https://stackoverflow.com/questions/49956208/spring-controller-testing-with-mockmvc-post-method
+- https://stackoverflow.com/questions/31862575/how-to-pass-date-objects-as-request-parameters-through-spring-mockmvc
+- https://stackoverflow.com/questions/36568518/testing-form-posts-through-mockmvc
+- https://mkyong.com/spring-boot/spring-boot-file-upload-example/
+- https://www.youtube.com/watch?v=4O3jwbhWk4w
+- https://medium.com/@dulanjayasandaruwan1998/uploading-images-in-a-spring-boot-project-a-step-by-step-guide-8a55248ea520
+
+# Fevie’s references
+- https://docs.spring.io/spring-framework/reference/data-access/jdbc/core.html
+- https://docs.spring.io/spring-data/relational/reference/jdbc/query-methods.html
+- Seb’s Web App Notes
+- https://docs.oracle.com/javase/8/docs/api/java/sql/ResultSet.html
+- https://docs.oracle.com/javase/8/docs/api/java/sql/PreparedStatement.html
+- https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
+- https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/UncategorizedSQLException.html
+- https://projectlombok.org/features/constructor
+- https://www.baeldung.com/java-dao-pattern
+- https://www.baeldung.com/java-jdbc
+- https://stackoverflow.com/questions/8066501/how-should-i-use-try-with-resources-with-jdbc
+- https://h2database.com/html/commands.html
+- https://h2database.com/html/functions.html
+- https://stackoverflow.com/questions/71792871/how-to-start-writing-unit-tests-for-springbootthe-proper-way
+- https://medium.com/@sheikarbaz5/spring-boot-with-tdd-test-driven-development-part-i-be1b90da51e
+- https://livebook.manning.com/book/spring-boot-in-action/chapter-4
+- https://rieckpil.de/things-i-wish-i-knew-when-i-started-testing-spring-boot-applications/
+- https://engineering.zalando.com/posts/2023/11/mastering-testing-efficiency-in-spring-boot-optimization-strategies-and-best-practices.html
+- https://rieckpil.de/spring-boot-testing-from-unit-to-end-to-end-testing/
+- https://www.wimdeblauwe.com/blog/2025/07/30/how-i-test-production-ready-spring-boot-applications/
+- https://www.geeksforgeeks.org/software-engineering/acceptance-testing-software-testing/

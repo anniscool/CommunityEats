@@ -3,6 +3,14 @@ The structure of this file is: there is 1 table per user story, with the user st
 
 
 ## As a buyer, I want to be able to view my order history so that I can revisit previous orders that I have made.
+### Scenario 1
+| Step  | Step Details                                                                                            | Expected Results                         | Actual Results                    | Pass/Fail |
+|-------|---------------------------------------------------------------------------------------------------------|------------------------------------------|-----------------------------------|-----------|
+| 1     | Navigate to http://localhost:8080                                                                       | Site should open on homepage             | Site opened to homepage           | PASS      |
+| 2     | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard              | Land on the buyer dashboard       | PASS      |
+| 3     | Click the Order History tab                                                                             | View a message saying no previous orders | Message saying no previous orders | PASS      |
+
+### Scenario 2
 | Step  | Step Details                                                                                            | Expected Results                        | Actual Results                          | Pass/Fail |
 |-------|---------------------------------------------------------------------------------------------------------|-----------------------------------------|-----------------------------------------|-----------|
 | 1     | Navigate to http://localhost:8080                                                                       | Site should open on homepage            | Site opened to homepage                 | PASS      |
@@ -32,22 +40,18 @@ The structure of this file is: there is 1 table per user story, with the user st
 | 2     | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard  | Land on the buyer dashboard              | PASS      |
 | 3     | Click the Cancel button on any of your current orders                                                   | Order should disappear       | Order disappears from Current Orders tab | PASS      |
 
-## As a cook, I want to be able to view order history so that I can analyze what meals are being ordered the most.
-| Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
-|-------|--------------|------------------|----------------|-----------|
-| 1     |              |                  |                |           |
-| 2     |              |                  |                |           |
-| 3     |              |                  |                |           |
-| 4     |              |                  |                |           |
-| 5     |              |                  |                |           |
-| 6     |              |                  |                |           |
+### As a cook, I want to be able to view order history so that I can analyze what meals are being ordered the most.
+| Step  | Step Details                                                                                            | Expected Results                              | Actual Results                           | Pass/Fail |
+|-------|---------------------------------------------------------------------------------------------------------|-----------------------------------------------|------------------------------------------|-----------|
+| 1     | Navigate to http://localhost:8080                                                                       | Site should open on homepage                  | Site opened to homepage                  | PASS      |
+| 2     | Sign in to Maria's account (username: cook@test.com, password: password) at http://localhost:8080/login | User should land on the cook's dashboard page | Site landed on a whitepage error page    | FAIL      |
+| 3     | Click the 'Order History' tab to view the previous orders.                                              | User should see the previous orders.          | Order history is displayed and viewable. | PASS      |
 
-## As a cook I want to accept or reject an order so that I can confirm an order and have an up to date record of how many serves of food I have left.
-| Step  | Step Details | Expected Results | Actual Results | Pass/Fail |
-|-------|--------------|------------------|----------------|-----------|
-| 1     |              |                  |                |           |
-| 2     |              |                  |                |           |
-| 3     |              |                  |                |           |
-| 4     |              |                  |                |           |
-| 5     |              |                  |                |           |
-| 6     |              |                  |                |           |
+### As a cook I want to accept or reject an order so that I can confirm an order and have an up-to-date record of how many serves of food I have left.
+| Step  | Step Details                                                                                            | Expected Results                                                                 | Actual Results | Pass/Fail |
+|-------|---------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|----------------|-----------|
+| 1     | Navigate to http://localhost:8080                                                                       | Site should open on homepage                                                     |                |           |
+| 2     | Sign in to Maria's account (username: cook@test.com, password: password) at http://localhost:8080/login | User should land on the cook's dashboard page                                    |                |           |
+| 3     | Navigate to a new order                                                                                 | User should see current/new orders                                               |                |           |
+| 4     | Click 'Cancel' to reject an order                                                                       | A pop up to confirm order cancellation should appear                             |                |           |
+| 5     | Click 'Confirm Cancel' to finalise order rejection                                                      | Order should disappear from 'Current Orders' tab and move to 'Order History' tab |                |           |

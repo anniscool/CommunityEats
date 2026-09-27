@@ -73,11 +73,28 @@
                     <div class="card-header align-items-center">
                         <div class="hstack gap-3 justify-content-between">
                             <p>ORD-<span th:text="${order.id}">ID</span></p>
-                            <div class="status px-3 py-2 rounded-4 me-auto" th:classappend="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted} ? 'bg-success-subtle' : 'bg-danger-subtle'">
-                                <div class="spinner-grow spinner-grow-sm text-success" role="status">
+                            <div class="status px-3 py-2 rounded-4"
+                                 th:classappend="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
+                                  ? 'bg-success-subtle' : 'bg-danger-subtle'">
+                                <div class="spinner-grow spinner-grow-sm text-success"
+                                     th:classappend="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
+                                      ? 'bg-success' : 'bg-danger'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
-                                <p class="d-inline" th:text="${order.orderStatus}">Confirmed</p>
+                                <p class="d-inline" th:text="${#strings.capitalize(order.orderStatus)}">Confirmed</p>
+                            </div>
+                            <div th:if="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}"
+                                 class="status px-3 py-2 rounded-4 me-auto"
+                                 th:classappend="${order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
+                                 || order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                  ? 'bg-success-subtle' : 'bg-warning-subtle'">
+                                <div class="spinner-grow spinner-grow-sm text-success"
+                                     th:classappend="${order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
+                                 || order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                  ? 'bg-success' : 'bg-warning'" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="d-inline" th:text="${order.cookStatus.getDatabaseValue().toUpperCase()}">Confirmed</p>
                             </div>
                             <p>Placed at <span th:text="${order.timePlaced}">9:14 AM</span></p>
                         </div>
@@ -85,33 +102,54 @@
                     <div class="card-body">
                         <div class="hstack gap-5 justify-content-between">
                             <div class="vstack me-auto">
-                                <p>COOK</p>
-                                <h5 th:text="${order.firstName} + ' ' + ${order.lastName}">Suzy Cooks</h5>
+                                <h5>Pickup Location:</h5>
                                 <h6 th:text="${order.street} + ', ' + ${order.city} + ', ' + ${order.state} + ' ' + ${order.postcode}"><i>34 Toorak Rd, Melbourne, VIC 3000</i></h6>
                             </div>
                             <div class="vstack">
                                 <p>PICKUP TIME</p>
                                 <h5 th:text="${order.pickupTime}">12:30 PM</h5>
 
-<!--                                create a mock form to support the deletion of an order-->
-                                <form th:action="@{/buyerDashboard/{id}(id=${order.id})}" method="post">
-                                    <button type="submit" class="bg-danger-subtle">Cancel</button>
-                                </form>
+                                <button type="button" class="btn bg-danger-subtle" data-bs-toggle="modal" data-bs-target="#cancelOrder">
+                                    Cancel
+                                </button>
+
+                                <div class="modal fade" id="cancelOrder" tabindex="-1" aria-labelledby="cancelOrderLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h1 class="modal-title fs-5" id="cancelOrderLabel">Cancel Order</h1>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <p>Are you sure you want to cancel your order?</p>
+                                                <p><b>This cannot be reversed!</b></p>
+<!--                                                <span th:text="${order.id}">12:30 PM</span>-->
+                                            </div>
+                                            <div class="modal-footer">
+            <!--                                create a mock form to support the deletion of an order-->
+                                                <form th:action="@{/buyerDashboard/{id}(id=${order.id})}" method="post">
+                                                    <button type="submit" class="bg-danger-subtle">Cancel Order</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
                             </div>
                         </div>
                         <div>
                             <ul class="list-group my-2">
-                                <li class="list-group-item">
+                                <li th:each="item : ${order.orderItems}" class="list-group-item">
                                     <div class="hstack justify-content-between">
-                                        <p><span th:text="${order.quantity} + ' x ' + ${order.mealName}">2 x Jerk Chicken Plate</span></p>
-                                        <p th:text="${order.quantity} + ' x ' + ${order.price}">2</p>
+                                        <p><span th:text="${item.quantity} + ' x ' + ${item.itemName}">2 x Jerk Chicken Plate</span></p>
+                                        <p th:text="${item.quantity} + ' x $' + ${item.unitPrice}">2</p>
+                                        <p th:text="'$' + ${item.getSubtotal()}">$20.00</p>
                                     </div>
                                 </li>
                                 <li class="list-group-item total">
                                     <div class="hstack justify-content-between">
                                         <h6>TOTAL</h6>
-                                        <h6 th:text="${order.total}">$40.00</h6>
+                                        <h6 th:text="'$' + ${order.total}">$40.00</h6>
                                     </div>
                                 </li>
                             </ul>
@@ -129,30 +167,56 @@
 
                 <div class="card mb-3" th:each="past : ${pastOrders}">
                     <div class="card-header align-items-center">
-                        <div class="hstack justify-content-between">
+                        <div class="hstack gap-3 justify-content-between">
                             <p th:text="'ORD-' + ${past.id}">ORDER ID</p>
+                            <div class="status px-3 py-2 rounded-4"
+                                 th:classappend="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
+                                  ? 'bg-success-subtle' : 'bg-danger-subtle'">
+                                <div class="spinner-grow spinner-grow-sm text-success"
+                                     th:classappend="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
+                                      ? 'bg-success' : 'bg-danger'" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="d-inline" th:text="${#strings.capitalize(past.orderStatus)}">Confirmed</p>
+                            </div>
+                            <div th:if="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}"
+                                 class="status px-3 py-2 rounded-4 me-auto"
+                                 th:classappend="${past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
+                                 || past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                  ? 'bg-success-subtle' : 'bg-warning-subtle'">
+                                <div class="spinner-grow spinner-grow-sm text-success"
+                                     th:classappend="${past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
+                                 || past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                  ? 'bg-success' : 'bg-warning'" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <p class="d-inline" th:text="${past.cookStatus.getDatabaseValue().toUpperCase()}">Confirmed</p>
+                            </div>
                             <p th:text="${past.pickupDate} + ', ' + ${past.pickupTime}">3/12/2025, 12:00 PM</p>
                         </div>
                     </div>
                     <div class="card-body">
                         <div class="vstack gap-5 justify-content-between ">
                             <div class="vstack">
-                                <h5 th:text="${past.firstName} + ' ' + ${past.lastName}">Alice Smith</h5>
+<!--                                <h5 th:if="${past.completedAt !== null}" th:text="'Order completed at: ' + ${past.completedAt}">Completed at:</h5>-->
 
                                 <div>
-                                    <ul class="list-group">
-                                        <li class="list-group-item">
+                                    <ul class="list-group my-2">
+                                        <li th:each="item : ${past.orderItems}" class="list-group-item">
                                             <div class="hstack justify-content-between">
-                                                <p><span th:text="${past.quantity} + ' x ' + ${past.mealName}">2 x Jerk Chicken Plate</span></p>
-                                                <p th:text="${past.quantity} + ' x ' + ${past.price}">2</p>
+                                                <p><span th:text="${item.quantity} + ' x ' + ${item.itemName}">2 x Jerk Chicken Plate</span></p>
+                                                <p th:text="${item.quantity} + ' x $' + ${item.unitPrice}">2</p>
+                                                <p th:text="'$' + ${item.getSubtotal()}">$20.00</p>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item total">
+                                            <div class="hstack justify-content-between">
+                                                <h6>TOTAL</h6>
+                                                <h6 th:text="'$' + ${past.total}">$40.00</h6>
                                             </div>
                                         </li>
                                     </ul>
                                 </div>
-
-                            </div>
-                            <div class="hstack ms-auto">
-                                <h5 th:text="'TOTAL: $' + ${past.total}">$40.00</h5>
                             </div>
                         </div>
 

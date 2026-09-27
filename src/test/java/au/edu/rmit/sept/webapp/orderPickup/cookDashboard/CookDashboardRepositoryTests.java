@@ -4,7 +4,7 @@ import au.edu.rmit.sept.webapp.orderPickup.models.CookStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderItem;
 
-import au.edu.rmit.sept.webapp.orderPickup.repositories.OrderRepository;
+import au.edu.rmit.sept.webapp.orderPickup.repositories.CookDashboardRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class CookDashboardRepositoryTests {
 
     @Autowired
-    private OrderRepository repo;
+    private CookDashboardRepository repo;
 
     @Autowired
     private JdbcTemplate jdbcTemplate;

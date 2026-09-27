@@ -3,7 +3,7 @@ package au.edu.rmit.sept.webapp.orderPickup.controllers;
 import au.edu.rmit.sept.webapp.orderPickup.models.CookStatus;
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderItem;
-import au.edu.rmit.sept.webapp.orderPickup.services.OrderService;
+import au.edu.rmit.sept.webapp.orderPickup.services.CookDashboardService;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,31 +15,31 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/orders")
-public class OrderController {
-    private final OrderService orderService;
+public class CookDashboardController {
+    private final CookDashboardService cookDashboardService;
 
-    public OrderController(OrderService orderService) {
-        this.orderService = orderService;
+    public CookDashboardController(CookDashboardService cookDashboardService) {
+        this.cookDashboardService = cookDashboardService;
     }
 
     // get all active orders for a cook
     @GetMapping("/cook/{cookID}/active")
     public ResponseEntity<List<Order>> getActiveOrders(@PathVariable int cookID) {
-        List<Order> orders = orderService.getActiveOrdersByCookID(cookID);
+        List<Order> orders = cookDashboardService.getActiveOrdersByCookID(cookID);
         return ResponseEntity.ok(orders);
     }
 
     // get orders for a cook filtered by status
     @GetMapping("/cook/{cookID}/status/{status}")
     public ResponseEntity<List<Order>> getOrdersByStatus(@PathVariable int cookID, @PathVariable CookStatus status) {
-        List<Order> orders = orderService.getOrdersByCookIDAndStatus(cookID, status);
+        List<Order> orders = cookDashboardService.getOrdersByCookIDAndStatus(cookID, status);
         return ResponseEntity.ok(orders);
     }
 
     // get a single order
     @GetMapping("/{orderID}")
     public ResponseEntity<Order> getOrderByID(@PathVariable long orderID) {
-        Optional<Order> order = orderService.getOrderByID(orderID);
+        Optional<Order> order = cookDashboardService.getOrderByID(orderID);
 
         if (order.isEmpty()) {
             return ResponseEntity.notFound().build();
@@ -50,21 +50,21 @@ public class OrderController {
     // get all items belonging to an order
     @GetMapping("/{orderID}/items")
     public ResponseEntity<List<OrderItem>> getOrderItems(@PathVariable long orderID) {
-        List<OrderItem> items = orderService.getItemsByOrderID(orderID);
+        List<OrderItem> items = cookDashboardService.getItemsByOrderID(orderID);
         return ResponseEntity.ok(items);
     }
 
     // get number of active orders for a cook
     @GetMapping("/cook/{cookID}/active/count")
     public ResponseEntity<Long> getActiveOrderCount(@PathVariable int cookID) {
-        long count = orderService.getActiveOrderCount(cookID);
+        long count = cookDashboardService.getActiveOrderCount(cookID);
         return ResponseEntity.ok(count);
     }
 
     // get number of orders for a cook with a particular status
     @GetMapping("/cook/{cookID}/status/{status}/count")
     public ResponseEntity<Long> getOrderCountByStatus(@PathVariable int cookID, @PathVariable CookStatus status) {
-        long count = orderService.getOrderCountByCookStatus(cookID, status);
+        long count = cookDashboardService.getOrderCountByCookStatus(cookID, status);
         return ResponseEntity.ok(count);
     }
 
@@ -72,7 +72,7 @@ public class OrderController {
     @PutMapping("/{orderID}/cook/{cookID}/status")
     public ResponseEntity<Void> updateCookStatus(@PathVariable long orderID, @PathVariable int cookID,
                                                  @RequestParam CookStatus status) {
-        boolean updated = orderService.updateCookStatus(orderID, cookID, status);
+        boolean updated = cookDashboardService.updateCookStatus(orderID, cookID, status);
 
         if (!updated) {
             return ResponseEntity.notFound().build();
@@ -83,7 +83,7 @@ public class OrderController {
     // put an order as picked up / completed
     @PutMapping("/{orderID}/cook/{cookID}/pickup")
     public ResponseEntity<Void> markAsPickedUp(@PathVariable long orderID, @PathVariable int cookID) {
-        boolean updated = orderService.markOrderAsPickedUp(orderID, cookID);
+        boolean updated = cookDashboardService.markOrderAsPickedUp(orderID, cookID);
 
         if (!updated) {
             return ResponseEntity.notFound().build();
@@ -95,7 +95,7 @@ public class OrderController {
     @PutMapping("/{orderID}/items/{orderItemID}/prepared")
     public ResponseEntity<Void> updateItemPrepared(@PathVariable long orderID, @PathVariable long orderItemID,
                                                    @RequestParam boolean prepared) {
-        boolean updated = orderService.updateItemPrepared(orderItemID, orderID, prepared);
+        boolean updated = cookDashboardService.updateItemPrepared(orderItemID, orderID, prepared);
 
         if (!updated) {
             return ResponseEntity.notFound().build();
@@ -107,7 +107,7 @@ public class OrderController {
     @GetMapping("/cook/{cookID}/completed/count")
     public ResponseEntity<Long> getCompletedOrderCount(@PathVariable int cookID, @RequestParam LocalDateTime start,
                                                        @RequestParam LocalDateTime end) {
-        long count = orderService.getCompletedOrderCountBetween(cookID, start, end);
+        long count = cookDashboardService.getCompletedOrderCountBetween(cookID, start, end);
         return ResponseEntity.ok(count);
     }
 
@@ -115,14 +115,14 @@ public class OrderController {
     @GetMapping("/cook/{cookID}/earnings")
     public ResponseEntity<BigDecimal> getEarnings(@PathVariable int cookID, @RequestParam LocalDateTime start,
                                                   @RequestParam LocalDateTime end) {
-        BigDecimal earnings = orderService.getEarningsBetween(cookID, start, end);
+        BigDecimal earnings = cookDashboardService.getEarningsBetween(cookID, start, end);
         return ResponseEntity.ok(earnings);
     }
 
     // get the cook's ten most recent historical orders
     @GetMapping("/cook/{cookID}/history")
     public ResponseEntity<List<Order>> getOrderHistory(@PathVariable int cookID) {
-        List<Order> orders = orderService.getLastTenHistoryOrders(cookID);
+        List<Order> orders = cookDashboardService.getLastTenHistoryOrders(cookID);
         return ResponseEntity.ok(orders);
     }
 }

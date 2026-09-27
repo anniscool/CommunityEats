@@ -21,95 +21,131 @@
 <!--                content actually viewable?-->
                 <div class="modal-content">
 
-<!--                header -->
-                    <div class="modal-header d-flex justify-content between align-content-center">
+                    <!--  header -->
+                    <div class="modal-header row justify-content-between align-content-center">
+                        <div class="d-flex">
+                            <div class="flex-fill m-0">
+                                <h4 id="mealModalName" class="p-0 m-0 fw-bold name" style="font-family: 'Playfair Display';">Untitled Meal</h4>
+                                <div class="d-flex">
+                                    <p class="tag cuisine">Other cuisine</p>
 
-                        <div class="p-0 m-0">
-                            <h4 id="mealModalName" class="p-0 m-0 fw-bold name" style="font-family: 'Playfair Display';">Untitled Meal</h4>
-                            <div class="d-flex">
-                                <p class="tag cuisine">Other cuisine</p>
-
-                                <!-- majority of this is hardcoded for now-->
-                                <p class="p-0 m-0">★★★★★  <span class="fw-bold small mealRating">No rating</span> <span class="small">(28)</span></p>
+                                    <!-- majority of this is hardcoded for now-->
+                                    <p class="p-0 m-0">★★★★★  <span class="fw-bold small mealRating">No rating</span> <span class="small">(28)</span></p>
+                                </div>
                             </div>
+
+                            <!-- nav to separate view of meal details, cook details, and reviews/ratings-->
+                            <ul class="flex-fill text-black col nav nav-pills mt-3" id="stepTab" role="tablist">
+                                <li class="nav-item">
+                                    <button class="nav-link active" id="mealDetailTabID" data-bs-toggle="tab" data-bs-target="#mealDetailTab">Meal Details</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link" id="cookDetailTabID" data-bs-toggle="tab" data-bs-target="#cookDetailTab">Cook Details</button>
+                                </li>
+                                <li class="nav-item">
+                                    <button class="nav-link" id="ReviewsTabID" data-bs-toggle="tab" data-bs-target="#ReviewsTab">Reviews</button>
+                                </li>
+                            </ul>
+
+                            <p type="button" class=" fs-1 close ms-auto p-0 m-0" data-bs-dismiss="modal" id="exitModal">&times;</p>
                         </div>
 
-                        <p type="button" class="fs-1 close ms-auto p-0 m-0" data-bs-dismiss="modal" id="exitModal">&times;</p>
+
                     </div>
 
 <!--                body-->
-                    <div class="modal-body row">
-                        <div class="col-4 p-2">
-                            <!-- image will go here. cook info in LHS column too? -->
-                            <div class="overflow-hidden ratio ratio-16x9">
-                                <img  th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Meal listing image" id="listingImage">
+                    <div class="modal-body tab-content mt-3" id="stepTabContent">
+                        <div class=" tab-pane fade show active" id="mealDetailTab">
+                            <div class="row">
+                                <div class="col-4 p-2">
+                                    <!-- image will go here. cook info in LHS column too? -->
+                                    <div class="overflow-hidden ratio ratio-4x3">
+                                        <img  th:src="@{/images/pasta.png}" class="img-fluid object-fit-cover zoom-effect" alt="Meal listing image" id="listingImage">
+                                    </div>
+
+                                </div>
+
+                                <div class="col-8 p-2">
+                                    <div>
+                                        <h6 class="label">About This Meal</h6>
+                                        <p class="description">No description</p>
+                                    </div>
+
+                                    <div>
+                                        <h6 class="label">Ingredients</h6>
+                                        <p class="ingredients">No ingredients defined</p>
+                                    </div>
+
+                                    <!-- pickup/availability details -->
+                                    <div>
+
+                                        <!-- 3 different columns-->
+                                        <div class="row align-content-center">
+                                            <div class="col border-end border-1">
+                                                <p class="label">Pickup Date</p>
+                                                <p><span class="pickupDate">Date unknown</span></p>
+
+                                            </div>
+
+                                            <div class="col border-end border-1">
+                                                <p class="label">Pickup Times</p>
+                                                <p class="pickupTimes">None available</p>
+                                            </div>
+
+                                            <div class="col">
+                                                <p class="label">Location</p>
+                                                <p class="address">No location set</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col border-end border-1 pt-2 pe-2 mw-75 ">
+                                            <h6 class="label">Dietary Restrictions</h6>
+                                            <div class="dietary">
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col pt-2 mw-25">
+                                            <p class="label">Portions Left</p>
+                                            <p class="portions">Unknown</p>
+                                        </div>
+                                    </div>
+
+                                </div>
                             </div>
 
-                            <div class="d-flex justify-content-evenly">
-                                <div class="pt-2 pe-2 mw-75 ">
-                                    <h6 class="label">Dietary Restrictions</h6>
-                                    <div class="dietary">
+                        </div> <!-- close meals-->
 
-                                    </div>
+                        <div class="tab-pane fade" id="cookDetailTab">
+
+                            <h3 class="text-center">About the Cook</h3>
+                            <div class="pt-1">
+
+                                <div class="">
+                                    <h4 class="cookName fw-bold py-0 pe-2 m-0">Unknown cook name</h4>
+                                    <p class="p-0 m-0 small">★★★★★  <span class="fw-bold cookRating">4.9</span> (28)</p>
                                 </div>
 
-                                <div class="pt-2 mw-25">
-                                    <p class="label">Portions Left</p>
-                                    <p class="portions">Unknown</p>
-                                </div>
+
+                                <p class="pb-1 ">Cuisine specialties: <span class="cookCuisines">No specialties listed</span></p>
+
+                                <p class="cookBio">No cook description.</p>
+
+                                <a class="label text-center fw-bold small"><p>View full profile -> </p></a>
                             </div>
 
                         </div>
 
-                        <div class="col-8 p-2">
-                            <div>
-                                <h6 class="label">About This Meal</h6>
-                                <p class="description">No description</p>
+                        <div class="tab-pane fade" id="reviewsTab">
+
+                            <div class="p-20"> <!-- TODO: when backend implemented, make this th:if-->
+                                <p>There are no reviews for this meal listing.</p>
                             </div>
 
-                            <div>
-                                <h6 class="label">Ingredients</h6>
-                                <p class="ingredients">No ingredients defined</p>
-                            </div>
-
-                            <!-- pickup/availability details -->
-                            <div>
-
-                                <!-- 3 different columns-->
-                                <div class="row align-content-center">
-                                    <div class="col border-end border-1">
-                                        <p class="label">Pickup Date</p>
-                                        <p><span class="pickupDate">Date unknown</span></p>
-
-                                    </div>
-
-                                    <div class="col border-end border-1">
-                                        <p class="label">Pickup Times</p>
-                                        <p class="pickupTimes">None available</p>
-                                    </div>
-
-                                    <div class="col">
-                                        <p class="label">Location</p>
-                                        <p class="address">No location set</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <h6 class="label">About the Cook</h6>
-                                <div class="pt-1">
-                                    <!-- name on RHS + ratings+reviews -->
-                                    <div class="d-flex">
-                                        <p class="cookName fw-bold py-0 pe-2 m-0">Unknown cook name</p>
-                                        <p class="p-0 m-0 small">★★★★★  <span class="fw-bold cookRating">4.9</span> (28)</p>
-                                    </div>
-
-                                    <p class="pb-1 small ">Cuisine specialties: <span class="cookCuisines">No specialties listed</span></p>
-
-                                    <p class="cookBio">No cook description.</p>
-                                </div>
-                            </div>
                         </div>
+
                     </div>
 
                     <div class="modal-footer d-flex justify-content-between">
@@ -119,12 +155,19 @@
                         </div>
 
 
-<!--                        <div sec:authorize="hasRole('ROLE_buyer')">-->
+                        <div sec:authorize="hasRole('buyer')">
                             <button class="btn dashboardPrimaryBtn" type="button"
                                     data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"
                                     aria-controls="offcanvasRight">Order Now
                             </button>
-<!--                        </div>-->
+                        </div>
+
+                        <div sec:authorize="hasRole('admin')">
+                            <form id="deleteListingForm" method="post" onsubmit="return confirm('Delete this listing permanently?');">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                <button class="btn btn-danger" type="submit">Delete</button>
+                            </form>
+                        </div>
                     </div>
 
 

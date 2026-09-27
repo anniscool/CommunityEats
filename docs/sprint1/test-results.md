@@ -18,12 +18,11 @@ These are all test results from all the below subcategories, run via the command
 ### TEMPLATE: insert test file name here
 !(alt text)[../image/image_name_here.png]
 
-###  Create, Update, Delete Meal Listings: Repository Tests (Anna)
-
 <br>
 
-###  Meal Listings: ApiController Tests
-
+###  Meal Listings: ApiController Tests (Create, Update, Delete Meal Listings)
+An image demonstrating the log for the integration tests (listingApiController) can be found below. All test cases pass as of 20/09/2026.
+![listingApiControllerIntegrationTesting.png](../images/listingApiControllerIntegrationTesting.png)
 <br>
 
 ###  Meal Listings: Controller Tests (reading, searching/filtering/sorting meal listings)
@@ -43,7 +42,6 @@ An image demonstrating the log for the tests testing javascript in main.js (for 
 ### User Management: Controller tests (sign up, login, cookProfile, and buyerProfile)
 Sign up controller test: (signUpControllerTest.java)
 ![img.png](../images/signUpControllerTestsScreenshot.png)
-
 
 Cook profile controller test: (cookProfileControllerTest.java)
 ![img.png](../images/cookProfileControllerTestScreenshot.png)
@@ -69,5 +67,10 @@ Returning user repository tests: (returningUserRepositoryTest.java)
 ![../images/BuyerDashControllerTest.png](../images/BuyerDashControllerTest.png)
 
 ### Order and Pickup: Buyer Dashboard Repository Tests
-![../images/BuyerDashRepoTest.png](../images/BuyerDashRepoTest.png)
-Please note: when the whole file is run, or when run through the command line, the tests are shown to fail. However, the tests pass when run individually.
+![../images/BuyerDashRepoTests.png](../images/BuyerDashRepoTests.png)
+
+### Order and Pickup: Cook Dashboard Repository Tests
+![CookDashboardRepositoryTests.java](../images/cookDashboardRepositoryTestResults.png)
+
+### Order and Pickup: Cook Dashboard Controller Tests
+![CookDashboardControllerTests.java](../images/cookDashboardControllerTestResults.png)

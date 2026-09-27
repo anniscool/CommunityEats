@@ -14,11 +14,15 @@ public class CustomAuthenticationSuccessHandler implements AuthenticationSuccess
         String redirectURL = request.getContextPath();
         //if the user loggin in is a cook, they should be directed to the cook dashboard
         if (authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_cook"))) {
-            redirectURL += "/order";
+            redirectURL += "/cookDashboard";
         }
         //if the user logging in is a buyer they should be directed to the cook dashboard
         else if (authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_buyer"))) {
             redirectURL += "/buyerDashboard";
+        }
+
+        else if (authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_admin"))) {
+            redirectURL += "/adminDashboard";
         }
         response.sendRedirect(redirectURL);
     }

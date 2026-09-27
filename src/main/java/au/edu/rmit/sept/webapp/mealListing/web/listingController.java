@@ -1,7 +1,11 @@
 package au.edu.rmit.sept.webapp.mealListing.web;
 
+import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,7 +31,9 @@ public class listingController {
     @Autowired
     private listingRepository listingRepository;
 
-    UserRepository userRepository;
+    @Autowired
+    private ReturningUserRepository userRepo;
+
     //routes cooks to their profile page which has their listings
 
     //routes cooks to 'create meal listing' page
@@ -44,8 +50,13 @@ public class listingController {
 
     @GetMapping("/cooklisting")
     public String listings(Model model){
-        //TODO: change in the future int, but since we just have one cook we use 1
-        model.addAttribute("cookMealListings", listingRepository.getListingsByCookId(1));
+
+        //retrieve userid
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User cook = userRepo.findUserByEmail(email);
+
+        model.addAttribute("cookMealListings", listingRepository.getListingsByCookId(cook.getId()));
         return "mealListing/cookListings.html";
     }
 
