@@ -61,6 +61,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
     const modalPickupTimes = mealModal.querySelector('.pickupTimes');
     const modalMealRating = mealModal.querySelector('.mealRating');
     const modalMealRating2 = mealModal.querySelector('.mealRating2');
+    const modalNumReviews = mealModal.querySelector('.numReviews');
 
     //update modal content
     modalName.textContent=listingName;
@@ -108,6 +109,7 @@ mealModal.addEventListener('show.bs.modal', function (event) {
 
 
     modalReviews.replaceChildren("There are no reviews for this meal listing.");
+    modalNumReviews.textContent= "(0)"; //erase previous review text -- this'll be visible if no reviews.
     //if theres reviews, only then should content be changed
     if (reviews !== null) {
         modalReviews.replaceChildren();
@@ -120,36 +122,55 @@ mealModal.addEventListener('show.bs.modal', function (event) {
         bigReviewDiv.className = "bigReviewDiv";
         //make top div with overall rating + number of reviews + stars
 
-        //create each review here
+        //create each review here. also count number so it can be displayed
+        let numReviews = 0;
         for (const item of reviews) {
             let review = document.createElement("div");
             review.className = "eachReview d-flex";
 
-            let reviewInfo = document.createElement("div");
-            reviewInfo.className = "reviewInfo pe-5";
+            let leftDiv = document.createElement("div");
+            leftDiv.className = "reviewInfo pe-5";
             let reviewName = document.createElement("p");
             reviewName.className = "label";
             reviewName.textContent = item.buyerFirstName + " " + item.buyerLastName;
 
             let reviewDate = document.createElement("p");
-            reviewDate.className="fs-6";
+            reviewDate.className = "fs-6";
             reviewDate.textContent = item.datePosted;
 
-            reviewInfo.appendChild(reviewName);
-            reviewInfo.appendChild(reviewDate);
+            leftDiv.appendChild(reviewName);
+            leftDiv.appendChild(reviewDate);
 
+            //let reviewStarP = document.createElement("p");
+            let rightDiv = document.createElement("div");
+            let reviewStars = document.createElement("p");
+            reviewStars.className="star-rating";
+            reviewStars.style.setProperty("--rating", item.rating);
+            //reviewStarP.appendChild(reviewStars);
 
             let reviewText = document.createElement("p");
             reviewText.textContent = item.review;
 
+            rightDiv.appendChild(reviewStars);
+            rightDiv.appendChild(reviewText);
 
-            review.appendChild(reviewInfo);
-            review.appendChild(reviewText);
+            review.appendChild(leftDiv);
+            review.appendChild(rightDiv);
             bigReviewDiv.appendChild(review);
-        }
 
+            numReviews++;
+            modalNumReviews.textContent= "(" + numReviews + ")";
+        }
         modalReviews.appendChild(bigReviewDiv);  //add all the stuff to dom
     }
+
+    //update the meal's star rating review value
+    const mealStarRating = document.getElementById("starRating");
+    mealStarRating.style.setProperty("--rating", listingMealRating);
+
+    //update the cook's star rating
+    const cookStarRating = document.getElementById("cookStarRating");
+    cookStarRating.style.setProperty("--rating", cookRating);
 
     // ananya's checkout stuff ---------------------------------------------------------
 

@@ -38,6 +38,30 @@
         .bigRatingDiv {
 
         }
+
+        :root {
+            /*--star-size: 60px;*/
+            --star-color: #fff;
+            --star-background: #fc0;
+        }
+
+        .star-rating {
+            --percent: calc(var(--rating) / 5 * 100%);
+            font-family: Times;
+            text-align:left;
+            padding-left:2px;
+            padding-right:2px;
+        }
+
+        .star-rating::before {
+            content: '★★★★★';
+            background:
+                    linear-gradient(90deg, var(--star-background) 0%, var(--star-background) var(--percent), rgba(0,0,0,1) var(--percent), rgba(0,0,0,1) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            font-family: Times;
+        }
     </style>
 </head>
 <body>

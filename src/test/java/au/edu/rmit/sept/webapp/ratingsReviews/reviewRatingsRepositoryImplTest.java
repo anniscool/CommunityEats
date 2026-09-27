@@ -44,7 +44,7 @@ public class reviewRatingsRepositoryImplTest {
     @Test
     void shouldReturnAllReviews() {
         var reviews = repo.getAllReviewRatings();
-        assertEquals(13, reviews.size());
+        assertEquals(19, reviews.size());
     }
 
     @Test
@@ -59,7 +59,7 @@ public class reviewRatingsRepositoryImplTest {
     @Test
     void shouldReturnAllReviewsForOneCook() {
         List<ReviewRating> results = repo.getReviewRatingByCookId(1);
-        assertEquals(results.size(), 10);
+        assertEquals(results.size(), 15);
 
         for (int i = 0 ; i < results.size(); i++) {
             assertEquals(results.get(i).getCookId(), 1);
@@ -69,7 +69,7 @@ public class reviewRatingsRepositoryImplTest {
     @Test
     void shouldReturnAllReviewsFromOneBuyer() {
         List<ReviewRating> results = repo.getReviewRatingByBuyerId(2);
-        assertEquals(results.size(), 7);
+        assertEquals(results.size(), 9);
 
         for (int i = 0 ; i < results.size(); i++) {
             assertEquals(results.get(i).getBuyerId(), 2);
