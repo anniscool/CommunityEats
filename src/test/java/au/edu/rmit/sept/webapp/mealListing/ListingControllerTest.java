@@ -170,6 +170,9 @@ public class ListingControllerTest {
         testPickupTimes.add("17:00:00");
 
         LocalDate dateReleased = LocalDate.of(2026, 10, 10);
+        ArrayList<String> testPickUpDate = new ArrayList<String>();
+        testPickUpDate.add(dateReleased.toString());
+
 
         //create a random listing
         ListingWithCook listing = new ListingWithCook();
@@ -184,7 +187,7 @@ public class ListingControllerTest {
         listing.setCityAddress("Docklands");
         listing.setStateAddress("VIC");
         listing.setPostcodeAddress(3001);
-        listing.setPickupDate(LocalDate.now()); //how to test this
+        listing.setPickupDate(testPickUpDate); //how to test this
         listing.setMealRating(4.00);
         listing.setPickupTimes(testPickupTimes);
         listing.setDateReleased(dateReleased);

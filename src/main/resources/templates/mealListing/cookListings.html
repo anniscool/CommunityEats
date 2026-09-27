@@ -73,6 +73,7 @@
                                 <button class="editBtn" data-bs-toggle="modal" data-bs-target="#cookMealModal"
                                     th:attr="
                                     data-bs-id=${listing.id},
+                                    data-bs-cookId=${listing.cookId},
                                     data-bs-name=${listing.name},
                                     data-bs-price=${listing.price},
                                     data-bs-description=${listing.description},
@@ -91,6 +92,7 @@
                                     <button class="deleteBtn" data-bs-toggle="modal" data-bs-target="#deleteModal"
                                         th:attr="
                                     data-bs-id=${listing.id},
+                                    data-bs-cookId=${listing.cookId},
                                     data-bs-name=${listing.name},
                                     data-bs-price=${listing.price},
                                     data-bs-description=${listing.description},
@@ -114,6 +116,8 @@
                             <div class="d-flex justify-content-between">
                                 <p class="label"></p>
                                 <p class="label" th:text="${listing.price}"></p>
+                                <p class="label" th:text="${listing.cookId}"></p>
+
                             </div>
                         </div>
                         </a>
