@@ -56,40 +56,43 @@ if (mealModal && checkoutSidebar) {
         const cookRating = event.relatedTarget.getAttribute("data-bs-cookRating");
         //console.log(listingIngredients);
 
-        //get modal content
-        const modalName = mealModal.querySelector('.name');
-        const modalPrice = mealModal.querySelector('.price');
-        const modalCuisine = mealModal.querySelector('.cuisine');
-        const modalDescription = mealModal.querySelector('.description');
-        const modalDietary = mealModal.querySelector('.dietary');
-        const modalIngredients = mealModal.querySelector('.ingredients');
-        const modalAddress = mealModal.querySelector('.address');
-        const modalPortions = mealModal.querySelector('.portions');
-        const modalPickupDate = mealModal.querySelector('.pickupDate');
-        const modalCookName = mealModal.querySelector('.cookName');
-        const modalCookBio = mealModal.querySelector('.cookBio');
-        const modalCookRating = mealModal.querySelector('.cookRating');
-        const modalCookCuisines = mealModal.querySelector(".cookCuisines");
-        const modalPickupTimes = mealModal.querySelector('.pickupTimes');
-        const modalMealRating = mealModal.querySelector('.mealRating');
+    //get modal content
+    const modalName = mealModal.querySelector('.name');
+    const modalPrice = mealModal.querySelector('.price');
+    const modalCuisine = mealModal.querySelector('.cuisine');
+    const modalDescription = mealModal.querySelector('.description');
+    const modalDietary = mealModal.querySelector('.dietary');
+    const modalIngredients = mealModal.querySelector('.ingredients');
+    const modalAddress = mealModal.querySelector('.address');
+    const modalPortions = mealModal.querySelector('.portions');
+    const modalPickupDate = mealModal.querySelector('.pickupDate');
+    const modalCookName = mealModal.querySelector('.cookName');
+    const modalCookBio = mealModal.querySelector('.cookBio');
+    const modalCookRating = mealModal.querySelector('.cookRating');
+    const modalCookCuisines = mealModal.querySelector(".cookCuisines");
+    const modalPickupTimes = mealModal.querySelector('.pickupTimes');
+    const modalMealRating = mealModal.querySelector('.mealRating');
+    const modalMealRating2 = mealModal.querySelector('.mealRating2');
+    const modalNumReviews = mealModal.querySelector('.numReviews');
 
-        //update modal content
-        modalName.textContent = listingName;
-        modalPrice.textContent = "Cost per serve: $" + listingPrice.toFixed(2);
-        modalCuisine.textContent = listingCuisine;
-        modalDescription.textContent = listingDescription;
-        //modalDietary.textContent=listingDietary;
-        //Console.log("ingredients " + listingIngredients);
-        modalIngredients.textContent = listingIngredients.slice(1, -1);
-        modalAddress.textContent = listingStreetAddress + ", " + listingCityAddress + " " + listingPostcodeAddress + ", " + listingStateAddress;
-        modalPortions.textContent = listingPortions;
-        modalPickupDate.textContent = listingPickupDate;
-        modalPickupTimes.textContent = listingPickupTimes.slice(1, -1);
-        modalMealRating.textContent = listingMealRating;
+    //update modal content
+    modalName.textContent=listingName;
+    modalPrice.textContent="Cost per serve: $" + listingPrice.toFixed(2);
+    modalCuisine.textContent=listingCuisine;
+    modalDescription.textContent=listingDescription;
+    //modalDietary.textContent=listingDietary;
+    //Console.log("ingredients " + listingIngredients);
+    modalIngredients.textContent=listingIngredients.slice(1, -1);
+    modalAddress.textContent= listingStreetAddress + ", " + listingCityAddress + " " + listingPostcodeAddress + ", " + listingStateAddress;
+    modalPortions.textContent=listingPortions;
+    modalPickupDate.textContent=listingPickupDate;
+    modalPickupTimes.textContent=listingPickupTimes.slice(1, -1);
+    modalMealRating.textContent=listingMealRating;
+    modalMealRating2.textContent=listingMealRating;
 
-        //update image
-        const modalImage = document.getElementById("listingImage");
-        modalImage.src = listingImg;
+    //update image
+    const modalImage = document.getElementById("listingImage");
+    modalImage.src = listingImg;
 
         //update cook information in modal
         modalCookName.textContent = cookFirstName + ' ' + cookLastName;
@@ -97,31 +100,101 @@ if (mealModal && checkoutSidebar) {
         modalCookRating.textContent = cookRating;
         modalCookCuisines.textContent = cookCuisines;
 
-        //update dietary type
-        //remove previous children if another modal was opened
-        modalDietary.replaceChildren();
-        for (let i = 0; i < listingDietary.length; i++) {
-            let dietaryTag = document.createElement("p");
+    //update dietary type
+    //remove previous children if another modal was opened
+   modalDietary.replaceChildren();
+    for (let i = 0 ; i < listingDietary.length; i++) {
+        let dietaryTag = document.createElement("p");
 
-            //style the tag and add the text content
-            dietaryTag.className = 'tag d-inline-block me-1';
-            dietaryTag.textContent = listingDietary[i];
-            console.log("dietary type is " + listingDietary[i]);
+        //style the tag and add the text content
+        dietaryTag.className = 'tag d-inline-block me-1';
+        dietaryTag.textContent = listingDietary[i];
+        //console.log("dietary type is " + listingDietary[i]);
 
             //add it to dom
             modalDietary.appendChild(dietaryTag);
         }
 
+    //sprint 2: dealing with reviews
+    let reviews = event.relatedTarget.getAttribute("data-bs-reviews");
+    const modalReviews = mealModal.querySelector('.reviews');
 
-        // set up the checkout sidebar
-        const mealName = checkoutSidebar.querySelector('.name');
-        const mealID = checkoutSidebar.querySelector('.mealID');
-        const buyerID = checkoutSidebar.querySelector('.buyerID');
-        const mealCost = checkoutSidebar.querySelector('.cost');
-        const id = checkoutSidebar.querySelector('.id');
-        const selectedTime = checkoutSidebar.querySelector('.selectedTime');
-        const totalPrice = checkoutSidebar.querySelector('.totalPrice');
-        const orderQuantity = checkoutSidebar.querySelector('.orderQuantity');
+
+    modalReviews.replaceChildren("There are no reviews for this meal listing.");
+    modalNumReviews.textContent= "(0)"; //erase previous review text -- this'll be visible if no reviews.
+    //if theres reviews, only then should content be changed
+    if (reviews !== null) {
+        modalReviews.replaceChildren();
+        //reviews = reviews.slice(1, -1);
+        //console.log("reviews is "+ reviews);
+        reviews = JSON.parse(reviews); //parse json into object so can be used for array
+
+        //make one big div
+        let bigReviewDiv = document.createElement("div");
+        bigReviewDiv.className = "bigReviewDiv";
+        //make top div with overall rating + number of reviews + stars
+
+        //create each review here. also count number so it can be displayed
+        let numReviews = 0;
+        for (const item of reviews) {
+            let review = document.createElement("div");
+            review.className = "eachReview d-flex";
+
+            let leftDiv = document.createElement("div");
+            leftDiv.className = "reviewInfo pe-5";
+            let reviewName = document.createElement("p");
+            reviewName.className = "label";
+            reviewName.textContent = item.buyerFirstName + " " + item.buyerLastName;
+
+            let reviewDate = document.createElement("p");
+            reviewDate.className = "fs-6";
+            reviewDate.textContent = item.datePosted;
+
+            leftDiv.appendChild(reviewName);
+            leftDiv.appendChild(reviewDate);
+
+            //let reviewStarP = document.createElement("p");
+            let rightDiv = document.createElement("div");
+            let reviewStars = document.createElement("p");
+            reviewStars.className="star-rating";
+            reviewStars.style.setProperty("--rating", item.rating);
+            //reviewStarP.appendChild(reviewStars);
+
+            let reviewText = document.createElement("p");
+            reviewText.textContent = item.review;
+
+            rightDiv.appendChild(reviewStars);
+            rightDiv.appendChild(reviewText);
+
+            review.appendChild(leftDiv);
+            review.appendChild(rightDiv);
+            bigReviewDiv.appendChild(review);
+
+            numReviews++;
+            modalNumReviews.textContent= "(" + numReviews + ")";
+        }
+        modalReviews.appendChild(bigReviewDiv);  //add all the stuff to dom
+    }
+
+        //update the meal's star rating review value
+        const mealStarRating = document.getElementById("starRating");
+        mealStarRating.style.setProperty("--rating", listingMealRating);
+
+        //update the cook's star rating
+        const cookStarRating = document.getElementById("cookStarRating");
+        cookStarRating.style.setProperty("--rating", cookRating);
+
+    // ananya's checkout stuff ---------------------------------------------------------
+
+    // set up the checkout sidebar
+    const mealName = checkoutSidebar.querySelector('.name');
+    const mealID = checkoutSidebar.querySelector('.mealID');
+    const buyerID = checkoutSidebar.querySelector('.buyerID');
+    const mealCost = checkoutSidebar.querySelector('.cost');
+    const id = checkoutSidebar.querySelector('.id');
+    const selectedTime = checkoutSidebar.querySelector('.selectedTime');
+    const totalPrice = checkoutSidebar.querySelector('.totalPrice');
+    const orderQuantity = checkoutSidebar.querySelector('.orderQuantity');
 
         const pickupTimes = listingPickupTimes.slice(1, -1).split(", ");
         const selectDropdown = checkoutSidebar.querySelector('.form-select');
@@ -152,15 +225,15 @@ if (mealModal && checkoutSidebar) {
         console.log("the value of id is " + id.value);
         console.log("the selected time is " + selectDropdown.value);
 
-        selectDropdown.addEventListener("change", function () {
-            selectedTime.value = selectDropdown.value;
-            console.log("the selected time element is updated to " + selectedTime.value);
-        })
+    selectDropdown.addEventListener("change", function () {
+        selectedTime.value=selectDropdown.value;
+        //console.log("the selected time element is updated to " + selectedTime.value);
+    })
 
-        orderQuantity.addEventListener("change", (e) => {
-            totalPrice.value = listingPrice * orderQuantity.value;
-            console.log("the total price is updated to: " + totalPrice.value);
-        })
+    orderQuantity.addEventListener("change", (e) => {
+        totalPrice.value = listingPrice * orderQuantity.value;
+        //console.log("the total price is updated to: " + totalPrice.value);
+    })
 
         //get the csfr tokens
         const csrfToken = document.querySelector('input[name="_csrf"]').value;

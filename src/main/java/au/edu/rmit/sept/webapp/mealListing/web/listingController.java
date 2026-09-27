@@ -3,6 +3,8 @@ package au.edu.rmit.sept.webapp.mealListing.web;
 import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
+import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,6 +26,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.PageImpl;
+import java.util.List;
+import java.util.Map;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 
 @Controller
@@ -33,6 +38,12 @@ public class listingController {
 
     @Autowired
     private ReturningUserRepository userRepo;
+
+    @Autowired
+    private ReviewRatingService reviewRatingService;
+
+    @Autowired
+    private ObjectMapper mapper; //convert reviewRatings to JSON
 
     //routes cooks to their profile page which has their listings
 
@@ -117,8 +128,30 @@ public class listingController {
         model.addAttribute("userSearch", userSearch);
         model.addAttribute("listingSuburbs", listingRepository.getListingSuburbs());
 
+        //pain
+        //https://stackoverflow.com/questions/51500043/mapping-list-of-objects-which-has-a-id-as-a-property-with-a-list-of-ids-lets
+        //https://stackoverflow.com/questions/15786129/converting-java-objects-to-json-with-jackson
+        //pair the listing id's to a list of all reviews for that listing
+        List<ReviewRating> allReviews = reviewRatingService.getAllReviewRatings();
+        Map<Integer, List<ReviewRating>> reviews = allReviews.stream().collect(Collectors.groupingBy(ReviewRating::getListingId));
+
+        //convert object to json so javascript can parse later
+        Map<Integer, String> reviewsJSON = reviews.entrySet().stream().collect(Collectors.toMap(
+            Map.Entry::getKey,
+                entry -> {
+                    try {
+                        return mapper.writeValueAsString(entry.getValue());
+
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+        ));
+        model.addAttribute("reviews", reviewsJSON);
+
         //search data returns here and is used to populate listings. this is used to get the numbers of meal listings
         model.addAttribute("allMealListings", listingRepository.getListingsAndCooks(userSearch));
+
 
         return "mealListing/search.html";
     }

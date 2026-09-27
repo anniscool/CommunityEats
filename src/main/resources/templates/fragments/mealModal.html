@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="mealListing/search.css">
     <script th:src="@{/js/main.js}" defer></script>
     <style>
+
     </style>
 
 </head>
@@ -29,8 +30,8 @@
                                 <div class="d-flex">
                                     <p class="tag cuisine">Other cuisine</p>
 
-                                    <!-- majority of this is hardcoded for now-->
-                                    <p class="p-0 m-0">★★★★★  <span class="fw-bold small mealRating">No rating</span> <span class="small">(28)</span></p>
+                                    <!-- now not hardcoded!-->
+                                    <p class="p-0 m-0"><span class="star-rating" id="starRating"></span>  <span class="fw-bold small mealRating">No rating</span> <span class="small numReviews">(0)</span></p>
                                 </div>
                             </div>
 
@@ -43,7 +44,7 @@
                                     <button class="nav-link" id="cookDetailTabID" data-bs-toggle="tab" data-bs-target="#cookDetailTab">Cook Details</button>
                                 </li>
                                 <li class="nav-item">
-                                    <button class="nav-link" id="ReviewsTabID" data-bs-toggle="tab" data-bs-target="#ReviewsTab">Reviews</button>
+                                    <button class="nav-link" id="ReviewsTabID" data-bs-toggle="tab" data-bs-target="#reviewsTab">Reviews</button>
                                 </li>
                             </ul>
 
@@ -125,7 +126,7 @@
 
                                 <div class="">
                                     <h4 class="cookName fw-bold py-0 pe-2 m-0">Unknown cook name</h4>
-                                    <p class="p-0 m-0 small">★★★★★  <span class="fw-bold cookRating">4.9</span> (28)</p>
+                                    <p class="p-0 m-0"><span class="star-rating" id="cookStarRating"></span>  <span class="fw-bold small cookRating"></span></p>
                                 </div>
 
 
@@ -140,8 +141,13 @@
 
                         <div class="tab-pane fade" id="reviewsTab">
 
-                            <div class="p-20"> <!-- TODO: when backend implemented, make this th:if-->
-                                <p>There are no reviews for this meal listing.</p>
+                            <h3 class="text-center">Ratings and Reviews</h3>
+                            <p>Overall meal rating: <span class="mealRating2"></span>/5 stars</p>
+
+                            <div class="p-20 "> <!-- TODO: when backend implemented, make this th:if-->
+                                <div class="reviews">
+                                    <p>There are no reviews for this meal listing.</p>
+                                </div>
                             </div>
 
                         </div>
