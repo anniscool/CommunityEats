@@ -75,6 +75,9 @@ if (mealModal && checkoutSidebar) {
     const modalMealRating2 = mealModal.querySelector('.mealRating2');
     const modalNumReviews = mealModal.querySelector('.numReviews');
 
+    //to reset when click off modal
+    displayPickup.innerHTML ="";
+
     //parse date and time, i'm not sure of a better method because at the moment this is hardcoded -- anna
     let parseDate = JSON.parse(listingPickupDate);
     parseDate = String.fromCharCode(...parseDate);
