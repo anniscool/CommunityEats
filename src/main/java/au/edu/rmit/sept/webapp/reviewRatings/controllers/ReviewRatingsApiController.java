@@ -13,7 +13,7 @@ import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepositor
 import org.springframework.web.servlet.ModelAndView;
 
 @RestController
-@RequestMapping("/reviewApi") //needs to have different name than the mealListing api
+@RequestMapping("/reviewApi")
 
 public class ReviewRatingsApiController {
 
@@ -48,6 +48,8 @@ public class ReviewRatingsApiController {
         // TODO: change as necessary - idk where to route to
         return new ModelAndView("/buyerDashboard");
     }
+
+
 
 
 }
