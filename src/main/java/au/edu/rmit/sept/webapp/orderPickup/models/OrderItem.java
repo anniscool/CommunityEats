@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.sql.Time;
+import java.util.Date;
 
 @Getter
 @Setter
@@ -19,6 +21,10 @@ public class OrderItem {
     private String itemName;
     private int quantity;
     private BigDecimal unitPrice;
+
+    private Date datePickup;
+    private Time timePickup;
+
     private boolean prepared;
     private int buyerID;                    // for when the order hasn't been placed and still in cart
 
@@ -27,4 +33,5 @@ public class OrderItem {
     public BigDecimal getSubtotal() {
         return unitPrice.multiply(BigDecimal.valueOf(quantity));
     }
+
 }

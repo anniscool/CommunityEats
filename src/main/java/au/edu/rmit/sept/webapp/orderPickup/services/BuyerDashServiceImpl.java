@@ -1,6 +1,7 @@
 package au.edu.rmit.sept.webapp.orderPickup.services;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.Order;
+import au.edu.rmit.sept.webapp.orderPickup.models.OrderItem;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderWithMealCook;
 import au.edu.rmit.sept.webapp.orderPickup.repositories.BuyerDashRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +37,16 @@ public class BuyerDashServiceImpl implements BuyerDashService {
 
     @Override
     public void placeOrder(Order order) {
+        repository.create(order);
+    }
+
+    @Override
+    public void placeOrderItem(OrderItem orderItem) {
+        repository.createOrderItem(orderItem);
+    }
+
+    @Override
+    public void checkoutOrder(Order order) {
         repository.create(order);
     }
 

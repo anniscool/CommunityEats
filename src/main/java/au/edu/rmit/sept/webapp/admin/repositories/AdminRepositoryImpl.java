@@ -30,4 +30,10 @@ public class AdminRepositoryImpl implements AdminRepository {
         String query = "DELETE FROM users WHERE id = ?";
         return jdbcTemplate.update(query, id);
     }
+
+    @Override
+    public int addStrike(int id) {
+        String query = "UPDATE users SET strikes = strikes + 1 WHERE id = ? AND userType <> 'admin'";
+        return jdbcTemplate.update(query, id);
+    }
 }

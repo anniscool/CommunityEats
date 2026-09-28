@@ -109,7 +109,8 @@ if (mealModal && checkoutSidebar) {
     modalMealRating2.textContent=listingMealRating;
 
     //pickup times list per index
-    for (let i = 0; i < dateList.length;i++){
+    for (let i = 0; i < dateList.length;i++) {
+
         const displayPickup = document.getElementById("displayPickup");
         const createDateTime = document.createElement("p");
         //parse to dd/mm/yy format
@@ -212,65 +213,133 @@ if (mealModal && checkoutSidebar) {
         const cookStarRating = document.getElementById("cookStarRating");
         cookStarRating.style.setProperty("--rating", cookRating);
 
+
+
     // ananya's checkout stuff ---------------------------------------------------------
 
-    // set up the checkout sidebar
-    const mealName = checkoutSidebar.querySelector('.name');
-    const mealID = checkoutSidebar.querySelector('.mealID');
-    const buyerID = checkoutSidebar.querySelector('.buyerID');
-    const mealCost = checkoutSidebar.querySelector('.cost');
-    const id = checkoutSidebar.querySelector('.id');
-    const selectedTime = checkoutSidebar.querySelector('.selectedTime');
-    const totalPrice = checkoutSidebar.querySelector('.totalPrice');
-    const orderQuantity = checkoutSidebar.querySelector('.orderQuantity');
+        // set up the checkout sidebar with all the necessary details
+        const mealName = checkoutSidebar.querySelector('.name');
+        const mealID = checkoutSidebar.querySelector('.mealID');
+        const buyerID = checkoutSidebar.querySelector('.buyerID');
+        const mealCost = checkoutSidebar.querySelector('.cost');
+        const unitPrice = checkoutSidebar.querySelector('.unitPrice');
+        const id = checkoutSidebar.querySelector('.id');
+        const selectedTime = checkoutSidebar.querySelector('.selectedTime');
+        const selectedDate = checkoutSidebar.querySelector('#pickDate');
+        const totalPrice = checkoutSidebar.querySelector('.totalPrice');
+        const orderQuantity = checkoutSidebar.querySelector('.orderQuantity');
+        const dtPickup = checkoutSidebar.querySelector('.dtPickup');
+        const itemName = checkoutSidebar.querySelector('.itemName');
 
-        const pickupTimes = listingPickupTimes.slice(1, -1).split(", ");
-        const selectDropdown = checkoutSidebar.querySelector('.form-select');
+        // const pickupTimes = listingPickupTimes.slice(1, -1).split(", ");
+        // //console.log(listingPickupDate);
+        // const pickupDates = listingPickupDate.slice(1, -1).split(", ");
+        // const timeSelect = checkoutSidebar.querySelector('.timePickupSelect');
+        // const dateSelect = checkoutSidebar.querySelector('.datePickupSelect');
+
+        const pickupSelect = checkoutSidebar.querySelector('.pickupSelect');
+
+
+        // date time select
+        pickupSelect.replaceChildren();
+        for (let i = 0; i < dateList.length; i++) {
+            let option = document.createElement("option");
+            //parse to dd/mm/yy format
+            let currDate = new Date(dateList[i]);
+            option.textContent = currDate.toLocaleDateString() + " " + timeList[i];
+            option.value = dateList[i] + " " + timeList[i];
+            pickupSelect.appendChild(option);
+        }
 
         // get rid of the old times for the previous listing
-        selectDropdown.replaceChildren();
-        // dynamically populate with the times for this listing
-        pickupTimes.forEach(time => {
-            let option = document.createElement("option");
-            option.value = time;
-            option.textContent = time;
-            selectDropdown.appendChild(option);
-        })
+        // timeSelect.replaceChildren();
+        // // dynamically populate with the times for this listing
+        // pickupTimes.forEach(time => {
+        //     let option = document.createElement("option");
+        //     option.value = time;
+        //     option.textContent = time;
+        //     timeSelect.appendChild(option);
+        // })
+        //
+        // //selectedDate.valueAsDate = new Date(listingPickupDate);
+        // // get rid of the old dates for the previous listing
+        // dateSelect.replaceChildren();
+        // // dynamically populate with the dates for this listing
+        // listingPickupDate.forEach(date => {
+        //     let option = document.createElement("option");
+        //     option.value = date;
+        //     option.textContent = date;
+        //     dateSelect.appendChild(option);
+        // })
 
+        // set up the quantity being ordered
         orderQuantity.value = 1;
+        // define the max to be the listing portions
+        orderQuantity.setAttribute("max", listingPortions);
+        // reflect the quantity in the total price
         totalPrice.value = listingPrice * orderQuantity.value;
         console.log("the total price is " + totalPrice.value);
 
 
-        // change hardcoded values in the controller
-        buyerID.value = 2;
-        mealID.value = parseInt(listingID);
-        console.log("meal Id on checkout: " + mealID);
-        mealName.textContent = listingName;
-        mealCost.textContent = "Cost per serve: $" + String(listingPrice.toFixed(2));
-        id.value = BigInt(123456789);                             // this is the mock order id which must be a long in Java
-        selectedTime.value = selectDropdown.value;
+        // hardcoded / set values
+        buyerID.value = 2;                          // changed later in the controller
+        mealID.value = parseInt(listingID);         // set the mealID
+        id.value = BigInt(123456789);         // mock set the order item id
+        unitPrice.value = listingPrice;
+        console.log("the unit price is " + unitPrice.value);
+        console.log("the type of unit price is " + typeof unitPrice.value);
         console.log("the value of id is " + id.value);
-        console.log("the selected time is " + selectDropdown.value);
+        console.log("meal Id on checkout: " + mealID.value);
 
-    selectDropdown.addEventListener("change", function () {
-        selectedTime.value=selectDropdown.value;
-        //console.log("the selected time element is updated to " + selectedTime.value);
-    })
 
-    orderQuantity.addEventListener("change", (e) => {
-        totalPrice.value = listingPrice * orderQuantity.value;
-        //console.log("the total price is updated to: " + totalPrice.value);
-    })
+        mealName.textContent = listingName;
+        mealName.value = listingName;
+        itemName.value = listingName;
+        console.log(itemName.value);
+        mealCost.textContent = "Cost per serve: $" + String(listingPrice.toFixed(2));
 
-        //get the csfr tokens
+        dtPickup.value = pickupSelect.value;
+        // selectedTime.value = String(pickupSelect.value).split(" ").at(1);
+        // selectedDate.value = String(pickupSelect.value).split(" ").at(0);
+
+        // console.log("the selected time is " + selectedTime.value);
+        // console.log("the selected date is " + selectedDate.value);
+
+        pickupSelect.addEventListener("change", function () {
+            // selectedTime.value = String(pickupSelect.value).split(" ").at(1);
+            // selectedDate.value = String(pickupSelect.value).split(" ").at(0);
+            // selectedTime.value = timeList[pickupSelect.value];
+            // selectedDate.value = dateList[pickupSelect.value];
+
+            dtPickup.value = pickupSelect.value;
+
+            // console.log("the selected time has changed to " + selectedTime.value);
+            // console.log("the selected date has changed to " + selectedDate.value);
+        })
+
+        // timeSelect.addEventListener("change", function () {
+        //     selectedTime.value = timeSelect.value;
+        //     console.log("the selected time element is updated to " + selectedTime.value);
+        // })
+        //
+        // dateSelect.addEventListener("change", function () {
+        //     selectedDate.value = dateSelect.value;
+        //     console.log("the selected date element is updated to " + selectedDate.value);
+        // })
+
+        orderQuantity.addEventListener("change", (e) => {
+            totalPrice.value = listingPrice * orderQuantity.value;
+            console.log("the total price is updated to: " + totalPrice.value);
+        })
+
+        // get the CSRF tokens
         const csrfToken = document.querySelector('input[name="_csrf"]').value;
         const csrfParam = document.querySelector('input[name="_csrf"]').getAttribute('name');
 
         // submit the form
-        const form = mealModal.querySelector('#checkout');
+        const form = mealModal.querySelector('#cart');
         if (form) {
-            form.action = `/buyerDashboard/order/new?${csrfParam}=${csrfToken}`;
+            form.action = `/buyerDashboard/order/cart/new?${csrfParam}=${csrfToken}`;
         }
 
     });

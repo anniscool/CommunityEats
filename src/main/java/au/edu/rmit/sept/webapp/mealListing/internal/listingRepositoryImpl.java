@@ -33,6 +33,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Map;
+import java.util.Optional;
 
 //function: implement all the operations to the database.
 @Repository
@@ -328,6 +329,14 @@ public class listingRepositoryImpl implements listingRepository{
             }
         }, id);
         return allListingsList;
+    }
+
+    @Override
+    public Optional<Integer> getCookIdByListingId(int id) {
+
+        List<Integer> ids = jdbcTemplate.queryForList("select cookID from listings where id = ?", Integer.class, id);
+
+        return ids.stream().findFirst();
     }
 
 
