@@ -78,48 +78,48 @@ public class reviewRatingsRepositoryImplTest {
         }
     }
 
-    //ananya's tests
+    // ananya's tests  -----------------------------------------------------------------
     @Test
     void shouldDeleteReviewById() {
-        assertEquals(13, repo.getAllReviewRatings().size());
+        assertEquals(19, repo.getAllReviewRatings().size());
         repo.deleteReviewById(13);
         assertNull(repo.getReviewRatingById(13).getReview());
-        assertEquals(13, repo.getAllReviewRatings().size());
+        assertEquals(19, repo.getAllReviewRatings().size());
     }
 
     @Test
     void shouldNotDeleteReviewByIdOlderThanWeekOld() {
-        assertEquals(13, repo.getAllReviewRatings().size());
+        assertEquals(19, repo.getAllReviewRatings().size());
         assertThrows(RuntimeException.class, () -> repo.deleteReviewById(1));
-        assertEquals(13, repo.getAllReviewRatings().size());
+        assertEquals(19, repo.getAllReviewRatings().size());
     }
 
     @Test
     void shouldNotDeleteReviewByInvalidId() {
-        assertEquals(13, repo.getAllReviewRatings().size());
+        assertEquals(19, repo.getAllReviewRatings().size());
         assertThrows(RuntimeException.class, () -> repo.deleteReviewById(-200));
-        assertEquals(13, repo.getAllReviewRatings().size());
+        assertEquals(19, repo.getAllReviewRatings().size());
     }
 
     @Test
     void shouldDeleteRatingById() {
-        assertEquals(13, repo.getAllReviewRatings().size());
+        assertEquals(19, repo.getAllReviewRatings().size());
         repo.deleteRatingById(13);
-        assertEquals(12, repo.getAllReviewRatings().size());
+        assertEquals(18, repo.getAllReviewRatings().size());
     }
 
     @Test
     void shouldNotDeleteRatingByIdOlderThanWeekOld() {
-        assertEquals(13, repo.getAllReviewRatings().size());
+        assertEquals(19, repo.getAllReviewRatings().size());
         assertThrows(RuntimeException.class, () -> repo.deleteRatingById(1));
-        assertEquals(13, repo.getAllReviewRatings().size());
+        assertEquals(19, repo.getAllReviewRatings().size());
     }
 
     @Test
     void shouldNotDeleteRatingByInvalidId() {
-        assertEquals(13, repo.getAllReviewRatings().size());
+        assertEquals(19, repo.getAllReviewRatings().size());
         assertThrows(RuntimeException.class, () -> repo.deleteRatingById(-200));
-        assertEquals(13, repo.getAllReviewRatings().size());
+        assertEquals(19, repo.getAllReviewRatings().size());
     }
 
     //Anna's update test
