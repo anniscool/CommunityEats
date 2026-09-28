@@ -37,10 +37,10 @@ public class reviewRatingsRepositoryImplTest {
     void shouldReturnOneReviewById() {
         ReviewRating test = repo.getReviewRatingById(1);
 
-        assertEquals(test.getReview(), "Absolutely delicious! The chicken was tender and full of flavour.");
-        assertEquals(test.getRating(), 5);
-        assertEquals(test.getDatePosted(), LocalDate.of(2026, 9, 11));
-        assertEquals(test.getOrderId(), 1001);
+        assertEquals("Absolutely delicious! The chicken was tender and full of flavour.", test.getReview());
+        assertEquals(5, test.getRating());
+        assertEquals(LocalDate.of(2026, 9, 11), test.getDatePosted());
+        assertEquals(1001, test.getOrderId());
     }
 
     @Test
@@ -52,29 +52,29 @@ public class reviewRatingsRepositoryImplTest {
     @Test
     void shouldReturnAllReviewsForOneListing() {
         List<ReviewRating> results = repo.getReviewRatingsByMealId(1);
-        assertEquals(results.size(), 2);
-        assertEquals(results.get(0).getListingId(), 1);
-        assertEquals(results.get(1).getListingId(), 1);
+        assertEquals(2, results.size());
+        assertEquals(1, results.get(0).getListingId());
+        assertEquals(1, results.get(1).getListingId());
 
     }
 
     @Test
     void shouldReturnAllReviewsForOneCook() {
         List<ReviewRating> results = repo.getReviewRatingByCookId(1);
-        assertEquals(results.size(), 15);
+        assertEquals(15, results.size());
 
         for (int i = 0 ; i < results.size(); i++) {
-            assertEquals(results.get(i).getCookId(), 1);
+            assertEquals(1, results.get(i).getCookId());
         }
     }
 
     @Test
     void shouldReturnAllReviewsFromOneBuyer() {
         List<ReviewRating> results = repo.getReviewRatingByBuyerId(2);
-        assertEquals(results.size(), 9);
+        assertEquals(9, results.size());
 
         for (int i = 0 ; i < results.size(); i++) {
-            assertEquals(results.get(i).getBuyerId(), 2);
+            assertEquals(2, results.get(i).getBuyerId());
         }
     }
 
