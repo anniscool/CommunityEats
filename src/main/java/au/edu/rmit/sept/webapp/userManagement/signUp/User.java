@@ -52,6 +52,8 @@ public class User {
 
     private float rating;
 
+    private int strikes;
+
     private String street;
 
     @Pattern(regexp = "^$|^[0-9]{4}$", message = "Enter a valid 4 digit postcode.")
