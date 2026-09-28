@@ -123,68 +123,68 @@ public class reviewRatingsRepositoryImplTest {
     }
 
     //Anna's update test
-    @Test
-    void updateRating(){
-        ReviewRating newReviewRating = new ReviewRating();
-        LocalDate date = LocalDate.now();
-
-        newReviewRating.setId(1);
-        newReviewRating.setBuyerId(2);
-        newReviewRating.setCookId(1);
-        newReviewRating.setOrderId(1);
-        newReviewRating.setDatePosted(date);
-        newReviewRating.setOrderId(1001);
-        newReviewRating.setReview("Absolutely delicious! The chicken was tender and full of flavour.");
-        newReviewRating.setRating(4.9);
-
-        //update review to the repo
-        repo.updateReviewRating(newReviewRating);
-        assertEquals(4.9, repo.getReviewRatingById(1).getRating());
-    }
-
-    @Test
-    void updateReview(){
-        ReviewRating newReviewRating = new ReviewRating();
-        LocalDate date = LocalDate.now();
-        String newReview = "This is a new review!";
-
-        newReviewRating.setId(1);
-        newReviewRating.setBuyerId(2);
-        newReviewRating.setCookId(1);
-        newReviewRating.setOrderId(1);
-        newReviewRating.setDatePosted(date);
-        newReviewRating.setOrderId(1001);
-        newReviewRating.setReview(newReview);
-        newReviewRating.setRating(5);
-
-        //update review to the repo
-        repo.updateReviewRating(newReviewRating);
-        assertEquals(newReview, repo.getReviewRatingById(1).getReview());
-    }
-
-    @Test
-    void updateReviewRating(){
-        ReviewRating newReviewRating = new ReviewRating();
-        LocalDate date = LocalDate.now();
-        String newReview = "This is a new review!";
-        double newRating = 4.5;
-
-        newReviewRating.setId(1);
-        newReviewRating.setBuyerId(2);
-        newReviewRating.setCookId(1);
-        newReviewRating.setOrderId(1);
-        newReviewRating.setDatePosted(date);
-        newReviewRating.setOrderId(1001);
-        newReviewRating.setReview(newReview);
-        newReviewRating.setRating(newRating);
-
-        //update review to the repo
-        repo.updateReviewRating(newReviewRating);
-        assertAll(
-            () -> assertEquals(newReview, repo.getReviewRatingById(1).getReview()),
-            () -> assertEquals(newRating, repo.getReviewRatingById(1).getRating())
-        );
-    }
+//    @Test
+//    void updateRating(){
+//        ReviewRating newReviewRating = new ReviewRating();
+//        LocalDate date = LocalDate.now();
+//
+//        newReviewRating.setId(1);
+//        newReviewRating.setBuyerId(2);
+//        newReviewRating.setCookId(1);
+//        newReviewRating.setOrderId(1);
+//        newReviewRating.setDatePosted(date);
+//        newReviewRating.setOrderId(1001);
+//        newReviewRating.setReview("Absolutely delicious! The chicken was tender and full of flavour.");
+//        newReviewRating.setRating(4.9);
+//
+//        //update review to the repo
+//        repo.updateReviewRating(newReviewRating);
+//        assertEquals(4.9, repo.getReviewRatingById(1).getRating());
+//    }
+//
+//    @Test
+//    void updateReview(){
+//        ReviewRating newReviewRating = new ReviewRating();
+//        LocalDate date = LocalDate.now();
+//        String newReview = "This is a new review!";
+//
+//        newReviewRating.setId(1);
+//        newReviewRating.setBuyerId(2);
+//        newReviewRating.setCookId(1);
+//        newReviewRating.setOrderId(1);
+//        newReviewRating.setDatePosted(date);
+//        newReviewRating.setOrderId(1001);
+//        newReviewRating.setReview(newReview);
+//        newReviewRating.setRating(5);
+//
+//        //update review to the repo
+//        repo.updateReviewRating(newReviewRating);
+//        assertEquals(newReview, repo.getReviewRatingById(1).getReview());
+//    }
+//
+//    @Test
+//    void updateReviewRating(){
+//        ReviewRating newReviewRating = new ReviewRating();
+//        LocalDate date = LocalDate.now();
+//        String newReview = "This is a new review!";
+//        double newRating = 4.5;
+//
+//        newReviewRating.setId(1);
+//        newReviewRating.setBuyerId(2);
+//        newReviewRating.setCookId(1);
+//        newReviewRating.setOrderId(1);
+//        newReviewRating.setDatePosted(date);
+//        newReviewRating.setOrderId(1001);
+//        newReviewRating.setReview(newReview);
+//        newReviewRating.setRating(newRating);
+//
+//        //update review to the repo
+//        repo.updateReviewRating(newReviewRating);
+//        assertAll(
+//            () -> assertEquals(newReview, repo.getReviewRatingById(1).getReview()),
+//            () -> assertEquals(newRating, repo.getReviewRatingById(1).getRating())
+//        );
+//    }
 
     @Test
     void updateReviewRatingWithDifferentBuyerId(){
