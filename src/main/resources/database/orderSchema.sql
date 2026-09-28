@@ -28,6 +28,11 @@ CREATE TABLE OrderItems (
     prepared BOOLEAN NOT NULL DEFAULT FALSE,
 
 
+    -- set the pickup dates and times
+    datePickup DATE NOT NULL DEFAULT CURRENT_DATE(),
+    timePickup TIME NOT NULL DEFAULT CURRENT_TIME(),
+
+
     FOREIGN KEY (orderID)
         REFERENCES Orders(id)
         ON DELETE CASCADE,
