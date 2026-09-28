@@ -12,6 +12,7 @@ import java.util.List;
 import au.edu.rmit.sept.webapp.mealListing.internal.ListingWithCook;
 import au.edu.rmit.sept.webapp.mealListing.internal.SearchFilterSort;
 import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
+import java.util.Optional;
 
 @Controller
 public class adminController {
@@ -37,10 +38,17 @@ public class adminController {
         return "admin/adminDashboard.html";
     }
 
-    //delete an inappropriate meal listing
+    //delete an inappropriate meal listing + strike the cook who posted it
     @PostMapping("/admin/listing/delete/{id}")
     public String deleteListing(@PathVariable int id) {
+
+        //look up the author by listing idn before deleitng
+        Optional<Integer> cookId = listingRepository.getCookIdByListingId(id);
+
         listingRepository.deleteByListingId(id);
+
+        cookId.ifPresent(cook -> adminRepository.addStrike(cook));
+
         return "redirect:/adminDashboard";
     }
 
@@ -49,4 +57,13 @@ public class adminController {
         adminRepository.deleteUser(id);
         return "redirect:/adminDashboard";
     }
+
+    //manually give a user a strike
+    @PostMapping("/admin/user/strike/{id}")
+    public String strikeUser(@PathVariable int id) {
+
+        adminRepository.addStrike(id);
+        return "redirect:/adminDashboard";
+    }
+
 }
