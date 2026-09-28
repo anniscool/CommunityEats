@@ -19,4 +19,8 @@ public class ReviewRating {
     private long orderItemId;
     private int listingId;
     private LocalDate datePosted;
+
+    //these are received via join
+    private String buyerFirstName;
+    private String buyerLastName;
 }
