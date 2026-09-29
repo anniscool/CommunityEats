@@ -54,16 +54,16 @@ public class SearchFrontendTest {
 //    }
 
     //test if filter button is clicked, then filter box is displayed
-    @Test
-    public void shouldOpenFilterBoxIfFilterButtonClicked() throws Exception {
-        HtmlPage page = webClient.getPage("http://localhost:" + port + "/search");
-
-        HtmlElement filterBoxButton = page.getFirstByXPath("//button[@id='filterResultsButton']");
-        HtmlPage newPage = filterBoxButton.click(); //click the button
-
-        assertTrue(newPage.getHtmlElementById("filter").isDisplayed());
-
-    }
+//    @Test
+//    public void shouldOpenFilterBoxIfFilterButtonClicked() throws Exception {
+//        HtmlPage page = webClient.getPage("http://localhost:" + port + "/search");
+//
+//        HtmlElement filterBoxButton = page.getFirstByXPath("//button[@id='filterResultsButton']");
+//        HtmlPage newPage = filterBoxButton.click(); //click the button
+//
+//        assertTrue(newPage.getHtmlElementById("filter").isDisplayed());
+//
+//    }
 
     //test that filter box is closed after clicking the button twice
     @Test

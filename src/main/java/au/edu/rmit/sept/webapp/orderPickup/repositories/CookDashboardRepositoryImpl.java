@@ -324,6 +324,8 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
                 rs.getString("itemName"),
                 rs.getInt("quantity"),
                 rs.getBigDecimal("unitPrice"),
+                rs.getDate("datePickup"),
+                rs.getTime("timePickup"),
                 rs.getBoolean("prepared"),
 
                 rs.getInt("buyerID")
