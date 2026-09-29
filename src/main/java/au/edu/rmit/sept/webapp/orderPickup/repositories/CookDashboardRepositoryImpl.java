@@ -298,8 +298,7 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
                 rs.getString("orderStatus"),
                 rs.getString("cookStatus"),
 
-                // quantity now comes from all OrderItems
-                rs.getInt("totalQuantity"),
+                rs.getInt("quantity"),
 
                 rs.getDate("pickupDate"),
                 rs.getTime("pickupTime"),
@@ -307,8 +306,7 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
                 rs.getDouble("total"),
 
                 // order can now contain multiple listings,
-                // so there is no single mealID anymore.
-                rs.getInt("mealID"),
+                // so there is no single mealID anymore
                 rs.getInt("buyerID"),
                 rs.getTime("completedAt")
         );
@@ -326,7 +324,11 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
                 rs.getString("itemName"),
                 rs.getInt("quantity"),
                 rs.getBigDecimal("unitPrice"),
-                rs.getBoolean("prepared")
+                rs.getDate("datePickup"),
+                rs.getTime("timePickup"),
+                rs.getBoolean("prepared"),
+
+                rs.getInt("buyerID")
         );
     }
 }

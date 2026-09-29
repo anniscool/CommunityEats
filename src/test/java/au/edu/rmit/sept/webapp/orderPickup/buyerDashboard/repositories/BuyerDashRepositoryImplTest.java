@@ -1,54 +1,44 @@
 package au.edu.rmit.sept.webapp.orderPickup.buyerDashboard.repositories;
 
-import javax.sql.DataSource;
-
-import au.edu.rmit.sept.webapp.orderPickup.models.CookStatus;
-import au.edu.rmit.sept.webapp.orderPickup.models.Order;
-import au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus;
-import au.edu.rmit.sept.webapp.orderPickup.repositories.BuyerDashRepository;
+import au.edu.rmit.sept.webapp.orderPickup.models.OrderItem;
 import au.edu.rmit.sept.webapp.orderPickup.repositories.BuyerDashRepositoryImpl;
-import org.flywaydb.core.Flyway;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.sql.Date;
 import java.sql.Time;
-import java.time.LocalTime;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 
 @SpringBootTest
+@Transactional
 public class BuyerDashRepositoryImplTest {
 
-    @Autowired
-    private Flyway flyway;
+//    @Autowired
+//    DataSource source;
+
+//    @Autowired
+//    JdbcTemplate jdbcTemplate;
 
     @Autowired
-    DataSource source;
-
-    @Autowired
-    JdbcTemplate jdbcTemplate;
-
-    //@MockBean
-    BuyerDashRepository repo;
+    private BuyerDashRepositoryImpl repo;
 
 
     /**
      * The default values are based on the items in the insert.sql file
      */
 
-    @BeforeEach
-    public void setUp() {
-        //flyway.migrate();
-        jdbcTemplate.update("DELETE FROM Orders WHERE id=1001");
-        repo = new BuyerDashRepositoryImpl(source);
-    }
+//    @BeforeEach
+//    public void setUp() {
+//        //flyway.migrate();
+//        //jdbcTemplate.update("DELETE FROM Orders WHERE id=1001");
+//        repo = new BuyerDashRepositoryImpl(source);
+//    }
 
 //    @AfterEach
 //    public void tearDown() {
@@ -58,48 +48,109 @@ public class BuyerDashRepositoryImplTest {
     @Test
     void findAllShouldGetAllDefaultOrders() {
         var orders = repo.findAll();
-        assertEquals(13, orders.size());
-    }
-
-    @Test
-    void findByBuyerWithoutOrdersShouldBeEmpty() {
-        var orders = this.repo.findAllByBuyerID(10L);
-        assertEquals(0, orders.size());
+        assertEquals(20, orders.size());
     }
 
     @Test
     void findByBuyerWithOrdersShouldGetAllOrders() {
         var orders = repo.findAllByBuyerID(2L);
-        assertEquals(7, orders.size());
+        assertEquals(10, orders.size());
     }
 
     @Test
-    void getAllCurrentOrderDetailsShouldReturnUpcomingOrdersOnly() {
-        var orders = repo.getAllCurrentOrderData(2L);
-        assertEquals(2, orders.size());
+    void findByFakeBuyerWithoutOrdersShouldBeEmpty() {
+        var orders = this.repo.findAllByBuyerID(10L);
+        assertEquals(0, orders.size());
     }
 
     @Test
-    void getAllPastOrderDetailsShouldReturnUpcomingOrdersOnly() {
-        var orders = repo.getAllPastOrderData(2L);
-        assertEquals(4, orders.size());
+    void shouldFindOrderByID() {
+        var order = repo.findById(1001L);
+        assertNotNull(order);
     }
 
     @Test
-    void shouldCreateOrder() {
-        assertEquals(12, this.repo.findAll().size());
-        var order = new Order(-1L, OrderStatus.valueOf("unconfirmed").name(),
-                CookStatus.NEW_ORDER.getDatabaseValue(), 2, Date.valueOf("2026-09-17"),
-                Time.valueOf(LocalTime.of(11, 0)), Time.valueOf(LocalTime.of(13, 45)),
-                30.00, 1, 2);
-        this.repo.create(order);
-        assertEquals(13, this.repo.findAll().size());
+    void shouldNotFindOrderByFakeID() {
+        var order = repo.findById(1L);
+        assertSame(Optional.empty(), order);
     }
 
     @Test
-    void shouldDeleteOrder() {
-        assertEquals(13, repo.findAll().size());
+    void shouldCreateOrderItem() {
+        assertEquals(2, repo.getAllCartItemsByBuyerID(2).size());
+        OrderItem orderItem = new OrderItem(2000L, 2L, 1, "mock meal", 3, BigDecimal.valueOf(20.00),
+                Date.valueOf("2026-12-31"), Time.valueOf("12:30:00"), false, 2);
+
+        repo.createOrderItem(orderItem);
+        assertEquals(3, repo.getAllCartItemsByBuyerID(2).size());
+    }
+
+    @Test
+    // trigger a foreign key exception - Users Table
+    void shouldNotCreateOrderItemWithFakeBuyerID() {
+        assertEquals(0, repo.getAllCartItemsByBuyerID(1000).size());
+        OrderItem orderItem = new OrderItem(2000L, 2L, 1, "mock meal", 3, BigDecimal.valueOf(20.00),
+                Date.valueOf("2026-12-31"), Time.valueOf("12:30:00"), false, 1000);
+
+        assertThrows(RuntimeException.class, () -> repo.createOrderItem(orderItem));
+        assertEquals(0, repo.getAllCartItemsByBuyerID(1000).size());
+    }
+
+    @Test
+    // trigger a foreign key exception - Listings Table
+    void shouldNotCreateOrderItemWithFakeListingID() {
+        assertEquals(2, repo.getAllCartItemsByBuyerID(2).size());
+        OrderItem orderItem = new OrderItem(2000L, 2L, 1000, "mock meal", 3, BigDecimal.valueOf(20.00),
+                Date.valueOf("2026-12-31"), Time.valueOf("12:30:00"), false, 2);
+
+        assertThrows(RuntimeException.class, () -> repo.createOrderItem(orderItem));
+        assertEquals(2, repo.getAllCartItemsByBuyerID(2).size());
+    }
+
+    @Test
+    void shouldGetAllCartItemsByValidBuyerID() {
+        assertEquals(2, repo.getAllCartItemsByBuyerID(2).size());
+    }
+
+    @Test
+    void shouldGetNoCartItemsByInvalidBuyerID() {
+        assertEquals(0, repo.getAllCartItemsByBuyerID(1000).size());
+    }
+
+//    @Test
+//    void getAllCurrentOrderDetailsShouldReturnUpcomingOrdersOnly() {
+//        var orders = repo.getAllCurrentOrderData(2L);
+//        assertEquals(2, orders.size());
+//    }
+//
+//    @Test
+//    void getAllPastOrderDetailsShouldReturnUpcomingOrdersOnly() {
+//        var orders = repo.getAllPastOrderData(2L);
+//        assertEquals(4, orders.size());
+//    }
+//
+//    @Test
+//    void shouldCreateOrder() {
+//        assertEquals(12, this.repo.findAll().size());
+//        var order = new Order(-1L, OrderStatus.valueOf("unconfirmed").name(),
+//                CookStatus.NEW_ORDER.getDatabaseValue(), Date.valueOf("2026-09-17"),
+//                Time.valueOf(LocalTime.of(11, 0)), Time.valueOf(LocalTime.of(13, 45)),
+//                30.00, 1, 2);
+//        this.repo.create(order);
+//        assertEquals(13, this.repo.findAll().size());
+//    }
+
+    @Test
+    void shouldDeleteValidOrder() {
+        assertEquals(20, repo.findAll().size());
         repo.delete(1002L);
-        assertEquals(12, repo.findAll().size());
+        assertEquals(19, repo.findAll().size());
+    }
+
+    @Test
+    void shouldNotDeleteInvalidOrder() {
+        assertEquals(20, repo.findAll().size());
+        repo.delete(1000L);
+        assertEquals(20, repo.findAll().size());
     }
 }

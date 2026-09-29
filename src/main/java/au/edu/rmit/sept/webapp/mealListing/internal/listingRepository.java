@@ -9,6 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 
 //declare all the operations to the database
 public interface listingRepository {
@@ -20,4 +21,7 @@ public interface listingRepository {
     int deleteByListingId(int id);
     List<Listing> getListingsByCookId(int id);
     List<String> getListingSuburbs();
+    List<String> getListingCuisines();
+
+    Optional<Integer> getCookIdByListingId(int id);
 }

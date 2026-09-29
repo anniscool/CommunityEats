@@ -36,13 +36,13 @@ public class Listing {
     private String stateAddress;
 
     //extra
-    private LocalDate pickupDate;
+    private List<String> pickupDate;
     private List<String> pickupTimes; //temporary for now, store as LocalTime laters
     private LocalDate dateReleased;
     private double mealRating;
 
     //status
 
-    //Cook ID ??
-    private int cookID;
+    //Changed to cookId as lombok only recognises camel case -- avoid having two capital letters at the end
+    private int cookId;
 }

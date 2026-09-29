@@ -21,7 +21,7 @@
 - https://docs.spring.io/spring-security/reference/api/java/org/springframework/security/config/annotation/web/configurers/LogoutConfigurer.html
 - https://spring.io/guides/gs/securing-web
   
-# hannah’s references:
+# hannah’s sprint 1 references:
 - https://www.baeldung.com/junit-assert-exception
 - https://spring.io/guides/gs/handling-form-submission
 - https://medium.com/@AlexanderObregon/handling-form-submissions-with-spring-boot-using-thymeleaf-30dd41dda76d
@@ -36,6 +36,9 @@
 - https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html
 - https://htmlunit.sourceforge.io/webclient.html
 - https://htmlunit.sourceforge.io/apidocs/org/htmlunit/html/HtmlPage.html
+
+# Hannah's sprint 2 references:
+- https://stackoverflow.com/questions/77103839/css-how-to-partially-fill-a-star-with-colors
 
 # shravani's references:
 - https://spring.io/guides/gs/handling-form-submission

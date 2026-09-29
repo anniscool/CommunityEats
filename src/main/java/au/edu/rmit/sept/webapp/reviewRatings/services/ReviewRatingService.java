@@ -1,0 +1,17 @@
+package au.edu.rmit.sept.webapp.reviewRatings.services;
+
+import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
+
+import java.util.List;
+
+public interface ReviewRatingService {
+    int addReviewRating(ReviewRating reviewRatings);
+    List<ReviewRating> getAllReviewRatings();
+    String updateReviewRating(ReviewRating reviewRating);
+    void deleteRatingById(int id);
+    void deleteReviewById(int id);
+    List<ReviewRating> getReviewRatingByCookId(int id);
+    List<ReviewRating> getReviewRatingByBuyerId(int id);
+    List<ReviewRating> getReviewRatingsByMealId(int id);
+    ReviewRating getReviewRatingById(int id);
+}

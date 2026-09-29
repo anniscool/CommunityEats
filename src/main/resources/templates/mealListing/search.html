@@ -5,10 +5,21 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="mealListing/search.css">
-    <script th:src="@{/js/main.js}" defer></script>
+
     <title>CommunityEats | Search </title>
 
     <style>
+        .bigRatingDiv {
+
+        }
+        .eachReview {
+            border: 1px solid var(--peach);
+            border-radius: 6px;
+            padding: 30px;
+            margin-top: 2px;
+            margin-bottom: 10px;
+        }
+
         h6 {
             color: var(--dark-green);
             font-weight: bold;
@@ -22,6 +33,34 @@
             background-color: var(--offwhite-yellow);
             padding: 0px;
             margin: 0px;
+        }
+
+        .bigRatingDiv {
+
+        }
+
+        :root {
+            /*--star-size: 60px;*/
+            --star-color: #fff;
+            --star-background: #fc0;
+        }
+
+        .star-rating {
+            --percent: calc(var(--rating) / 5 * 100%);
+            font-family: Times;
+            text-align:left;
+            padding-left:2px;
+            padding-right:2px;
+        }
+
+        .star-rating::before {
+            content: '★★★★★';
+            background:
+                    linear-gradient(90deg, var(--star-background) 0%, var(--star-background) var(--percent), rgba(0,0,0,1) var(--percent), rgba(0,0,0,1) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            font-family: Times;
         }
     </style>
 </head>
@@ -181,9 +220,14 @@
                 <!-- wrapper div to put col on, so that margin around mealCards doesn't mess up bootstrap-->
                 <div class="col" th:each="listing : ${pagedMealListings.content}">
                     <div class="mealCard border border-1 rounded-2" >
+
+                        <!-- onclick of each one, call getReviewById and send as attribute -->
+                        <!-- data-bs-reviews=${reviews.?[listingId==listing.id]}, -->
                         <a data-bs-toggle="modal" data-bs-target="#mealModal"
                            th:id="${listing.id}"
-                           th:attr="data-bs-id=${listing.id},
+                           th:attr="
+                                    data-bs-reviews=${reviews.get(listing.id)},
+                                    data-bs-id=${listing.id},
                                     data-bs-name=${listing.name},
                                     data-bs-price=${listing.price},
                                     data-bs-description=${listing.description},
@@ -235,15 +279,6 @@
                 <p class="text-center" th:if="${allMealListings.isEmpty() or allMealListings==null}">No meal listings found.</p>
             </div>
         </div>
-
-<!--        //baeldung pagination-->
-<!--        <div th:if="${pagedMealListings.totalPages > 0}" class="pagination"-->
-<!--             th:each="pageNumber : ${pageNumbers}">-->
-
-<!--            <a th:href="@{/search(size=${pagedMealListings.size}, page=${pageNumber})}"-->
-<!--               th:text="${pageNumber}"-->
-<!--               th:class="${(pageNumber==pagedMealListings.number + 1)} ? 'active' : ''"></a>-->
-<!--        </div>-->
 
         <!-- get meal modal template -->
         <div th:replace="~{fragments/mealModal :: mealModal}"></div>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/admin/adminDashboard.css">
+    <link rel="stylesheet" href="/mealListing/search.css">
+    <script th:src="@{/js/main.js}" defer></script>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<main>
+    <div layout:fragment="content">
+
+        <div class="header">
+            <h1>Welcome Back, Admin!</h1>
+            <h4>Check out Users and Meal Listings on the Platform!</h4>
+        </div>
+
+        <nav>
+            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#users"
+                        type="button" role="tab" aria-controls="nav-home" aria-selected="true">Platform Users</button>
+                <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#mealListings"
+                        type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Meal Listings</button>
+            </div>
+        </nav>
+
+        <div class="tab-content" id="nav-tabContent">
+
+            <!--            For the Users Display -->
+            <div class="tab-pane fade show active" id="users" role="tabpanel" aria-labelledby="nav-home-tab">
+                <h5 th:if="${users == null or users.empty}">No Current Users</h5>
+
+                <div class="card mb-3" th:each="user : ${users}">
+                    <div class="card-header align-items-center">
+                        <div class="hstack gap-3 justify-content-between">
+                            <h5 th:text="${user.firstName + ' ' + user.lastName}">User's Name</h5>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class = "mainContent">
+                            <div class="col-3">
+                                <p>Email: <span th:text="${user.email}">User Email</span></p>
+                            </div>
+                            <div class="col-6">
+                                <p>Phone: <span th:text="${user.phoneNum}">User Phone Number</span></p>
+                            </div>
+                        </div>
+                        <div class = "mainContent">
+                            <p>User Type: <span th:text="${user.userType}">User Type</span></p>
+                        </div>
+
+                        <div class="mainContent">
+                            <p>Strikes: <span th:text="${user.strikes}">0</span></p>
+                        </div>
+
+                    </div>
+                    <div class="card-footer">
+
+                        <form th:if="${user.userType != 'admin'}"
+                              th:action="@{/admin/user/strike/{id}(id=${user.id})}" method="post" class="d-inline">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                            <button class="btn btn-warning" type="submit">Give Strike</button>
+                        </form>
+
+
+                        <form th:action="@{/admin/user/delete/{id}(id=${user.id})}" method="post" onsubmit="return confirm('Delete this user permanently?');">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                            <button class="btn btn-danger" type="submit">Deactivate User</button>
+                        </form>
+                    </div>
+                </div>
+
+
+
+
+            </div>
+
+
+            <!--            For the Meal Listings -->
+            <div class="tab-pane fade" id="mealListings" role="tabpanel" aria-labelledby="nav-profile-tab">
+
+                <h5 th:if="${listings == null or listings.empty}">No meal listings have been made yet.</h5>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3" th:unless="${listings == null or listings.empty}">
+                    <div class="col" th:each="listing : ${listings}">
+                        <div class="mealCard border border-1 rounded-2">
+                            <a data-bs-toggle="modal" data-bs-target="#mealModal"
+                               th:id="${listing.id}"
+                               th:attr="data-bs-id=${listing.id},
+                               data-bs-name=${listing.name},
+                               data-bs-price=${listing.price},
+                               data-bs-description=${listing.description},
+                               data-bs-ingredients=${listing.ingredients},
+                               data-bs-cuisine=${listing.cuisineType},
+                               data-bs-dietary=${listing.dietaryType},
+                               data-bs-streetAddress=${listing.streetAddress},
+                               data-bs-cityAddress=${listing.cityAddress},
+                               data-bs-postcodeAddress=${listing.postcodeAddress},
+                               data-bs-stateAddress=${listing.stateAddress},
+                               data-bs-portions=${listing.portions},
+                               data-bs-pickupDate=${listing.pickupDate},
+                               data-bs-image=${listing.img},
+                               data-bs-mealRating=${listing.mealRating},
+                               data-bs-cookFirstName=${listing.firstName},
+                               data-bs-cookLastName=${listing.lastName},
+                               data-bs-cookBio=${listing.bio},
+                               data-bs-cookRating=${listing.rating},
+                               data-bs-cookCuisines=${listing.cuisines},
+                               data-bs-pickupTimes=${listing.pickupTimes}">
+
+                            <div class="overflow-hidden ratio ratio-16x9">
+                                <img th:src="${listing.img}" class="img-fluid object-fit-cover" alt="Meal listing image">
+
+                            </div>
+                            <div class="p-3">
+                                <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';" th:text="${listing.name}"></p>
+                                <div class="d-flex justify-content-between">
+                                    <p class="label" th:text="${listing.cuisineType}">Cuisine</p>
+                                    <p class="label" th:text="'$' + ${#numbers.formatDecimal(listing.price, 1, 2)}"></p>
+
+                                </div>
+                            </div>
+                            </a>
+
+                            <form th:action="@{/admin/listing/delete/{id}(id=${listing.id})}" method="post"
+                                  onsubmit="return confirm('Delete this listing and strike the cook?');">
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                <button class="btn btn-danger btn-sm w-100" type="submit">Delete Listing</button>
+                            </form>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div th:replace="~{fragments/mealModal :: mealModal}"></div>
+
+
+
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

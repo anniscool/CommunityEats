@@ -47,9 +47,12 @@ public class User {
 
     //private String instagramHandle; --could maybe implement this as sprint 2?
 
-    private String cuisines;
+    //changing to string so that a user can have multiple cuisine tags
+    private List<String> cuisines;
 
     private float rating;
+
+    private int strikes;
 
     private String street;
 

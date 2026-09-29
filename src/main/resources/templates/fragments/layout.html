@@ -10,7 +10,7 @@
     <!-- this gives us access to bootstrap stuff -->
     <!-- Layout -->
     <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet" />
-    <link th:href="@{/css/app.css}" rel="stylesheet" />
+    <link th:href="@{/styles.css}" rel="stylesheet" />
     <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}" defer></script>
     <script th:src="@{/js/main.js}" defer></script>
     <!-- / Layout -->
@@ -48,16 +48,17 @@
                 <a href="/signup">Sign Up</a>
                 <a href="/login">Log in</a>
             </div>
-            <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('ROLE_buyer')">
+            <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('buyer')">
                 <a href="/aboutUs">About Us</a>
                 <a href="/search">Search Meals</a>
+                <a href="/buyerDashboard/checkout">My Cart</a>
                 <a href="/buyerProfile">Buyer Profile</a>
                 <a href="/buyerDashboard">Buyer Dashboard</a>
                 <form th:action="@{/logout}" method="post">
                     <button type="submit">Logout</button>
                 </form>
             </div>
-            <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('ROLE_cook')">
+            <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('cook')">
                 <a href="/aboutUs">About Us</a>
                 <a href="/listing">Add Listing</a>
                 <a href="/cooklisting">Your Meals</a>
@@ -67,6 +68,14 @@
                     <button type="submit">Logout</button>
                 </form>
             </div>
+
+        <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('admin')">
+            <a href="/aboutUs">About Us</a>
+            <a href="/adminDashboard">Admin Dashboard</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
     </nav>
 </div>
 
@@ -108,12 +117,13 @@
 
     </div>
 
-    <div sec:authorize="hasRole('ROLE_buyer')">
+    <div sec:authorize="hasRole('buyer')">
         <div class="d-flex ">
 
             <div class="pe-5">
                 <p class="text-white fw-bolder">Buyer</p>
-                <a href="/search">Search Meals</a>
+                <a href="/search">Search Meals</a><br>
+                <a href="/buyerDashboard/checkout">My Cart</a>
                 <a class="d-block" href="/buyerProfile">Buyer Profile</a>
                 <a class="d-block" href="/buyerDashboard">Buyer Dashboard</a>
                 <a class="d-block" href="/search">Search Listings</a>
@@ -123,7 +133,7 @@
 
     </div>
 
-    <div sec:authorize="hasRole('ROLE_cook')">
+    <div sec:authorize="hasRole('cook')">
         <div class="d-flex ">
 
             <div class="pe-5">
@@ -132,6 +142,18 @@
                 <a class="d-block" href="/cooklisting">Your Meals</a>
                 <a class="d-block" href="/cookProfile">Cook Profile</a>
                 <a class="d-block" href="/cookDashboard">Cook Dashboard</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div sec:authorize="hasRole('admin')">
+        <div class="d-flex ">
+
+            <div class="pe-5">
+                <p class="text-white fw-bolder">Admin</p>
+                <a href="/adminDashboard">Admin Dashboard</a>
             </div>
 
         </div>
