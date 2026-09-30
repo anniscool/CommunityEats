@@ -101,13 +101,11 @@ if (mealModal && checkoutSidebar) {
         modalPrice.textContent="Cost per serve: $" + listingPrice.toFixed(2);
         modalCuisine.textContent=listingCuisine;
         modalDescription.textContent=listingDescription;
-        //modalDietary.textContent=listingDietary;
-        //Console.log("ingredients " + listingIngredients);
+
         modalIngredients.textContent=listingIngredients.slice(1, -1);
         modalAddress.textContent= listingStreetAddress + ", " + listingCityAddress + " " + listingPostcodeAddress + ", " + listingStateAddress;
         modalPortions.textContent=listingPortions;
-        //modalPickupDate.textContent=listingPickupDate;
-        //modalPickupTimes.textContent=listingPickupTimes.slice(1, -1);
+
         modalMealRating.textContent=listingMealRating;
         modalMealRating2.textContent=listingMealRating;
 
@@ -129,7 +127,7 @@ if (mealModal && checkoutSidebar) {
         //update cook information in modal
         modalCookName.textContent = cookFirstName + ' ' + cookLastName;
         modalCookBio.textContent = cookBio;
-        modalCookRating.textContent = cookRating;
+        // modalCookRating.textContent = cookRating;
         modalCookCuisines.textContent = cookCuisines;
 
         //update dietary type - remove previous children if another modal was opened

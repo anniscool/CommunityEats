@@ -156,6 +156,7 @@ public class listingController {
         //search data returns here and is used to populate listings. this is used to get the numbers of meal listings
         model.addAttribute("allMealListings", listingRepository.getListingsAndCooks(userSearch));
 
+        model.addAttribute("averageMealListings", reviewRatingService.getAllMealListingAverageRatings());
 
         return "mealListing/search.html";
     }

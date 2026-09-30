@@ -182,7 +182,7 @@ public class ListingApiController {
             currListing.setDescription(listing.getDescription());
             currListing.setPortions(listing.getPortions());
             currListing.setPrice(listing.getPrice());
-            currListing.setMealRating(listing.getMealRating());
+            //currListing.setMealRating(listing.getMealRating());
             currListing.setStreetAddress(listing.getStreetAddress());
             currListing.setCityAddress(listing.getCityAddress());
             currListing.setStateAddress(listing.getStateAddress());

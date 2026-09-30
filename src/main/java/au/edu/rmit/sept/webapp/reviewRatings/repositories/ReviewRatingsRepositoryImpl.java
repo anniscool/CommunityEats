@@ -1,6 +1,6 @@
 package au.edu.rmit.sept.webapp.reviewRatings.repositories;
 
-import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
+import au.edu.rmit.sept.webapp.reviewRatings.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -8,6 +8,9 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.stream.Collectors;
 
 @Repository
 public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
@@ -31,6 +34,21 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
                              "r.listingID, r.datePosted, u.firstName AS buyerFirstName, u.lastName AS buyerLastName " +
                              "from reviews r join users u on r.buyerid = u.id";
         List<ReviewRating> result = jdbcTemplate.query(selectQuery, BeanPropertyRowMapper.newInstance(ReviewRating.class));
+
+        return result;
+    }
+
+    @Override
+    public Map<Integer, Double> getAllMealListingAverageRatings() {
+        String query = "select l.id as listingid, coalesce(avg(r.rating), -1) as mealRating " + //for all listings that have no reviews, set the double to -1
+                "from listings l " +
+                "left join reviews r " +
+                "on l.id = r.listingID " + //get all reviews from database, grouping by meal listing id and averaging the review values
+                "group by l.id";
+
+        //convert to map to access easier in frontend
+        List<AverageMealRating> queryResult = jdbcTemplate.query(query, BeanPropertyRowMapper.newInstance(AverageMealRating.class));
+        Map<Integer, Double> result = queryResult.stream().collect(Collectors.toMap(AverageMealRating::getListingId, AverageMealRating::getMealRating));
 
         return result;
     }

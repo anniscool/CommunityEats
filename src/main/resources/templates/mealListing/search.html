@@ -255,6 +255,7 @@
                            th:id="${listing.id}"
                            th:attr="
                                     data-bs-reviews=${reviews.get(listing.id)},
+                                    data-bs-mealRating=${averageMealListings.get(listing.id)},
                                     data-bs-id=${listing.id},
                                     data-bs-name=${listing.name},
                                     data-bs-price=${listing.price},
@@ -269,7 +270,7 @@
                                     data-bs-portions=${listing.portions},
                                     data-bs-pickupDate=${listing.pickupDate},
                                     data-bs-image=${listing.img},
-                                    data-bs-mealRating=${listing.mealRating},
+
                                     data-bs-cookFirstName=${listing.firstName},
                                     data-bs-cookLastName=${listing.lastName},
                                     data-bs-cookBio=${listing.bio},
