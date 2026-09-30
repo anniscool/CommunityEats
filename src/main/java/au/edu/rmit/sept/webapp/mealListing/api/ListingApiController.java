@@ -53,6 +53,7 @@ public class ListingApiController {
                           @RequestParam(value = "pickupDate") @DateTimeFormat(pattern = "YYYY:mm") String inputPickupDate,
                           @RequestParam(value = "pickupTime") @DateTimeFormat(pattern="HH:mm") String inputPickupTime,
                           @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
+                          @RequestParam(value = "dietaryPreference", defaultValue = "") List<String> inputDietaryPreference,
                           @RequestParam("imageFile") MultipartFile imageFile,
                           HttpServletResponse response)
             throws JsonProcessingException {
@@ -76,6 +77,13 @@ public class ListingApiController {
             listing.setDietaryType(null);
         } else {
             listing.setDietaryType(inputDietaryType);
+        }
+
+        //if empty then assign NULL
+        if (inputDietaryPreference == null){
+            listing.setDietaryPreferences(null);
+        } else {
+            listing.setDietaryPreferences(inputDietaryPreference);
         }
 
         //add pickup time and date
