@@ -169,6 +169,15 @@ public class listingRepositoryImpl implements listingRepository{
             query += ")";
         }
         //extension task: filtering for dietary preferences
+        if (userSearch.getDietaryPreferences() != null && !userSearch.getDietaryPreferences().isEmpty()) {
+            query += " and (l.dietaryPreferences LIKE('%" +  userSearch.getDietaryPreferences().get(0) + "%')";
+            //System.out.println("dietary preference in repo is " + userSearch.getDietaryPreferences().get(0));
+
+            for (int i = 1 ; i < userSearch.getDietaryPreferences().size() ; i++) {
+                query += " or l.dietaryPreferences LIKE('%" +  userSearch.getDietaryPreferences().get(i)  + "%')";
+            }
+            query += ")";
+        }
         if (userSearch.getMinPrice() != null && !userSearch.getMinPrice().isEmpty()) {
             query += " and l.price >= " + userSearch.getMinPrice();
         }
