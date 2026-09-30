@@ -141,7 +141,7 @@
                                     <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" th:field="*{dietaryType}" value="GLUTENFREE">
                                         Gluten Free
                                     </label>
-                                    <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" nth:field="*{dietaryType}" value="DAIRYFREE">
+                                    <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" th:field="*{dietaryType}" value="DAIRYFREE">
                                         Dairy Free
                                     </label>
                                     <label class="p2"  for="nutfree"><input type="checkbox" id="nutfree" th:field="*{dietaryType}" value="NUTFREE">
@@ -152,6 +152,34 @@
                                     </label>
                                     <label class="p2"  for="soyfree"><input type="checkbox" id="soyfree" th:field="*{dietaryType}" value="SOYFREE">
                                         Soy Free
+                                    </label>
+                                </fieldset>
+
+                            </div>
+
+<!--                            extension task 1 -->
+                            <!-- dietary PREFERENCES filtering -->
+                            <div class="col filterSection border-end border-1">
+                                <h6>Dietary Preferences</h6>
+
+                                <fieldset id="dietaryPreferences" >
+                                    <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" th:field="*{dietaryPreferences}" value="Vegetarian">
+                                        Vegetarian
+                                    </label>
+                                    <label class="p2"  for="vegan"><input type="checkbox" id="vegan" th:field="*{dietaryPreferences}" value="Vegan">
+                                        Vegan
+                                    </label>
+                                    <label class="p2"  for="halal"><input type="checkbox" id="halal" th:field="*{dietaryPreferences}" value="Halal">
+                                        Halal
+                                    </label>
+                                    <label class="p2"  for="kosher"><input type="checkbox" id="kosher" th:field="*{dietaryPreferences}" value="Kosher">
+                                        Kosher
+                                    </label>
+                                    <label class="p2"  for="pescatarian"><input type="checkbox" id="pescatarian" th:field="*{dietaryType}" value="Pescatarian">
+                                        Pescatarian
+                                    </label>
+                                    <label class="p2"  for="paleo"><input type="checkbox" id="paleo" th:field="*{dietaryType}" value="Paleo">
+                                        Paleo
                                     </label>
                                 </fieldset>
 
@@ -247,7 +275,8 @@
                                     data-bs-cookBio=${listing.bio},
                                     data-bs-cookRating=${listing.rating},
                                     data-bs-cookCuisines=${listing.cuisines},
-                                    data-bs-pickupTimes=${listing.pickupTimes}
+                                    data-bs-pickupTimes=${listing.pickupTimes},
+                                    data-bs-dietaryPref=${listing.dietaryPreferences}
                                     "
                         >
 

@@ -144,7 +144,7 @@ public class listingRepositoryImpl implements listingRepository{
     @Override
     //used for the search.html page - gets listings and cook information, filtering/sorting/searching if needed
     public List<ListingWithCook> getListingsAndCooks(SearchFilterSort userSearch) {
-        String query = "select l.id, l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.ingredients, l.price, l.portions, l.streetAddress, l.cityAddress, l.stateAddress, l.postcodeAddress, l.pickupDate, l.pickupTimes, l.dateReleased, l.mealRating, " +
+        String query = "select l.id, l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.dietaryPreferences, l.ingredients, l.price, l.portions, l.streetAddress, l.cityAddress, l.stateAddress, l.postcodeAddress, l.pickupDate, l.pickupTimes, l.dateReleased, l.mealRating, " +
                        "u.firstname, u.lastname, u.bio, u.rating, u.cuisines " +
                        "from listings as l join users as u on l.cookid = u.id";
 
@@ -168,6 +168,7 @@ public class listingRepositoryImpl implements listingRepository{
             }
             query += ")";
         }
+        //extension task: filtering for dietary preferences
         if (userSearch.getMinPrice() != null && !userSearch.getMinPrice().isEmpty()) {
             query += " and l.price >= " + userSearch.getMinPrice();
         }
@@ -216,11 +217,17 @@ public class listingRepositoryImpl implements listingRepository{
                 pickupTimesJSON = pickupTimesJSON.substring(1, pickupTimesJSON.length() - 1);
                 pickupTimesJSON = pickupTimesJSON.replace("\\", "");
 
-                //get dietary type
+                //get dietary restrictions
                 String dietaryJSON = rs.getString("dietaryType");
                 //strip quotation marks before and after []
                 dietaryJSON = dietaryJSON.substring(1, dietaryJSON.length() - 1);
                 dietaryJSON = dietaryJSON.replace("\\", "");
+
+                //get dietary preferences
+                String dietaryPrefJSON = rs.getString("dietaryPreferences");
+                //strip quotation marks before and after []
+                dietaryPrefJSON = dietaryPrefJSON.substring(1, dietaryPrefJSON.length() - 1);
+                dietaryPrefJSON = dietaryPrefJSON.replace("\\", "");
 
                 try {
                     //attempt to get ingredients
@@ -234,6 +241,10 @@ public class listingRepositoryImpl implements listingRepository{
                     //attempt to get dietaryTypes
                     List<String> dietaryParse = objectMapper.readValue(dietaryJSON, new TypeReference<List<String>>() {});
                     listing.setDietaryType(dietaryParse);
+
+                    //attempt to get dietaryPreferences
+                    List<String> dietaryPrefParse = objectMapper.readValue(dietaryPrefJSON, new TypeReference<List<String>>() {});
+                    listing.setDietaryPreferences(dietaryPrefParse);
 
                 } catch (JsonProcessingException e) {
                     throw new RuntimeException(e);
