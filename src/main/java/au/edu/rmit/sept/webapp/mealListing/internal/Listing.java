@@ -22,7 +22,7 @@ public class Listing {
 
     private CuisineType cuisineType;
     //changed to list
-    private List<String> dietaryType;
+    private List<String> dietaryType; //refers to the dietary restrictions
 
     //change in sprint 2
     private List<String> ingredients;
@@ -45,4 +45,7 @@ public class Listing {
 
     //Changed to cookId as lombok only recognises camel case -- avoid having two capital letters at the end
     private int cookId;
+
+    //extension: dietary filters
+    private List<String> dietaryPreferences;
 }

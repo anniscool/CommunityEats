@@ -22,5 +22,6 @@ CREATE TABLE IF NOT EXISTS Listings(
     pickupTimes JSON,-- store as array so buyer can pick later on
     mealRating FLOAT DEFAULT 0,
     cookId INT,
+    dietaryPreferences JSON,
     FOREIGN KEY (cookId) REFERENCES Users(id) ON DELETE CASCADE
 );

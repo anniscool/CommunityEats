@@ -98,7 +98,7 @@ public class ListingControllerTest {
 
         mvc.perform(get("/search")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Chicken Adobo")))
-                //.andExpect(content().string(containsString("$15.95")))
+                .andExpect(content().string(containsString("$15.95")))
                 .andExpect(content().string(containsString("Layla Vu")))
         ;
     }
@@ -300,6 +300,26 @@ public class ListingControllerTest {
         mvc.perform(get("/search")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("page=2")));
 
+    }
+
+    //extension (sprint 2) - dietary preferences
+    @Test
+    void shouldDisplayDietaryPreferences() throws Exception {
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+
+        List<String> preferences = List.of("Vegetarian", "Vegan");
+        listing.setDietaryPreferences(preferences);
+
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Vegetarian")))
+                .andExpect(content().string(containsString("Vegan")))
+        ;
     }
 
 
