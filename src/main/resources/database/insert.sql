@@ -1,7 +1,7 @@
 -- NOTE: this data has been generated via an LLM. this data is automaticaly inserted into the H2 database upon running the app
 
 -- Cook
-INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned, bio, cuisines, rating, street, city, postcode, state)
+INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned, bio, cuisines, street, city, postcode, state)
 VALUES (
            'cook@test.com',
            '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC',              -- note: maps to password
@@ -11,7 +11,6 @@ VALUES (
            0, FALSE,
            'Home cook specialising in Filipino and Southeast Asian comfort food. Cooking for 10+ years, love sharing family recipes.',
            'Filipino',
-           4.7,
            '22 Rosewood Street',
             'Melbourne',
            3072,
@@ -26,7 +25,6 @@ VALUES (
            0, FALSE,
            'Home cook specialising in Vietnamese food. Cooking for 2+ years, love sharing family recipes.',
            'Vietnamese',
-           4.7,
            '100 Swanston St',
             'Melbourne',
            3000,

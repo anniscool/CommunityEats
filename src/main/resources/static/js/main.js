@@ -96,7 +96,7 @@ if (mealModal && checkoutSidebar) {
         let timeList = parseTime.split(",");
         //console.log("timeList: " + timeList);
 
-            //update modal content
+        //update modal content
         modalName.textContent=listingName;
         modalPrice.textContent="Cost per serve: $" + listingPrice.toFixed(2);
         modalCuisine.textContent=listingCuisine;
@@ -106,8 +106,14 @@ if (mealModal && checkoutSidebar) {
         modalAddress.textContent= listingStreetAddress + ", " + listingCityAddress + " " + listingPostcodeAddress + ", " + listingStateAddress;
         modalPortions.textContent=listingPortions;
 
-        modalMealRating.textContent=listingMealRating;
-        modalMealRating2.textContent=listingMealRating;
+        if (listingMealRating !== "-1.0") {
+            modalMealRating.textContent = listingMealRating;
+            modalMealRating2.textContent = listingMealRating;
+        }
+        else {
+            modalMealRating.textContent = "0";
+            modalMealRating2.textContent = "0";
+        }
 
         //pickup times list per index
         for (let i = 0; i < dateList.length;i++) {
@@ -127,7 +133,7 @@ if (mealModal && checkoutSidebar) {
         //update cook information in modal
         modalCookName.textContent = cookFirstName + ' ' + cookLastName;
         modalCookBio.textContent = cookBio;
-        // modalCookRating.textContent = cookRating;
+        modalCookRating.textContent = cookRating;
         modalCookCuisines.textContent = cookCuisines;
 
         //update dietary type - remove previous children if another modal was opened

@@ -54,6 +54,25 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
     }
 
     @Override
+    public Map<Integer, Double> getAllCookAverageRatings() {
+        //this actually gets all user ratings, including buyers. but buyers are set to -1 and are never seen.
+        String query = "select c.id as listingId, coalesce(avg(r.rating), -1) as mealRating " + //for all listings that have no reviews, set the double to -1
+                "from users c " +
+                "left join reviews r " +
+                "on c.id = r.cookId " + //get all reviews from database, grouping by meal listing id and averaging the review values
+                "group by c.id";
+
+        //convert to map to access easier in frontend
+        List<AverageMealRating> queryResult = jdbcTemplate.query(query, BeanPropertyRowMapper.newInstance(AverageMealRating.class));
+
+        //wording listingId and mealRating is actually incorrect here -- im js too lazy to make a new class
+        Map<Integer, Double> result = queryResult.stream().collect(Collectors.toMap(AverageMealRating::getListingId, AverageMealRating::getMealRating));
+
+        return result;
+    }
+
+
+    @Override
     public List<ReviewRating> getReviewRatingByCookId(int id) {
         String selectByIdQuery =  "select r.id, r.review, r.rating, r.cookID, r.buyerID, r.orderID, r.orderItemID, " +
                 "r.listingID, r.datePosted, u.firstName AS buyerFirstName, u.lastName AS buyerLastName " +

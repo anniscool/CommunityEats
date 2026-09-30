@@ -58,7 +58,7 @@ public class listingRepositoryImpl implements listingRepository{
     private String cookFirstName;
     private String cookLastName;
     private String cookCuisines; //this is actually JSON
-    private float cookRating;
+    //private float cookRating;
     private String cookBio;
 
     @Autowired
@@ -145,7 +145,7 @@ public class listingRepositoryImpl implements listingRepository{
     //used for the search.html page - gets listings and cook information, filtering/sorting/searching if needed
     public List<ListingWithCook> getListingsAndCooks(SearchFilterSort userSearch) {
         String query = "select l.id, l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.dietaryPreferences, l.ingredients, l.price, l.portions, l.streetAddress, l.cityAddress, l.stateAddress, l.postcodeAddress, l.pickupDate, l.pickupTimes, l.dateReleased, " +
-                       "u.firstname, u.lastname, u.bio, u.rating, u.cuisines " +
+                       "u.id as cookId, u.firstname, u.lastname, u.bio, u.cuisines " +
                        "from listings as l join users as u on l.cookid = u.id";
 
         //get data from user search, and put it into query as needed
