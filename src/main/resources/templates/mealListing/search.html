@@ -9,6 +9,17 @@
     <title>CommunityEats | Search </title>
 
     <style>
+        .bigRatingDiv {
+
+        }
+        .eachReview {
+            border: 1px solid var(--peach);
+            border-radius: 6px;
+            padding: 30px;
+            margin-top: 2px;
+            margin-bottom: 10px;
+        }
+
         h6 {
             color: var(--dark-green);
             font-weight: bold;
@@ -22,6 +33,34 @@
             background-color: var(--offwhite-yellow);
             padding: 0px;
             margin: 0px;
+        }
+
+        .bigRatingDiv {
+
+        }
+
+        :root {
+            /*--star-size: 60px;*/
+            --star-color: #fff;
+            --star-background: #fc0;
+        }
+
+        .star-rating {
+            --percent: calc(var(--rating) / 5 * 100%);
+            font-family: Times;
+            text-align:left;
+            padding-left:2px;
+            padding-right:2px;
+        }
+
+        .star-rating::before {
+            content: '★★★★★';
+            background:
+                    linear-gradient(90deg, var(--star-background) 0%, var(--star-background) var(--percent), rgba(0,0,0,1) var(--percent), rgba(0,0,0,1) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            font-family: Times;
         }
     </style>
 </head>
@@ -102,7 +141,7 @@
                                     <label class="p2"  for="glutenfree"><input type="checkbox" id="glutenfree" th:field="*{dietaryType}" value="GLUTENFREE">
                                         Gluten Free
                                     </label>
-                                    <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" nth:field="*{dietaryType}" value="DAIRYFREE">
+                                    <label class="p2"  for="dairyfree"><input type="checkbox" id="dairyfree" th:field="*{dietaryType}" value="DAIRYFREE">
                                         Dairy Free
                                     </label>
                                     <label class="p2"  for="nutfree"><input type="checkbox" id="nutfree" th:field="*{dietaryType}" value="NUTFREE">
@@ -113,6 +152,34 @@
                                     </label>
                                     <label class="p2"  for="soyfree"><input type="checkbox" id="soyfree" th:field="*{dietaryType}" value="SOYFREE">
                                         Soy Free
+                                    </label>
+                                </fieldset>
+
+                            </div>
+
+<!--                            extension task 1 -->
+                            <!-- dietary PREFERENCES filtering -->
+                            <div class="col filterSection border-end border-1">
+                                <h6>Dietary Preferences</h6>
+
+                                <fieldset id="dietaryPreferences" >
+                                    <label class="p2"  for="vegetarian"><input type="checkbox" id="vegetarian" th:field="*{dietaryPreferences}" value="VEGETARIAN">
+                                        Vegetarian
+                                    </label>
+                                    <label class="p2"  for="vegan"><input type="checkbox" id="vegan" th:field="*{dietaryPreferences}" value="VEGAN">
+                                        Vegan
+                                    </label>
+                                    <label class="p2"  for="halal"><input type="checkbox" id="halal" th:field="*{dietaryPreferences}" value="HALAL">
+                                        Halal
+                                    </label>
+                                    <label class="p2"  for="kosher"><input type="checkbox" id="kosher" th:field="*{dietaryPreferences}" value="KOSHER">
+                                        Kosher
+                                    </label>
+                                    <label class="p2"  for="pescatarian"><input type="checkbox" id="pescatarian" th:field="*{dietaryPreferences}" value="PESCATARIAN">
+                                        Pescatarian
+                                    </label>
+                                    <label class="p2"  for="paleo"><input type="checkbox" id="paleo" th:field="*{dietaryPreferences}" value="PALEO">
+                                        Paleo
                                     </label>
                                 </fieldset>
 
@@ -181,9 +248,15 @@
                 <!-- wrapper div to put col on, so that margin around mealCards doesn't mess up bootstrap-->
                 <div class="col" th:each="listing : ${pagedMealListings.content}">
                     <div class="mealCard border border-1 rounded-2" >
+
+                        <!-- onclick of each one, call getReviewById and send as attribute -->
+                        <!-- data-bs-reviews=${reviews.?[listingId==listing.id]}, -->
                         <a data-bs-toggle="modal" data-bs-target="#mealModal"
                            th:id="${listing.id}"
-                           th:attr="data-bs-id=${listing.id},
+                           th:attr="
+                                    data-bs-reviews=${reviews.get(listing.id)},
+                                    data-bs-mealRating=${averageMealListings.get(listing.id)},
+                                    data-bs-id=${listing.id},
                                     data-bs-name=${listing.name},
                                     data-bs-price=${listing.price},
                                     data-bs-description=${listing.description},
@@ -197,13 +270,14 @@
                                     data-bs-portions=${listing.portions},
                                     data-bs-pickupDate=${listing.pickupDate},
                                     data-bs-image=${listing.img},
-                                    data-bs-mealRating=${listing.mealRating},
+
                                     data-bs-cookFirstName=${listing.firstName},
                                     data-bs-cookLastName=${listing.lastName},
                                     data-bs-cookBio=${listing.bio},
-                                    data-bs-cookRating=${listing.rating},
+                                    data-bs-cookRating=${averageCookRatings.get(listing.cookId)},
                                     data-bs-cookCuisines=${listing.cuisines},
-                                    data-bs-pickupTimes=${listing.pickupTimes}
+                                    data-bs-pickupTimes=${listing.pickupTimes},
+                                    data-bs-dietaryPref=${listing.dietaryPreferences}
                                     "
                         >
 
@@ -235,15 +309,6 @@
                 <p class="text-center" th:if="${allMealListings.isEmpty() or allMealListings==null}">No meal listings found.</p>
             </div>
         </div>
-
-<!--        //baeldung pagination-->
-<!--        <div th:if="${pagedMealListings.totalPages > 0}" class="pagination"-->
-<!--             th:each="pageNumber : ${pageNumbers}">-->
-
-<!--            <a th:href="@{/search(size=${pagedMealListings.size}, page=${pageNumber})}"-->
-<!--               th:text="${pageNumber}"-->
-<!--               th:class="${(pageNumber==pagedMealListings.number + 1)} ? 'active' : ''"></a>-->
-<!--        </div>-->
 
         <!-- get meal modal template -->
         <div th:replace="~{fragments/mealModal :: mealModal}"></div>

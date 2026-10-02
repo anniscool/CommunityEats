@@ -11,4 +11,6 @@ public interface AdminRepository {
     User findUserByEmail(String email);
 
     int deleteUser(int id);
+
+    int addStrike(int id);
 }
