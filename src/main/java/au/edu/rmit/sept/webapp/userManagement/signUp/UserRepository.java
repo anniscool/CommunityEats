@@ -7,6 +7,8 @@ public interface UserRepository {
 
     User findByEmail(String email);
 
+    User findById(int id);
+
     int updateCookProfile(User user);
 
 }

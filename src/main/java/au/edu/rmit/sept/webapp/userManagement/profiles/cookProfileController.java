@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
@@ -26,6 +27,16 @@ public class cookProfileController {
         User cook = userRepository.findByEmail(email);
         model.addAttribute("cook", cook);
         return "user/cookProfile.html";
+    }
+
+    // public view of the cook's profile
+    @GetMapping("/cookProfile/view/{cookID}")
+    public String viewCookProfile(@PathVariable int cookID, Model model) {
+
+        User cook = userRepository.findById(cookID);
+        model.addAttribute("cook", cook);
+
+        return "user/cookProfileView.html";
     }
 
     @PostMapping("/cookProfile")

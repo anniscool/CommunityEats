@@ -53,6 +53,12 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    public User findById(int id) {
+        String query = "select * from users where id = ?";
+        return jdbcTemplate.queryForObject(query, new UserRowMapper(), id);
+    }
+
+    @Override
     public int updateCookProfile(User user) {
 
         Integer postcode = (user.getPostcode() == null || user.getPostcode().isBlank()) ? null : Integer.parseInt(user.getPostcode());
