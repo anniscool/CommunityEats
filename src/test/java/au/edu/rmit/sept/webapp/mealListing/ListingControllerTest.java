@@ -98,7 +98,7 @@ public class ListingControllerTest {
 
         mvc.perform(get("/search")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Chicken Adobo")))
-                //.andExpect(content().string(containsString("$15.95")))
+                .andExpect(content().string(containsString("$15.95")))
                 .andExpect(content().string(containsString("Layla Vu")))
         ;
     }
@@ -170,6 +170,9 @@ public class ListingControllerTest {
         testPickupTimes.add("17:00:00");
 
         LocalDate dateReleased = LocalDate.of(2026, 10, 10);
+        ArrayList<String> testPickUpDate = new ArrayList<String>();
+        testPickUpDate.add(dateReleased.toString());
+
 
         //create a random listing
         ListingWithCook listing = new ListingWithCook();
@@ -184,8 +187,8 @@ public class ListingControllerTest {
         listing.setCityAddress("Docklands");
         listing.setStateAddress("VIC");
         listing.setPostcodeAddress(3001);
-        listing.setPickupDate(LocalDate.now()); //how to test this
-        listing.setMealRating(4.00);
+        listing.setPickupDate(testPickUpDate); //how to test this
+        //listing.setMealRating(4.00);
         listing.setPickupTimes(testPickupTimes);
         listing.setDateReleased(dateReleased);
         listing.setPrice(15.95);
@@ -297,6 +300,26 @@ public class ListingControllerTest {
         mvc.perform(get("/search")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("page=2")));
 
+    }
+
+    //extension (sprint 2) - dietary preferences
+    @Test
+    void shouldDisplayDietaryPreferences() throws Exception {
+        //create a random listing
+        ListingWithCook listing = new ListingWithCook();
+
+        List<String> preferences = List.of("Vegetarian", "Vegan");
+        listing.setDietaryPreferences(preferences);
+
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+                .thenReturn(listings);
+
+        mvc.perform(get("/search")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Vegetarian")))
+                .andExpect(content().string(containsString("Vegan")))
+        ;
     }
 
 

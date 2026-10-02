@@ -38,7 +38,7 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     private OrderItem extractOrderItem(ResultSet rs) throws SQLException {
         return new OrderItem(rs.getLong("id"), rs.getLong("orderID"), rs.getInt("listingID"),
                 rs.getString("itemName"), rs.getInt("quantity"), rs.getBigDecimal("unitPrice"),
-                rs.getBoolean("prepared"), rs.getInt("buyerID"));
+                rs.getDate("datePickup"), rs.getTime("timePickup"), rs.getBoolean("prepared"), rs.getInt("buyerID"));
     }
 
     private OrderWithMealCook extractOrderDetails(ResultSet rs) throws SQLException {
@@ -123,12 +123,30 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     }
 
     @Override
+    public void createOrderItem(OrderItem item) {
+        String query = "INSERT INTO OrderItems (listingID, buyerID, itemName, quantity," +
+                " unitPrice, datePickup, timePickup) VALUES (?, ?, ?, ?, ?, ?, ?);";
+
+        int result = jdbcTemplate.update(query, item.getListingID(), item.getBuyerID(),
+                item.getItemName(), item.getQuantity(), item.getUnitPrice(),
+                item.getDatePickup(), item.getTimePickup());
+
+        if (result == 0) {
+            throw new RuntimeException("Failed to create order item");
+        }
+    }
+
+    @Override
     // TODO: ADD IN PICKUP DATE
     public void create(Order order) {
         String query = "INSERT INTO Orders (orderStatus, cookStatus, quantity," +
                 " pickupTime, total, buyerID) VALUES (?, ?, ?, ?, ?, ?);";
-        jdbcTemplate.update(query, OrderStatus.unconfirmed.toString(), CookStatus.NEW_ORDER.getDatabaseValue(),
+        int result = jdbcTemplate.update(query, OrderStatus.unconfirmed.toString(), CookStatus.NEW_ORDER.getDatabaseValue(),
                 order.getOrderItems().size(), order.getPickupTime(), order.getTotal(), order.getBuyerID());
+
+        if (result == 0) {
+            throw new RuntimeException("Failed to create order");
+        }
 
 //        try {
 //            Connection connection = this.source.getConnection();

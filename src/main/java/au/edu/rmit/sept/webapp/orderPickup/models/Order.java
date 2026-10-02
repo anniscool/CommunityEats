@@ -3,7 +3,7 @@ package au.edu.rmit.sept.webapp.orderPickup.models;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.sql.Date;
+import java.util.Date;
 import java.sql.Time;
 import java.util.ArrayList;
 import java.util.List;
@@ -98,6 +98,28 @@ public class Order {
     }
     public String getCookStatus() {
         return cookStatus.name();
+    }
+
+    // find the latest date and time amongst the order items
+    // set the ORDER'S pickup time and date to the latest one
+    public void setLatestPickupDateTime() {
+        Date latestDate = new Date();
+        Time latestTime =  new Time(latestDate.getTime());
+
+        if (orderItems.isEmpty()) {
+            throw new RuntimeException("Order is empty");
+        }
+
+        for (OrderItem item : orderItems) {
+            if (latestDate.before(item.getDatePickup())) {
+                latestDate = item.getDatePickup();
+                latestTime = item.getTimePickup();
+            }
+        }
+
+        this.pickupDate = latestDate;
+        this.pickupTime = latestTime;
+
     }
 
 //    public int getQuantity() {return quantity;}

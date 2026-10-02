@@ -238,4 +238,20 @@ public class ListingRepositoryImplTest {
 
     }
 
+    //extension task: dietary filters
+    @Test
+    void shouldReturnVegetarianListings() {
+        SearchFilterSort dummy = new SearchFilterSort();
+
+        List<String> preferences = List.of("Vegetarian");
+        dummy.setDietaryPreferences(preferences);
+        List<ListingWithCook> result = this.repo.getListingsAndCooks(dummy);
+
+        for (int i = 1 ; i < result.size() ; i++) {
+            assertEquals(result.get(i).getDietaryPreferences(), preferences);
+        }
+
+    }
+
+
 }

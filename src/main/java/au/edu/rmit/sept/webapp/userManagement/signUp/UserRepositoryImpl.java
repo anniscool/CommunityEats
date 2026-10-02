@@ -1,12 +1,18 @@
 package au.edu.rmit.sept.webapp.userManagement.signUp;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.htmlunit.corejs.javascript.interpreterv2.instruction.Int;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import org.springframework.jdbc.core.RowMapper;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 @Repository
 public class UserRepositoryImpl implements UserRepository {
@@ -49,7 +55,30 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public User findByEmail(String email) {
         String query = "select * from users where email = ?";
-        return jdbcTemplate.queryForObject(query, new UserRowMapper(), email);
+        User user = jdbcTemplate.queryForObject(query, new BeanPropertyRowMapper<>(User.class){
+            @Override
+            public User mapRow(ResultSet rs, int rowNum) throws SQLException {
+                User cook = super.mapRow(rs, rowNum);
+
+                String cuisinesJSON = rs.getString("cuisines");
+                ObjectMapper objectMapper = new ObjectMapper();
+                //strip quotation marks before and after []
+                cuisinesJSON = cuisinesJSON.substring(1, cuisinesJSON.length() - 1);
+                cuisinesJSON = cuisinesJSON.replace("\\", "");
+                System.out.println("cuisinesJSON " + cuisinesJSON);
+
+                try {
+                    List<String> cuisinesParse = objectMapper.readValue(cuisinesJSON, new TypeReference<List<String>>() {});
+                    System.out.println("List string cuisines parse: " + cuisinesParse);
+                    cook.setCuisines(cuisinesParse);
+                } catch (JsonProcessingException e) {
+                    throw new RuntimeException(e);
+                }
+
+                return cook;
+            }
+        }, email);
+        return user;
     }
 
     @Override
@@ -59,12 +88,17 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
-    public int updateCookProfile(User user) {
+    public String updateCookProfile(User user) {
 
         Integer postcode = (user.getPostcode() == null || user.getPostcode().isBlank()) ? null : Integer.parseInt(user.getPostcode());
 
         String updateQuery = "update users set firstName = ?, lastName = ?, city = ?, phoneNum = ?, bio = ?, street = ?, postcode = ?, state = ?, cuisines = ? where email = ?";
-        return jdbcTemplate.update(updateQuery,
+        try {
+            ObjectMapper objectMapper = new ObjectMapper();
+            String jsonCuisines = objectMapper.writeValueAsString(user.getCuisines());
+            System.out.println("JSON cuisines: " + jsonCuisines);
+
+            jdbcTemplate.update(updateQuery,
                 user.getFirstName(),
                 user.getLastName(),
                 user.getCity(),
@@ -73,8 +107,13 @@ public class UserRepositoryImpl implements UserRepository {
                 user.getStreet(),
                 postcode,
                 user.getState(),
-                user.getCuisines(),
+                jsonCuisines,
                 user.getEmail());
+
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+        return "redirect:/cookProfile";
 
     }
 
@@ -91,7 +130,7 @@ public class UserRepositoryImpl implements UserRepository {
             user.setPhoneNum(rs.getString("phoneNum"));
             user.setBio(rs.getString("bio"));
             user.setCity(rs.getString("city"));
-            user.setCuisines(rs.getString("cuisines"));
+            //user.setCuisines(rs.getString("cuisines"));
             user.setRating(rs.getFloat("rating"));
 
             user.setStreet(rs.getString("street"));

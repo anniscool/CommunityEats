@@ -1,6 +1,6 @@
 package au.edu.rmit.sept.webapp.reviewRatings.repositories;
 
-import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
+import au.edu.rmit.sept.webapp.reviewRatings.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -8,6 +8,9 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.stream.Collectors;
 
 @Repository
 public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
@@ -27,15 +30,54 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
 
     @Override
     public List<ReviewRating> getAllReviewRatings() {
-        String selectQuery = "select * from reviews";
+        String selectQuery = "select r.id, r.review, r.rating, r.cookID, r.buyerID, r.orderID, r.orderItemID, " +
+                             "r.listingID, r.datePosted, u.firstName AS buyerFirstName, u.lastName AS buyerLastName " +
+                             "from reviews r join users u on r.buyerid = u.id";
         List<ReviewRating> result = jdbcTemplate.query(selectQuery, BeanPropertyRowMapper.newInstance(ReviewRating.class));
 
         return result;
     }
 
     @Override
+    public Map<Integer, Double> getAllMealListingAverageRatings() {
+        String query = "select l.id as listingid, coalesce(avg(r.rating), -1) as mealRating " + //for all listings that have no reviews, set the double to -1
+                "from listings l " +
+                "left join reviews r " +
+                "on l.id = r.listingID " + //get all reviews from database, grouping by meal listing id and averaging the review values
+                "group by l.id";
+
+        //convert to map to access easier in frontend
+        List<AverageMealRating> queryResult = jdbcTemplate.query(query, BeanPropertyRowMapper.newInstance(AverageMealRating.class));
+        Map<Integer, Double> result = queryResult.stream().collect(Collectors.toMap(AverageMealRating::getListingId, AverageMealRating::getMealRating));
+
+        return result;
+    }
+
+    @Override
+    public Map<Integer, Double> getAllCookAverageRatings() {
+        //this actually gets all user ratings, including buyers. but buyers are set to -1 and are never seen.
+        String query = "select c.id as listingId, coalesce(avg(r.rating), -1) as mealRating " + //for all listings that have no reviews, set the double to -1
+                "from users c " +
+                "left join reviews r " +
+                "on c.id = r.cookId " + //get all reviews from database, grouping by meal listing id and averaging the review values
+                "group by c.id";
+
+        //convert to map to access easier in frontend
+        List<AverageMealRating> queryResult = jdbcTemplate.query(query, BeanPropertyRowMapper.newInstance(AverageMealRating.class));
+
+        //wording listingId and mealRating is actually incorrect here -- im js too lazy to make a new class
+        Map<Integer, Double> result = queryResult.stream().collect(Collectors.toMap(AverageMealRating::getListingId, AverageMealRating::getMealRating));
+
+        return result;
+    }
+
+
+    @Override
     public List<ReviewRating> getReviewRatingByCookId(int id) {
-        String selectByIdQuery = "select * from reviews where cookId = ?";
+        String selectByIdQuery =  "select r.id, r.review, r.rating, r.cookID, r.buyerID, r.orderID, r.orderItemID, " +
+                "r.listingID, r.datePosted, u.firstName AS buyerFirstName, u.lastName AS buyerLastName " +
+                "from reviews r join users u on r.buyerid = u.id " +
+                "where r.cookId = ?";
         List<ReviewRating> result = jdbcTemplate.query(selectByIdQuery, BeanPropertyRowMapper.newInstance(ReviewRating.class), id);
 
         return result;
@@ -43,7 +85,10 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
 
     @Override
     public List<ReviewRating> getReviewRatingByBuyerId(int id) {
-        String selectByIdQuery = "select * from reviews where buyerId = ?";
+        String selectByIdQuery = "select r.id, r.review, r.rating, r.cookID, r.buyerID, r.orderID, r.orderItemID, " +
+                "r.listingID, r.datePosted, u.firstName AS buyerFirstName, u.lastName AS buyerLastName " +
+                "from reviews r join users u on r.buyerid = u.id " +
+                "where r.buyerId = ?";
         List<ReviewRating> result = jdbcTemplate.query(selectByIdQuery, BeanPropertyRowMapper.newInstance(ReviewRating.class), id);
 
         return result;
@@ -51,7 +96,10 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
 
     @Override
     public List<ReviewRating> getReviewRatingsByMealId(int id) {
-        String selectByIdQuery = "select * from reviews where listingId = ?";
+        String selectByIdQuery = "select r.id, r.review, r.rating, r.cookID, r.buyerID, r.orderID, r.orderItemID, " +
+                "r.listingID, r.datePosted, u.firstName AS buyerFirstName, u.lastName AS buyerLastName " +
+                "from reviews r join users u on r.buyerid = u.id " +
+                "where r.listingId = ?";
         List<ReviewRating> result = jdbcTemplate.query(selectByIdQuery, BeanPropertyRowMapper.newInstance(ReviewRating.class), id);
 
         return result;
@@ -59,7 +107,10 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
 
     @Override
     public ReviewRating getReviewRatingById(int id) {
-        String selectQuery = "select * from reviews where id = ?";
+        String selectQuery = "select r.id, r.review, r.rating, r.cookID, r.buyerID, r.orderID, r.orderItemID, " +
+                "r.listingID, r.datePosted, u.firstName AS buyerFirstName, u.lastName AS buyerLastName " +
+                "from reviews r join users u on r.buyerid = u.id " +
+                "where r.id = ?";
         ReviewRating result = jdbcTemplate.queryForObject(selectQuery, BeanPropertyRowMapper.newInstance(ReviewRating.class), id);
 
         return result;
@@ -69,7 +120,33 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
     @Override
     // delete the corresponding review & rating ENTIRELY
     public void deleteRatingById(int id) {
-          String query = "DELETE FROM Reviews WHERE id = ?;";
+          String query = "select r.id, r.review, r.rating, r.cookID, r.buyerID, r.orderID, r.orderItemID, " +
+                  "r.listingID, r.datePosted, u.firstName AS buyerFirstName, u.lastName AS buyerLastName " +
+                  "from reviews r join users u on r.buyerid = u.id " +
+                  "WHERE r.id = ?;";
+          List<ReviewRating> allResults = jdbcTemplate.query(query, new BeanPropertyRowMapper<>(ReviewRating.class), id);
+
+          // if the review doesn't exist, don't do anything
+          if (allResults.isEmpty()) {
+            throw new RuntimeException("Review not found: " + id);
+          }
+
+          // get the rating found
+          ReviewRating review = allResults.get(0);
+
+          // get the dates to be compared
+          // only if the review is submitted within the previous week, let the user delete it
+          LocalDate currentDate = LocalDate.now();
+          LocalDate reviewed = review.getDatePosted();
+
+          // if the review has been posted more than a week ago, don't let them delete
+          if (reviewed.plusWeeks(1).isBefore(currentDate)) {
+            throw new RuntimeException("Review delete opportunity has expired: " + review.getDatePosted());
+          }
+
+          // it is ok for customers to delete their review
+          // deletes the entire thing
+          query = "DELETE FROM Reviews WHERE id = ?;";
           jdbcTemplate.update(query, id);
     }
 
@@ -78,7 +155,10 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
     public void deleteReviewById(int id) {
 
         // get the review to be cleared
-        String query = "SELECT * FROM Reviews WHERE id = ?;";
+        String query = "select r.id, r.review, r.rating, r.cookID, r.buyerID, r.orderID, r.orderItemID, " +
+                "r.listingID, r.datePosted, u.firstName AS buyerFirstName, u.lastName AS buyerLastName " +
+                "from reviews r join users u on r.buyerid = u.id " +
+                "WHERE r.id = ?;";
         List<ReviewRating> allResults = jdbcTemplate.query(query, new BeanPropertyRowMapper<>(ReviewRating.class), id);
 
         // if the review doesn't exist, don't do anything
@@ -87,7 +167,6 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
         }
 
         // get the rating found
-        //EDIT: using getFirst() doesn't work so i've replaced this with get(0)
         ReviewRating review = allResults.get(0);
 
         // get the dates to be compared
@@ -103,7 +182,7 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
         // it is ok for customers to delete their review
         // JUST clears the REVIEW
             // ratings MUST remain
-        query = "UPDATE FROM Reviews SET review = NULL WHERE id = ?;";
+        query = "UPDATE Reviews SET review = NULL WHERE id = ?;";
         jdbcTemplate.update(query, id);
     }
 

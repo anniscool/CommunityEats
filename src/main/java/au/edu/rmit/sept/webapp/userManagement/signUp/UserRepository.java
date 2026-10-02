@@ -9,6 +9,6 @@ public interface UserRepository {
 
     User findById(int id);
 
-    int updateCookProfile(User user);
+    String updateCookProfile(User user);
 
 }

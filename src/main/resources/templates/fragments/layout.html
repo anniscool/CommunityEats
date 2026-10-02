@@ -15,7 +15,6 @@
     <script th:src="@{/js/main.js}" defer></script>
     <!-- / Layout -->
 
-
     <style>
         .navbar > a {
             padding: 10px;
@@ -51,6 +50,7 @@
             <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('buyer')">
                 <a href="/aboutUs">About Us</a>
                 <a href="/search">Search Meals</a>
+                <a href="/buyerDashboard/checkout">My Cart</a>
                 <a href="/buyerProfile">Buyer Profile</a>
                 <a href="/buyerDashboard">Buyer Dashboard</a>
                 <form th:action="@{/logout}" method="post">
@@ -121,7 +121,8 @@
 
             <div class="pe-5">
                 <p class="text-white fw-bolder">Buyer</p>
-                <a href="/search">Search Meals</a>
+                <a href="/search">Search Meals</a><br>
+                <a href="/buyerDashboard/checkout">My Cart</a>
                 <a class="d-block" href="/buyerProfile">Buyer Profile</a>
                 <a class="d-block" href="/buyerDashboard">Buyer Dashboard</a>
                 <a class="d-block" href="/search">Search Listings</a>

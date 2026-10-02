@@ -18,7 +18,8 @@ public class SearchFilterSort {
     private String sort;
 
     private String cuisineType;
-    private List<String> dietaryType;
+    private List<String> dietaryType; //dietary restrictions
+    private List<String> dietaryPreferences; //extension sprint 2
 
     private String minPrice;
     private String maxPrice;

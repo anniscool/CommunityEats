@@ -45,6 +45,7 @@ public class cookProfileController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User cook = userRepository.findByEmail(email);
+        System.out.println("C: " + cook.getCuisines());
 
         boolean hasError = false;
 
@@ -89,11 +90,14 @@ public class cookProfileController {
         cook.setStreet(formCook.getStreet());
         cook.setPostcode(formCook.getPostcode());
         cook.setState(formCook.getState());
+        System.out.println("Form Cook: " + formCook.getCuisines());
         cook.setCuisines(formCook.getCuisines());
+        System.out.println("Cook: " + cook.getCuisines());
 
         userRepository.updateCookProfile(cook);
 
         model.addAttribute("cook", cook);
+        System.out.println("Cook2: " + cook.getCuisines());
         return "user/cookProfile.html";
     }
 
