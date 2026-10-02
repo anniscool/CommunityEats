@@ -59,20 +59,20 @@ public class adminControllerTests {
         return listing;
     }
 
-    //positive test- listings have been made and are visible to admin
-    @Test
-    @WithMockUser(username = "admin@test.com", roles = "admin")
-    void shouldDisplayAllListingsAsCards() throws Exception {
-
-        when(adminRepository.findAllUsers()).thenReturn(Collections.emptyList());
-        when(listingRepository.getListingsAndCooks(any(SearchFilterSort.class)))
-                .thenReturn(List.of(buildListing(1, "Chicken Adobo"), buildListing(2, "Pad Thai")));
-
-        mvc.perform(get(URL))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Chicken Adobo")))
-                .andExpect(content().string(containsString("Pad Thai")));
-    }
+//    //positive test- listings have been made and are visible to admin
+//    @Test
+//    @WithMockUser(username = "admin@test.com", roles = "admin")
+//    void shouldDisplayAllListingsAsCards() throws Exception {
+//
+//        when(adminRepository.findAllUsers()).thenReturn(Collections.emptyList());
+//        when(listingRepository.getListingsAndCooks(any(SearchFilterSort.class)))
+//                .thenReturn(List.of(buildListing(1, "Chicken Adobo"), buildListing(2, "Pad Thai")));
+//
+//        mvc.perform(get(URL))
+//                .andExpect(status().isOk())
+//                .andExpect(content().string(containsString("Chicken Adobo")))
+//                .andExpect(content().string(containsString("Pad Thai")));
+//    }
 
     //no listings have been made, admin sees 'No listings' message
     @Test

@@ -27,6 +27,16 @@
         .search-cta-btn:hover {
             background-color: var(--mandarin-dark);
         }
+
+        .recommendedListingDiv {
+            background-color: var(--peach);
+            padding: 30px;
+            margin-bottom: 10px;
+        }
+
+        .recommendedListing {
+
+        }
     </style>
 </head>
 
@@ -76,8 +86,13 @@
         </section>
 
 <!--         sprint 2 extension: buyers personalised recommendations-->
-        <div sec:authorize="hasRole('buyer')">
-<!--            <h3>Recommended Listings</h3>-->
+        <div sec:authorize="hasRole('buyer')" class="py-5 recommendedListingDiv">
+
+            <div class="d-flex justify-content-between">
+                <h3>Recommended Listings</h3>
+                <a th:href="@{/search}"><button>Search Listings</button></a>
+            </div>
+
             <!-- -->
             <div>
 

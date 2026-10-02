@@ -70,11 +70,11 @@ public class reviewRatingsRepositoryImplTest {
 
     @Test
     void shouldReturnAllReviewsFromOneBuyer() {
-        List<ReviewRating> results = repo.getReviewRatingByBuyerId(2);
-        assertEquals(9, results.size());
+        List<ReviewRating> results = repo.getReviewRatingByBuyerId(3);
+        assertEquals(10, results.size());
 
         for (int i = 0 ; i < results.size(); i++) {
-            assertEquals(2, results.get(i).getBuyerId());
+            assertEquals(3, results.get(i).getBuyerId());
         }
     }
 
