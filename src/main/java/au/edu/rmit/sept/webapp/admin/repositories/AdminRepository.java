@@ -13,4 +13,6 @@ public interface AdminRepository {
     int deleteUser(int id);
 
     int addStrike(int id);
+
+    int getStrikes(int id);
 }

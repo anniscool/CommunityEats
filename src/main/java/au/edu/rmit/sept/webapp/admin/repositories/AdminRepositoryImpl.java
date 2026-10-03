@@ -36,4 +36,10 @@ public class AdminRepositoryImpl implements AdminRepository {
         String query = "UPDATE users SET strikes = strikes + 1 WHERE id = ? AND userType <> 'admin'";
         return jdbcTemplate.update(query, id);
     }
+
+    @Override
+    public int getStrikes(int id) {
+        String query = "SELECT strikes FROM users where id = ?";
+        return jdbcTemplate.queryForObject(query, Integer.class, id);
+    }
 }
