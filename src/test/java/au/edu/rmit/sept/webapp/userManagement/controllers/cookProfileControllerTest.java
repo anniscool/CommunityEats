@@ -32,6 +32,9 @@ public class cookProfileControllerTest {
     //the url path this test is aimed at
     private static final String URL = "/cookProfile";
 
+    // viewing cook profile url
+    private static final String VIEW_URL = "/cookProfile/view";
+
     //simulates browser sending GET/POST requests without actually starting a server
     @Autowired
     private MockMvc mvc;
@@ -266,61 +269,147 @@ public class cookProfileControllerTest {
 
     // get cook profile information successfully
     @Test
-    void getCookProfileSuccess() {
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void getCookProfileSuccess() throws Exception {
+        User cook = new User();
+        cook.setEmail("johndoe@email.com");
+        cook.setFirstName("John");
+        cook.setLastName("Doe");
 
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(cook);
+
+        mvc.perform(get(VIEW_URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("John")));
+
+        verify(userRepository).findByEmail("johndoe@email.com");
     }
 
-    // get cook profile information for the right user id
+
+    // get cook profile information for the correct logged-in user
     @Test
-    void getCookProfileForCorrectUserIdSuccess() {
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void getCookProfileForCorrectUserSuccess() throws Exception {
+        User cook = new User();
+        cook.setEmail("johndoe@email.com");
+        cook.setFirstName("John");
 
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(cook);
+
+        mvc.perform(get(VIEW_URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("John")));
+
+        verify(userRepository).findByEmail("johndoe@email.com");
     }
 
-    // get cook profile with non-existent user id
-    @Test
-    void getCookProfileForNonExistingUserShouldFail() {
-
-    }
-
-    // invalid/negative user id should fail
-    @Test
-    void getCookProfileWithNegativeUserIdShouldFail() {
-
-    }
-
-    // zero user id should fail
-    @Test
-    void getCookProfileWithZeroUserIdShouldFail() {
-
-    }
 
     // returned cook profile contains correct personal information
     @Test
-    void getCookProfileReturnsCorrectPersonalInformation() {
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void getCookProfileReturnsCorrectPersonalInformation() throws Exception {
+        User cook = new User();
+        cook.setEmail("johndoe@email.com");
+        cook.setFirstName("John");
+        cook.setLastName("Doe");
+        cook.setPhoneNum("0412345678");
+        cook.setBio("Home cook specialising in Filipino food.");
 
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(cook);
+
+        mvc.perform(get(VIEW_URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("John")))
+                .andExpect(content().string(containsString("Doe")))
+                .andExpect(content().string(containsString("0412345678")))
+                .andExpect(content().string(
+                        containsString("Home cook specialising in Filipino food.")
+                ));
     }
+
 
     // returned cook profile contains correct cuisines
-    @Test
-    void getCookProfileReturnsCorrectCuisines() {
+//    @Test
+//    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+//    void getCookProfileReturnsCorrectCuisines() throws Exception {
+//        User cook = new User();
+//        cook.setEmail("johndoe@email.com");
+//        cook.setFirstName("John");
+//        cook.setCuisines("[\"Filipino\", \"Thai\"]");
+//
+//        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(cook);
+//
+//        mvc.perform(get(VIEW_URL))
+//                .andExpect(status().isOk())
+//                .andExpect(content().string(containsString("Filipino")))
+//                .andExpect(content().string(containsString("Thai")));
+//    }
 
-    }
 
     // returned cook profile contains correct rating
-    @Test
-    void getCookProfileReturnsCorrectRating() {
+//    @Test
+//    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+//    void getCookProfileReturnsCorrectRating() throws Exception {
+//        User cook = new User();
+//        cook.setEmail("johndoe@email.com");
+//        cook.setFirstName("John");
+//        cook.setRating(4.7);
+//
+//        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(cook);
+//
+//        mvc.perform(get(VIEW_URL))
+//                .andExpect(status().isOk())
+//                .andExpect(content().string(containsString("4.7")));
+//    }
 
-    }
 
     // returned cook profile contains correct address/location information
     @Test
-    void getCookProfileReturnsCorrectAddress() {
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void getCookProfileReturnsCorrectAddress() throws Exception {
+        User cook = new User();
+        cook.setEmail("johndoe@email.com");
+        cook.setFirstName("John");
+        cook.setStreet("12 Collins St");
+        cook.setCity("Melbourne");
+        cook.setPostcode("3000");
+        cook.setState("VIC");
 
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(cook);
+
+        mvc.perform(get(VIEW_URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("12 Collins St")))
+                .andExpect(content().string(containsString("Melbourne")))
+                .andExpect(content().string(containsString("3000")))
+                .andExpect(content().string(containsString("VIC")));
     }
+
 
     // cook profile with optional null fields can still be retrieved
     @Test
-    void getCookProfileWithNullOptionalFieldsSuccess() {
+    @WithMockUser(username = "johndoe@email.com", roles = "cook")
+    void getCookProfileWithNullOptionalFieldsSuccess() throws Exception {
+        User cook = new User();
 
+        cook.setEmail("johndoe@email.com");
+        cook.setFirstName("John");
+        cook.setLastName("Doe");
+        cook.setPhoneNum("0412345678");
+
+        // optional fields
+        cook.setBio(null);
+        cook.setCuisines(null);
+        cook.setStreet(null);
+        cook.setCity(null);
+        cook.setPostcode(null);
+        cook.setState(null);
+
+        when(userRepository.findByEmail("johndoe@email.com")).thenReturn(cook);
+
+        mvc.perform(get(VIEW_URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("John")))
+                .andExpect(content().string(containsString("Doe")));
     }
 }
