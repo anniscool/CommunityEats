@@ -261,4 +261,66 @@ public class cookProfileControllerTest {
         verify(userRepository).updateCookProfile(any(User.class));
 
     }
+
+    // GET TESTS FOR COOK PROFILE
+
+    // get cook profile information successfully
+    @Test
+    void getCookProfileSuccess() {
+
+    }
+
+    // get cook profile information for the right user id
+    @Test
+    void getCookProfileForCorrectUserIdSuccess() {
+
+    }
+
+    // get cook profile with non-existent user id
+    @Test
+    void getCookProfileForNonExistingUserShouldFail() {
+
+    }
+
+    // invalid/negative user id should fail
+    @Test
+    void getCookProfileWithNegativeUserIdShouldFail() {
+
+    }
+
+    // zero user id should fail
+    @Test
+    void getCookProfileWithZeroUserIdShouldFail() {
+
+    }
+
+    // returned cook profile contains correct personal information
+    @Test
+    void getCookProfileReturnsCorrectPersonalInformation() {
+
+    }
+
+    // returned cook profile contains correct cuisines
+    @Test
+    void getCookProfileReturnsCorrectCuisines() {
+
+    }
+
+    // returned cook profile contains correct rating
+    @Test
+    void getCookProfileReturnsCorrectRating() {
+
+    }
+
+    // returned cook profile contains correct address/location information
+    @Test
+    void getCookProfileReturnsCorrectAddress() {
+
+    }
+
+    // cook profile with optional null fields can still be retrieved
+    @Test
+    void getCookProfileWithNullOptionalFieldsSuccess() {
+
+    }
 }
