@@ -1,0 +1,18 @@
+# TEST RESULTS
+- Both the acceptance tests and unit test summaries can be found in this file.
+- Please scroll further down to see pass/fail logs and results of unit tests.
+
+## Validation tests
+- what da fawk are these...
+
+## Acceptance tests
+- Acceptance tests for the user stories covered under the meal listing epic (including dietary preferences + personalised recommendations) can be found in [meal-listing-acceptance-tests.md](meal-listing-acceptance-tests.md)
+- Acceptance tests for user stories covered under user management epic can be found in 
+- Acceptance tests for user stories covered under order pickup epic can be found in 
+- Acceptance tests for user stories relating to admin (including extension task)
+- Acceptance tests for user stories relating to reviews/ratings
+
+
+## UNIT/INTEGRATION TESTS
+Screenshots of the test pass/fail log are present below. Any failing tests will have notes attached.
+
