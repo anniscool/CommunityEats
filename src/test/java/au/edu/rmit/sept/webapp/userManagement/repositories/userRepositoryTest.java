@@ -134,4 +134,72 @@ public class userRepositoryTest {
 //        assertEquals("VIC", found.getState());
 //
 //    }
+
+    // REPOSITORY TESTS FOR COOK PROFILE
+
+    // find existing cook by id successfully
+    @Test
+    void findCookByIdSuccess() {
+
+    }
+
+    // returned cook has correct id
+    @Test
+    void findCookByIdReturnsCorrectUserId() {
+
+    }
+
+    // returned cook has correct personal information
+    @Test
+    void findCookByIdReturnsCorrectPersonalInformation() {
+
+    }
+
+    // returned cook has correct cuisines
+    @Test
+    void findCookByIdReturnsCorrectCuisines() {
+
+    }
+
+    // returned cook has correct rating
+    @Test
+    void findCookByIdReturnsCorrectRating() {
+
+    }
+
+    // returned cook has correct address
+    @Test
+    void findCookByIdReturnsCorrectAddress() {
+
+    }
+
+    // non-existent id returns null / empty
+    @Test
+    void findCookByNonExistingIdReturnsNull() {
+
+    }
+
+    // negative id returns null / empty
+    @Test
+    void findCookByNegativeIdReturnsNull() {
+
+    }
+
+    // zero id returns null / empty
+    @Test
+    void findCookByZeroIdReturnsNull() {
+
+    }
+
+    // cook with null optional fields can still be retrieved
+    @Test
+    void findCookWithNullOptionalFieldsSuccess() {
+
+    }
+
+    // repository returns the correct user when multiple users exist
+    @Test
+    void findCookByIdReturnsCorrectUserAmongMultipleUsers() {
+
+    }
 }
