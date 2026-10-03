@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.htmlunit.corejs.javascript.interpreterv2.instruction.Int;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -84,7 +85,12 @@ public class UserRepositoryImpl implements UserRepository {
     @Override
     public User findById(int id) {
         String query = "select * from users where id = ?";
-        return jdbcTemplate.queryForObject(query, new UserRowMapper(), id);
+
+        try {
+            return jdbcTemplate.queryForObject(query, new UserRowMapper(), id);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
     }
 
     @Override
@@ -131,7 +137,7 @@ public class UserRepositoryImpl implements UserRepository {
             user.setBio(rs.getString("bio"));
             user.setCity(rs.getString("city"));
             //user.setCuisines(rs.getString("cuisines"));
-            user.setRating(rs.getFloat("rating"));
+            //user.setRating(rs.getFloat("rating"));
 
             user.setStreet(rs.getString("street"));
             int postcode = rs.getInt("postcode");
