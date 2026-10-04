@@ -1,19 +1,15 @@
 package au.edu.rmit.sept.webapp.orderPickup.repositories;
 
+import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.support.rowset.SqlRowSet;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 @Repository
 public class BuyerDashRepositoryImpl implements BuyerDashRepository {
@@ -24,6 +20,9 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     public BuyerDashRepositoryImpl(DataSource source) {
         this.source = source;
     }
+
+    @Autowired
+    private listingRepository mealRepo;
 
     @Autowired
     JdbcTemplate jdbcTemplate;
@@ -52,23 +51,6 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     public List<Order> findAll() {
         String query = "SELECT * FROM Orders";
         return jdbcTemplate.query(query, (rs, rowNum) -> extractOrder(rs));
-
-
-
-//        try {
-//            Connection connection = this.source.getConnection();
-//            PreparedStatement stm = connection.prepareStatement("SELECT * FROM Orders;");
-//            List<Order> orders = new ArrayList<Order>();
-//            ResultSet rs = stm.executeQuery();
-//            while (rs.next()) {
-//                Order currOrder = extractOrder(rs);
-//                orders.add(currOrder);
-//            }
-//            connection.close();
-//            return orders;
-//        } catch (SQLException e) {
-//            throw new RuntimeException("Error in findAll orders", e);
-//        }
     }
 
     @Override
@@ -78,22 +60,6 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     public List<Order> findAllByBuyerID(long buyerID) {
         String query = "SELECT * FROM Orders WHERE buyerID = ?;";
         return jdbcTemplate.query(query, (rs, rowNum) -> extractOrder(rs), buyerID);
-
-//        try {
-//            Connection connection = this.source.getConnection();
-//            PreparedStatement stm = connection.prepareStatement("SELECT * FROM Orders WHERE buyerID = ?;");
-//            stm.setLong(1, buyerID);
-//            List<Order> orders = new ArrayList<Order>();
-//            ResultSet rs = stm.executeQuery();
-//            while (rs.next()) {
-//                Order currOrder = extractOrder(rs);
-//                orders.add(currOrder);
-//            }
-//            connection.close();
-//            return orders;
-//        } catch (SQLException e) {
-//            throw new RuntimeException("Error in findAll", e);
-//        }
     }
 
     @Override
@@ -106,20 +72,6 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
         }
 
         return Optional.of(result.get(0));
-
-//        try {
-//            Connection connection = this.source.getConnection();
-//            PreparedStatement stm = connection.prepareStatement("SELECT * FROM Orders WHERE id = ?;");
-//            stm.setLong(1, id);
-//            ResultSet rs = stm.executeQuery();
-//            if (rs.next()) {
-//                return Optional.of(extractOrder(rs));
-//            }
-//            connection.close();
-//            return Optional.empty();
-//        } catch (SQLException e) {
-//            throw new RuntimeException("Error in findById order", e);
-//        }
     }
 
     @Override
@@ -137,86 +89,70 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     }
 
     @Override
-    // TODO: ADD IN PICKUP DATE
-    public void create(Order order) {
-        String query = "INSERT INTO Orders (orderStatus, cookStatus, quantity," +
-                " pickupTime, total, buyerID) VALUES (?, ?, ?, ?, ?, ?);";
-        int result = jdbcTemplate.update(query, OrderStatus.unconfirmed.toString(), CookStatus.NEW_ORDER.getDatabaseValue(),
-                order.getOrderItems().size(), order.getPickupTime(), order.getTotal(), order.getBuyerID());
+    // ONLY handle placing an order
+    public void create(Order order, ArrayList<OrderItem> set) {
+        String query = "INSERT INTO Orders (quantity, pickupDate, pickupTime, " +
+                "total, buyerID) VALUES (?, ?, ?, ?, ?);";
+        int result = jdbcTemplate.update(query, order.getQuantity(), order.getPickupDate(),
+                order.getPickupTime(), order.getTotal(), order.getBuyerID());
 
         if (result == 0) {
             throw new RuntimeException("Failed to create order");
         }
 
-//        try {
-//            Connection connection = this.source.getConnection();
-//            PreparedStatement stm = connection.prepareStatement("INSERT INTO Orders (orderStatus, cookStatus," +
-//                    " quantity, pickupTime, total, mealID, buyerID) VALUES (?, ?, ?, ?, ?, ?, ?);");
-//            stm.setString(1, OrderStatus.unconfirmed.toString());
-//            stm.setString(2, CookStatus.NEW_ORDER.getDatabaseValue());
-//            stm.setInt(3, order.getQuantity());
-//            stm.setTime(4, order.getPickupTime());
-//            stm.setDouble(5, order.getTotal());
-//            stm.setInt(6, order.getMealID());
-//            stm.setInt(7, order.getBuyerID());
-//
-//            int row = stm.executeUpdate();
-//
-//            if (row == 0) {
-//                throw new SQLException("Error while inserting order: " + order);
-//            }
-//
-////            ResultSet generatedKeys = stm.getGeneratedKeys();
-////            if (generatedKeys.next()) {
-////                Long id = generatedKeys.getLong(1);
-////                return new Order(id, order.getOrderStatus(), order.getCookStatus(), order.getQuantity(), order.getPickupDate(),
-////                        order.getPickupTime(), order.getTimePlaced(), order.getTotal(), order.getMealID(), order.getBuyerID());
-////            } else {
-////                throw new SQLException("Creating order failed, no ID obtained.");
-////            }
-//
-//        } catch (SQLException e) {
-//            throw new RuntimeException("Error in creating order", e);
-//        }
+
+        // get the order that was just created
+        query = "SELECT id FROM Orders WHERE buyerID = ? ORDER BY id DESC LIMIT 1;";
+        Integer id = jdbcTemplate.queryForObject(query, Integer.class, order.getBuyerID());
+
+        System.out.println("this is the order id that was received: " + id.toString());
+
+        if (id == null) {
+            throw new RuntimeException("Failed to retrieve created order");
+        }
+
+        // set the order id in the relevant order items
+        for (OrderItem list : set) {
+            updateOrderItems(list, id.longValue());
+        }
+
     }
 
-//    public Order update(Order placeNewOrder);
+
+    // update the order item by linking it to an order
+    public void updateOrderItems(OrderItem item, long orderID) {
+        String query = "UPDATE OrderItems SET orderID = ? WHERE id = ?;";
+
+        //for (OrderItem item : items) {
+            System.out.println("meal id: " + item.getId() + ", orderID to set: " + orderID);
+            int rows = jdbcTemplate.update(query, orderID, item.getId());
+
+            if (rows == 0) {
+                throw new RuntimeException("Failed to set orderID on item: " + item.getId());
+            }
+        //}
+    }
+
 
     @Override
     public void delete(long orderID) {
         String query = "DELETE FROM Orders WHERE id = ?;";
         jdbcTemplate.update(query, orderID);
-//        try {
-//            Connection connection = this.source.getConnection();
-//            PreparedStatement stm = connection.prepareStatement("DELETE FROM Orders WHERE id = ?;");
-//            stm.setLong(1, orderID);
-//            int row = stm.executeUpdate();
-//            if (row == 0) {
-//                throw new SQLException("Error while deleting order: " + orderID);
-//            }
-//            connection.close();
-//        } catch (SQLException e) {
-//            throw new RuntimeException("Error in delete order", e);
-//        }
     }
 
 
+    @Override
     // just for retrieving items in the cart
     public List<OrderItem> getAllCartItemsByBuyerID(int buyerID) {
         String query = "SELECT * FROM OrderItems WHERE buyerID = ? AND orderID IS NULL;";
-        return jdbcTemplate.query(query, (rs, rowNum) -> extractOrderItem(rs), buyerID);
-//        try {
-//            Connection connection = this.source.getConnection();
-//            PreparedStatement stm = connection.prepareStatement("DELETE FROM Orders WHERE id = ?;");
-//            stm.setLong(1, orderID);
-//            int row = stm.executeUpdate();
-//            if (row == 0) {
-//                throw new SQLException("Error while deleting order: " + orderID);
-//            }
-//            connection.close();
-//        } catch (SQLException e) {
-//            throw new RuntimeException("Error in delete order", e);
-//        }
+        List<OrderItem> result = jdbcTemplate.query(query, (rs, rowNum) -> extractOrderItem(rs), buyerID);
+
+        // sort by the cookID
+        // https://steelcityamir.com/blog/sort-list-of-objects-by-field-java/
+        result.sort(Comparator.comparingInt(item ->
+                mealRepo.getCookIdByListingId(item.getListingID()).get()));
+
+        return result;
     }
 
 
@@ -261,137 +197,11 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
         return results;
     }
 
-
-//    @Override
-//    public List<OrderWithMealCook> getAllOrderData(long buyerID) {
-//        // orderID join means that the order has been placed, and we are simply getting the associated order items
-//        String query = "SELECT o.*, i.*, m.streetAddress, m.cityAddress, m.postcodeAddress, m.stateAddress" +
-//                " FROM Orders as o JOIN OrderItems as i ON o.id = i.orderID JOIN Listings as m ON m.id = i.listingID WHERE " +
-//                "i.buyerID = ? GROUP BY i.id;";
-//
-////        String query = "SELECT o.id, o.orderStatus, o.cookStatus, o.pickupDate, o.pickupTime, o.timePlaced," +
-////                " o.total, o.buyerID, m.name, m.price, c.firstName, c.lastName, c.street, c.city, c.postcode, c.state " +
-////                "FROM Orders AS o JOIN Listings as m ON o.mealID = m.id  JOIN Users as c ON m.cookID = c.id WHERE o.buyerID = ?;";
-//        return jdbcTemplate.query(query, (rs, rowNum) -> extractOrderDetails(rs), buyerID);
-//
-////        try {
-////            Connection connection = this.source.getConnection();
-////            String query = "SELECT o.id, o.orderStatus, o.cookStatus, o.quantity, o.pickupDate, o.pickupTime, o.timePlaced," +
-////                    " o.total, o.mealID, o.buyerID, m.name, m.price, c.firstName, c.lastName, c.street, c.city, c.postcode, c.state " +
-////                    "FROM Orders AS o JOIN Listings as m ON o.mealID = m.id  JOIN Users as c ON m.cookID = c.id WHERE o.buyerID = ?;";
-////            PreparedStatement stm = connection.prepareStatement(query);
-////            stm.setLong(1, buyerID);
-////            List<OrderWithMealCook> orders = new ArrayList<OrderWithMealCook>();
-////            ResultSet rs = stm.executeQuery();
-////            while (rs.next()) {
-////                OrderWithMealCook currOrder = extractOrderDetails(rs);
-////                orders.add(currOrder);
-////            }
-////            connection.close();
-////            return orders;
-////        } catch (SQLException e) {
-////            throw new RuntimeException("Error in get all order data", e);
-////        }
-//    }
-
-
-//    @Override
-//    public List<OrderWithMealCook> getAllPastOrderData(long buyerID) {
-//        String query = "SELECT o.id, o.orderStatus, o.cookStatus, o.quantity, o.pickupDate, o.pickupTime, o.timePlaced," +
-//                " o.total, o.mealID, o.buyerID, m.name, m.price, c.firstName, c.lastName, c.street, c.city, c.postcode, c.state " +
-//                "FROM Orders AS o JOIN Listings as m ON o.mealID = m.id  JOIN Users as c ON m.cookID = c.id WHERE o.buyerID = ? AND o.pickupDate < CURRENT_DATE ;";
-//        return jdbcTemplate.query(query, (rs, rowNum) -> extractOrderDetails(rs), buyerID);
-//
-////        try {
-////            Connection connection = this.source.getConnection();
-////            String query = "SELECT o.id, o.orderStatus, o.cookStatus, o.quantity, o.pickupDate, o.pickupTime, o.timePlaced," +
-////                    " o.total, o.mealID, o.buyerID, m.name, m.price, c.firstName, c.lastName, c.street, c.city, c.postcode, c.state " +
-////                    "FROM Orders AS o JOIN Listings as m ON o.mealID = m.id  JOIN Users as c ON m.cookID = c.id WHERE o.buyerID = ? AND o.pickupDate < CURRENT_DATE ;";
-////            PreparedStatement stm = connection.prepareStatement(query);
-////            stm.setLong(1, buyerID);
-////            List<OrderWithMealCook> orders = new ArrayList<OrderWithMealCook>();
-////            ResultSet rs = stm.executeQuery();
-////            while (rs.next()) {
-////                OrderWithMealCook currOrder = extractOrderDetails(rs);
-////                orders.add(currOrder);
-////            }
-////            connection.close();
-////            return orders;
-////        } catch (SQLException e) {
-////            throw new RuntimeException("Error in get past orders", e);
-////        }
-//    }
-
-
-//    @Override
-//    public List<OrderWithMealCook> getAllCurrentOrderData(long buyerID) {
-//
-//        String query = "SELECT o.id, o.orderStatus, o.cookStatus, o.quantity, o.pickupDate, o.pickupTime, o.timePlaced," +
-//                " o.total, o.mealID, o.buyerID, m.name, m.price, c.firstName, c.lastName, c.street, c.city, c.postcode, c.state " +
-//                "FROM Orders AS o JOIN Listings as m ON o.mealID = m.id  JOIN Users as c ON m.cookID = c.id WHERE o.buyerID = ? AND o.pickupDate >= CURRENT_DATE ;";
-//        return jdbcTemplate.query(query, (rs, rowNum) -> extractOrderDetails(rs), buyerID);
-//
-////        try {
-////            Connection connection = this.source.getConnection();
-////            String query = "SELECT o.id, o.orderStatus, o.cookStatus, o.quantity, o.pickupDate, o.pickupTime, o.timePlaced," +
-////                    " o.total, o.mealID, o.buyerID, m.name, m.price, c.firstName, c.lastName, c.street, c.city, c.postcode, c.state " +
-////                    "FROM Orders AS o JOIN Listings as m ON o.mealID = m.id  JOIN Users as c ON m.cookID = c.id WHERE o.buyerID = ? AND o.pickupDate >= CURRENT_DATE ;";
-////            PreparedStatement stm = connection.prepareStatement(query);
-////            stm.setLong(1, buyerID);
-////            List<OrderWithMealCook> orders = new ArrayList<OrderWithMealCook>();
-////            ResultSet rs = stm.executeQuery();
-////            while (rs.next()) {
-////                OrderWithMealCook currOrder = extractOrderDetails(rs);
-////                orders.add(currOrder);
-////            }
-////            connection.close();
-////            return orders;
-////        } catch (SQLException e) {
-////            throw new RuntimeException("Error in get current orders", e);
-////        }
-//    }
-
-
-
-    // implement the row mappers
-
-//    private static class OrderRowMapper implements RowMapper<Order> {
-//        @Override
-//        public Order mapRow(ResultSet rs, int rowNum) throws SQLException {
-//            Order o = new Order();
-//            o.setId(rs.getLong("id"));
-//            o.setOrderStatus(OrderStatus.valueOf(rs.getString("orderStatus")));
-//            o.setCookStatus(CookStatus.valueOf(rs.getString("cookStatus")));
-//            o.setPickupDate(rs.getDate("pickupDate"));
-//            o.setPickupTime(rs.getTime("pickupTime"));
-//            o.setTotal(rs.getDouble("total"));
-//            o.setBuyerID(rs.getInt("buyerID"));
-//
-//            return o;
-//        }
-//    }
-
-
-//    private static class OrderWithMealCookRowMapper implements RowMapper<OrderWithMealCook> {
-//        @Override
-//        public OrderWithMealCook mapRow(ResultSet rs, int rowNum) throws SQLException {
-//            OrderWithMealCook o = new OrderWithMealCook();
-//            o.setId(rs.getLong("id"));
-//            o.setOrderStatus(OrderStatus.valueOf(rs.getString("orderStatus")));
-//            o.setCookStatus(CookStatus.valueOf(rs.getString("cookStatus")));
-//            o.setPickupDate(rs.getDate("pickupDate"));
-//            o.setPickupTime(rs.getTime("pickupTime"));
-//            o.setTotal(rs.getDouble("total"));
-//            o.setBuyerID(rs.getInt("buyerID"));
-//
-//            o.setStreet(rs.getString("street"));
-//            o.setCity(rs.getString("city"));
-//            o.setPostcode(rs.getInt("postcode"));
-//            o.setState(rs.getString("state"));
-//
-//
-//            return o;
-//        }
-//    }
+    @Override
+    // remove from cart
+    public void deleteOrderItem(long orderItemID) {
+        String query = "DELETE FROM OrderItems WHERE id = ?;";
+        jdbcTemplate.update(query, orderItemID);
+    }
 
 }

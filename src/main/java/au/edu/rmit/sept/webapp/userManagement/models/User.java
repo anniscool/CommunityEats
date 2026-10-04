@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.userManagement.signUp;
+package au.edu.rmit.sept.webapp.userManagement.models;
 
 import lombok.Getter;
 import lombok.Setter;

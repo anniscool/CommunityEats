@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.userManagement.logIn;
+package au.edu.rmit.sept.webapp.userManagement.controllers;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

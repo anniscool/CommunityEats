@@ -369,3 +369,7 @@ VALUES
     (2, 'Noodles were a little too soft for my liking this time.', '2026-09-20', 1018, 22, 7, 3, 1),
     (2, 'Decent but not as fresh as the first time I ordered it.', '2026-09-21', 1019, 23, 10, 3, 1),
     (3, 'Good, but the broth was a little less rich than expected.', '2026-09-21', 1020, 24, 11, 4, 2);
+
+
+-- offset the PK to ensure new items are following the inserted
+ALTER TABLE Orders ALTER COLUMN id RESTART WITH 1021;

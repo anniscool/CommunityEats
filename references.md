@@ -7,7 +7,7 @@
 - https://www.geeksforgeeks.org/advance-java/advanced-java/ 
 - https://getbootstrap.com/docs/5.0/components/modal/#varying-modal-content
 
-# Bhargavi’s references:
+# Bhargavi’s Sprint 1 references:
 - https://virtual7.de/en/blog/spring-security-authentication-using-locally-stored-h2-database/
 - https://coderanch.com/t/752043/databases/RowMapper-work
 - https://medium.com/@ihor.polataiko/spring-security-guide-part-4-out-of-the-box-implementations-http-basic-with-userdetailsservice-9ec3360c66ed
@@ -20,6 +20,9 @@
 - https://www.thymeleaf.org/doc/articles/springsecurity.html
 - https://docs.spring.io/spring-security/reference/api/java/org/springframework/security/config/annotation/web/configurers/LogoutConfigurer.html
 - https://spring.io/guides/gs/securing-web
+
+# Bhargavi’s Sprint 2 references:
+- https://docs.spring.io/spring-framework/reference/data-access/jdbc/core.html
   
 # hannah’s sprint 1 references:
 - https://www.baeldung.com/junit-assert-exception
