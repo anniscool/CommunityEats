@@ -98,7 +98,7 @@ public class BuyerDashController {
 
         int counter = 0;
 
-        while (orderItems.size() > 0 && counter < orderItems.size()) {
+        while (orderItems.size() > 0 && counter < cartItems.size()) {
 
             // a set of the order items by the same cook
             ArrayList<OrderItem> byCook = new ArrayList<>();
@@ -116,16 +116,28 @@ public class BuyerDashController {
 
                 counter++;
 
-                if (orderItems.size() == 0) {
+                if (orderItems.size() == 0 || counter == cartItems.size()) {
+
+                    System.out.println("There are no more order items to divide (inner while)");
                     break;
                 }
             }
 
             sets.add(byCook);
 
+            if (counter == cartItems.size()) {
+
+                System.out.println("There are no more order items to divide (outer while");
+                break;
+            }
+
             System.out.println("onto the next cook \n size: " + orderItems.size() + "\n\n");
 
         }
+
+        System.out.println("-----------------------\nDivision complete\n--------------------");
+
+        System.out.println("number of orders to make: " + sets.size());
 
         for (ArrayList<OrderItem> list : sets) {
             this.service.placeOrder(order, list);
