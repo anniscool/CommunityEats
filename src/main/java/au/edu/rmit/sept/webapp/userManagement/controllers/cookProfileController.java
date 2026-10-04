@@ -1,29 +1,30 @@
-package au.edu.rmit.sept.webapp.userManagement.profiles;
+package au.edu.rmit.sept.webapp.userManagement.controllers;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
+import au.edu.rmit.sept.webapp.userManagement.services.UserService;
 
 @Controller
 public class cookProfileController {
 
     @Autowired
-    private UserRepository userRepository;
+    private UserService userService;
 
 
     @GetMapping("/cookProfile")
     public String home(Model model){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
-        User cook = userRepository.findByEmail(email);
+        User cook = userService.getUserByEmail(email);
         model.addAttribute("cook", cook);
         return "user/cookProfile.html";
     }
@@ -33,7 +34,7 @@ public class cookProfileController {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
-        User cook = userRepository.findByEmail(email);
+        User cook = userService.getUserByEmail(email);
         System.out.println("C: " + cook.getCuisines());
 
         boolean hasError = false;
@@ -83,7 +84,7 @@ public class cookProfileController {
         cook.setCuisines(formCook.getCuisines());
         System.out.println("Cook: " + cook.getCuisines());
 
-        userRepository.updateCookProfile(cook);
+        userService.updateCookProfile(cook);
 
         model.addAttribute("cook", cook);
         System.out.println("Cook2: " + cook.getCuisines());

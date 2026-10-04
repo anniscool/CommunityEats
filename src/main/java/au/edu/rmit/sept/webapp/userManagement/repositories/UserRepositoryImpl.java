@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.userManagement.signUp;
+package au.edu.rmit.sept.webapp.userManagement.repositories;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -13,6 +13,8 @@ import org.springframework.jdbc.core.RowMapper;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
+
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 
 @Repository
 public class UserRepositoryImpl implements UserRepository {

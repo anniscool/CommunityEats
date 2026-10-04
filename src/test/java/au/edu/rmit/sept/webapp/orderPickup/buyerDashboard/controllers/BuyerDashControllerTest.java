@@ -16,8 +16,8 @@ import java.util.*;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderItem;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderWithMealCook;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
-import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
+import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;

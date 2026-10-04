@@ -1,6 +1,6 @@
 package au.edu.rmit.sept.webapp.admin.repositories;
 
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -35,5 +35,11 @@ public class AdminRepositoryImpl implements AdminRepository {
     public int addStrike(int id) {
         String query = "UPDATE users SET strikes = strikes + 1 WHERE id = ? AND userType <> 'admin'";
         return jdbcTemplate.update(query, id);
+    }
+
+    @Override
+    public int getStrikes(int id) {
+        String query = "SELECT strikes FROM users where id = ?";
+        return jdbcTemplate.queryForObject(query, Integer.class, id);
     }
 }

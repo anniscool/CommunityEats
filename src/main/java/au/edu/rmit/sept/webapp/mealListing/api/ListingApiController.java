@@ -8,8 +8,8 @@ makes the url from the saved image. ref = https://medium.com/@dulanjayasandaruwa
 package au.edu.rmit.sept.webapp.mealListing.api;
 
 import au.edu.rmit.sept.webapp.mealListing.internal.*;
-import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import com.fasterxml.jackson.core.JsonProcessingException;
 
 import jakarta.servlet.http.HttpServletResponse;
