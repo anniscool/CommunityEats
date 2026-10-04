@@ -62,7 +62,20 @@ public class adminController {
     @PostMapping("/admin/user/strike/{id}")
     public String strikeUser(@PathVariable int id) {
 
+        //giving admin a strike
         adminRepository.addStrike(id);
+
+        System.out.println("Strike added to id: " + id);
+
+        //getting user strikes
+        int strikes = adminRepository.getStrikes(id);
+
+        System.out.println("Number of strikes: " + strikes);
+
+        //if the user hits 3 strikes then they should be deactivated
+        if (strikes == 3) {
+            adminRepository.deleteUser(id);
+        }
         return "redirect:/adminDashboard";
     }
 
