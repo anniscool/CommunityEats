@@ -1,7 +1,6 @@
 package au.edu.rmit.sept.webapp.mealListing;
 
-import au.edu.rmit.sept.webapp.mealListing.web.listingController;
-import au.edu.rmit.sept.webapp.mealListing.internal.*;
+import au.edu.rmit.sept.webapp.mealListing.models.*;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -13,12 +12,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.hamcrest.Matchers.*;
 
 
-import java.sql.Time;
-import java.time.LocalTime;
-import java.sql.Date;
 import java.time.LocalDate;
 import java.util.*;
 
+import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;

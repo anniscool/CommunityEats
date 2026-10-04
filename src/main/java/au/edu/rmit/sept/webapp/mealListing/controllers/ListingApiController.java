@@ -5,9 +5,10 @@ uploads images. ref https://mkyong.com/spring-boot/spring-boot-file-upload-examp
 makes the url from the saved image. ref = https://medium.com/@dulanjayasandaruwan1998/uploading-images-in-a-spring-boot-project-a-step-by-step-guide-8a55248ea520
 */
 
-package au.edu.rmit.sept.webapp.mealListing.api;
+package au.edu.rmit.sept.webapp.mealListing.controllers;
 
-import au.edu.rmit.sept.webapp.mealListing.internal.*;
+import au.edu.rmit.sept.webapp.mealListing.models.*;
+import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -23,6 +24,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import  au.edu.rmit.sept.webapp.mealListing.services.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -31,9 +33,6 @@ import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.sql.Time;
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.*;
 
 
@@ -42,11 +41,14 @@ import java.util.*;
 public class ListingApiController {
     private final static String uploadDirectory = "src/main/resources/static/images/mealListingImages";
 
-    @Autowired
-    listingRepository listingRepository;
-
+//    @Autowired
+//    listingRepository listingRepository;
+//
     @Autowired
     private ReturningUserRepository userRepo;
+
+    @Autowired
+    listingService listingService;
 
     @PostMapping(value="/listing", consumes = {"multipart/form-data"})
     public int addListing(@ModelAttribute Listing listing,
@@ -119,24 +121,17 @@ public class ListingApiController {
 
             }
         }
-        return listingRepository.addListing(listing);
+        return listingService.addListing(listing);
     }
 
     @GetMapping("/listings")
     public List<Listing> getAllListings(){
-        return listingRepository.getAllListings();
+        return listingService.getAllListings();
     }
-
-    //DONT NEED THIS cuz im not changing the data, just altering the frontend view.
-//    //not sure if i did getMapping right
-//    @GetMapping("/listings/listingsAndCooks")
-//    public List<ListingWithCook> getListingsAndCooks() {
-//        return listingRepository.getListingsAndCooks();
-//    }
 
     @GetMapping("/listings/{id}")
     public Listing getListingById(@PathVariable("id") int id){
-        return listingRepository.getListingById(id);
+        return listingService.getListingById(id);
     }
 
     //Change it to post because we have so many values
@@ -168,7 +163,7 @@ public class ListingApiController {
         System.out.println("UPDATE PICKUP DATE: " + pickupDateList);
 
         //find listing
-        Listing currListing = listingRepository.getListingById(id);
+        Listing currListing = listingService.getListingById(id);
 
         //if cook id != the cookID on listings, redirect
         //if currListing remains unchanged
@@ -234,7 +229,7 @@ public class ListingApiController {
                 }
             }
 
-            listingRepository.updateListing(currListing);
+            listingService.updateListing(currListing);
             HttpHeaders headers = new HttpHeaders();
             headers.setLocation(URI.create("/cooklisting"));
             return new ResponseEntity<>(headers, HttpStatus.FOUND);
@@ -246,10 +241,10 @@ public class ListingApiController {
             @PathVariable int id ){
 
         //find listing
-        Listing currListing = listingRepository.getListingById(id);
+        Listing currListing = listingService.getListingById(id);
         System.out.println("listing to delete: " + currListing);
 
-        listingRepository.deleteByListingId(id);
+        listingService.deleteByListingId(id);
         HttpHeaders headers = new HttpHeaders();
         headers.setLocation(URI.create("/cooklisting"));
         return new ResponseEntity<>(headers, HttpStatus.FOUND);
@@ -257,7 +252,7 @@ public class ListingApiController {
 
     @GetMapping("/listings/cook/{id}")
     public List<Listing> getListingByCookId(@PathVariable("id") int id){
-        return listingRepository.getListingsByCookId(id);
+        return listingService.getListingsByCookId(id);
     }
 
 }

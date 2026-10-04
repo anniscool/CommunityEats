@@ -3,25 +3,15 @@ package au.edu.rmit.sept.webapp.ratingsReviews;
 import au.edu.rmit.sept.webapp.reviewRatings.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import java.util.Date;
-import java.util.Optional;
-import javax.sql.DataSource;
-
-import org.flywaydb.core.Flyway;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import au.edu.rmit.sept.webapp.mealListing.internal.*;
 import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepositoryImpl;
-import org.springframework.jdbc.core.JdbcTemplate;
 
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import java.util.ArrayList;
+
 import java.util.List;
 import java.time.LocalDate;
 

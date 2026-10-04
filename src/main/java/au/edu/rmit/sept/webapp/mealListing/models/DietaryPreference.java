@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.mealListing.internal;
+package au.edu.rmit.sept.webapp.mealListing.models;
 
 //dietary preference
 public enum DietaryPreference{

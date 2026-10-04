@@ -1,8 +1,7 @@
-package au.edu.rmit.sept.webapp.mealListing.web;
+package au.edu.rmit.sept.webapp.mealListing.controllers;
 
 import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
-import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
 import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,9 +10,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
-import au.edu.rmit.sept.webapp.mealListing.internal.SearchFilterSort;
-import au.edu.rmit.sept.webapp.mealListing.internal.ListingWithCook;
+import au.edu.rmit.sept.webapp.mealListing.services.listingService;
+import au.edu.rmit.sept.webapp.mealListing.models.SearchFilterSort;
+import au.edu.rmit.sept.webapp.mealListing.models.ListingWithCook;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import java.util.*;
 
@@ -33,8 +32,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Controller
 public class listingController {
+//    @Autowired
+//    private listingRepository listingRepository;
+
     @Autowired
-    private listingRepository listingRepository;
+    private listingService listingService;
 
     @Autowired
     private ReturningUserRepository userRepo;
@@ -67,7 +69,7 @@ public class listingController {
         String email = authentication.getName();
         User cook = userRepo.findUserByEmail(email);
 
-        model.addAttribute("cookMealListings", listingRepository.getListingsByCookId(cook.getId()));
+        model.addAttribute("cookMealListings", listingService.getListingsByCookId(cook.getId()));
         return "mealListing/cookListings.html";
     }
 
@@ -78,7 +80,7 @@ public class listingController {
         String email = authentication.getName();
         User cook = userRepo.findUserByEmail(email);
 
-        model.addAttribute("cookMealListings", listingRepository.getListingsByCookId(cook.getId()));
+        model.addAttribute("cookMealListings", listingService.getListingsByCookId(cook.getId()));
         return "fragments/listingDelete.html";
     }
 
@@ -89,7 +91,7 @@ public class listingController {
         int currentPage = pageable.getPageNumber();
         int startItem = currentPage * pageSize;
 
-        List<ListingWithCook> allMealListings = listingRepository.getListingsAndCooks(userSearch);
+        List<ListingWithCook> allMealListings = listingService.getListingsAndCooks(userSearch);
 
         List<ListingWithCook> paginatedList;
 
@@ -130,7 +132,7 @@ public class listingController {
 
         //this is the data the user submits
         model.addAttribute("userSearch", userSearch);
-        model.addAttribute("listingSuburbs", listingRepository.getListingSuburbs());
+        model.addAttribute("listingSuburbs", listingService.getListingSuburbs());
 
         //pain
         //https://stackoverflow.com/questions/51500043/mapping-list-of-objects-which-has-a-id-as-a-property-with-a-list-of-ids-lets
@@ -154,7 +156,7 @@ public class listingController {
         model.addAttribute("reviews", reviewsJSON);
 
         //search data returns here and is used to populate listings. this is used to get the numbers of meal listings
-        model.addAttribute("allMealListings", listingRepository.getListingsAndCooks(userSearch));
+        model.addAttribute("allMealListings", listingService.getListingsAndCooks(userSearch));
 
 
         return "mealListing/search.html";

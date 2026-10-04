@@ -1,43 +1,30 @@
-package au.edu.rmit.sept.webapp.mealListing.internal;
+package au.edu.rmit.sept.webapp.mealListing.repositories;
 
+import au.edu.rmit.sept.webapp.mealListing.models.*;
 import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
 import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.gson.JsonObject;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Repository;
-import org.springframework.jdbc.datasource.init.UncategorizedScriptException;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.multipart.MultipartFile;
 
-import javax.sql.DataSource;
-import java.io.IOException;
 import java.util.Date;
 import java.util.List;
 
 //sebs stuff
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Map;
 import java.util.Optional;
 
 //function: implement all the operations to the database.
 @Repository
-public class listingRepositoryImpl implements listingRepository{
+public class listingRepositoryImpl implements listingRepository {
     private int id;
     private String name;
     private String description;
