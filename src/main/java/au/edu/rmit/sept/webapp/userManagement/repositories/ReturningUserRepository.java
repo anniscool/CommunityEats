@@ -1,7 +1,7 @@
-package au.edu.rmit.sept.webapp.userManagement.logIn;
+package au.edu.rmit.sept.webapp.userManagement.repositories;
 
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
-import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUser;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
+import au.edu.rmit.sept.webapp.userManagement.models.ReturningUser;
 
 public interface ReturningUserRepository {
 

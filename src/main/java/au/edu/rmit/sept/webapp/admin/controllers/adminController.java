@@ -1,7 +1,7 @@
 package au.edu.rmit.sept.webapp.admin.controllers;
 
 import au.edu.rmit.sept.webapp.admin.repositories.AdminRepository;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

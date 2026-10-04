@@ -2,7 +2,7 @@ package au.edu.rmit.sept.webapp.orderPickup.controllers;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.sql.Date;
 
-import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
 import org.springframework.web.servlet.ModelAndView;
 
 

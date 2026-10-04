@@ -13,8 +13,8 @@ import java.sql.Date;
 import java.util.*;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderWithMealCook;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
-import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
+import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;

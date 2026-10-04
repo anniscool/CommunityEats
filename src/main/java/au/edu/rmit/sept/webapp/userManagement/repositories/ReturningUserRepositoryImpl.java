@@ -1,6 +1,6 @@
-package au.edu.rmit.sept.webapp.userManagement.logIn;
+package au.edu.rmit.sept.webapp.userManagement.repositories;
 
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -8,6 +8,8 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+
+import au.edu.rmit.sept.webapp.userManagement.models.ReturningUser;
 
 @Repository
 public class ReturningUserRepositoryImpl implements ReturningUserRepository{

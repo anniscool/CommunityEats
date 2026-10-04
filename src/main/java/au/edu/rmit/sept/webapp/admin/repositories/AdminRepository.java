@@ -1,6 +1,6 @@
 package au.edu.rmit.sept.webapp.admin.repositories;
 
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 
 import java.util.List;
 

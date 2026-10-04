@@ -1,4 +1,6 @@
-package au.edu.rmit.sept.webapp.userManagement.signUp;
+package au.edu.rmit.sept.webapp.userManagement.repositories;
+
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 
 public interface UserRepository {
     int insertUser(User user);
