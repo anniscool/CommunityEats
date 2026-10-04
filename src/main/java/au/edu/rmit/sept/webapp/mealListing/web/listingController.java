@@ -1,8 +1,8 @@
 package au.edu.rmit.sept.webapp.mealListing.web;
 
-import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
-import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
+import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -155,7 +155,8 @@ public class listingController {
 
         //search data returns here and is used to populate listings. this is used to get the numbers of meal listings
         model.addAttribute("allMealListings", listingRepository.getListingsAndCooks(userSearch));
-
+        model.addAttribute("averageCookRatings", reviewRatingService.getAllCookAverageRatings());
+        model.addAttribute("averageMealListings", reviewRatingService.getAllMealListingAverageRatings());
 
         return "mealListing/search.html";
     }

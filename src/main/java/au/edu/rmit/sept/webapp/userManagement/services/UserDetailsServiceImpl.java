@@ -1,6 +1,6 @@
-package au.edu.rmit.sept.webapp.userManagement.logIn;
+package au.edu.rmit.sept.webapp.userManagement.services;
 
-import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -11,6 +11,9 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.ReturningUser;
 
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {

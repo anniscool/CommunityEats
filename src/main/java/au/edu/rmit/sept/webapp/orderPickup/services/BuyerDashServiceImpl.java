@@ -7,6 +7,7 @@ import au.edu.rmit.sept.webapp.orderPickup.repositories.BuyerDashRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Optional;
 
@@ -36,18 +37,13 @@ public class BuyerDashServiceImpl implements BuyerDashService {
     }
 
     @Override
-    public void placeOrder(Order order) {
-        repository.create(order);
+    public void placeOrder(Order order, ArrayList<OrderItem> orderItems) {
+        repository.create(order, orderItems);
     }
 
     @Override
     public void placeOrderItem(OrderItem orderItem) {
         repository.createOrderItem(orderItem);
-    }
-
-    @Override
-    public void checkoutOrder(Order order) {
-        repository.create(order);
     }
 
     @Override
@@ -58,6 +54,16 @@ public class BuyerDashServiceImpl implements BuyerDashService {
     @Override
     public Collection<OrderWithMealCook> getOrderDetails(int buyerID, boolean isCurrent) {
         return repository.getAllOrderDetails(buyerID, isCurrent);
+    }
+
+    @Override
+    public Collection<OrderItem> getCartItems(int buyerID) {
+        return repository.getAllCartItemsByBuyerID(buyerID);
+    }
+
+    @Override
+    public void removeFromCart(long itemID) {
+        repository.deleteOrderItem(itemID);
     }
 
 //    @Override

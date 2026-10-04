@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class ReviewRatingServiceImpl implements ReviewRatingService {
@@ -61,5 +62,15 @@ public class ReviewRatingServiceImpl implements ReviewRatingService {
     @Override
     public ReviewRating getReviewRatingById(int id) {
         return repository.getReviewRatingById(id);
+    }
+
+    @Override
+    public Map<Integer, Double> getAllMealListingAverageRatings() {
+        return repository.getAllMealListingAverageRatings();
+    }
+
+    @Override
+    public Map<Integer, Double> getAllCookAverageRatings() {
+        return repository.getAllCookAverageRatings();
     }
 }

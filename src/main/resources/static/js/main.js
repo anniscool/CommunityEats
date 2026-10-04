@@ -96,20 +96,24 @@ if (mealModal && checkoutSidebar) {
         let timeList = parseTime.split(",");
         //console.log("timeList: " + timeList);
 
-            //update modal content
+        //update modal content
         modalName.textContent=listingName;
         modalPrice.textContent="Cost per serve: $" + listingPrice.toFixed(2);
         modalCuisine.textContent=listingCuisine;
         modalDescription.textContent=listingDescription;
-        //modalDietary.textContent=listingDietary;
-        //Console.log("ingredients " + listingIngredients);
+
         modalIngredients.textContent=listingIngredients.slice(1, -1);
         modalAddress.textContent= listingStreetAddress + ", " + listingCityAddress + " " + listingPostcodeAddress + ", " + listingStateAddress;
         modalPortions.textContent=listingPortions;
-        //modalPickupDate.textContent=listingPickupDate;
-        //modalPickupTimes.textContent=listingPickupTimes.slice(1, -1);
-        modalMealRating.textContent=listingMealRating;
-        modalMealRating2.textContent=listingMealRating;
+
+        if (listingMealRating !== "-1.0") {
+            modalMealRating.textContent = listingMealRating;
+            modalMealRating2.textContent = listingMealRating;
+        }
+        else {
+            modalMealRating.textContent = "0";
+            modalMealRating2.textContent = "0";
+        }
 
         //pickup times list per index
         for (let i = 0; i < dateList.length;i++) {
