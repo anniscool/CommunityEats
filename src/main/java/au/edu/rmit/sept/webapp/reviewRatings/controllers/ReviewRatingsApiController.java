@@ -1,7 +1,7 @@
 package au.edu.rmit.sept.webapp.reviewRatings.controllers;
 
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
-import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;

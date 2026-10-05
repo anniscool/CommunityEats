@@ -1,6 +1,6 @@
 package au.edu.rmit.sept.webapp.admin.repositories;
 
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 
 import java.util.List;
 
@@ -13,4 +13,6 @@ public interface AdminRepository {
     int deleteUser(int id);
 
     int addStrike(int id);
+
+    int getStrikes(int id);
 }
