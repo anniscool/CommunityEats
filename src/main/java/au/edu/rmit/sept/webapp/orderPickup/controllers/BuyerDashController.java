@@ -1,26 +1,29 @@
 package au.edu.rmit.sept.webapp.orderPickup.controllers;
 
+import au.edu.rmit.sept.webapp.mealListing.models.Listing;
+import au.edu.rmit.sept.webapp.mealListing.services.listingService;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
-import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-import java.awt.*;
 import java.math.BigDecimal;
 import java.sql.Time;
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.sql.Date;
+import java.util.List;
 
-import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
 import org.springframework.web.servlet.ModelAndView;
 
 
@@ -36,20 +39,20 @@ public class BuyerDashController {
     private ReturningUserRepository userRepo;
 
     @Autowired
+    private listingService mealService;
+
+    @Autowired
     public BuyerDashController(BuyerDashService service) {
         this.service = service;
     }
 
-    //@GetMapping("/buyerDashboard")
+
     @GetMapping
     ModelAndView all(Model model) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
-
-//        Collection<OrderWithMealCook> orders = service.getAllCurrentOrderDetailsByBuyerID((long) buyer.getId());
-//        Collection<OrderWithMealCook> pastOrders = service.getAllPastOrderDetailsByBuyerID((long) buyer.getId());
 
         Collection<OrderWithMealCook> orders = service.getOrderDetails(buyer.getId(), true);
         Collection<OrderWithMealCook> pastOrders = service.getOrderDetails(buyer.getId(), false);
@@ -58,26 +61,113 @@ public class BuyerDashController {
         model.addAttribute("buyer", buyer);
         model.addAttribute("pastOrders", pastOrders);
 
-        //change the return
         return new ModelAndView("orderPickup/buyerDashboard.html");
     }
 
-    @PostMapping(value = "/order/new", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
-    public ModelAndView placeNewOrder(@ModelAttribute Order order) {
-        //System.out.println(order.toString());
+    @PostMapping(value = "/order/new")
+    public ModelAndView placeNewOrder() {
 
+        Order order = new Order();
+
+        // get the identity of the orderer
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
 
+        // set order fields which are default / pre-determined
         order.setBuyerID(buyer.getId());
         order.setOrderStatus(OrderStatus.unconfirmed);
         order.setCookStatus(CookStatus.NEW_ORDER);
 
-        // set the pickup time manually because it's not reading :'(
-        order.setPickupTime(Time.valueOf("12:30:00"));
+        // get the order items - i.e. EVERYTHING in the cart
+        Collection<OrderItem> cartItems = this.service.getCartItems(buyer.getId());
 
-        this.service.placeOrder(order);
+        String error = "";
+
+        // check whether each order item is valid
+        // else pop
+        for (OrderItem orderItem : cartItems) {
+            Listing curr = mealService.getListingById(orderItem.getListingID());
+
+            if (curr == null) {
+                error = "Meal Listing cannot be found.";
+            }
+
+            if (curr.getPortions() < orderItem.getQuantity()) {
+                error = "Quantity exceeds portions available on one or more items. These items have been removed.";
+            }
+
+//            for (String date : curr.getPickupDate()) {
+//                if (Date.valueOf(date).before(new java.util.Date())) {
+//                    error = "Pickup unavailable now";
+//                }
+//            }
+        }
+
+        System.out.println("printing cart items now: ");
+        for (OrderItem orderItem : cartItems) {
+            System.out.println(orderItem.getListingID());
+        }
+        System.out.println("---------------------\n");
+
+        // set the other values
+        order.setQuantity(getQuantity(cartItems));
+        order.setTotal(getTotalInCart(cartItems).doubleValue());
+        setPickup(order, cartItems);
+
+        ArrayList<ArrayList<OrderItem>> sets = new ArrayList<>();
+        ArrayList<OrderItem> orderItems = new ArrayList<>(cartItems);
+
+        System.out.println("There are X order items to divide: " + orderItems.size());
+
+        int counter = 0;
+
+        while (orderItems.size() > 0 && counter < cartItems.size()) {
+
+            // a set of the order items by the same cook
+            ArrayList<OrderItem> byCook = new ArrayList<>();
+            int cookID = mealService.getCookIdByListingId(orderItems.get(0).getListingID()).get();
+
+            System.out.println(cookID + " to search for");
+
+            while (mealService.getCookIdByListingId(orderItems.get(0).getListingID()).get() == cookID) {
+                System.out.println("the first element has a cook id of " +
+                        mealService.getCookIdByListingId(orderItems.get(0).getListingID()).get());
+                byCook.add(orderItems.get(0));
+
+                orderItems.remove(0);
+                System.out.println("elements left: " + orderItems.size());
+
+                counter++;
+
+                if (orderItems.size() == 0 || counter == cartItems.size()) {
+
+                    System.out.println("There are no more order items to divide (inner while)");
+                    break;
+                }
+            }
+
+            sets.add(byCook);
+
+            if (counter == cartItems.size()) {
+
+                System.out.println("There are no more order items to divide (outer while");
+                break;
+            }
+
+            System.out.println("onto the next cook \n size: " + orderItems.size() + "\n\n");
+
+        }
+
+        System.out.println("-----------------------\nDivision complete\n--------------------");
+
+        System.out.println("number of orders to make: " + sets.size());
+
+        for (ArrayList<OrderItem> list : sets) {
+            this.service.placeOrder(order, list);
+        }
+
+//        this.service.placeOrder(order, sets);
         return new ModelAndView("redirect:/buyerDashboard");
     }
 
@@ -158,7 +248,6 @@ public class BuyerDashController {
      */
     public ModelAndView delete(@PathVariable long id) {
         this.service.cancelOrder(id);
-        //change the return
         return new ModelAndView("redirect:/buyerDashboard");
     }
 
@@ -166,7 +255,82 @@ public class BuyerDashController {
     @GetMapping("/checkout")
     // show the cart page
     public ModelAndView checkout(Model model) {
-        model.addAttribute("orderItems", null);
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User buyer = userRepo.findUserByEmail(email);
+
+        Collection<OrderItem> cartItems = this.service.getCartItems(buyer.getId());
+
+        BigDecimal totalPrice = new BigDecimal("0");
+        for (OrderItem orderItem : cartItems) {
+            totalPrice = totalPrice.add(orderItem.getSubtotal());
+        }
+
+        model.addAttribute("orderItems", cartItems);
+        model.addAttribute("totalPrice", totalPrice);
         return new ModelAndView("orderPickup/checkout.html");
+    }
+
+
+    @PostMapping("/cart/delete/{id}")
+    public ModelAndView deleteCartItem(@PathVariable long id) {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User buyer = userRepo.findUserByEmail(email);
+
+        this.service.removeFromCart(id);
+
+        return new ModelAndView("redirect:/buyerDashboard/checkout");
+    }
+
+
+    private BigDecimal getTotalInCart(Collection<OrderItem> list) {
+        BigDecimal totalPrice = new BigDecimal("0");
+        for (OrderItem orderItem : list) {
+            totalPrice = totalPrice.add(orderItem.getSubtotal());
+        }
+        return totalPrice;
+    }
+
+    private int getQuantity(Collection<OrderItem> list) {
+        int quantity = 0;
+        for (OrderItem orderItem : list) {
+            quantity = quantity + orderItem.getQuantity();
+        }
+        return quantity;
+    }
+
+    private void setPickup(Order order, Collection<OrderItem> list) {
+        LocalDate latestDate = LocalDate.now();
+        LocalTime latestTime = LocalTime.now();
+
+        List<OrderItem> items = new ArrayList<OrderItem>(list);
+
+        for (int i = 0; i < items.size(); ++i) {
+            OrderItem item = items.get(i);
+            LocalDate currDate = LocalDate.parse(item.getDatePickup().toString());
+//            LocalDate currDate = item.getDatePickup().toInstant()
+//                            .atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalTime currTime = LocalTime.parse(item.getTimePickup().toString());
+//            LocalTime currTime = item.getTimePickup().toLocalTime();
+
+            if (latestDate.isBefore(currDate)) {
+                latestDate = currDate;
+                latestTime = currTime;
+
+            } else if (latestDate.isEqual(currDate)) {
+
+                if (latestTime.isBefore(currTime)) {
+                    latestTime = currTime;
+                }
+
+            }
+        }
+
+        // set the order to the latest times founds
+        order.setPickupTime(Time.valueOf(latestTime));
+        order.setPickupDate(Date.valueOf(latestDate));
     }
 }

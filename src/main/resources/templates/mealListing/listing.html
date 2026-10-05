@@ -67,8 +67,49 @@
                     </select>
 
                 </div>
+                <label>Dietary information</label>
                 <div>
-                    <label class="mealLabel">Dietary</label>
+                    <label class="mealLabel">Dietary Preference</label>
+                    <p class="p2">Select all that apply</p>
+                    <input class="dietaryPreference" type="hidden">
+
+                    <fieldset name = "dietaryPreference" id = "dietaryPreference" >
+                        <ul class="row">
+                            <li>
+                                <label class="p2"  for="VEGETARIAN"><input type="checkbox" id="VEGETARIAN" name="dietaryPreference" value="VEGETARIAN">
+                                    Vegetarian
+                                </label>
+                            </li>
+                            <li>
+                                <label class="p2"  for="VEGAN"><input type="checkbox" id="VEGAN" name="dietaryPreference" value="VEGAN">
+                                    Vegan
+                                </label>
+                            </li>
+                            <li>
+                                <label class="p2"  for="KOSHER"><input type="checkbox" id="KOSHER" name="dietaryPreference" value="KOSHER">
+                                    Kosher
+                                </label>
+                            </li>
+                            <li>
+                                <label class="p2"  for="HALAL"><input type="checkbox" id="HALAL" name="dietaryPreference" value="HALAL">
+                                    Halal
+                                </label>
+
+                            </li>
+                            <li>
+                                <label class="p2"  for="KETO"><input type="checkbox" id="KETO" name="dietaryPreference" value="KETO">
+                                    Keto
+                                </label>
+                            </li>
+                            <li>
+                                <label class="p2"  for="PALEO"><input type="checkbox" id="PALEO" name="dietaryPreference" value="PALEO">
+                                    Paleo
+                                </label>
+                            </li>
+                        </ul>
+                    </fieldset>
+
+                    <label class="mealLabel">Dietary Type</label>
                     <p class="p2">Select all that apply</p>
                     <input class="dietaryType" type="hidden">
 
@@ -382,6 +423,7 @@
                         }
                     })
 
+                //console.log("clicked: " + timeList + " " + dateList);
                 }
             )
 
@@ -389,13 +431,12 @@
             const form = document.getElementById("listingForm");
             //console.log("submitBtn:" + submitBtn);
 
-            //trim as white space could go under the radar as empty
-            let dateElementInput = pickupDateElement.value.trim();
-            let timeElementInput = pickupTimeElement.value.trim();
-            //console.log("date input date time input: " + dateElementInput + "," + timeElementInput);
-
             form.addEventListener('submit', (e) => {
-                if (dateElementInput === "" || timeElementInput === ""){
+                //trim as white space could go under the radar as empty
+                const pickupDateString = document.getElementById("pickupDate").value.trim();
+                const pickupTimeString = document.getElementById("pickupTime").value.trim();
+                console.log("pds: " + pickupDateString + " pts: " + pickupTimeString);
+                if (pickupDateString === ""|| pickupTimeString === ""){
                     //stop form from posting
                     e.preventDefault();
                     alert("Pickup date times have not been added");
