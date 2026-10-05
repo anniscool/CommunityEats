@@ -63,18 +63,23 @@ public class UserRepositoryImpl implements UserRepository {
                 User cook = super.mapRow(rs, rowNum);
 
                 String cuisinesJSON = rs.getString("cuisines");
-                ObjectMapper objectMapper = new ObjectMapper();
-                //strip quotation marks before and after []
-                cuisinesJSON = cuisinesJSON.substring(1, cuisinesJSON.length() - 1);
-                cuisinesJSON = cuisinesJSON.replace("\\", "");
-                System.out.println("cuisinesJSON " + cuisinesJSON);
+                if (cuisinesJSON != null) {
+                    ObjectMapper objectMapper = new ObjectMapper();
 
-                try {
-                    List<String> cuisinesParse = objectMapper.readValue(cuisinesJSON, new TypeReference<List<String>>() {});
-                    System.out.println("List string cuisines parse: " + cuisinesParse);
-                    cook.setCuisines(cuisinesParse);
-                } catch (JsonProcessingException e) {
-                    throw new RuntimeException(e);
+
+                    //strip quotation marks before and after []
+                    cuisinesJSON = cuisinesJSON.substring(1, cuisinesJSON.length() - 1);
+                    cuisinesJSON = cuisinesJSON.replace("\\", "");
+                    System.out.println("cuisinesJSON " + cuisinesJSON);
+
+                    try {
+                        List<String> cuisinesParse = objectMapper.readValue(cuisinesJSON, new TypeReference<List<String>>() {
+                        });
+                        System.out.println("List string cuisines parse: " + cuisinesParse);
+                        cook.setCuisines(cuisinesParse);
+                    } catch (JsonProcessingException e) {
+                        throw new RuntimeException(e);
+                    }
                 }
 
                 return cook;
