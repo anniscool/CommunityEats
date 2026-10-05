@@ -1,11 +1,12 @@
 package au.edu.rmit.sept.webapp.userManagement.controllers;
 
-import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
-import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
+import au.edu.rmit.sept.webapp.mealListing.models.Listing;
+import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import au.edu.rmit.sept.webapp.orderPickup.services.CookDashboardService;
 
+import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -27,6 +28,9 @@ public class cookProfileController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @Autowired
     private listingRepository listingRepository;
