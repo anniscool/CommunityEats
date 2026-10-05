@@ -154,11 +154,14 @@
                     <label class="mealLabel">Ingredients <span style="color:darkred" >
                         *
                     </span></label>
+                    <div class="ingredientsDeleteMsg">
 
+                    </div>
                     <div id="display" name="display" class="tagDisplay display">
 
                     </div>
                     <input id="ingredientsInput" name="ingredientsInput" class="inputShortText" pattern="^[A-Za-z]+(?: +[A-Za-z]+)*$">
+
                     <div class="rightAlign">
                         <button type="button" name="addIngredientsBtn" id="addIngredientsBtn" class="smallerBtn">+ Add</button>
                     </div>
@@ -266,6 +269,7 @@
         <script>
             const addIngredientsBtn = document.getElementById("addIngredientsBtn");
             const ingredientsInput = document.getElementById("ingredientsInput");
+            const ingredientsDeleteMsg = document.getElementById("ingredientsDeleteMsg")
             const display = document.getElementById("display");
             let ingredients = document.getElementById("ingredients");
             let ingredientsList = [];
@@ -290,6 +294,11 @@
                     ingredientsInput.value ="";
                 }
             )
+
+            //display message if there are items in the list
+            if (ingredients.value !== ""){
+                ingredientsDeleteMsg.textContent = "Click on ingredient tags to remove them";
+            }
 
             //delete items by clicking on them
 
