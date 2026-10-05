@@ -1,6 +1,6 @@
 package au.edu.rmit.sept.webapp.orderPickup.repositories;
 
-import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
+import au.edu.rmit.sept.webapp.mealListing.services.listingService;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -22,7 +22,7 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     }
 
     @Autowired
-    private listingRepository mealRepo;
+    private listingService mealService;
 
     @Autowired
     JdbcTemplate jdbcTemplate;
@@ -150,7 +150,7 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
         // sort by the cookID
         // https://steelcityamir.com/blog/sort-list-of-objects-by-field-java/
         result.sort(Comparator.comparingInt(item ->
-                mealRepo.getCookIdByListingId(item.getListingID()).get()));
+                mealService.getCookIdByListingId(item.getListingID()).get()));
 
         return result;
     }
