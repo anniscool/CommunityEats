@@ -138,12 +138,36 @@ public class UserRepositoryImpl implements UserRepository {
             user.setCity(rs.getString("city"));
             //user.setCuisines(rs.getString("cuisines"));
             //user.setRating(rs.getFloat("rating"));
+            String cuisinesJSON = rs.getString("cuisines");
+
+            if (cuisinesJSON != null && !cuisinesJSON.isBlank()) {
+                if (cuisinesJSON.startsWith("[")) {
+                    try {
+                        ObjectMapper objectMapper = new ObjectMapper();
+
+                        List<String> cuisines =
+                                objectMapper.readValue(
+                                        cuisinesJSON,
+                                        new TypeReference<List<String>>() {}
+                                );
+
+                        user.setCuisines(cuisines);
+
+                    } catch (JsonProcessingException e) {
+                        throw new RuntimeException(e);
+                    }
+                } else {
+                    user.setCuisines(List.of(cuisinesJSON));
+                }
+            }
 
             user.setStreet(rs.getString("street"));
             int postcode = rs.getInt("postcode");
             user.setPostcode(rs.wasNull() ? "" : String.valueOf(postcode));
             user.setState(rs.getString("state"));
             return user;
+
+
         }
     }
 
