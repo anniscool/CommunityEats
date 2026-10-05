@@ -185,7 +185,7 @@ public class ListingControllerTest {
         listing.setStateAddress("VIC");
         listing.setPostcodeAddress(3001);
         listing.setPickupDate(testPickUpDate); //how to test this
-        listing.setMealRating(4.00);
+        //listing.setMealRating(4.00);
         listing.setPickupTimes(testPickupTimes);
         listing.setDateReleased(dateReleased);
         listing.setPrice(15.95);

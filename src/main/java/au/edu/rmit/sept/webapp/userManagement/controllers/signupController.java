@@ -1,4 +1,4 @@
-package au.edu.rmit.sept.webapp.userManagement.signUp;
+package au.edu.rmit.sept.webapp.userManagement.controllers;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,11 +12,14 @@ import org.springframework.validation.BindingResult;
 import jakarta.validation.Valid;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import au.edu.rmit.sept.webapp.userManagement.services.UserService;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
+
 @Controller
 public class signupController {
 
     @Autowired
-    private UserRepository userRepository;
+    private UserService userService;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
@@ -48,7 +51,7 @@ public class signupController {
             }
         }
 
-        if (userRepository.searchUserByEmail(user.getEmail())) {
+        if (userService.emailExists(user.getEmail())) {
             result.rejectValue("email", "error.user", "An account with this email already exists.");
         }
 
@@ -58,7 +61,7 @@ public class signupController {
 
         user.setPassword(passwordEncoder.encode(user.getPassword())); //hashes password before saving to db
 
-        userRepository.insertUser(user);
+        userService.registerUser(user);
 
         return "redirect:/login";
     }

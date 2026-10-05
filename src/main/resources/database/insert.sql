@@ -1,7 +1,7 @@
 -- NOTE: this data has been generated via an LLM. this data is automaticaly inserted into the H2 database upon running the app
 
 -- Cook
-INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned, bio, cuisines, rating, street, city, postcode, state)
+INSERT INTO USERS (email, password, firstName, middleName, lastName, phoneNum, userType, strikes, isBanned, bio, cuisines, street, city, postcode, state)
 VALUES (
            'cook@test.com',
            '$2a$10$99SrWv3p9XnbrLtw2fmhNuShReCRk7dyOK16oVnpjdksCavdDtUAC',              -- note: maps to password
@@ -11,7 +11,6 @@ VALUES (
            0, FALSE,
            'Home cook specialising in Filipino and Southeast Asian comfort food. Cooking for 10+ years, love sharing family recipes.',
            'Filipino',
-           4.7,
            '22 Rosewood Street',
             'Melbourne',
            3072,
@@ -26,7 +25,6 @@ VALUES (
            0, FALSE,
            'Home cook specialising in Vietnamese food. Cooking for 2+ years, love sharing family recipes.',
            'Vietnamese',
-           4.7,
            '100 Swanston St',
             'Melbourne',
            3000,
@@ -61,10 +59,11 @@ VALUES (
 -- CHANGED cookID to cookId
 
 -- listings
+-- listings
 INSERT INTO listings
 (name, description, img, cuisineType, dietaryType, ingredients, price, portions,
  isActive, streetAddress, cityAddress, stateAddress, postcodeAddress,
- pickupDate, pickupTimes, mealRating, cookId, dietaryPreferences)
+ pickupDate, pickupTimes, cookId, dietaryPreferences)
 VALUES
     (
         'Chicken Adobo',
@@ -77,7 +76,7 @@ VALUES
         '22 Rosewood Street', 'Preston', 'VIC', 3072,
         JSON_ARRAY(CURRENT_DATE() + 1, CURRENT_DATE() + 2),
         '["12:00:00", "18:00:00"]',
-        4.8, 1,
+        1,
         '["HALAL"]'
     ),
     (
@@ -91,7 +90,7 @@ VALUES
         '22 Rosewood Street', 'Preston', 'VIC', 3072,
         JSON_ARRAY(CURRENT_DATE() + 1, CURRENT_DATE() + 3),
         '["18:30:00", "19:00:00"]',
-        4.6, 1,
+        1,
         '[]'
     ),
     (
@@ -105,7 +104,7 @@ VALUES
         '22 Rosewood Street', 'Preston', 'VIC', 3072,
         JSON_ARRAY(CURRENT_DATE() + 2, CURRENT_DATE() + 3, CURRENT_DATE() + 4),
         '["12:00:00", "13:00:00", "17:30:00"]',
-        4.3, 1,
+        1,
         '["HALAL"]'
     ),
     (
@@ -119,7 +118,7 @@ VALUES
         '22 Rosewood Street', 'Preston', 'VIC', 3072,
         JSON_ARRAY(CURRENT_DATE() + 2),
         '["17:00:00"]',
-        4.9, 1,
+        1,
         '[]'
     ),
     (
@@ -133,7 +132,7 @@ VALUES
         '22 Rosewood Street', 'Preston', 'VIC', 3072,
         JSON_ARRAY(CURRENT_DATE() + 3, CURRENT_DATE() + 4),
         '["19:00:00", "19:30:00"]',
-        4.7, 1,
+        1,
         '["HALAL"]'
     ),
     (
@@ -147,7 +146,7 @@ VALUES
         '22 Rosewood Street', 'Preston', 'VIC', 3072,
         JSON_ARRAY(CURRENT_DATE() + 3),
         '["19:30:00"]',
-        4.5, 1,
+        1,
         '[]'
     ),
     (
@@ -161,7 +160,7 @@ VALUES
         '22 Rosewood Street', 'Preston', 'VIC', 3072,
         JSON_ARRAY(CURRENT_DATE() + 1, CURRENT_DATE() + 2),
         '["12:30:00", "18:30:00"]',
-        4.4, 1,
+        1,
         '["VEGETARIAN"]'
     ),
     (
@@ -175,7 +174,7 @@ VALUES
         '22 Rosewood Street', 'Preston', 'VIC', 3072,
         JSON_ARRAY(CURRENT_DATE() + 2),
         '["18:00:00"]',
-        4.6, 1,
+        1,
         '["HALAL"]'
     ),
     (
@@ -189,7 +188,7 @@ VALUES
         '22 Rosewood Street', 'Preston', 'VIC', 3072,
         JSON_ARRAY(CURRENT_DATE() + 2, CURRENT_DATE() + 4),
         '["18:30:00", "19:00:00"]',
-        4.2, 1,
+        1,
         '["PESCATARIAN"]'
     ),
     (
@@ -203,7 +202,7 @@ VALUES
         '22 Rosewood Street', 'Preston', 'VIC', 3072,
         JSON_ARRAY(CURRENT_DATE() + 3, CURRENT_DATE() + 4),
         '["12:00:00", "17:00:00"]',
-        4.9, 1,
+        1,
         '["VEGAN", "VEGETARIAN", "HALAL", "KOSHER"]'
     ),
     (
@@ -217,7 +216,7 @@ VALUES
         '100 Swanston St', 'Melbourne', 'VIC', 3000,
         JSON_ARRAY(CURRENT_DATE() + 1, CURRENT_DATE() + 3),
         '["19:00:00", "19:30:00"]',
-        4.7, 2,
+        2,
         '["HALAL"]'
     ),
     (
@@ -231,7 +230,7 @@ VALUES
         '100 Swanston St', 'Melbourne', 'VIC', 3000,
         JSON_ARRAY(CURRENT_DATE() + 1, CURRENT_DATE() + 2),
         '["12:15:00", "12:45:00"]',
-        4.8, 2,
+        2,
         '[]'
     ),
     (
@@ -245,7 +244,7 @@ VALUES
         '100 Swanston St', 'Melbourne', 'VIC', 3000,
         JSON_ARRAY(CURRENT_DATE() + 2, CURRENT_DATE() + 5),
         '["17:30:00", "18:00:00"]',
-        4.5, 2,
+        2,
         '["PESCATARIAN"]'
     ),
     (
@@ -259,7 +258,7 @@ VALUES
         '100 Swanston St', 'Melbourne', 'VIC', 3000,
         JSON_ARRAY(CURRENT_DATE() + 1, CURRENT_DATE() + 3),
         '["18:00:00", "18:30:00"]',
-        4.3, 1,
+        1,
         '[]'
     ),
     (
@@ -273,10 +272,9 @@ VALUES
         '100 Swanston St', 'Melbourne', 'VIC', 3000,
         JSON_ARRAY(CURRENT_DATE() + 1, CURRENT_DATE() + 2),
         '["13:00:00", "13:30:00"]',
-        4.9, 2,
+        2,
         '["VEGETARIAN", "KOSHER"]'
     );
-
 -- =====================================================
 -- DUMMY ORDERS
 -- =====================================================
@@ -285,28 +283,28 @@ INSERT INTO Orders
 (id, orderStatus, cookStatus, quantity, pickupDate, pickupTime, timePlaced, total, completedAt, buyerID)
 VALUES
 -- Completed
-(1001, 'accepted', 'pickedUp', 2, '2026-09-10', '12:30:00', '10:15:00', 29.00, '2026-09-10 12:38:00',  2),
+(1001, 'accepted', 'pickedUp', 2, '2026-09-10', '12:30:00', '10:15:00', 29.00, '2026-09-10 12:38:00',  4),
 (1002, 'accepted', 'pickedUp', 1, '2026-09-11', '13:00:00', '10:30:00', 15.00, '2026-09-11 13:06:00', 3),
-(1003, 'accepted', 'pickedUp', 3, '2026-09-12', '18:30:00', '14:45:00', 39.00, '2026-09-12 18:37:00',  2),
+(1003, 'accepted', 'pickedUp', 3, '2026-09-12', '18:30:00', '14:45:00', 39.00, '2026-09-12 18:37:00',  4),
 (1004, 'accepted', 'pickedUp', 3, '2026-09-13', '17:30:00', '11:20:00', 34.50, '2026-09-13 17:42:00',  3),
-(1005, 'accepted', 'pickedUp', 2, '2026-09-14', '19:00:00', '12:10:00', 35.00, '2026-09-14 19:08:00',  2),
+(1005, 'accepted', 'pickedUp', 2, '2026-09-14', '19:00:00', '12:10:00', 35.00, '2026-09-14 19:08:00',  4),
 (1006, 'accepted', 'pickedUp', 2, '2026-09-15', '19:30:00', '11:45:00', 32.00, '2026-09-15 19:38:00',  3),
-(1007, 'accepted', 'pickedUp', 3, '2026-09-16', '18:30:00', '12:10:00', 36.00, '2026-09-16 18:42:00',  2),
+(1007, 'accepted', 'pickedUp', 3, '2026-09-16', '18:30:00', '12:10:00', 36.00, '2026-09-16 18:42:00',  4),
 (1008, 'accepted', 'pickedUp', 2, '2026-09-17', '19:00:00', '15:00:00', 24.50, '2026-09-17 19:12:00',  3),
-(1009, 'accepted', 'pickedUp', 2, '2026-09-18', '18:00:00', '13:20:00', 25.50, '2026-09-18 18:09:00',  2),
+(1009, 'accepted', 'pickedUp', 2, '2026-09-18', '18:00:00', '13:20:00', 25.50, '2026-09-18 18:09:00',  4),
 (1015, 'accepted', 'pickedUp', 1, '2026-09-19', '12:30:00', '10:00:00', 13.00, '2026-09-19 12:38:00',  3),
-(1016, 'accepted', 'pickedUp', 1, '2026-09-19', '17:15:00', '14:00:00', 10.00, '2026-09-19 17:22:00',  2),
+(1016, 'accepted', 'pickedUp', 1, '2026-09-19', '17:15:00', '14:00:00', 10.00, '2026-09-19 17:22:00',  4),
 (1017, 'accepted', 'pickedUp', 1, '2026-09-20', '19:00:00', '16:00:00', 17.50, '2026-09-20 19:07:00',  3),
 (1018, 'accepted', 'pickedUp', 1, '2026-09-20', '12:45:00', '10:30:00', 13.50, '2026-09-20 12:52:00',  3),
 (1019, 'accepted', 'pickedUp', 1, '2026-09-21', '17:15:00', '15:00:00', 9.00, '2026-09-21 17:20:00',  3),
-(1020, 'accepted', 'pickedUp', 1, '2026-09-21', '19:15:00', '17:00:00', 14.00, '2026-09-21 19:21:00',  2),
-(1010, 'accepted', 'preparing',1, CURRENT_DATE() + 1, '18:00:00', '11:15:00', 15.50, NULL, 2),
+(1020, 'accepted', 'pickedUp', 1, '2026-09-21', '19:15:00', '17:00:00', 14.00, '2026-09-21 19:21:00',  4),
+(1010, 'accepted', 'preparing',1, CURRENT_DATE() + 1, '18:00:00', '11:15:00', 15.50, NULL, 4),
 (1011, 'accepted', 'ready',  1, CURRENT_DATE() + 1, '18:30:00', '12:30:00', 12.00, NULL, 3),
-(1012, 'unconfirmed', 'newOrder', 2, CURRENT_DATE() + 2, '17:00:00', '16:00:00', 18.00, NULL, 2),
+(1012, 'unconfirmed', 'newOrder', 2, CURRENT_DATE() + 2, '17:00:00', '16:00:00', 18.00, NULL, 4),
 (1013, 'accepted', 'preparing', 1, CURRENT_DATE() + 2, '19:00:00', '10:00:00', 14.00, NULL, 3),
 
 -- Rejected
-(1014, 'rejected', 'cancelled', 1, CURRENT_DATE() + 1, '19:00:00', '09:00:00', 17.50, NULL, 2);
+(1014, 'rejected', 'cancelled', 1, CURRENT_DATE() + 1, '19:00:00', '09:00:00', 17.50, NULL, 4);
 
 -- =====================================================
 -- DUMMY ORDER ITEMS
@@ -352,22 +350,26 @@ VALUES
 INSERT INTO Reviews
 (rating, review, datePosted, orderID, orderItemID, listingID, buyerID, cookID)
 VALUES
-    (5, 'Absolutely delicious! The chicken was tender and full of flavour.', '2026-09-11', 1001, 1, 1, 2, 1),
+    (5, 'Absolutely delicious! The chicken was tender and full of flavour.', '2026-09-11', 1001, 1, 1, 4, 1),
     (4, 'Really tasty and comforting. The portion was generous too.', '2026-09-12', 1002, 2, 2, 3, 1),
-    (3, 'Good overall, although it could have used a little more flavour.', '2026-09-13', 1003, 3, 3, 2, 1),
+    (3, 'Good overall, although it could have used a little more flavour.', '2026-09-13', 1003, 3, 3, 4, 1),
     (2, 'The lumpia was a bit greasy and not as crispy as expected.', '2026-09-14', 1004, 4, 4, 3, 1),
     (5, 'The adobo was very good. I would happily order it again.', '2026-09-14', 1004, 5, 1, 3, 1),
-    (4, 'The beef was tender and the peanut sauce was delicious.', '2026-09-15', 1005, 6, 5, 2, 1),
+    (4, 'The beef was tender and the peanut sauce was delicious.', '2026-09-15', 1005, 6, 5, 4, 1),
     (5, 'Really tasty and full of flavour. I would order this again.', '2026-09-16', 1006, 7, 6, 3, 1),
-    (3, 'Nice pad thai, but the noodles were slightly too soft.', '2026-09-17', 1007, 8, 7, 2, 1),
-    (4, 'Sweet and enjoyable dessert. The mango flavour was especially nice.', '2026-09-17', 1007, 9, 10, 2, 1),
+    (3, 'Nice pad thai, but the noodles were slightly too soft.', '2026-09-17', 1007, 8, 7, 4, 1),
+    (4, 'Sweet and enjoyable dessert. The mango flavour was especially nice.', '2026-09-17', 1007, 9, 10, 4, 1),
     (5, 'The pho was delicious and tasted very fresh.', '2026-09-18', 1008, 10, 11, 3, 2),
     (4, 'Great banh mi with fresh vegetables and plenty of flavour.', '2026-09-18', 1008, 11, 12, 3, 2),
-    (5, 'Fresh, flavourful and really enjoyable.', '2026-09-19', 1009, 12, 13, 2, 2),
-    (4, 'The pork was delicious and the herbs added a lot of flavour.', CURRENT_DATE() - 1, 1009, 13, 14, 2, 1),
+    (5, 'Fresh, flavourful and really enjoyable.', '2026-09-19', 1009, 12, 13, 4, 2),
+    (4, 'The pork was delicious and the herbs added a lot of flavour.', CURRENT_DATE() - 1, 1009, 13, 14, 4, 1),
     (2, 'A bit underwhelming this time. Noodles were slightly overcooked.', '2026-09-19', 1015, 19, 3, 3, 1),
-    (1, 'Not great. the filling tasted off and it was quite oily.', '2026-09-19', 1016, 20, 4, 2, 1),
+    (1, 'Not great. the filling tasted off and it was quite oily.', '2026-09-19', 1016, 20, 4, 4, 1),
     (5, 'Even better than last time. Incredibly tender and flavourful.', '2026-09-20', 1017, 21, 5, 3, 1),
     (2, 'Noodles were a little too soft for my liking this time.', '2026-09-20', 1018, 22, 7, 3, 1),
     (2, 'Decent but not as fresh as the first time I ordered it.', '2026-09-21', 1019, 23, 10, 3, 1),
-    (3, 'Good, but the broth was a little less rich than expected.', '2026-09-21', 1020, 24, 11, 2, 2);
+    (3, 'Good, but the broth was a little less rich than expected.', '2026-09-21', 1020, 24, 11, 4, 2);
+
+
+-- offset the PK to ensure new items are following the inserted
+ALTER TABLE Orders ALTER COLUMN id RESTART WITH 1021;

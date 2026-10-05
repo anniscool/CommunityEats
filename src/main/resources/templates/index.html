@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{fragments/layout.html}">
 
 <head>
@@ -72,6 +74,16 @@
             </div>
 
         </section>
+
+<!--         sprint 2 extension: buyers personalised recommendations-->
+        <div sec:authorize="hasRole('buyer')">
+<!--            <h3>Recommended Listings</h3>-->
+            <!-- -->
+            <div>
+
+            </div>
+
+        </div>
     </div>
 </main>
 

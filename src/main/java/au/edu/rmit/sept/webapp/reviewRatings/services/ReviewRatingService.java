@@ -3,6 +3,7 @@ package au.edu.rmit.sept.webapp.reviewRatings.services;
 import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 
 import java.util.List;
+import java.util.Map;
 
 public interface ReviewRatingService {
     int addReviewRating(ReviewRating reviewRatings);
@@ -14,4 +15,6 @@ public interface ReviewRatingService {
     List<ReviewRating> getReviewRatingByBuyerId(int id);
     List<ReviewRating> getReviewRatingsByMealId(int id);
     ReviewRating getReviewRatingById(int id);
+    Map<Integer, Double> getAllMealListingAverageRatings();
+    Map<Integer, Double> getAllCookAverageRatings();
 }

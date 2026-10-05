@@ -7,6 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class ListingWithCook extends Listing {
+    private int cookId;
     private String firstName;
     private String lastName;
     private String cuisines; //this is actually JSON

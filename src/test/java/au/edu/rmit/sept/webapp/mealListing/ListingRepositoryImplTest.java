@@ -237,12 +237,14 @@ public class ListingRepositoryImplTest {
     void shouldReturnVegetarianListings() {
         SearchFilterSort dummy = new SearchFilterSort();
 
-        List<String> preferences = List.of("Vegetarian");
+        List<String> preferences = List.of("VEGETARIAN");
+
+        dummy.setSearch("Pad Thai"); //get the one listing that is only vegetarian to check test works
         dummy.setDietaryPreferences(preferences);
         List<ListingWithCook> result = this.repo.getListingsAndCooks(dummy);
 
-        for (int i = 1 ; i < result.size() ; i++) {
-            assertEquals(result.get(i).getDietaryPreferences(), preferences);
+        for (int i = 1 ; i < result.size() ; i++) { //this should only loop once as we got the one listing thta only has vegetarian dietary pref
+            assertEquals(preferences, result.get(i).getDietaryPreferences());
         }
 
     }

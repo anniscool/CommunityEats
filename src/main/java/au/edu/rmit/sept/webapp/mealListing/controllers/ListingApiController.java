@@ -7,10 +7,12 @@ makes the url from the saved image. ref = https://medium.com/@dulanjayasandaruwa
 
 package au.edu.rmit.sept.webapp.mealListing.controllers;
 
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import au.edu.rmit.sept.webapp.mealListing.models.*;
 import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
-import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+//import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
+//import au.edu.rmit.sept.webapp.userManagement.signUp.User;
 import com.fasterxml.jackson.core.JsonProcessingException;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -185,7 +187,7 @@ public class ListingApiController {
             currListing.setDescription(listing.getDescription());
             currListing.setPortions(listing.getPortions());
             currListing.setPrice(listing.getPrice());
-            currListing.setMealRating(listing.getMealRating());
+            //currListing.setMealRating(listing.getMealRating());
             currListing.setStreetAddress(listing.getStreetAddress());
             currListing.setCityAddress(listing.getCityAddress());
             currListing.setStateAddress(listing.getStateAddress());
