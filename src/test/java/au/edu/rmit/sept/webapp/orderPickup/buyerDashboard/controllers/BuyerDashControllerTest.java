@@ -12,12 +12,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.math.BigDecimal;
 import java.sql.Time;
-import java.time.LocalTime;
 import java.sql.Date;
 import java.util.*;
 
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
-import au.edu.rmit.sept.webapp.userManagement.models.User;
 import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

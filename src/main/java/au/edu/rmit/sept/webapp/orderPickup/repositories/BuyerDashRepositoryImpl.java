@@ -1,6 +1,6 @@
 package au.edu.rmit.sept.webapp.orderPickup.repositories;
 
-import au.edu.rmit.sept.webapp.mealListing.services.listingService;
+import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -22,7 +22,7 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     }
 
     @Autowired
-    private listingService mealService;
+    private listingRepository repo;
 
     @Autowired
     JdbcTemplate jdbcTemplate;
@@ -130,6 +130,9 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
             if (rows == 0) {
                 throw new RuntimeException("Failed to set orderID on item: " + item.getId());
             }
+
+            jdbcTemplate.update("UPDATE Listings SET portions = portions - ?" +
+                    " WHERE id = ?", item.getQuantity(), item.getListingID());
         //}
     }
 
@@ -150,7 +153,7 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
         // sort by the cookID
         // https://steelcityamir.com/blog/sort-list-of-objects-by-field-java/
         result.sort(Comparator.comparingInt(item ->
-                mealService.getCookIdByListingId(item.getListingID()).get()));
+                repo.getCookIdByListingId(item.getListingID()).get()));
 
         return result;
     }

@@ -5,7 +5,6 @@ import au.edu.rmit.sept.webapp.mealListing.services.listingService;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.ui.Model;
@@ -17,7 +16,6 @@ import java.math.BigDecimal;
 import java.sql.Time;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.sql.Date;
@@ -65,7 +63,7 @@ public class BuyerDashController {
     }
 
     @PostMapping(value = "/order/new")
-    public ModelAndView placeNewOrder() {
+    public ModelAndView placeNewOrder(Model model) {
 
         Order order = new Order();
 
@@ -82,24 +80,27 @@ public class BuyerDashController {
         // get the order items - i.e. EVERYTHING in the cart
         Collection<OrderItem> cartItems = this.service.getCartItems(buyer.getId());
 
-        String error = "";
-
         // check whether each order item is valid
-        // else pop
+        // TODO: else pop
         for (OrderItem orderItem : cartItems) {
             Listing curr = mealService.getListingById(orderItem.getListingID());
 
+            //curr.setPortions(0);
+
             if (curr == null) {
-                error = "Meal Listing cannot be found.";
+                model.addAttribute("error", "Meal Listing cannot be found.");
+                //return new ModelAndView("redirect:/buyerDashboard/checkout");
             }
 
             if (curr.getPortions() < orderItem.getQuantity()) {
-                error = "Quantity exceeds portions available on one or more items. These items have been removed.";
+                model.addAttribute("error", "Quantity exceeds portions available on one or more items. These items have been removed.");
+                //return new ModelAndView("redirect:/buyerDashboard/checkout");
             }
 
 //            for (String date : curr.getPickupDate()) {
 //                if (Date.valueOf(date).before(new java.util.Date())) {
-//                    error = "Pickup unavailable now";
+//                    model.addAttribute("error", "Pickup is now unavailable for this item");
+//                return new ModelAndView("orderPickup/checkout.html");
 //                }
 //            }
         }
