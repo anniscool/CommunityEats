@@ -215,38 +215,39 @@ public class adminControllerTests {
         verify(adminRepository, never()).addStrike(anyInt());
     }
 
-    //verify that if a user gets a strike then their number of strikes has been updated
+    //verify that if a user gets a strike then their account is not deactivated
     @Test
     @WithMockUser(username = "admin@test.com", roles = "admin")
     void verifyThatGettingAStrikeIncreasesUserStrikeCount () throws  Exception {
+
+        //when the number of strikes for user id 1 is checked then it is 1
+        when(adminRepository.getStrikes(1)).thenReturn(1);
+
         mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/adminDashboard"));
+        //verifying that the strike is added to user with id 1 and the user account is not deactivated
         verify(adminRepository).addStrike(1);
         verify(adminRepository).getStrikes(1);
+        verify(adminRepository, never()).deleteUser(1);
     }
 
     //verify that if a user gets a third strike then their account gets deactivated
-//    @Test
-//    @WithMockUser(username = "admin@test.com", roles = "admin")
-//    void gettingThirdStrikeDeactivatesUser() throws  Exception {
-//        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
-//                .andExpect(status().is3xxRedirection())
-//                .andExpect(redirectedUrl("/adminDashboard"));
-//        verify(adminRepository).addStrike(1);
-//        verify(adminRepository).getStrikes(1);
-//        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
-//                .andExpect(status().is3xxRedirection())
-//                .andExpect(redirectedUrl("/adminDashboard"));
-//        verify(adminRepository).addStrike(1);
-//        verify(adminRepository).getStrikes(1);
-//        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
-//                .andExpect(status().is3xxRedirection())
-//                .andExpect(redirectedUrl("/adminDashboard"));
-//        verify(adminRepository).addStrike(1);
-//        verify(adminRepository).getStrikes(1);
-//        verify(adminRepository).deleteUser(1);
-//    }
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void gettingThirdStrikeDeactivatesUser() throws  Exception {
+
+        //when the number of strikes for user id 1 is checked then it is 3
+        when(adminRepository.getStrikes(1)).thenReturn(3);
+
+        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+        //verifying that the strike is added and the user account is deactivated
+        verify(adminRepository).addStrike(1);
+        verify(adminRepository).getStrikes(1);
+        verify(adminRepository).deleteUser(1);
+    }
 
 
 
