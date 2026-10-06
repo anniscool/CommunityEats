@@ -53,7 +53,7 @@ public class BuyerDashRepositoryImplTest {
 
     @Test
     void findByBuyerWithOrdersShouldGetAllOrders() {
-        var orders = repo.findAllByBuyerID(2L);
+        var orders = repo.findAllByBuyerID(3L);
         assertEquals(10, orders.size());
     }
 

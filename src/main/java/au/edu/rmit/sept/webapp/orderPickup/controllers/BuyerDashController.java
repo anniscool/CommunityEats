@@ -1,5 +1,6 @@
 package au.edu.rmit.sept.webapp.orderPickup.controllers;
 
+import au.edu.rmit.sept.webapp.mealListing.models.Listing;
 import au.edu.rmit.sept.webapp.mealListing.services.listingService;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
@@ -80,6 +81,28 @@ public class BuyerDashController {
 
         // get the order items - i.e. EVERYTHING in the cart
         Collection<OrderItem> cartItems = this.service.getCartItems(buyer.getId());
+
+        String error = "";
+
+        // check whether each order item is valid
+        // else pop
+        for (OrderItem orderItem : cartItems) {
+            Listing curr = mealService.getListingById(orderItem.getListingID());
+
+            if (curr == null) {
+                error = "Meal Listing cannot be found.";
+            }
+
+            if (curr.getPortions() < orderItem.getQuantity()) {
+                error = "Quantity exceeds portions available on one or more items. These items have been removed.";
+            }
+
+//            for (String date : curr.getPickupDate()) {
+//                if (Date.valueOf(date).before(new java.util.Date())) {
+//                    error = "Pickup unavailable now";
+//                }
+//            }
+        }
 
         System.out.println("printing cart items now: ");
         for (OrderItem orderItem : cartItems) {
