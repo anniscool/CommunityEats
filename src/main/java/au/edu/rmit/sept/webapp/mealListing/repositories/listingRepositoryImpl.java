@@ -1,43 +1,30 @@
-package au.edu.rmit.sept.webapp.mealListing.internal;
+package au.edu.rmit.sept.webapp.mealListing.repositories;
 
 import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
+import au.edu.rmit.sept.webapp.mealListing.models.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.gson.JsonObject;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Repository;
-import org.springframework.jdbc.datasource.init.UncategorizedScriptException;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.multipart.MultipartFile;
 
-import javax.sql.DataSource;
-import java.io.IOException;
 import java.util.Date;
 import java.util.List;
 
 //sebs stuff
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Map;
 import java.util.Optional;
 
 //function: implement all the operations to the database.
 @Repository
-public class listingRepositoryImpl implements listingRepository{
+public class listingRepositoryImpl implements listingRepository {
     private int id;
     private String name;
     private String description;
@@ -72,7 +59,7 @@ public class listingRepositoryImpl implements listingRepository{
 
     @Override
     public int addListing(Listing listing) throws JsonProcessingException {
-        String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, cookId) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryPreferences, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, cookId) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         //retrieve userid
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
@@ -92,16 +79,25 @@ public class listingRepositoryImpl implements listingRepository{
         }
 
         if (listing.getDietaryType().isEmpty()){
-            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), null, null, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), jsonPickupDate, jsonPickupTime, cook.getId());
+            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), null, listing.getIngredients(), listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), jsonPickupDate, jsonPickupTime, cook.getId());
+        }
+
+        if (listing.getDietaryPreferences().isEmpty()){
+            return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), null, listing.getDietaryType(), listing.getIngredients(), listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), jsonPickupDate, jsonPickupTime, cook.getId());
         }
 
         else {
             try {
                 String jsonIngredients = objectMapper.writeValueAsString(listing.getIngredients());
                 System.out.println("JSON ingredients: " + jsonIngredients);
+
                 String jsonDietaryType = objectMapper.writeValueAsString(listing.getDietaryType());
                 System.out.println("JSON dietary type:" + jsonDietaryType);
-                return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getStateAddress(),listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), jsonPickupDate, jsonPickupTime, cook.getId());
+
+                String jsonDietaryPreferences = objectMapper.writeValueAsString(listing.getDietaryPreferences());
+                System.out.println("JSON dietary pref:" + jsonDietaryPreferences);
+
+                return jdbcTemplate.update(insertQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryPreferences, jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getStateAddress(),listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), jsonPickupDate, jsonPickupTime, cook.getId());
             } catch (JsonProcessingException e) {
                 throw new RuntimeException(e);
             }
@@ -359,5 +355,9 @@ public class listingRepositoryImpl implements listingRepository{
         return ids.stream().findFirst();
     }
 
+    public void managePortions(int listingID, int change) {
+        String query = "UPDATE Listings SET portions = portions + ? WHERE id = ?";
+        jdbcTemplate.update(query, change, listingID);
+    }
 
 }

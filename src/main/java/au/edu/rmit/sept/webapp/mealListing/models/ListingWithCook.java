@@ -1,10 +1,8 @@
-package au.edu.rmit.sept.webapp.mealListing.internal;
+package au.edu.rmit.sept.webapp.mealListing.models;
 
 
 import lombok.Getter;
 import lombok.Setter;
-
-import java.util.List;
 
 @Getter
 @Setter

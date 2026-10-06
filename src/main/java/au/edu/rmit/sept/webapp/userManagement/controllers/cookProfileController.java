@@ -1,5 +1,12 @@
 package au.edu.rmit.sept.webapp.userManagement.controllers;
 
+import au.edu.rmit.sept.webapp.mealListing.models.Listing;
+import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
+import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
+import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
+import au.edu.rmit.sept.webapp.orderPickup.services.CookDashboardService;
+
+import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
@@ -8,10 +15,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import au.edu.rmit.sept.webapp.userManagement.services.UserService;
+
+import java.util.List;
 
 @Controller
 public class cookProfileController {
@@ -19,6 +29,17 @@ public class cookProfileController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private listingRepository listingRepository;
+
+    @Autowired
+    private ReviewRatingService reviewRatingService;
+
+    @Autowired
+    private CookDashboardService cookDashboardService;
 
     @GetMapping("/cookProfile")
     public String home(Model model){
@@ -27,6 +48,36 @@ public class cookProfileController {
         User cook = userService.getUserByEmail(email);
         model.addAttribute("cook", cook);
         return "user/cookProfile.html";
+    }
+
+    // public view of the cook's profile
+    @GetMapping("/cookProfile/view/{cookID}")
+    public String viewCookProfile(@PathVariable int cookID, Model model) {
+
+        User cook = userRepository.findById(cookID);
+
+        if (cook == null) {
+            return "redirect:/search";
+        }
+
+        List<Listing> dishes = listingRepository.getListingsByCookId(cookID);
+
+        List<ReviewRating> reviews = reviewRatingService.getReviewRatingByCookId(cookID);
+
+        double averageRating = reviews.stream()
+                .mapToDouble(ReviewRating::getRating)
+                .average()
+                .orElse(0.0);
+
+        long orderCount = cookDashboardService.getActiveOrderCount(cookID);
+
+        model.addAttribute("cook", cook);
+        model.addAttribute("dishes", dishes);
+        model.addAttribute("reviews", reviews);
+        model.addAttribute("averageRating", averageRating);
+        model.addAttribute("orderCount", orderCount);
+
+        return "user/cookProfileView.html";
     }
 
     @PostMapping("/cookProfile")
