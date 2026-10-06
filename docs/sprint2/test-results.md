@@ -6,7 +6,7 @@
 - what da fawk are these...
 
 ## Acceptance tests
-- Acceptance tests for the user stories covered under the meal listing epic (including dietary preferences + personalised recommendations) can be found in [meal-listing-acceptance-tests.md](meal-listing-acceptance-tests.md)
+- Acceptance tests for the user stories covered under the meal listing epic (including dietary preferences + personalised recommendations) can be found in [meal-listing-acceptance-tests.md](acceptance-tests/meal-listing-acceptance-tests.md)
 - Acceptance tests for user stories covered under user management epic can be found in 
 - Acceptance tests for user stories covered under order pickup epic can be found in 
 - Acceptance tests for user stories relating to admin (including extension task)

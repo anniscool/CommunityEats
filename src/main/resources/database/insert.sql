@@ -10,7 +10,7 @@ VALUES (
            'cook',
            0, FALSE,
            'Home cook specialising in Filipino and Southeast Asian comfort food. Cooking for 10+ years, love sharing family recipes.',
-           'Filipino',
+           '["Filipino", "Thai", "Vietnamese"]',
            '22 Rosewood Street',
             'Melbourne',
            3072,
@@ -24,7 +24,7 @@ VALUES (
            'cook',
            0, FALSE,
            'Home cook specialising in Vietnamese food. Cooking for 2+ years, love sharing family recipes.',
-           'Vietnamese',
+            '["Filipino", "Thai", "Vietnamese"]',
            '100 Swanston St',
             'Melbourne',
            3000,
@@ -314,38 +314,38 @@ INSERT INTO OrderItems
 (orderID, listingID, buyerID, itemName, quantity, unitPrice, prepared, datePickup, timePickup)
 VALUES
 -- Completed orders
-(1001, 1,  2, 'Chicken Adobo',            2, 14.50, TRUE, '2026-09-10', '12:30:00'),
+(1001, 1,  4, 'Chicken Adobo',            2, 14.50, TRUE, '2026-09-10', '12:30:00'),
 (1002, 2,  3, 'Pork Sinigang',            1, 15.00, TRUE, '2026-09-11', '13:00:00'),
-(1003, 3,  2, 'Pancit Bihon',             3, 13.00, TRUE, '2026-09-12', '18:30:00'),
+(1003, 3,  4, 'Pancit Bihon',             3, 13.00, TRUE, '2026-09-12', '18:30:00'),
 (1004, 4,  3, 'Lumpia Shanghai',          2, 10.00, TRUE, '2026-09-13', '17:30:00'),
 (1004, 1,  3, 'Chicken Adobo',            1, 14.50, TRUE, '2026-09-13', '17:30:00'),
-(1005, 5,  2, 'Beef Kare-Kare',           2, 17.50, TRUE, '2026-09-14', '19:00:00'),
+(1005, 5,  4, 'Beef Kare-Kare',           2, 17.50, TRUE, '2026-09-14', '19:00:00'),
 (1006, 6,  3, 'Sisig',                    2, 16.00, TRUE, '2026-09-15', '19:30:00'),
-(1007, 7,  2, 'Pad Thai',                 2, 13.50, TRUE, '2026-09-16', '18:30:00'),
-(1007, 10, 2, 'Mango Sticky Rice',        1, 9.00,  TRUE, '2026-09-16', '18:30:00'),
+(1007, 7,  4, 'Pad Thai',                 2, 13.50, TRUE, '2026-09-16', '18:30:00'),
+(1007, 10, 4, 'Mango Sticky Rice',        1, 9.00,  TRUE, '2026-09-16', '18:30:00'),
 (1008, 11, 3, 'Pho Bo',                   1, 14.00, TRUE, '2026-09-17', '19:00:00'),
 (1008, 12, 3, 'Banh Mi',                  1, 10.50, TRUE, '2026-09-17', '19:00:00'),
-(1009, 13, 2, 'Vietnamese Spring Rolls',  1, 11.00, TRUE, '2026-09-18', '18:00:00'),
-(1009, 14, 2, 'Bun Cha',                  1, 14.50, TRUE, '2026-09-18', '18:00:00'),
+(1009, 13, 4, 'Vietnamese Spring Rolls',  1, 11.00, TRUE, '2026-09-18', '18:00:00'),
+(1009, 14, 4, 'Bun Cha',                  1, 14.50, TRUE, '2026-09-18', '18:00:00'),
 (1015, 3,  3, 'Pancit Bihon',             1, 13.00, TRUE, '2026-09-19', '12:30:00'),
-(1016, 4,  2, 'Lumpia Shanghai',          1, 10.00, TRUE, '2026-09-19', '17:15:00'),
+(1016, 4,  4, 'Lumpia Shanghai',          1, 10.00, TRUE, '2026-09-19', '17:15:00'),
 (1017, 5,  3, 'Beef Kare-Kare',           1, 17.50, TRUE, '2026-09-20', '19:00:00'),
 (1018, 7,  3, 'Pad Thai',                 1, 13.50, TRUE, '2026-09-20', '12:45:00'),
 (1019, 10, 3, 'Mango Sticky Rice',        1, 9.00,  TRUE, '2026-09-21', '17:15:00'),
-(1020, 11, 2, 'Pho Bo',                   1, 14.00, TRUE, '2026-09-21', '19:15:00'),
+(1020, 11, 4, 'Pho Bo',                   1, 14.00, TRUE, '2026-09-21', '19:15:00'),
 
 -- Active / pending / rejected orders
-(1010, 8, 2, 'Green Curry Chicken',      1, 15.50, FALSE, '2026-09-29', '18:00:00'),
+(1010, 8,  4, 'Green Curry Chicken',      1, 15.50, FALSE, '2026-09-29', '18:00:00'),
 (1011, 9,  3,'Tom Yum Soup',             1, 12.00, TRUE,  '2026-09-29', '18:30:00'),
-(1012, 10, 2, 'Mango Sticky Rice',       2, 9.00,  FALSE, '2026-09-30', '17:00:00'),
+(1012, 10, 4, 'Mango Sticky Rice',       2, 9.00,  FALSE, '2026-09-30', '17:00:00'),
 (1013, 11, 3,'Pho Bo',                   1, 14.00, FALSE, '2026-09-30', '19:00:00'),
-(1014, 5, 2, 'Beef Kare-Kare',           1, 17.50, FALSE, '2026-09-29', '19:00:00'),
+(1014, 5,  4, 'Beef Kare-Kare',           1, 17.50, FALSE, '2026-09-29', '19:00:00'),
 
 -- Order Items still in the cart
-(null, 10,  2, 'Mango Sticky Rice',                1, 9.00,  FALSE, CURRENT_DATE()+1, CURRENT_TIME()),
+(null, 10,  4, 'Mango Sticky Rice',                1, 9.00,  FALSE, CURRENT_DATE()+1, CURRENT_TIME()),
 (null, 12,  3, 'Banh Mi',                          1, 10.50, FALSE, CURRENT_DATE()+1, CURRENT_TIME()),
 (null, 15,  3, 'Vietnamese Iced Coffee Flan',      3, 8.00,  FALSE, CURRENT_DATE()+1, CURRENT_TIME()),
-(null, 11,  2, 'Pho Bo',                           2, 14.00, FALSE, CURRENT_DATE()+1, CURRENT_TIME());
+(null, 11,  4, 'Pho Bo',                           2, 14.00, FALSE, CURRENT_DATE()+1, CURRENT_TIME());
 
 INSERT INTO Reviews
 (rating, review, datePosted, orderID, orderItemID, listingID, buyerID, cookID)
@@ -369,3 +369,7 @@ VALUES
     (2, 'Noodles were a little too soft for my liking this time.', '2026-09-20', 1018, 22, 7, 3, 1),
     (2, 'Decent but not as fresh as the first time I ordered it.', '2026-09-21', 1019, 23, 10, 3, 1),
     (3, 'Good, but the broth was a little less rich than expected.', '2026-09-21', 1020, 24, 11, 4, 2);
+
+
+-- offset the PK to ensure new items are following the inserted
+ALTER TABLE Orders ALTER COLUMN id RESTART WITH 1021;

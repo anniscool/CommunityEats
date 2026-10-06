@@ -239,7 +239,7 @@
                                     </p>
 
                                     <small class="text-muted prepCounter">
-                                        <span th:text="${order.preparedItemCount}">
+                                        <span class="preparedItemCount" th:text="${order.preparedItemCount}">
                                             0
                                         </span>
                                         /
@@ -253,8 +253,9 @@
                                 <!-- one row is created for every order item -->
                                 <div class="orderItem" th:each="item : ${order.orderItems}">
                                     <input class="form-check-input prepCheckbox" type="checkbox"
-                                           th:checked="${item.prepared}"
-                                           th:disabled="${order.cookStatus == 'READY'}">
+                                           th:checked="${item.prepared}" th:disabled="${order.cookStatus == 'READY'}"
+                                           th:attr="data-order-id=${order.id},data-item-id=${item.id}"
+                                    >
 
                                     <strong class="orderQuantity" th:text="|${item.quantity}x|">
                                         1x
@@ -331,28 +332,26 @@
                             <div class="d-flex gap-3">
 
                                 <button type="button"
-                                        class="btn flex-grow-1"
+                                        class="btn flex-grow-1 orderStatusBtn"
+                                        th:attr="data-order-id=${order.id}, data-cook-id=${cookID}, data-current-status=${order.cookStatus}"
                                         th:classappend="${order.cookStatus == 'NEW_ORDER'} ? ' dashboardPrimaryBtnNew' :
-                                                       (${order.cookStatus == 'PREPARING'} ? ' dashboardPrimaryBtnPreparing' :
-                                                       ' dashboardPrimaryBtnReady')">
+                                        (${order.cookStatus == 'PREPARING'} ? ' dashboardPrimaryBtnPreparing' : ' dashboardPrimaryBtnReady')">
 
                                     <span th:switch="${order.cookStatus}">
                                         <span th:case="'NEW_ORDER'">
                                             Start Preparing →
                                         </span>
-
                                         <span th:case="'PREPARING'">
                                             Mark Ready →
                                         </span>
-
-
                                         <span th:case="'READY'">
                                             Mark Picked Up →
                                         </span>
                                     </span>
                                 </button>
 
-                                <button type="button" class="btn dashboardCancelBtn">
+                                <button type="button" class="btn dashboardCancelBtn orderCancelBtn"
+                                        th:attr="data-order-id=${order.id}, data-cook-id=${cookID}">
                                     Cancel
                                 </button>
                             </div>
@@ -389,6 +388,7 @@
                                     <th>Total</th>
                                     <th>Date</th>
                                     <th>Status</th>
+                                    <th>Details</th>
                                 </tr>
                                 </thead>
 
@@ -435,11 +435,21 @@
                                             Cancelled
                                         </span>
                                     </td>
+
+                                    <td>
+                                        <button type="button"
+                                                class="btn dashboardViewBtn"
+                                                data-bs-toggle="modal"
+                                                th:attr="data-bs-target=|#orderHistoryModal${order.id}|">
+                                            View
+                                        </button>
+                                    </td>
+
                                 </tr>
 
                                 <!-- displayed when there is no history -->
                                 <tr th:if="${#lists.isEmpty(historyOrders)}">
-                                    <td colspan="6" class="text-center text-muted py-4">
+                                    <td colspan="7" class="text-center text-muted py-4">
                                         No order history yet.
                                     </td>
                                 </tr>
@@ -448,13 +458,313 @@
                             </table>
                         </div>
                     </div>
+
+                    <!-- order history details modal -->
+                    <div th:each="order : ${historyOrders}" class="modal fade" th:id="|orderHistoryModal${order.id}|"
+                         tabindex="-1" aria-hidden="true">
+
+                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                            <div class="modal-content orderHistoryModal">
+
+                                <div class="modal-header">
+                                    <div>
+                                        <p class="dashboardEyebrow mb-1">
+                                            Order Details
+                                        </p>
+
+                                        <h2 class="modal-title orderID" th:text="|ORD-${order.id}|">
+                                            ORD-0
+                                        </h2>
+                                    </div>
+
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+
+                                <div class="modal-body">
+
+                                    <!-- customer + status -->
+                                    <div class="d-flex justify-content-between align-items-start mb-4">
+                                        <div>
+                                            <p class="dashboardSectionLabel mb-1">
+                                                Customer
+                                            </p>
+
+                                            <h4 class="historyModalCustomer mb-0"
+                                                th:text="${order.customerName != null and !#strings.isEmpty(order.customerName)
+                                                ? order.customerName : 'Buyer #' + order.buyerID}">
+                                                Customer
+                                            </h4>
+                                        </div>
+
+                                        <div>
+                                            <span class="historyStatus historyPicked" th:if="${order.cookStatus == 'PICKED_UP'}">
+                                                Picked Up
+                                            </span>
+
+                                            <span class="historyStatus historyCancelled" th:if="${order.cookStatus == 'CANCELLED'}">
+                                                Cancelled
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <hr class="dashboardDivider">
+
+                                    <!-- order information -->
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-md-4 historyModalInfo">
+                                            <p class="dashboardSectionLabel mb-1">
+                                                Order Date
+                                            </p>
+
+                                            <strong th:text="${#dates.format(order.pickupDate, 'dd MMM yyyy')}">
+                                                -
+                                            </strong>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <p class="dashboardSectionLabel mb-1">
+                                                Pickup Time
+                                            </p>
+
+                                            <strong th:text="${order.pickupTime != null
+                                            ? #dates.format(order.pickupTime, 'h:mm a') : 'TBD'}">
+                                                -
+                                            </strong>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <p class="dashboardSectionLabel mb-1">
+                                                Time Placed
+                                            </p>
+
+                                            <strong th:text="${#dates.format(order.timePlaced, 'h:mm a')}">
+                                                -
+                                            </strong>
+                                        </div>
+                                    </div>
+
+                                    <hr class="dashboardDivider">
+
+                                    <!-- ordered items -->
+                                    <div class="historyModalItems mb-4">
+                                        <div class="historyModalItem" th:each="item : ${order.orderItems}">
+                                            <strong class="historyModalItemQuantity" th:text="|${item.quantity}×|">
+                                                1×
+                                            </strong>
+
+                                            <span class="historyModalItemName" th:text="${item.itemName}">
+                                                Item
+                                            </span>
+
+                                            <strong class="historyModalItemPrice" th:text="|$${#numbers.formatDecimal(item.subtotal, 1, 2)}|">
+                                                $0.00
+                                            </strong>
+                                        </div>
+                                    </div>
+
+                                    <hr class="dashboardDivider">
+
+                                    <!-- total -->
+                                    <div class="historyModalTotal d-flex justify-content-between align-items-center">
+                                        <span class="historyModalTotalLabel">
+                                            Order Total
+                                        </span>
+
+                                        <span class="historyModalTotalAmount" th:text="|$${#numbers.formatDecimal(order.total, 1, 2)}|">
+                                            $0.00
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="button" class="btn dashboardModalCloseBtn" data-bs-dismiss="modal">
+                                        Close
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
                 </section>
             </div>
 
+            <!-- spring boot security stuff; -->
+            <input type="hidden" id="csrfToken" th:value="${_csrf.token}">
+            <input type="hidden" id="csrfHeader" th:value="${_csrf.headerName}">
+
+            <!-- cookDashboard javascript -->
+            <script>
+                // console.log("hello, cook dashboard js is hereeeeee!! PLEASE WORK PLS PLS PLS");
+                document.addEventListener("DOMContentLoaded", function () {
+                    const csrfToken = document.getElementById("csrfToken")?.value;
+                    const csrfHeader = document.getElementById("csrfHeader")?.value;
+
+                    // console.log("CSRF token:", csrfToken);
+                    // console.log("CSRF header:", csrfHeader);
+
+                    // helper function
+                    function updateReadyButton(orderCard) {
+                        const button = orderCard.querySelector(".orderStatusBtn");
+
+                        if (!button) { return; }
+                        if (button.dataset.currentStatus !== "PREPARING") { return; }
+
+                        const checkboxes = orderCard.querySelectorAll(".prepCheckbox");
+                        const checkedCheckboxes = orderCard.querySelectorAll(".prepCheckbox:checked");
+                        const allPrepared = checkboxes.length > 0 && checkboxes.length === checkedCheckboxes.length;
+
+                        button.disabled = !allPrepared;
+                    }
+
+                    document.querySelectorAll(".orderCard").forEach(orderCard => {
+                        updateReadyButton(orderCard);
+                    });
+
+                    // status buttons
+                    document.querySelectorAll(".orderStatusBtn").forEach(button => {
+                        button.addEventListener("click", async function () {
+                            const orderID = this.dataset.orderId;
+                            const cookID = this.dataset.cookId;
+                            const currentStatus = this.dataset.currentStatus;
+
+                            if (currentStatus === "PREPARING") {
+                                const orderCard = this.closest(".orderCard");
+                                const checkboxes = orderCard.querySelectorAll(".prepCheckbox");
+                                const checkedCheckboxes = orderCard.querySelectorAll(".prepCheckbox:checked");
+
+                                if (checkboxes.length !== checkedCheckboxes.length) {
+                                    alert("All order items must be prepared before marking the order as ready.");
+                                    return;
+                                }
+                            }
+
+                            let url;
+
+                            if (currentStatus === "NEW_ORDER") {
+                                url = `/api/orders/${orderID}/cook/${cookID}/status?status=PREPARING`;
+
+                            } else if (currentStatus === "PREPARING") {
+                                url = `/api/orders/${orderID}/cook/${cookID}/status?status=READY`;
+
+                            } else if (currentStatus === "READY") {
+                                url = `/api/orders/${orderID}/cook/${cookID}/pickup`;
+
+                            } else {
+                                return;
+                            }
+
+                            try {
+                                this.disabled = true;
+                                const response = await fetch(url, {
+                                    method: "PUT",
+                                    headers: {
+                                        [csrfHeader]: csrfToken
+                                    }
+                                });
+
+                                if (!response.ok) {
+                                    throw new Error("Failed to update order");
+                                }
+
+                                window.location.reload();
+                            } catch (error) {
+                                console.error(error);
+                                alert("Unable to update the order. Please try again.");
+                                this.disabled = false;
+                            }
+                        });
+                    });
+
+
+                    // cancel buttons
+                    document.querySelectorAll(".orderCancelBtn").forEach(button => {
+                        button.addEventListener("click", async function () {
+                            const orderID = this.dataset.orderId;
+                            const cookID = this.dataset.cookId;
+                            const confirmed = confirm(
+                                "Are you sure you want to cancel this order?"
+                            );
+
+                            if (!confirmed) {
+                                return;
+                            }
+
+                            try {
+                                this.disabled = true;
+                                const response = await fetch(
+                                    `/api/orders/${orderID}/cook/${cookID}/status?status=CANCELLED`,
+                                    {
+                                        method: "PUT",
+                                        headers: {
+                                            [csrfHeader]: csrfToken
+                                        }
+                                    }
+                                );
+
+                                if (!response.ok) {
+                                    throw new Error("Failed to cancel order");
+                                }
+
+                                window.location.reload();
+                            } catch (error) {
+                                console.error(error);
+                                alert("Unable to cancel the order. Please try again.");
+                                this.disabled = false;
+                            }
+                        });
+                    });
+
+
+                    // prepared item checkboxes
+                    document.querySelectorAll(".prepCheckbox").forEach(checkbox => {
+                        checkbox.addEventListener("change", async function () {
+                            const orderID = this.dataset.orderId;
+                            const itemID = this.dataset.itemId;
+                            const prepared = this.checked;
+                            const orderCard = this.closest(".orderCard");
+
+                            try {
+                                this.disabled = true;
+                                const response = await fetch(
+                                    `/api/orders/${orderID}/items/${itemID}/prepared?prepared=${prepared}`,
+                                    {
+                                        method: "PUT",
+                                        headers: {
+                                            [csrfHeader]: csrfToken
+                                        }
+                                    }
+                                );
+
+                                if (!response.ok) {
+                                    throw new Error("Failed to update item");
+                                }
+
+                                // update prepared item count
+                                const preparedCount = orderCard.querySelector(".preparedItemCount");
+                                const checkedItems = orderCard.querySelectorAll(".prepCheckbox:checked").length;
+                                preparedCount.textContent = checkedItems;
+                                updateReadyButton(orderCard);
+                                this.disabled = false;
+
+                            } catch (error) {
+                                console.error(error);
+                                this.checked = !prepared;
+                                this.disabled = false;
+
+                                alert("Unable to update the item. Please try again.");
+                            }
+                        });
+                    });
+
+                });
+            </script>
         </div>
     </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
