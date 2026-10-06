@@ -1,6 +1,6 @@
 package au.edu.rmit.sept.webapp.reviewRatings.controllers;
 
-import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
+import au.edu.rmit.sept.webapp.mealListing.models.Listing;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
 import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 import au.edu.rmit.sept.webapp.userManagement.models.User;

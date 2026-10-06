@@ -1,6 +1,6 @@
 package au.edu.rmit.sept.webapp.reviewRatings.repositories;
 
-import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
+import au.edu.rmit.sept.webapp.mealListing.models.Listing;
 import au.edu.rmit.sept.webapp.reviewRatings.models.*;
 import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
