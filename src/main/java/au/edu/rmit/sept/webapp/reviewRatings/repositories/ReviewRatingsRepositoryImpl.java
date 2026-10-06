@@ -2,6 +2,7 @@ package au.edu.rmit.sept.webapp.reviewRatings.repositories;
 
 import au.edu.rmit.sept.webapp.mealListing.internal.Listing;
 import au.edu.rmit.sept.webapp.reviewRatings.models.*;
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +20,9 @@ import java.util.stream.Collectors;
 public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
     @Autowired
     JdbcTemplate jdbcTemplate;
+
+    @Autowired
+    private ReturningUserRepository userRepository;
 
     @Override
     public int addReviewRating(ReviewRating reviewRatings) {
@@ -186,8 +190,19 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
 
     @Override
     public String updateReviewRating(ReviewRating reviewRating) {
-        String updateQuery = "update Reviews set review = ?, ratings= ? where id = ?";
-        jdbcTemplate.update(updateQuery, reviewRating.getReview(), reviewRating.getRating(), reviewRating.getId());
+        System.out.println("update review: " + reviewRating);
+
+        //get id to be updated
+        ReviewRating reviewRatingToBeUpdated = getReviewRatingById(reviewRating.getId());
+
+        //if the cook id matches then proceed
+        if (reviewRatingToBeUpdated.getCookId() == reviewRating.getCookId()){
+                String updateQuery = "update Reviews set review = ?, rating = ? where id = ?";
+                jdbcTemplate.update(updateQuery, reviewRating.getReview(), reviewRating.getRating(), reviewRating.getId());
+        } else {
+            throw new RuntimeException("Wrong cook id");
+        }
+
         return "redirect:/search";
     }
 
