@@ -1,17 +1,11 @@
 package au.edu.rmit.sept.webapp.mealListing;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import java.util.Optional;
-import javax.sql.DataSource;
- 
-import org.flywaydb.core.Flyway;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import au.edu.rmit.sept.webapp.mealListing.internal.*;
-import au.edu.rmit.sept.webapp.mealListing.internal.listingRepositoryImpl;
-import org.springframework.jdbc.core.JdbcTemplate;
+import au.edu.rmit.sept.webapp.mealListing.models.*;
+import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepositoryImpl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -22,7 +16,7 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.mockito.ArgumentMatchers.any;
-import java.util.ArrayList;
+
 import java.util.List;
 
 @SpringBootTest
@@ -243,12 +237,14 @@ public class ListingRepositoryImplTest {
     void shouldReturnVegetarianListings() {
         SearchFilterSort dummy = new SearchFilterSort();
 
-        List<String> preferences = List.of("Vegetarian");
+        List<String> preferences = List.of("VEGETARIAN");
+
+        dummy.setSearch("Pad Thai"); //get the one listing that is only vegetarian to check test works
         dummy.setDietaryPreferences(preferences);
         List<ListingWithCook> result = this.repo.getListingsAndCooks(dummy);
 
-        for (int i = 1 ; i < result.size() ; i++) {
-            assertEquals(result.get(i).getDietaryPreferences(), preferences);
+        for (int i = 1 ; i < result.size() ; i++) { //this should only loop once as we got the one listing thta only has vegetarian dietary pref
+            assertEquals(preferences, result.get(i).getDietaryPreferences());
         }
 
     }

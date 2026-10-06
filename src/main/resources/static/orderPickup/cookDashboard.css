@@ -348,6 +348,13 @@
     color: #fffaf0;
 }
 
+.dashboardPrimaryBtnPreparing:disabled {
+    background-color: #b8c464;
+    color: #fef4e2;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .dashboardPrimaryBtnReady {
     background-color: #6b4a2a;
     color: #fef4e2;
@@ -447,4 +454,160 @@
 
 .dashboardGreen {
     color: #696e21;
+}
+
+/* order history modal */
+
+.dashboardViewBtn {
+    padding: 6px 12px;
+    background-color: transparent;
+    border: 1px solid #df802c;
+    border-radius: 8px;
+    color: #df802c;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.dashboardViewBtn:hover {
+    background-color: #df802c;
+    border-color: #df802c;
+    color: #fef4e2;
+}
+
+.orderHistoryModal {
+    background-color: #fef4e2;
+    border: 1px solid #cdb08a;
+    border-radius: 16px;
+    overflow: hidden;
+    color: #2C1A0E;
+}
+
+.orderHistoryModal .modal-header {
+    padding: 20px 24px;
+    background-color: #dce8b0;
+    border-bottom: 1px solid #cdb08a;
+}
+
+.orderHistoryModal .modal-title {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    color: #2C1A0E;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.orderHistoryModal .btn-close {
+    opacity: 0.65;
+}
+
+.orderHistoryModal .btn-close:hover {
+    opacity: 1;
+}
+
+.orderHistoryModal .modal-body {
+    padding: 24px;
+    background-color: #fef4e2;
+}
+
+.orderHistoryModal .modal-footer {
+    padding: 16px 24px;
+    background-color: #f1dcc4;
+    border-top: 1px solid #cdb08a;
+}
+
+.historyModalCustomer {
+    font-family: 'Raleway', Arial, sans-serif;
+    color: #2C1A0E;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.historyModalInfo {
+    color: #6b4a2a;
+    font-size: 0.85rem;
+}
+
+.historyModalInfo strong {
+    font-family: 'JetBrains Mono', monospace;
+    color: #2C1A0E;
+    font-size: 0.8rem;
+}
+
+.historyModalItems {
+    border: 1px solid #e2cba8;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.historyModalItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 16px;
+    background-color: #fef4e2;
+    color: #3d4113;
+    border-bottom: 1px solid #e2cba8;
+}
+
+.historyModalItem:last-child {
+    border-bottom: 0;
+}
+
+.historyModalItem:hover {
+    background-color: #fdecd7;
+}
+
+.historyModalItemQuantity {
+    min-width: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #df802c;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.historyModalItemName {
+    flex-grow: 1;
+    color: #3d4113;
+}
+
+.historyModalItemPrice {
+    font-family: 'JetBrains Mono', monospace;
+    color: #2C1A0E;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.historyModalTotal {
+    padding: 16px;
+    background-color: #fdecd7;
+    border: 1px solid #e2cba8;
+    border-radius: 12px;
+}
+
+.historyModalTotalLabel {
+    color: #6b4a2a;
+    font-weight: 600;
+}
+
+.historyModalTotalAmount {
+    font-family: 'JetBrains Mono', monospace;
+    color: #df802c;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.dashboardModalCloseBtn {
+    padding: 8px 20px;
+    background-color: #696e21;
+    border: 1px solid #696e21;
+    border-radius: 8px;
+    color: #fef4e2;
+    font-weight: 600;
+}
+
+.dashboardModalCloseBtn:hover {
+    background-color: #3d4113;
+    border-color: #3d4113;
+    color: #fffaf0;
 }

@@ -1,6 +1,7 @@
 package au.edu.rmit.sept.webapp.orderPickup.controllers;
 
-import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
+import au.edu.rmit.sept.webapp.mealListing.models.Listing;
+import au.edu.rmit.sept.webapp.mealListing.services.listingService;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
@@ -38,7 +39,7 @@ public class BuyerDashController {
     private ReturningUserRepository userRepo;
 
     @Autowired
-    private listingRepository mealRepo;
+    private listingService mealService;
 
     @Autowired
     public BuyerDashController(BuyerDashService service) {
@@ -81,6 +82,28 @@ public class BuyerDashController {
         // get the order items - i.e. EVERYTHING in the cart
         Collection<OrderItem> cartItems = this.service.getCartItems(buyer.getId());
 
+        String error = "";
+
+        // check whether each order item is valid
+        // else pop
+        for (OrderItem orderItem : cartItems) {
+            Listing curr = mealService.getListingById(orderItem.getListingID());
+
+            if (curr == null) {
+                error = "Meal Listing cannot be found.";
+            }
+
+            if (curr.getPortions() < orderItem.getQuantity()) {
+                error = "Quantity exceeds portions available on one or more items. These items have been removed.";
+            }
+
+//            for (String date : curr.getPickupDate()) {
+//                if (Date.valueOf(date).before(new java.util.Date())) {
+//                    error = "Pickup unavailable now";
+//                }
+//            }
+        }
+
         System.out.println("printing cart items now: ");
         for (OrderItem orderItem : cartItems) {
             System.out.println(orderItem.getListingID());
@@ -103,13 +126,13 @@ public class BuyerDashController {
 
             // a set of the order items by the same cook
             ArrayList<OrderItem> byCook = new ArrayList<>();
-            int cookID = mealRepo.getCookIdByListingId(orderItems.get(0).getListingID()).get();
+            int cookID = mealService.getCookIdByListingId(orderItems.get(0).getListingID()).get();
 
             System.out.println(cookID + " to search for");
 
-            while (mealRepo.getCookIdByListingId(orderItems.get(0).getListingID()).get() == cookID) {
+            while (mealService.getCookIdByListingId(orderItems.get(0).getListingID()).get() == cookID) {
                 System.out.println("the first element has a cook id of " +
-                        mealRepo.getCookIdByListingId(orderItems.get(0).getListingID()).get());
+                        mealService.getCookIdByListingId(orderItems.get(0).getListingID()).get());
                 byCook.add(orderItems.get(0));
 
                 orderItems.remove(0);

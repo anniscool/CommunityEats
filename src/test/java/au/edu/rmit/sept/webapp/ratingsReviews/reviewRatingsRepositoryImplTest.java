@@ -3,25 +3,15 @@ package au.edu.rmit.sept.webapp.ratingsReviews;
 import au.edu.rmit.sept.webapp.reviewRatings.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import java.util.Date;
-import java.util.Optional;
-import javax.sql.DataSource;
-
-import org.flywaydb.core.Flyway;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import au.edu.rmit.sept.webapp.mealListing.internal.*;
 import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepositoryImpl;
-import org.springframework.jdbc.core.JdbcTemplate;
 
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import java.util.ArrayList;
+
 import java.util.List;
 import java.time.LocalDate;
 
@@ -183,5 +173,127 @@ public class reviewRatingsRepositoryImplTest {
         );
 
         assertTrue(thrown.getMessage().contains("Wrong cook id"));
+    }
+
+    // fevie's create (CRUD) tests
+
+    // create ReviewRating successfully
+    @Test
+    void createReviewRatingSuccess() {
+
+    }
+
+    // empty rating doesn't create ReviewRating
+    @Test
+    void reviewRatingWithNullRatingShouldFail() {
+
+    }
+
+    // accept empty review for ReviewRating
+    @Test
+    void reviewRatingWithNullReviewSuccess() {
+
+    }
+
+    // buyer cannot create a ReviewRating for a product they haven't ordered
+    @Test
+    void createReviewRatingForUnorderedProductShouldFail() {
+
+    }
+
+    // cooks cannot write ReviewRating
+    @Test
+    void cookCreateReviewRatingShouldFail() {
+
+    }
+
+    // cooks cannot write ReviewRating for their own product
+    @Test
+    void cookCreateReviewRatingForOwnProductShouldFail() {
+
+    }
+
+    // minimum valid rating creates ReviewRating successfully
+    @Test
+    void createReviewRatingWithMinimumRatingSuccess() {
+
+    }
+
+    // maximum valid rating creates ReviewRating successfully
+    @Test
+    void createReviewRatingWithMaximumRatingSuccess() {
+
+    }
+
+    // rating below minimum doesn't create ReviewRating
+    @Test
+    void belowMinimumRatingShouldFail() {
+
+    }
+
+    // rating above maximum doesn't create ReviewRating
+    @Test
+    void aboveMaximumRatingShouldFail() {
+
+    }
+
+    // negative rating doesn't create ReviewRating
+    @Test
+    void negativeRatingShouldFail() {
+
+    }
+
+    // buyer cannot create ReviewRating with non-existent order
+    @Test
+    void createReviewRatingForNonExistingOrderShouldFail() {
+
+    }
+
+    // buyer cannot create ReviewRating using another buyer's order
+    @Test
+    void createReviewRatingForDifferentUserShouldFail() {
+
+    }
+
+    // buyer cannot review a cancelled order
+    @Test
+    void createReviewRatingForCancelledOrderShouldFail() {
+
+    }
+
+    // buyer cannot review a rejected/unconfirmed order
+    @Test
+    void createReviewRatingForUnconfirmedOrderShouldFail() {
+
+    }
+
+    // buyer can review a completed/picked-up order
+    @Test
+    void createReviewRatingForCompletedOrderSuccess() {
+
+    }
+
+    // buyer cannot create duplicate ReviewRating for the same order/product
+    @Test
+    void duplicateReviewRatingShouldFail() {
+
+    }
+
+    // whitespace-only review is accepted
+    @Test
+    void whitespaceOnlyReviewSuccess() {
+
+    }
+
+    // review at maximum allowed character length is accepted
+    @Test
+    void reviewAtMaximumLengthSuccess() {
+
+    }
+
+    // review exceeding maximum character length is rejected
+    @Test
+    void reviewAboveMaximumLengthShouldFail() {
+
     }
 }

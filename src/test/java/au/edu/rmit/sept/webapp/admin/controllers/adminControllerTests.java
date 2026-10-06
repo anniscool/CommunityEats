@@ -26,9 +26,9 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 import au.edu.rmit.sept.webapp.admin.repositories.AdminRepository;
-import au.edu.rmit.sept.webapp.mealListing.internal.ListingWithCook;
-import au.edu.rmit.sept.webapp.mealListing.internal.SearchFilterSort;
-import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
+import au.edu.rmit.sept.webapp.mealListing.models.ListingWithCook;
+import au.edu.rmit.sept.webapp.mealListing.models.SearchFilterSort;
+import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 
 import java.util.Optional;
 
