@@ -1,7 +1,7 @@
 package au.edu.rmit.sept.webapp.admin.controllers;
 
-import au.edu.rmit.sept.webapp.admin.repositories.AdminRepository;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,11 +14,14 @@ import au.edu.rmit.sept.webapp.mealListing.internal.SearchFilterSort;
 import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
 import java.util.Optional;
 
+import au.edu.rmit.sept.webapp.admin.services.AdminService;
+
+
 @Controller
 public class adminController {
 
     @Autowired
-    private AdminRepository adminRepository;
+    private AdminService adminService;
 
     @Autowired
     private listingRepository listingRepository;
@@ -27,7 +30,7 @@ public class adminController {
     @GetMapping("/adminDashboard")
     public String home(Model model){
 
-        List<User> users = adminRepository.findAllUsers();
+        List<User> users = adminService.findAllUsers();
 
         List<ListingWithCook> listings = listingRepository.getListingsAndCooks(new SearchFilterSort());
 
@@ -47,14 +50,14 @@ public class adminController {
 
         listingRepository.deleteByListingId(id);
 
-        cookId.ifPresent(cook -> adminRepository.addStrike(cook));
+        cookId.ifPresent(cook -> adminService.addStrike(cook));
 
         return "redirect:/adminDashboard";
     }
 
     @PostMapping("/admin/user/delete/{id}")
     public String deleteUser(@PathVariable int id) {
-        adminRepository.deleteUser(id);
+        adminService.deleteUser(id);
         return "redirect:/adminDashboard";
     }
 
@@ -62,7 +65,20 @@ public class adminController {
     @PostMapping("/admin/user/strike/{id}")
     public String strikeUser(@PathVariable int id) {
 
-        adminRepository.addStrike(id);
+        //giving admin a strike
+        adminService.addStrike(id);
+
+        System.out.println("Strike added to id: " + id);
+
+        //getting user strikes
+        int strikes = adminService.getStrikes(id);
+
+        System.out.println("Number of strikes: " + strikes);
+
+        //if the user hits 3 strikes then they should be deactivated
+        if (strikes == 3) {
+            adminService.deleteUser(id);
+        }
         return "redirect:/adminDashboard";
     }
 

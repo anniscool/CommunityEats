@@ -2,8 +2,8 @@ package au.edu.rmit.sept.webapp.userManagement.repositories;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
-import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
+import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

@@ -9,8 +9,8 @@ import au.edu.rmit.sept.webapp.reviewRatings.controllers.ReviewRatingsApiControl
 import au.edu.rmit.sept.webapp.reviewRatings.models.*;
 import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepository;
 import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
-import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
