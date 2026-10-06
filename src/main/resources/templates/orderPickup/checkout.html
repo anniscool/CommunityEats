@@ -41,6 +41,9 @@
 
             <h5 th:if="${orderItems == null or orderItems.empty}">No orders in the cart.</h5>
 
+            <div class="alert alert-danger" th:if="${error}">
+                <h6 th:text="${error}"></h6>
+            </div>
             <ul class="list-group my-2">
                 <li th:each="item : ${orderItems}" class="list-group-item">
                     <div class="hstack justify-content-between">

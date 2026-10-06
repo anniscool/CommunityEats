@@ -355,5 +355,9 @@ public class listingRepositoryImpl implements listingRepository {
         return ids.stream().findFirst();
     }
 
+    public void managePortions(int listingID, int change) {
+        String query = "UPDATE Listings SET portions = portions + ? WHERE id = ?";
+        jdbcTemplate.update(query, change, listingID);
+    }
 
 }
