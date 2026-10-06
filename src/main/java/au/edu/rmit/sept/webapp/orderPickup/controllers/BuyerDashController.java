@@ -81,7 +81,7 @@ public class BuyerDashController {
         Collection<OrderItem> cartItems = this.service.getCartItems(buyer.getId());
 
         // check whether each order item is valid
-        // else pop
+        // TODO: else pop
         for (OrderItem orderItem : cartItems) {
             Listing curr = mealService.getListingById(orderItem.getListingID());
 
@@ -89,14 +89,12 @@ public class BuyerDashController {
 
             if (curr == null) {
                 model.addAttribute("error", "Meal Listing cannot be found.");
-                cartItems.remove(orderItem);
-                return new ModelAndView("redirect:/buyerDashboard/checkout");
+                //return new ModelAndView("redirect:/buyerDashboard/checkout");
             }
 
             if (curr.getPortions() < orderItem.getQuantity()) {
                 model.addAttribute("error", "Quantity exceeds portions available on one or more items. These items have been removed.");
-                cartItems.remove(orderItem);
-                return new ModelAndView("redirect:/buyerDashboard/checkout");
+                //return new ModelAndView("redirect:/buyerDashboard/checkout");
             }
 
 //            for (String date : curr.getPickupDate()) {
