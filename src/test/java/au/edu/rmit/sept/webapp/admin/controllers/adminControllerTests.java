@@ -1,6 +1,7 @@
 package au.edu.rmit.sept.webapp.admin.controllers;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
@@ -17,6 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.util.Collections;
 import java.util.List;
 
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -58,6 +60,149 @@ public class adminControllerTests {
         listing.setPrice(10.0);
 
         return listing;
+    }
+
+    //testing if admin dashboard is visible
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayAdminDashboard() throws Exception {
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Welcome Back, Admin!")));
+    }
+
+    //testing if users are visible on admin dashboard page
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayAllUsers() throws Exception {
+
+        User user = new User();
+        user.setId(1);
+        user.setFirstName("Alice");
+        user.setLastName("Smith");
+        user.setEmail("test@test.com");
+        user.setPhoneNum("0412345678");
+        user.setUserType("buyer");
+        user.setStrikes(0);
+
+        when(adminRepository.findAllUsers()).thenReturn(Collections.singletonList(user));
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Alice Smith")))
+                .andExpect(content().string(containsString("test@test.com")))
+                .andExpect(content().string(containsString("0412345678")))
+                .andExpect(content().string(containsString("buyer")));
+    }
+
+    //testing if no users are visible
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayThatNoUsersAreAvailable() throws Exception {
+        when(adminRepository.findAllUsers()).thenReturn(Collections.emptyList());
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("No Current Users")));
+    }
+
+    //testing if delete user button is visible for buyer users
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayDeactiveUserButtonForBuyer() throws Exception {
+
+        User user = new User();
+        user.setId(1);
+        user.setFirstName("Alice");
+        user.setLastName("Smith");
+        user.setEmail("test@test.com");
+        user.setPhoneNum("0412345678");
+        user.setUserType("buyer");
+        user.setStrikes(0);
+
+        when(adminRepository.findAllUsers()).thenReturn(Collections.singletonList(user));
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Deactivate User")));
+    }
+
+    //testing if delete user button is visible for cook users
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayDeactiveUserButtonForCook() throws Exception {
+
+        User user = new User();
+        user.setId(1);
+        user.setFirstName("Alice");
+        user.setLastName("Smith");
+        user.setEmail("test@test.com");
+        user.setPhoneNum("0412345678");
+        user.setUserType("cook");
+        user.setStrikes(0);
+
+        when(adminRepository.findAllUsers()).thenReturn(Collections.singletonList(user));
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Deactivate User")));
+    }
+
+    //testing that deactivate user button is not visible for admin users
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldNotDisplayDeactiveUserButtonForAdmin() throws Exception {
+
+        User user = new User();
+        user.setId(1);
+        user.setFirstName("Alice");
+        user.setLastName("Smith");
+        user.setEmail("test@test.com");
+        user.setPhoneNum("0412345678");
+        user.setUserType("admin");
+
+        when(adminRepository.findAllUsers()).thenReturn(Collections.singletonList(user));
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("Deactivate User"))));
+    }
+
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDeactivateUser() throws Exception {
+        mvc.perform(post("/admin/user/delete/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+        verify(adminRepository).deleteUser(1);
+    }
+
+    //testing display all users, deactivate users and display no users found altogether
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayUserAndThenAfterDeactivateShouldShowNoUsers() throws Exception {
+
+        User user = new User();
+        user.setId(1);
+        user.setFirstName("Alice");
+        user.setLastName("Smith");
+        user.setEmail("test@test.com");
+        user.setPhoneNum("0412345678");
+        user.setUserType("buyer");
+        user.setStrikes(0);
+
+        when(adminRepository.findAllUsers()).thenReturn(Collections.singletonList(user));
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Alice Smith")))
+                .andExpect(content().string(containsString("test@test.com")))
+                .andExpect(content().string(containsString("0412345678")))
+                .andExpect(content().string(containsString("buyer")));
+
+        mvc.perform(post("/admin/user/delete/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+        verify(adminRepository).deleteUser(1);
+
+        when(adminRepository.findAllUsers()).thenReturn(Collections.emptyList());
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("No Current Users")));
     }
 
     //positive test- listings have been made and are visible to admin
@@ -145,6 +290,64 @@ public class adminControllerTests {
 
     //ADMIN STRIKES TESTCASES
 
+    //testing that strike button is visible for buyer users
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayStrikeButtonForBuyer() throws Exception {
+        User user = new User();
+        user.setId(1);
+        user.setFirstName("Alice");
+        user.setLastName("Smith");
+        user.setEmail("test@test.com");
+        user.setPhoneNum("0412345678");
+        user.setUserType("buyer");
+        user.setStrikes(0);
+
+        when(adminRepository.findAllUsers()).thenReturn(Collections.singletonList(user));
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Give Strike")));
+
+    }
+
+    //testing that strike btton is visible for cook users
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayStrikeButtonForCook() throws Exception {
+        User user = new User();
+        user.setId(1);
+        user.setFirstName("Alice");
+        user.setLastName("Smith");
+        user.setEmail("test@test.com");
+        user.setPhoneNum("0412345678");
+        user.setUserType("cook");
+        user.setStrikes(0);
+
+        when(adminRepository.findAllUsers()).thenReturn(Collections.singletonList(user));
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Give Strike")));
+    }
+
+    //testing that strike button is not visible for admin users
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldNotDisplayStrikeButtonForAdmin() throws Exception {
+        User user = new User();
+        user.setId(1);
+        user.setFirstName("Alice");
+        user.setLastName("Smith");
+        user.setEmail("test@test.com");
+        user.setPhoneNum("0412345678");
+        user.setUserType("admin");
+        user.setStrikes(0);
+
+        when(adminRepository.findAllUsers()).thenReturn(Collections.singletonList(user));
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("Give Strike"))));
+    }
+
     //positive test case; admin giving a strike calls repo and redirects
     @Test
     @WithMockUser(username = "admin@test.com", roles = "admin")
@@ -215,38 +418,39 @@ public class adminControllerTests {
         verify(adminRepository, never()).addStrike(anyInt());
     }
 
-    //verify that if a user gets a strike then their number of strikes has been updated
+    //verify that if a user gets a strike then their account is not deactivated
     @Test
     @WithMockUser(username = "admin@test.com", roles = "admin")
     void verifyThatGettingAStrikeIncreasesUserStrikeCount () throws  Exception {
+
+        //when the number of strikes for user id 1 is checked then it is 1
+        when(adminRepository.getStrikes(1)).thenReturn(1);
+
         mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/adminDashboard"));
+        //verifying that the strike is added to user with id 1 and the user account is not deactivated
         verify(adminRepository).addStrike(1);
         verify(adminRepository).getStrikes(1);
+        verify(adminRepository, never()).deleteUser(1);
     }
 
     //verify that if a user gets a third strike then their account gets deactivated
-//    @Test
-//    @WithMockUser(username = "admin@test.com", roles = "admin")
-//    void gettingThirdStrikeDeactivatesUser() throws  Exception {
-//        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
-//                .andExpect(status().is3xxRedirection())
-//                .andExpect(redirectedUrl("/adminDashboard"));
-//        verify(adminRepository).addStrike(1);
-//        verify(adminRepository).getStrikes(1);
-//        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
-//                .andExpect(status().is3xxRedirection())
-//                .andExpect(redirectedUrl("/adminDashboard"));
-//        verify(adminRepository).addStrike(1);
-//        verify(adminRepository).getStrikes(1);
-//        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
-//                .andExpect(status().is3xxRedirection())
-//                .andExpect(redirectedUrl("/adminDashboard"));
-//        verify(adminRepository).addStrike(1);
-//        verify(adminRepository).getStrikes(1);
-//        verify(adminRepository).deleteUser(1);
-//    }
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void gettingThirdStrikeDeactivatesUser() throws  Exception {
+
+        //when the number of strikes for user id 1 is checked then it is 3
+        when(adminRepository.getStrikes(1)).thenReturn(3);
+
+        mvc.perform(post("/admin/user/strike/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+        //verifying that the strike is added and the user account is deactivated
+        verify(adminRepository).addStrike(1);
+        verify(adminRepository).getStrikes(1);
+        verify(adminRepository).deleteUser(1);
+    }
 
 
 
