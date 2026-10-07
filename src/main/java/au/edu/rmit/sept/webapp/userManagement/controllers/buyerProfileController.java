@@ -1,6 +1,7 @@
 package au.edu.rmit.sept.webapp.userManagement.controllers;
 
 import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.services.ReturningUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -17,6 +18,9 @@ public class buyerProfileController {
     @Autowired
     private ReturningUserRepository returningUserRepository;
 
+    @Autowired
+    private ReturningUserService returningUserService;
+
     @GetMapping("/buyerProfile")
     public String home(Model model){
         //retrieving the email of the current logged in user
@@ -26,7 +30,7 @@ public class buyerProfileController {
         //gets the username or in our case the email of that user
         String email = authentication.getName();
         //use that email and pass it to a query in ur repository that will retrieve all the information of that user
-        User buyer = returningUserRepository.findUserByEmail(email);
+        User buyer = returningUserService.findByEmail(email);
         model.addAttribute("buyer", buyer);
         return "user/buyerProfile.html";
     }
@@ -36,7 +40,7 @@ public class buyerProfileController {
         //retrieving the email of the current logged in user
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
-        User buyer = returningUserRepository.findUserByEmail(email);
+        User buyer = returningUserService.findByEmail(email);
 
         boolean error = false;
 
@@ -85,7 +89,7 @@ public class buyerProfileController {
         buyer.setLastName(user.getLastName());
         buyer.setPhoneNum(user.getPhoneNum());
 
-        returningUserRepository.updateBuyerProfile(buyer);
+        returningUserService.updateProfile(buyer);
 
         model.addAttribute("buyer", buyer);
         return "user/buyerProfile.html";
