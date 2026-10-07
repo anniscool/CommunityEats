@@ -132,7 +132,9 @@ public class cookProfileController {
         cook.setPostcode(formCook.getPostcode());
         cook.setState(formCook.getState());
         System.out.println("Form Cook: " + formCook.getCuisines());
-        cook.setCuisines(formCook.getCuisines());
+        if (formCook.getCuisines() != null) {
+            cook.setCuisines(formCook.getCuisines());
+        }
         System.out.println("Cook: " + cook.getCuisines());
 
         userService.updateCookProfile(cook);
@@ -141,20 +143,5 @@ public class cookProfileController {
         System.out.println("Cook2: " + cook.getCuisines());
         return "user/cookProfile.html";
     }
-
-//    @PostMapping("/cookProfile/")
-//    public String updateCuisineSpeciality(@ModelAttribute User formCook, Model model) {
-//
-//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-//        String email = authentication.getName();
-//        User cook = userRepository.findByEmail(email);
-//
-//        cook.setCuisines(formCook.getCuisines());
-//
-//        userRepository.updateCuisineSpeciality(cook);
-//        model.addAttribute("cook", cook);
-//
-//        return "user/cookProfile.html";
-//    }
 
 }
