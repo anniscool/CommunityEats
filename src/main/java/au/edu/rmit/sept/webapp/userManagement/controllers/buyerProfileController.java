@@ -1,6 +1,9 @@
 package au.edu.rmit.sept.webapp.userManagement.controllers;
 
 import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.services.ReturningUserService;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -9,6 +12,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
@@ -16,6 +20,9 @@ public class buyerProfileController {
 
     @Autowired
     private ReturningUserRepository returningUserRepository;
+
+    @Autowired
+    private ReturningUserService returningUserService;
 
     @GetMapping("/buyerProfile")
     public String home(Model model){
@@ -26,7 +33,7 @@ public class buyerProfileController {
         //gets the username or in our case the email of that user
         String email = authentication.getName();
         //use that email and pass it to a query in ur repository that will retrieve all the information of that user
-        User buyer = returningUserRepository.findUserByEmail(email);
+        User buyer = returningUserService.findByEmail(email);
         model.addAttribute("buyer", buyer);
         return "user/buyerProfile.html";
     }
@@ -36,7 +43,7 @@ public class buyerProfileController {
         //retrieving the email of the current logged in user
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
-        User buyer = returningUserRepository.findUserByEmail(email);
+        User buyer = returningUserService.findByEmail(email);
 
         boolean error = false;
 
@@ -85,9 +92,27 @@ public class buyerProfileController {
         buyer.setLastName(user.getLastName());
         buyer.setPhoneNum(user.getPhoneNum());
 
-        returningUserRepository.updateBuyerProfile(buyer);
+        returningUserService.updateProfile(buyer);
 
         model.addAttribute("buyer", buyer);
         return "user/buyerProfile.html";
+    }
+
+    @PostMapping("buyerProfile/deactivate")
+    public String deactivateUser(HttpServletRequest request) {
+        //checks for which users have been authenticated
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        //gets the username or in our case the email of that user
+        String email = authentication.getName();
+        //use that email and pass it to a query in ur repository that will retrieve all the information of that user
+        User buyer = returningUserService.findByEmail(email);
+
+        returningUserService.deleteUser(buyer.getId());
+
+        SecurityContextHolder.clearContext();
+
+        request.getSession().invalidate();
+
+        return "redirect:/login?logout";
     }
 }
