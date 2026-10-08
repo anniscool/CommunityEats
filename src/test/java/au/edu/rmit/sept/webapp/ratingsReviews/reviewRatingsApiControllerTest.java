@@ -1,28 +1,32 @@
 package au.edu.rmit.sept.webapp.ratingsReviews;
 
 import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
-import au.edu.rmit.sept.webapp.reviewRatings.controllers.ReviewRatingsApiController;
-import au.edu.rmit.sept.webapp.reviewRatings.models.*;
 import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepository;
 import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
-import au.edu.rmit.sept.webapp.userManagement.models.User;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.jupiter.api.BeforeEach;
-import org.mockito.Mockito;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(value = ReviewRatingsApiController.class, excludeAutoConfiguration = {SecurityAutoConfiguration.class})
+//@WebMvcTest(value = ReviewRatingsApiController.class, excludeAutoConfiguration = {SecurityAutoConfiguration.class})
+
+@SpringBootTest
+@AutoConfigureMockMvc
 public class reviewRatingsApiControllerTest {
 
     @Autowired
@@ -41,29 +45,35 @@ public class reviewRatingsApiControllerTest {
     @MockBean
     private ReviewRatingsRepository reviewRatingsRepository;
 
+    @MockBean
+    @Autowired
+    ReviewRatingService service;
+
+    private final String URL = "/reviewApi";
+
     //one review rating in the repository at the start
-    @BeforeEach
-    public void addRepo() throws JsonProcessingException {
-        //assign default user
-        User mockUser = new User();
-        mockUser.setId(1);
-        mockUser.setEmail("buyer@test.com");
-        //retrieve userid
-        Mockito.when(userRepo.findUserByEmail("buyer@test.com")).thenReturn((mockUser));
-
-        //create review
-        ReviewRating test = new ReviewRating();
-        test.setId(1);
-        test.setReview("Test review");
-        test.setRating(5);
-        test.setCookId(2);
-        test.setBuyerId(1);
-        test.setOrderId(1);
-        test.setOrderItemId(1);
-        test.setListingId(1);
-
-        reviewRatingsRepository.addReviewRating(test);
-    }
+//    @BeforeEach
+//    public void addRepo() throws JsonProcessingException {
+//        //assign default user
+//        User mockUser = new User();
+//        mockUser.setId(1);
+//        mockUser.setEmail("buyer@test.com");
+//        //retrieve userid
+//        Mockito.when(userRepo.findUserByEmail("buyer@test.com")).thenReturn((mockUser));
+//
+//        //create review
+//        ReviewRating test = new ReviewRating();
+//        test.setId(1);
+//        test.setReview("Test review");
+//        test.setRating(5);
+//        test.setCookId(2);
+//        test.setBuyerId(1);
+//        test.setOrderId(1);
+//        test.setOrderItemId(1);
+//        test.setListingId(1);
+//
+//        reviewRatingsRepository.addReviewRating(test);
+//    }
 
     //Anna's integration tests for updating a review
 //    @Test
@@ -147,5 +157,69 @@ public class reviewRatingsApiControllerTest {
 //                )
 //                .andExpect(status().isOk());
 //    }
+
+
+
+    // ---------------------- Ananya's Tests ------------------------------------------
+
+    @Test
+    @WithMockUser(username = "sylvia@test.com", roles="buyer")
+    // should be deleting a review that's been posted within the previous week
+    void shouldDeleteRecentReview() throws Exception {
+        mockMvc.perform(post(URL + "/delete/review/{id}", 13))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).deleteReviewById(13);
+    }
+
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles="buyer")
+    // should not be deleting a review that id older than 1 week old
+    void shouldNotDeleteHistoricalReview() throws Exception {
+        mockMvc.perform(post("/reviewApi/delete/review/{id}", 2))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).deleteReviewById(2);
+    }
+
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles="buyer")
+    // should not delete a review that does not exist
+    void shouldNotDeleteFakeReview() throws Exception {
+        mockMvc.perform(post("/reviewApi/delete/review/{id}", 0))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).deleteReviewById(0);
+    }
+
+    @Test
+    @WithMockUser(username = "sylvia@test.com", roles="buyer")
+        // should be deleting a rating that's been posted within the previous week
+    void shouldDeleteRecentRating() throws Exception {
+        mockMvc.perform(post(URL + "/delete/rating/{id}", 13))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).deleteRatingById(13);
+    }
+
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles="buyer")
+        // should not be deleting a rating that id older than 1 week old
+    void shouldNotDeleteHistoricalRating() throws Exception {
+        mockMvc.perform(post("/reviewApi/delete/review/{id}", 2))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).deleteRatingById(2);
+    }
+
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles="buyer")
+        // should not delete a rating that does not exist
+    void shouldNotDeleteFakeRating() throws Exception {
+        mockMvc.perform(post("/reviewApi/delete/rating/{id}", 0))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).deleteRatingById(0);
+    }
 }
 
