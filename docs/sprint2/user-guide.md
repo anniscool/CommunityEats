@@ -9,6 +9,7 @@ a concise guide covering:
 mvn clean spring-boot:run     # run the application
 ```
 Alternatively, run via play button. Access on: http://localhost:8080/
+You can access the H2 Database at: http://localhost:8080/h2-console
 
 ## All features & how to use them
 ## User Management
@@ -49,7 +50,52 @@ To delete a cook profile:
 
 
 ## Ordering and Pickup
+### View Current Orders
+1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
+2. You should land on the Buyer Dashboard page.
+3. Ensure that the Current Orders tab is selected (should be selected by default).
+4. You can see the status of your current orders displayed in the tab.
 
+### View Past Orders
+1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
+2. You should land on the Buyer Dashboard page.
+3. Ensure that the Order History tab is selected by clicking the tab.
+4. You can view the past 10 orders you have placed and their status.
+
+### Cancel an Order
+1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
+2. You should land on the Buyer Dashboard page.
+3. Ensure that the Current Orders tab is selected (should be selected by default).
+4. Find your order and click the Cancel button.
+5. Click the 'Cancel Order' button.
+6. Upon cancellation, the order should disappear from your 'Current Orders' tab.
+
+### Add a Meal To Cart
+1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
+2. You should land on the Buyer Dashboard page.
+3. From the navigation bar, select 'Search Meals'.
+4. Find your desired meal and click on it.
+5. Then click 'Order Now'.
+6. Enter your desired quantity, such that it is within the portions available.
+7. Select your desired pickup time from the options available.
+8. Click 'Confirm Order'.
+9. Select 'My Cart' from the navigation bar.
+10. Verify if the order has been added to the list.
+
+### Checkout an Order (Place an Order)
+1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
+2. You should land on the Buyer Dashboard page.
+3. Select 'My Cart' from the navigation bar.
+4. Click the 'Checkout All Items' button.
+5. Provided that the meals are still available, you should land on the Buyer Dashboard page.
+6. Verify that your order is in your 'Current Orders' tab.
+
+### Remove an Item from your Cart
+1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
+2. You should land on the Buyer Dashboard page.
+3. Click on the 'My Cart' link in the navigation bar.
+4. Find the item you want to remove and click the 'Remove' button.
+5. The item should disappear from your Cart.
 
 
 ## Reviews and Ratings
