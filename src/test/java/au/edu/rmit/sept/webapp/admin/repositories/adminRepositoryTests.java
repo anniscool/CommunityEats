@@ -10,6 +10,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
@@ -88,6 +90,55 @@ public class adminRepositoryTests {
         adminRepository.deleteUser(id);
 
         assertFalse(userRepository.searchUserByEmail("delete@email.com"));
+    }
+
+    //testing the findAllUsers
+    @Test
+    void shouldReturnAllUsers() {
+        User user1 = new User();
+        user1.setFirstName("Test");
+        user1.setLastName("User");
+        user1.setEmail("email@test.com");
+        user1.setPassword("hashedPassword");
+        user1.setUserType("cook");
+        user1.setPhoneNum("0412345678");
+
+        userRepository.insertUser(user1);
+
+        User user2 = new User();
+
+        user2.setFirstName("Test2");
+        user2.setLastName("User2");
+        user2.setEmail("test@email.com");
+        user2.setPassword("hashedPassword2");
+        user2.setUserType("buyer");
+        user2.setPhoneNum("0487654321");
+
+        userRepository.insertUser(user2);
+
+        List<User> allUsers = adminRepository.findAllUsers();
+
+        //should be 7 since it includes the default 5 users in the db
+        assertEquals(7, allUsers.size());
+
+    }
+
+    //testing the delete and findAll tgt
+    @Test
+    void shouldDeleteUserAndShouldUpdateInDB() {
+
+        int id = makeUser("delete@email.com", "buyer");
+
+        List<User> allUsers = adminRepository.findAllUsers();
+
+        assertEquals(6, allUsers.size());
+
+        adminRepository.deleteUser(id);
+
+        List<User> allUsers2 = adminRepository.findAllUsers();
+
+        assertEquals(5, allUsers2.size());
+
     }
 
 }

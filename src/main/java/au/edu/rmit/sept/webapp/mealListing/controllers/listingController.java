@@ -161,7 +161,6 @@ public class listingController {
         model.addAttribute("averageMealListings", reviewRatingService.getAllMealListingAverageRatings());
         model.addAttribute("allMealListings", listingService.getListingsAndCooks(userSearch));
 
-
         return "mealListing/search.html";
     }
 
