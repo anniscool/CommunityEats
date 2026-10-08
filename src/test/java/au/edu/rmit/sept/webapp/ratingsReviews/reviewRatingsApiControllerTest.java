@@ -10,17 +10,28 @@ import au.edu.rmit.sept.webapp.userManagement.models.User;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.test.web.servlet.MockMvc;
 
+
+import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(value = ReviewRatingsApiController.class, excludeAutoConfiguration = {SecurityAutoConfiguration.class})
 public class reviewRatingsApiControllerTest {
@@ -41,29 +52,42 @@ public class reviewRatingsApiControllerTest {
     @MockBean
     private ReviewRatingsRepository reviewRatingsRepository;
 
-    //one review rating in the repository at the start
+    @MockBean
+    private ReviewRatingService service;
+
     @BeforeEach
-    public void addRepo() throws JsonProcessingException {
-        //assign default user
+    public void addRepo() {
         User mockUser = new User();
-        mockUser.setId(1);
+        mockUser.setId(3);
         mockUser.setEmail("buyer@test.com");
-        //retrieve userid
-        Mockito.when(userRepo.findUserByEmail("buyer@test.com")).thenReturn((mockUser));
 
-        //create review
-        ReviewRating test = new ReviewRating();
-        test.setId(1);
-        test.setReview("Test review");
-        test.setRating(5);
-        test.setCookId(2);
-        test.setBuyerId(1);
-        test.setOrderId(1);
-        test.setOrderItemId(1);
-        test.setListingId(1);
-
-        reviewRatingsRepository.addReviewRating(test);
+        Mockito.when(userRepo.findUserByEmail("buyer@test.com"))
+                .thenReturn(mockUser);
     }
+
+    //one review rating in the repository at the start
+//    @BeforeEach
+//    public void addRepo() throws JsonProcessingException {
+//        //assign default user
+//        User mockUser = new User();
+//        mockUser.setId(1);
+//        mockUser.setEmail("buyer@test.com");
+//        //retrieve userid
+//        when(userRepo.findUserByEmail("buyer@test.com")).thenReturn((mockUser));
+//
+//        //create review
+//        ReviewRating test = new ReviewRating();
+//        test.setId(1);
+//        test.setReview("Test review");
+//        test.setRating(5);
+//        test.setCookId(2);
+//        test.setBuyerId(1);
+//        test.setOrderId(1);
+//        test.setOrderItemId(1);
+//        test.setListingId(1);
+//
+//        reviewRatingsRepository.addReviewRating(test);
+//    }
 
     //Anna's integration tests for updating a review
 //    @Test
@@ -147,5 +171,161 @@ public class reviewRatingsApiControllerTest {
 //                )
 //                .andExpect(status().isOk());
 //    }
-}
 
+    // fevie's create controller tests
+
+    // mock logged-in buyer authentication
+    private Authentication mockAuthentication() {
+        return new UsernamePasswordAuthenticationToken(
+                "buyer@test.com",
+                "password",
+                Collections.emptyList()
+        );
+    }
+
+    // create ReviewRating successfully
+    @Test
+    void createReviewRatingSuccess() throws Exception {
+        mockMvc.perform(post("/reviewApi/reviewRating")
+                        .principal(mockAuthentication())
+                        .param("orderItemId", "14")
+                        .param("rating", "4.5")
+                        .param("review", "Delicious meal!"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+
+        verify(service).createReviewRating(
+                3, 14L, 4.5, "Delicious meal!"
+        );
+    }
+
+    // empty review is accepted
+    @Test
+    void createReviewRatingWithNullReviewSuccess() throws Exception {
+        mockMvc.perform(post("/reviewApi/reviewRating")
+                        .principal(mockAuthentication())
+                        .param("orderItemId", "14")
+                        .param("rating", "4.0"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+
+        verify(service).createReviewRating(
+                3, 14L, 4.0, null
+        );
+    }
+
+    // minimum and maximum rating values are accepted
+    @ParameterizedTest
+    @ValueSource(doubles = {1.0, 5.0})
+    void createReviewRatingWithBoundaryValuesSuccess(double rating)
+            throws Exception {
+
+        mockMvc.perform(post("/reviewApi/reviewRating")
+                        .principal(mockAuthentication())
+                        .param("orderItemId", "14")
+                        .param("rating", String.valueOf(rating))
+                        .param("review", "Good food"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+
+        verify(service).createReviewRating(
+                3, 14L, rating, "Good food"
+        );
+    }
+
+    // missing rating should fail
+    @Test
+    void createReviewRatingWithMissingRatingShouldFail()
+            throws Exception {
+
+        mockMvc.perform(post("/reviewApi/reviewRating")
+                        .principal(mockAuthentication())
+                        .param("orderItemId", "14")
+                        .param("review", "Delicious meal!"))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(service);
+    }
+
+    // non-numeric rating should fail
+    @Test
+    void createReviewRatingWithInvalidRatingShouldFail()
+            throws Exception {
+
+        mockMvc.perform(post("/reviewApi/reviewRating")
+                        .principal(mockAuthentication())
+                        .param("orderItemId", "14")
+                        .param("rating", "abc")
+                        .param("review", "Delicious meal!"))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(service);
+    }
+
+    // missing order item should fail
+    @Test
+    void createReviewRatingWithMissingOrderItemShouldFail()
+            throws Exception {
+
+        mockMvc.perform(post("/reviewApi/reviewRating")
+                        .principal(mockAuthentication())
+                        .param("rating", "4.5")
+                        .param("review", "Delicious meal!"))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(service);
+    }
+
+    // non-existent logged-in user cannot create review
+    @Test
+    void createReviewRatingWithInvalidUserShouldFail()
+            throws Exception {
+
+        when(userRepo.findUserByEmail("buyer@test.com"))
+                .thenReturn(null);
+
+        mockMvc.perform(post("/reviewApi/reviewRating")
+                        .principal(mockAuthentication())
+                        .param("orderItemId", "14")
+                        .param("rating", "4.5")
+                        .param("review", "Delicious meal!"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"));
+
+        verifyNoInteractions(service);
+    }
+
+    // unauthenticated user cannot create review
+    @Test
+    void createReviewRatingWithoutAuthenticationShouldFail()
+            throws Exception {
+
+        mockMvc.perform(post("/reviewApi/reviewRating")
+                        .param("orderItemId", "14")
+                        .param("rating", "4.5")
+                        .param("review", "Delicious meal!"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"));
+
+        verifyNoInteractions(service);
+    }
+
+    // cannot override the logged-in buyer's ID
+    @Test
+    void createReviewRatingUsesAuthenticatedBuyerId()
+            throws Exception {
+
+        mockMvc.perform(post("/reviewApi/reviewRating")
+                        .principal(mockAuthentication())
+                        .param("orderItemId", "14")
+                        .param("rating", "5.0")
+                        .param("review", "Amazing!")
+                        .param("buyerId", "4"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+
+        verify(service).createReviewRating(
+                3, 14L, 5.0, "Amazing!"
+        );
+    }
+}
