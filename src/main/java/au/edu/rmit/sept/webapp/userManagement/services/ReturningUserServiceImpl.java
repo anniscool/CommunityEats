@@ -30,4 +30,8 @@ public class ReturningUserServiceImpl implements ReturningUserService {
         return returningUserRepository.findExistingUserByEmail(email);
     }
 
+    public int deleteUser(int id) {
+        return returningUserRepository.deactivateUser(id);
+    }
+
 }
