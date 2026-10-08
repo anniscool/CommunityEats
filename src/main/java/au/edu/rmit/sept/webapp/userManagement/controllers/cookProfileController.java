@@ -60,7 +60,7 @@ public class cookProfileController {
     @GetMapping("/cookProfile/view/{cookID}")
     public String viewCookProfile(@PathVariable int cookID, Model model) {
 
-        User cook = userRepository.findById(cookID);
+        User cook = userService.findUserById(cookID);
 
         if (cook == null) {
             return "redirect:/search";
