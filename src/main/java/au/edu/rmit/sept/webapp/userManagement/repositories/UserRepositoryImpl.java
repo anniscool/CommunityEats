@@ -29,7 +29,7 @@ public class UserRepositoryImpl implements UserRepository {
         //treat blank postcode as null
         Integer postcode = (user.getPostcode() == null || user.getPostcode().isBlank()) ? null : Integer.parseInt(user.getPostcode());
 
-        String insertQuery = "insert into users(email, password, firstName, lastName, phoneNum, userType, street, postcode, state) values (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String insertQuery = "insert into Users(email, password, firstName, lastName, phoneNum, userType, street, postcode, state) values (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         return jdbcTemplate.update(insertQuery,
                 user.getEmail(),
                 user.getPassword(),
@@ -44,7 +44,7 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public boolean searchUserByEmail(String email) {
-        String query = "select count(*) from users where email = ?";
+        String query = "select count(*) from Users where email = ?";
         Integer count = jdbcTemplate.queryForObject(query, Integer.class, email);
 
         if (count != null && count > 0) {
@@ -57,7 +57,7 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public User findByEmail(String email) {
-        String query = "select * from users where email = ?";
+        String query = "select * from Users where email = ?";
         User user = jdbcTemplate.queryForObject(query, new BeanPropertyRowMapper<>(User.class){
             @Override
             public User mapRow(ResultSet rs, int rowNum) throws SQLException {

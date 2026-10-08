@@ -1,12 +1,11 @@
-DROP TABLE IF EXISTS Orders;
 CREATE TABLE IF NOT EXISTS Orders(
-                                     id LONG PRIMARY KEY AUTO_INCREMENT,
+                                     id BIGINT PRIMARY KEY AUTO_INCREMENT,
                                      orderStatus ENUM('accepted', 'rejected', 'unconfirmed') NOT NULL DEFAULT 'unconfirmed',
                                      cookStatus ENUM('newOrder', 'preparing', 'ready', 'pickedUp', 'cancelled') NOT NULL DEFAULT 'newOrder',
                                      quantity INT NOT NULL DEFAULT 1,            -- the number of order items in the order
-                                     pickupDate DATE NOT NULL DEFAULT CURRENT_DATE(),
+                                     pickupDate DATE NOT NULL DEFAULT (CURRENT_DATE()),
                                      pickupTime TIME,
-                                     timePlaced TIME NOT NULL DEFAULT CURRENT_TIME(),
+                                     timePlaced TIME NOT NULL DEFAULT (CURRENT_TIME()),
                                      total FLOAT NOT NULL,
                                      completedAt TIMESTAMP NULL,
 
@@ -29,8 +28,8 @@ CREATE TABLE OrderItems (
 
 
     -- set the pickup dates and times
-                            datePickup DATE NOT NULL DEFAULT CURRENT_DATE(),
-                            timePickup TIME NOT NULL DEFAULT CURRENT_TIME(),
+                            datePickup DATE NOT NULL DEFAULT (CURRENT_DATE()),
+                            timePickup TIME NOT NULL DEFAULT (CURRENT_TIME()),
 
 
                             FOREIGN KEY (orderID)

@@ -65,6 +65,8 @@ public class BuyerDashController {
     @PostMapping(value = "/order/new")
     public ModelAndView placeNewOrder(Model model) {
 
+        System.out.println("ordering all items now");
+
         Order order = new Order();
 
         // get the identity of the orderer
@@ -88,13 +90,16 @@ public class BuyerDashController {
             //curr.setPortions(0);
 
             if (curr == null) {
+                System.out.println("checking if meal listing is null");
                 model.addAttribute("error", "Meal Listing cannot be found.");
-                //return new ModelAndView("redirect:/buyerDashboard/checkout");
+                return new ModelAndView("redirect:/buyerDashboard/checkout");
             }
 
             if (curr.getPortions() < orderItem.getQuantity()) {
+                System.out.println("checking if meal listing portions is less than order quantity");
                 model.addAttribute("error", "Quantity exceeds portions available on one or more items. These items have been removed.");
-                //return new ModelAndView("redirect:/buyerDashboard/checkout");
+                System.out.println("adding error attribute");
+                return new ModelAndView("redirect:/buyerDashboard/checkout");
             }
 
 //            for (String date : curr.getPickupDate()) {

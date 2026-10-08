@@ -1,4 +1,3 @@
-DROP TABLE IF EXISTS Listings;
 CREATE TABLE IF NOT EXISTS Listings(
                                        id INT PRIMARY KEY AUTO_INCREMENT,
                                        name VARCHAR(255) not null,
@@ -17,7 +16,7 @@ CREATE TABLE IF NOT EXISTS Listings(
                                        postcodeAddress INT not null,
                                        stateAddress VARCHAR(3) not null,
 
-                                       dateReleased TIMESTAMP DEFAULT CURRENT_TIMESTAMP(),
+                                       dateReleased TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                                        pickupDate JSON,
                                        pickupTimes JSON,-- store as array so buyer can pick later on
 --    mealRating FLOAT DEFAULT 0,
