@@ -40,6 +40,9 @@ if (mealModal && checkoutSidebar) {
         const listingIngredients = event.relatedTarget.getAttribute('data-bs-ingredients');
         const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
         const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
+
+        console.log("here are the dates: " + listingPickupDate);
+
         const listingImg = event.relatedTarget.getAttribute("data-bs-image");
         const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
         const listingMealRating = event.relatedTarget.getAttribute("data-bs-mealRating");
@@ -83,18 +86,23 @@ if (mealModal && checkoutSidebar) {
 
         //parse date and time, i'm not sure of a better method because at the moment this is hardcoded -- anna
         let parseDate = JSON.parse(listingPickupDate);
-        parseDate = String.fromCharCode(...parseDate);
-        //array
-        parseDate = parseDate.replace(/\[/g, "");
-        parseDate = parseDate.replace(/]/g, "");
-        parseDate = parseDate.replace(/"/g, "");
-        parseDate = parseDate.replace(/ /g, "");
-        //rid of all backslashes
-        parseDate = parseDate.replace(/\\/g, "");
-        let dateList = parseDate.split(",");
+        console.log(typeof parseDate);
+        console.log("after json.parse: " + parseDate);
+        // parseDate = String.fromCharCode(...parseDate);
+        // console.log("initial parse: " + parseDate);
+        // //array
+        // parseDate = parseDate.replace(/\[/g, "");
+        // parseDate = parseDate.replace(/]/g, "");
+        // parseDate = parseDate.replace(/"/g, "");
+        // parseDate = parseDate.replace(/ /g, "");
+        // //rid of all backslashes
+        // parseDate = parseDate.replace(/\\/g, "");
+        let dateList = parseDate;
+        console.log(typeof dateList[0]);
+        console.log("the first item in dateList is: " + dateList[0]);
         let parseTime = listingPickupTimes.slice(1, -1);
         let timeList = parseTime.split(",");
-        //console.log("timeList: " + timeList);
+        console.log("dates: " + dateList);
 
         //update modal content
         modalName.textContent=listingName;
