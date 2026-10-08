@@ -20,6 +20,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import au.edu.rmit.sept.webapp.userManagement.services.UserService;
+import au.edu.rmit.sept.webapp.admin.services.AdminService;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 import java.util.List;
 
@@ -28,6 +31,9 @@ public class cookProfileController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private AdminService adminService;
 
     @Autowired
     private UserRepository userRepository;
@@ -132,7 +138,9 @@ public class cookProfileController {
         cook.setPostcode(formCook.getPostcode());
         cook.setState(formCook.getState());
         System.out.println("Form Cook: " + formCook.getCuisines());
-        cook.setCuisines(formCook.getCuisines());
+        if (formCook.getCuisines() != null) {
+            cook.setCuisines(formCook.getCuisines());
+        }
         System.out.println("Cook: " + cook.getCuisines());
 
         userService.updateCookProfile(cook);
@@ -142,19 +150,27 @@ public class cookProfileController {
         return "user/cookProfile.html";
     }
 
-//    @PostMapping("/cookProfile/")
-//    public String updateCuisineSpeciality(@ModelAttribute User formCook, Model model) {
-//
-//        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-//        String email = authentication.getName();
-//        User cook = userRepository.findByEmail(email);
-//
-//        cook.setCuisines(formCook.getCuisines());
-//
-//        userRepository.updateCuisineSpeciality(cook);
-//        model.addAttribute("cook", cook);
-//
-//        return "user/cookProfile.html";
-//    }
+    @PostMapping("/cookProfile/deactivate")
+    //httpServletRequest allows access to current session
+    public String deactivateAccount(HttpServletRequest request) {
+
+        //ask spring security who is currenly logged in
+        //using this instead of an id, so a cook can only ever delete their own account.
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        //name = logged in user's email
+        User cook = userService.getUserByEmail(authentication.getName());
+
+        //reuses admin delete account method, to remove this user from the table
+        adminService.deleteUser(cook.getId());
+
+        //clears session so they get logged out
+        SecurityContextHolder.clearContext();
+
+        //invalidates the current session, so the login cookie is rendered useless
+        request.getSession().invalidate();
+
+        return "redirect:/login";
+    }
 
 }

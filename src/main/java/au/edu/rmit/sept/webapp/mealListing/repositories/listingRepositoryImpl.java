@@ -347,6 +347,99 @@ public class listingRepositoryImpl implements listingRepository {
         return allListingsList;
     }
 
+    //extension task 2: get personalised recommmendations
+    @Override
+    public List<ListingWithCook> getRecommendedListings(int id) {
+        List<ListingWithCook> allListings = List.of();
+
+        //first, get all of the user's past orders. if there are no orders, then query+return the first 8 standard listings.
+        String allPastCuisinesQuery = "select distinct cuisinetype FROM listings l " +
+                                 "JOIN orderitems o " +
+                                 "on l.id=o.listingid " +
+                                 "where buyerid = ? " +
+                                 "group by cuisinetype " +
+                                 "order by count(cuisinetype) DESC " +
+                                 "LIMIT 1;"
+        ;
+        List<String> allPastCuisines = jdbcTemplate.queryForList(allPastCuisinesQuery, String.class, id);
+
+        if (!allPastCuisines.isEmpty()) { //return most common type
+            String cuisine = allPastCuisines.get(0);
+
+            String query = "select l.id, l.name, l.description, l.img, l.cuisineType, l.dietaryType, l.dietaryPreferences, l.ingredients, l.price, l.portions, l.streetAddress, l.cityAddress, l.stateAddress, l.postcodeAddress, l.pickupDate, l.pickupTimes, l.dateReleased, " +
+                           "u.id as cookId, u.firstname, u.lastname, u.bio, u.cuisines " +
+                           "from listings as l join users as u on l.cookid = u.id " +
+                           "where l.cuisineType = '" +  cuisine + "'";
+
+            //get anna's logic from getAllListings()
+            //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
+            allListings = jdbcTemplate.query(query, new BeanPropertyRowMapper<ListingWithCook>(ListingWithCook.class){
+
+                @Override
+                public ListingWithCook mapRow(ResultSet rs, int rowNum) throws SQLException {
+                    //automatically map rest of object
+                    ListingWithCook listing = super.mapRow(rs, rowNum);
+
+                    //get ingredients
+                    String ingredientsJSON = rs.getString("ingredients");
+                    ObjectMapper objectMapper = new ObjectMapper();
+                    //strip quotation marks before and after []
+                    ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
+                    ingredientsJSON = ingredientsJSON.replace("\\", "");
+
+                    //get pickup times
+                    String pickupTimesJSON = rs.getString("pickupTimes");
+                    //strip quotation marks before and after []
+                    pickupTimesJSON = pickupTimesJSON.substring(1, pickupTimesJSON.length() - 1);
+                    pickupTimesJSON = pickupTimesJSON.replace("\\", "");
+
+                    //get dietary restrictions
+                    String dietaryJSON = rs.getString("dietaryType");
+                    //strip quotation marks before and after []
+                    dietaryJSON = dietaryJSON.substring(1, dietaryJSON.length() - 1);
+                    dietaryJSON = dietaryJSON.replace("\\", "");
+
+                    //get dietary preferences
+                    String dietaryPrefJSON = rs.getString("dietaryPreferences");
+                    //strip quotation marks before and after []
+                    dietaryPrefJSON = dietaryPrefJSON.substring(1, dietaryPrefJSON.length() - 1);
+                    dietaryPrefJSON = dietaryPrefJSON.replace("\\", "");
+
+                    try {
+                        //attempt to get ingredients
+                        List<String> ingredientsParse = objectMapper.readValue(ingredientsJSON, new TypeReference<List<String>>() {});
+                        listing.setIngredients(ingredientsParse);
+
+                        //attempt to get pickupTimes
+                        List<String> pickupTimesParse = objectMapper.readValue(pickupTimesJSON, new TypeReference<List<String>>() {});
+                        listing.setPickupTimes(pickupTimesParse);
+
+                        //attempt to get dietaryTypes
+                        List<String> dietaryParse = objectMapper.readValue(dietaryJSON, new TypeReference<List<String>>() {});
+                        listing.setDietaryType(dietaryParse);
+
+                        //attempt to get dietaryPreferences
+                        List<String> dietaryPrefParse = objectMapper.readValue(dietaryPrefJSON, new TypeReference<List<String>>() {});
+                        listing.setDietaryPreferences(dietaryPrefParse);
+
+                    } catch (JsonProcessingException e) {
+                        throw new RuntimeException(e);
+                    }
+                    return listing;
+                }
+            });
+
+            allListings.subList(4, allListings.size()).clear();
+            return allListings;
+        }
+        else { //return 4 standard listings
+            SearchFilterSort dummy = new SearchFilterSort();
+            allListings = getListingsAndCooks(dummy);
+            allListings.subList(4, allListings.size()).clear();
+        }
+        return allListings;
+    }
+
     @Override
     public Optional<Integer> getCookIdByListingId(int id) {
 
