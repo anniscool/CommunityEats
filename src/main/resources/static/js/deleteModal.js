@@ -2,7 +2,6 @@
 //function: this updates the meal modal content dynamically for the cookListings.html page.
 //reference: https://getbootstrap.com/docs/5.0/components/modal/#varying-modal-content
 
-//Due to id, this is not secure so should probably aim to transfer this to Java
 const deleteModal = document.getElementById("deleteModal");
 
 deleteModal.addEventListener('show.bs.modal', function (event) {

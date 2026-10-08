@@ -5,43 +5,70 @@
     <meta charset="UTF-8">
     <meta name="viewport">
     <title>CommunityEats | Review</title>
-
-    <style>
-
-    </style>
+    <script th:src="@{/js/reviewModal.js}" defer></script>
 
 </head>
 <body>
 
-<div th:fragment="reviewRatingModal">
-    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">New message</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form>
-                        <div class="mb-3">
-                            <label for="recipient-name" class="col-form-label">Recipient:</label>
-                            <input type="text" class="form-control" id="recipient-name">
-                        </div>
-                        <div class="mb-3">
-                            <label for="message-text" class="col-form-label">Message:</label>
-                            <textarea class="form-control" id="message-text"></textarea>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary">Send message</button>
+<div th:fragment="reviewRatingModal" id="wrapper">
+    <div class="modal fade" id="reviewRatingModal" tabindex="-1" aria-labelledby="reviewRatingModal" aria-hidden="true">
+        <form th:method="POST">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Write review</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div>
+                        <input type="hidden" id="listingId">
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div id="starDisplay" name="starDisplay">
+
+                            </div>
+                            <h1 th:text="${prevOrderItem}"></h1>
+
+                            <div class="mb-3">
+                                <label for="recipient-name" class="col-form-label">Meal</label>
+                                <input type="text" class="form-control" id="recipient-name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="review" class="col-form-label">Message:</label>
+                                <textarea class="form-control" id="review"></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Send message</button>
+                    </div>
                 </div>
             </div>
+        </form>
         </div>
-    </div>
+<script>
+    const getReviewRatingModal = document.getElementById("reviewRatingModal");
 
+    getReviewRatingModal.addEventListener('show.bs.modal', function (event) {
+
+        const listingId = event.relatedTarget.getAttribute('data-bs-listingId');
+        const orderId = event.relatedTarget.getAttribute('data-bs-orderId');
+
+        console.log("listing id " + listingId);
+        console.log("order id " + orderId);
+
+        // POSTING AND FORM
+        //const form = deleteModal.querySelector("form");
+
+        //get the csfr tokens
+        //const csrfToken = document.querySelector('input[name="_csrf"]').value;
+        //const csrfParam = document.querySelector('input[name="_csrf"]').getAttribute('name');
+
+        //form.action = `/api/listing/delete/${id}`;
+    });
+</script>
 </div>
-
 </body>
+</html>
 </html>

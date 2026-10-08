@@ -95,16 +95,15 @@
                         <div class="hstack gap-3 justify-content-between">
                             <p>ORD-<span th:text="${order.id}">ID</span></p>
                             <div class="status px-3 py-2 rounded-4"
-                                 th:classappend="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
-                                  ? 'bg-success-subtle' : 'bg-danger-subtle'">
+                                 th:classappend="${order.orderStatus == 'accepted'} ? 'bg-success-subtle' :'bg-danger-subtle'">
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
+                                     th:classappend="${order.orderStatus == 'accepted'}
                                       ? 'bg-success' : 'bg-danger'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${#strings.capitalize(order.orderStatus)}">Confirmed</p>
                             </div>
-                            <div th:if="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}"
+                            <div th:if="${order.orderStatus == 'accepted'}"
                                  class="status px-3 py-2 rounded-4 me-auto"
                                  th:classappend="${order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
                                  || order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
@@ -191,16 +190,16 @@
                         <div class="hstack gap-3 justify-content-between">
                             <p th:text="'ORD-' + ${past.id}">ORDER ID</p>
                             <div class="status px-3 py-2 rounded-4"
-                                 th:classappend="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
-                                  ? 'bg-success-subtle' : 'bg-danger-subtle'">
+                                 th:classappend="${past.orderStatus == 'accepted'}? 'bg-success-subtle' : 'bg-danger-subtle'">
+
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
+                                     th:classappend="${past.orderStatus == 'accepted'}
                                       ? 'bg-success' : 'bg-danger'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${#strings.capitalize(past.orderStatus)}">Confirmed</p>
                             </div>
-                            <div th:if="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}"
+                            <div th:if="${past.orderStatus == 'accepted'}"
                                  class="status px-3 py-2 rounded-4 me-auto"
                                  th:classappend="${past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
                                  || past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
@@ -228,6 +227,14 @@
                                                 <p><span th:text="${item.quantity} + ' x ' + ${item.itemName}">2 x Jerk Chicken Plate</span></p>
                                                 <p th:text="${item.quantity} + ' x $' + ${item.unitPrice}">2</p>
                                                 <p th:text="'$' + ${item.getSubtotal()}">$20.00</p>
+                                                <div class="end">
+                                                    <button class="reviewBtn justify-content-end ml-5" id="reviewBtn" name="reviewBtn"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#reviewRatingModal"
+                                                            th:data-bs-listingId="${item.listingID}"
+                                                            th:data-bs-orderId="${item.orderID}"
+                                                    >Review</button>
+                                                </div>
                                             </div>
                                         </li>
                                         <li class="list-group-item total">
@@ -238,19 +245,15 @@
                                         </li>
                                     </ul>
                                 </div>
-                                <div class="end">
-                                    <button class="reviewBtn justify-content-end" id="reviewBtn" name="reviewBtn" data-bs-target="#reviewRatingModal">Review</button>
-                                </div>
                             </div>
                         </div>
+                        <div th:replace="~{fragments/reviewRatingModal :: reviewRatingModal}"></div>
                     </div>
                 </div>
 
             </div>
         </div>
-
     </div>
-    <div th:replace="~{fragments/reviewRatingModal :: reviewRatingModal}"></div>
 
 </main>
 

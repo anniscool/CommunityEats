@@ -66,6 +66,11 @@ public class BuyerDashServiceImpl implements BuyerDashService {
         repository.deleteOrderItem(itemID);
     }
 
+    @Override
+    public OrderItem getOrderItemById(int id){
+        return repository.getOrderItemById(id);
+    }
+
 //    @Override
 //    public Collection<OrderWithMealCook> getAllOrderDetailsByBuyerID(long buyerID) {
 //        return repository.getAllOrderData(buyerID);
