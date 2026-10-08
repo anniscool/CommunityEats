@@ -24,6 +24,12 @@ import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 import org.mockito.ArgumentCaptor;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import static org.mockito.Mockito.times;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.springframework.mock.web.MockHttpSession;
+import au.edu.rmit.sept.webapp.admin.repositories.AdminRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -42,6 +48,12 @@ public class cookProfileControllerTest {
     //replaces real userRepository with a fake one
     @MockBean
     private UserRepository userRepository;
+
+    @MockBean
+    private AdminRepository adminRepository;
+
+    private static final String DEACTIVATE_URL = "/cookProfile/deactivate";
+
 
 
     //helper method: submits profile form with given phone number and expects a validation error
@@ -418,4 +430,63 @@ public class cookProfileControllerTest {
                 .andExpect(content().string(containsString("Maria")))
                 .andExpect(content().string(containsString("Santos")));
     }
+
+    //COOK DELETE PROFILE TESTS
+
+    //happy path - cook deactivates profile and is sent to login
+    @Test
+    @WithMockUser(username = "cook@test.com", roles = "cook")
+    void cookCanDeactivateOwnAccount() throws Exception {
+
+        User cook = new User();
+        cook.setId(5);
+        cook.setEmail("cook@test.com");
+
+        when(userRepository.findByEmail("cook@test.com")).thenReturn(cook);
+
+        mvc.perform(post(DEACTIVATE_URL).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"));
+
+        verify(adminRepository).deleteUser(5);
+    }
+
+    //session should be invalidated, and cook is logged out
+    @Test
+    @WithMockUser(username = "cook@test.com", roles = "cook")
+    void deactivateInvalidatesSession() throws Exception {
+
+        User cook = new User();
+        cook.setId(5);
+        cook.setEmail("cook@test.com");
+
+        when(userRepository.findByEmail("cook@test.com")).thenReturn(cook);
+
+        MockHttpSession session = new MockHttpSession();
+
+        mvc.perform(post(DEACTIVATE_URL).with(csrf()).session(session))
+                .andExpect(status().is3xxRedirection());
+
+        assertTrue(session.isInvalid());
+    }
+
+    //negative test; anon user cant deactivate anything
+    @Test
+    void anonUserCantDeactivate() throws Exception {
+
+        mvc.perform(post(DEACTIVATE_URL).with(csrf()))
+                .andExpect(status().is3xxRedirection());
+        verify(adminRepository, never()).deleteUser(any(Integer.class));
+    }
+
+    //buyer can't delete cook's account
+    @Test
+    @WithMockUser(username = "buyer@email.com", roles = "buyer")
+    void buyerCannotDeactivateCook() throws Exception {
+
+        mvc.perform(post(DEACTIVATE_URL).with(csrf()))
+                .andExpect(status().isForbidden());
+        verify(adminRepository, never()).deleteUser(any(Integer.class));
+    }
+
 }
