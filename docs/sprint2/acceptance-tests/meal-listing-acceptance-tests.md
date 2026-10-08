@@ -2,39 +2,39 @@
 The structure of this file is: there is 1 table per user story, with the user story being the title just above the table. All acceptance tests covered under the meal listing epic can be found below.
 
 ## As a cook, I want to list my meals on my active menu page, so that buyers can browse and explore the different meal options I have to offer on my active menu.
-| Step | Step Details                                                        | Expected Results                                                                   | Actual Results | Pass/Fail |
-|------|---------------------------------------------------------------------|------------------------------------------------------------------------------------|----------------|-----------|
-| 1    | Navigate to localhost:8080/login and log in as a "cook"             | Should be redirected to the cook dashboard                                         | As expected               | Pass          |
-| 2    | Navigate to localhost:8080/cooklistings and click "Add new Listing" | Shows all cook listings                                                            | As expected               | Pass          |
-| 3    | localhost:8080/listing pops up                                      | A listing form is shown                                                            | As expected               | Pass          |
-| 4    | Enter listing required details                                      | Every required field is filled out                                                 | As expected               | Pass          |
-| 5    | Submit the form                                                     | The form is submitted and the meal is added to the localhost:8080/cooklisting page | As expected               | Pass          |
+| Step | Step Details                                                        | Expected Results                                                                   | Actual Results  | Pass/Fail  |
+|------|---------------------------------------------------------------------|------------------------------------------------------------------------------------|-----------------|------------|
+| 1    | Navigate to localhost:8080/login and log in as a "cook"             | Should be redirected to the cook dashboard                                         | As expected     | Pass       |
+| 2    | Navigate to localhost:8080/cooklistings and click "Add new Listing" | Shows all cook listings                                                            | As expected     | Pass       |
+| 3    | localhost:8080/listing pops up                                      | A listing form is shown                                                            | As expected     | Pass       |
+| 4    | Enter listing required details                                      | Every required field is filled out                                                 | As expected     | Pass       |
+| 5    | Submit the form                                                     | The form is submitted and the meal is added to the localhost:8080/cooklisting page | As expected     | Pass       |
 
 ## As a cook, I want to list the ingredients of my meals so that buyers are able to verify that the meal fits under their dietary restrictions.
-| Step | Step Details                                                                                                  | Expected Results                 | Actual Results   | Pass/Fail  |
-|------|---------------------------------------------------------------------------------------------------------------|----------------------------------|------------------|------------|
-| 1    | Navigate to localhost:8080/login and log in as a "cook"             | Should be redirected to the cook dashboard                                         | As expected               | Pass          |
-| 2    | Navigate to localhost:8080/listing                                                                            | The listing form is shown        | As expected      | Pass       |
-| 3    | Under "ingredients", input an ingredient                                                                      | The input field is filled up     | As expected      | Pass       |
-| 4    | Click "add" on the right hand side of the ingredients input box                                               | The ingredient is added as a tag | As expected      | Pass       |
-| 5    | Enter the rest of the form details, and the ingredients will be posted alongside the rest of the fields       | Listing is created               | As expected      | Pass       |
+| Step | Step Details                                                                                                   | Expected Results                            | Actual Results    | Pass/Fail     |
+|------|----------------------------------------------------------------------------------------------------------------|---------------------------------------------|-------------------|---------------|
+| 1    | Navigate to localhost:8080/login and log in as a "cook"                                                        | Should be redirected to the cook dashboard  | As expected       | Pass          |
+| 2    | Navigate to localhost:8080/listing                                                                             | The listing form is shown                   | As expected       | Pass          |
+| 3    | Under "ingredients", input an ingredient                                                                       | The input field is filled up                | As expected       | Pass          |
+| 4    | Click "add" on the right hand side of the ingredients input box                                                | The ingredient is added as a tag            | As expected       | Pass          |
+| 5    | Enter the rest of the form details, and the ingredients will be posted alongside the rest of the fields        | Listing is created                          | As expected       | Pass          |
 
 ## As a cook, I want to edit existing meal listings so that I can ensure meal listings are all up to date with the latest ingredient and serving size information.
-| Step | Step Details                                            | Expected Results                               | Actual Results | Pass/Fail  |
-|------|---------------------------------------------------------|------------------------------------------------|---------------|------------|
-| 1    | Navigate to localhost:8080/login and log in as a "cook" | Should be redirected to the cook dashboard     | As expected               | Pass          |
-| 2    | Navigate to localhost:8080/cooklisting                  | Redirected to the cook's menu                  | As expected   | Pass       |
-| 3    | Click the edit button on the meal card                  | An edit form for the meal should appear        | As expected   | Pass       |
-| 4    | Edit required fields                                    | Fields update                                  | As expected   | Pass       |
-| 5    | Click submit                                            | The edit is submitted and the page is reloaded | As expected   | Pass       |
+| Step | Step Details                                             | Expected Results                               | Actual Results | Pass/Fail   |
+|------|----------------------------------------------------------|------------------------------------------------|----------------|-------------|
+| 1    | Navigate to localhost:8080/login and log in as a "cook"  | Should be redirected to the cook dashboard     | As expected    | Pass        |
+| 2    | Navigate to localhost:8080/cooklisting                   | Redirected to the cook's menu                  | As expected    | Pass        |
+| 3    | Click the edit button on the meal card                   | An edit form for the meal should appear        | As expected    | Pass        |
+| 4    | Edit required fields                                     | Fields update                                  | As expected    | Pass        |
+| 5    | Click submit                                             | The edit is submitted and the page is reloaded | As expected    | Pass        |
 
 ## As a cook, I want to delete my meal listings, so that buyers don't see items that I no longer sell.
-| Step  | Step Details                                            | Expected Results                            | Actual Results | Pass/Fail    |
-|-------|---------------------------------------------------------|---------------------------------------------|----------------|--------------|
-| 1    | Navigate to localhost:8080/login and log in as a "cook" | Should be redirected to the cook dashboard  | As expected               | Pass          |
-| 2    | Navigate to localhost:8080/cooklisting                  | Redirected to the cook's menu               | As expected   | Pass       |
-| 3    | Click the delete button on the meal card                | A delete confirmation message should appear | As expected   | Pass       |
-| 4    | Click "Yes"                                              | The listing is deleted and the page reloads | As expected   | Pass       |
+| Step | Step Details                                             | Expected Results                              | Actual Results  | Pass/Fail      |
+|------|----------------------------------------------------------|-----------------------------------------------|-----------------|----------------|
+| 1    | Navigate to localhost:8080/login and log in as a "cook"  | Should be redirected to the cook dashboard    | As expected     | Pass           |
+| 2    | Navigate to localhost:8080/cooklisting                   | Redirected to the cook's menu                 | As expected     | Pass           |
+| 3    | Click the delete button on the meal card                 | A delete confirmation message should appear   | As expected     | Pass           |
+| 4    | Click "Yes"                                              | The listing is deleted and the page reloads   | As expected     | Pass           |
 
 
 ## As a buyer, I want to view different meal listings so that I can decide on what meal I want to eat.

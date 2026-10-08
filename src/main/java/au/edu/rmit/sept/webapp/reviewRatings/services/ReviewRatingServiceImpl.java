@@ -73,4 +73,5 @@ public class ReviewRatingServiceImpl implements ReviewRatingService {
     public Map<Integer, Double> getAllCookAverageRatings() {
         return repository.getAllCookAverageRatings();
     }
+
 }

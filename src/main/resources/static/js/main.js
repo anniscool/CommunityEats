@@ -54,7 +54,7 @@ if (mealModal && checkoutSidebar) {
         const cookFirstName = event.relatedTarget.getAttribute("data-bs-cookFirstName");
         const cookLastName = event.relatedTarget.getAttribute("data-bs-cookLastName");
         const cookBio = event.relatedTarget.getAttribute("data-bs-cookBio");
-        const cookCuisines = event.relatedTarget.getAttribute("data-bs-cookCuisines");
+        const cookCuisines = event.relatedTarget.getAttribute("data-bs-cookCuisines").replace(/[\["\]\\]/g, "");
         const cookRating = event.relatedTarget.getAttribute("data-bs-cookRating");
         //console.log(listingIngredients);
 

@@ -1,7 +1,7 @@
 
 CREATE TABLE IF NOT EXISTS Reviews(
     id INT PRIMARY KEY AUTO_INCREMENT,
-    rating INT NOT NULL,
+    rating DECIMAL(3,2) NOT NULL,
     review TEXT,
     datePosted DATE NOT NULL DEFAULT (CURRENT_DATE()),
 
