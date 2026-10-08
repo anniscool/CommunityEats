@@ -67,7 +67,7 @@
 <!--            For the Current Orders Display-->
             <div class="tab-pane fade show active" id="currentOrders" role="tabpanel" aria-labelledby="nav-home-tab">
 
-                <h5 th:if="${orders == null or orders.empty}">No Current Orders</h5>
+                <h5 th:if="${orders == null or #lists.isEmpty(orders)}">No Current Orders</h5>
 
                 <div class="card mb-3" th:each="order : ${orders}">
                     <div class="card-header align-items-center">
@@ -163,7 +163,7 @@
 <!--            For the Order History-->
             <div class="tab-pane fade" id="orderHistory" role="tabpanel" aria-labelledby="nav-profile-tab">
 
-                <h5 th:if="${pastOrders == null or pastOrders.empty}">No Previous Orders</h5>
+                <h5 th:if="${pastOrders == null or #lists.isEmpty(pastOrders)}">No Previous Orders</h5>
 
                 <div class="card mb-3" th:each="past : ${pastOrders}">
                     <div class="card-header align-items-center">

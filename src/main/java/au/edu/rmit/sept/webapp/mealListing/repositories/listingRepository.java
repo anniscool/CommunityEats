@@ -19,6 +19,7 @@ public interface listingRepository {
     List<Listing> getListingsByCookId(int id);
     List<String> getListingSuburbs();
     List<String> getListingCuisines();
+    List<ListingWithCook> getRecommendedListings(int id);
 
     Optional<Integer> getCookIdByListingId(int id);
 }

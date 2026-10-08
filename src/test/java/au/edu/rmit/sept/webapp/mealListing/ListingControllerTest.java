@@ -324,31 +324,31 @@ public class ListingControllerTest {
         ;
     }
 
-//    //extension (sprint 2): buyer recommendations
-//    @Test
-//    @WithMockUser(username = "buyer@test.com", roles="buyer")
-//    void shouldDisplayListingsInHome() {
-//        //make a user. then populate no orders for that user.
-//        //then getRecommendedListings should return standard set of recs.
-//
-//        User buyer = new User();
-//        buyer.setEmail("buyer@test.com");
-//        buyer.setId(1);
-//
-//        ListingWithCook listing = new ListingWithCook();
-//        listing.setName("Chicken Adobo");
-//        listing.setCuisineType(CuisineType.FILIPINO);
-//
-//        List<ListingWithCook> listings = List.of(listing);
-//
-//        when(this.service.getRecommendedListings(buyer.getId()))
-//                .thenReturn(listings);
-//
-//        mvc.perform(get("/")).andExpect(status().isOk())
-//                .andExpect(content().string(containsString("Chicken Adobo")))
-//                .andExpect(content().string(containsString("FILIPINO")))
-//        ;
-//
-//    }
+    //extension (sprint 2): buyer recommendations
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles="buyer")
+    void shouldDisplayListingsInHomeIfLoggedIn() throws Exception {
+        //make a user. then populate no orders for that user.
+        //then getRecommendedListings should return standard set of recs.
+
+        User buyer = new User();
+        buyer.setEmail("buyer@test.com");
+        buyer.setId(3);
+
+        ListingWithCook listing = new ListingWithCook();
+        listing.setName("Chicken Adobo");
+        listing.setCuisineType(CuisineType.FILIPINO);
+
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.service.getRecommendedListings(buyer.getId()))
+                .thenReturn(listings);
+
+        mvc.perform(get("/")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Chicken Adobo")))
+                .andExpect(content().string(containsString("FILIPINO")))
+        ;
+
+    }
 
 }

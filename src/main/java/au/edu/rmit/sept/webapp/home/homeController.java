@@ -11,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import au.edu.rmit.sept.webapp.mealListing.services.*;
+import au.edu.rmit.sept.webapp.mealListing.repositories.*;
 import au.edu.rmit.sept.webapp.mealListing.models.*;
 import au.edu.rmit.sept.webapp.reviewRatings.services.*;
 import au.edu.rmit.sept.webapp.reviewRatings.models.*;
@@ -53,7 +54,6 @@ public class homeController {
             String email = authentication.getName();
 
             //System.out.println("email is " + email);
-
             if (email != null && !email.equals("") && !email.equals("anonymousUser")) {
                 User user = returningUserRepository.findUserByEmail(email);
 
@@ -79,13 +79,12 @@ public class homeController {
                     SearchFilterSort dummy = new SearchFilterSort();
                     model.addAttribute("averageCookRatings", reviewRatingService.getAllCookAverageRatings());
                     model.addAttribute("averageMealListings", reviewRatingService.getAllMealListingAverageRatings());
-                    model.addAttribute("recommendedListings", listingService.getListingsAndCooks(dummy));
+                    //model.addAttribute("recommendedListings", listingService.getListingsAndCooks(dummy));
 
                     //TODO: implement this and delete getListingsAndCooks
-                    //model.addAttribute("recommendedListings", listingService.getRecommendedListings());
+                    model.addAttribute("recommendedListings", listingService.getRecommendedListings(user.getId()));
                 }
             }
-
         }
 
         return "index.html";

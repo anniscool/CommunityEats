@@ -155,8 +155,9 @@
 
                                 <!-- details div -->
                                 <div class="p-3">
-                                    <div class="">
+                                    <div class="d-flex justify-content-between">
                                         <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';" th:text="${listing.name}"></p>
+                                        <p class='tag p-1' th:text="${listing.cuisineType}"></p>
                                     </div>
 
                                     <div class="d-flex justify-content-between">
@@ -172,6 +173,9 @@
                 </div>
 
             </div>
+
+<!--            make another couple add-ons to current page?-->
+<!--            <h3>Order Again</h3>-->
 
             <div th:replace="~{fragments/mealModal :: mealModal}"></div>
 
