@@ -10,26 +10,28 @@
 
 </head>
 <body>
-
-<!--reference: https://o7planning.org/11975/bootstrap-modal-->
+<!--https://getbootstrap.com/docs/5.3/components/modal/#how-it-works -->
 <div th:fragment="deleteModal">
-    <div class="modal" id="deleteModal" tabindex="-1">
+    <!-- Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <form class="modal-dialog modal-xl modal-dialog-centered" th:method="post">
-            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-            <!--                content actually viewable?-->
-            <div class="modal-content">
-                <div class="modal-header d-flex justify-content between">
-                    <h1>Delete listing?</h1>
-                </div>
-                <input type= "hidden" class="id" name="id">
 
-                <div class="box py-50" id="nav-tabContent">
-                        <div class="d-flex justify-content-center align-items-center gap-5">
-                            <button type="submit" class="optionBtn">Yes</button>
-                            <button type="button" data-bs-dismiss="modal" class="optionBtn" id="cancelDelete" name="cancelDelete">No</button>
-                        </div>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Delete?</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Your changes will be permanent
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelDelete" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Delete</button>
                 </div>
             </div>
+        </div>
         </form>
     </div>
 </div>
