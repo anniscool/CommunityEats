@@ -8,8 +8,7 @@
 //import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 //import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 //import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-//import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-//import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+//import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 //
 //import org.junit.jupiter.api.Test;
 //import org.springframework.beans.factory.annotation.Autowired;
@@ -285,6 +284,37 @@
 //
 //        verify(returningUserRepository, never()).updateBuyerProfile(any(User.class));
 //
+//    }
+//
+//    @Test
+//    @WithMockUser(username = "alice@test.com", roles = "buyer")
+//    void shouldDisplayDeactivateUserButton() throws Exception {
+//        User buyer = new User();
+//        buyer.setId(1);
+//        buyer.setEmail("alice@test.com");
+//
+//        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+//
+//        mvc.perform(get(URL))
+//                .andExpect(status().isOk())
+//                .andExpect(content().string(containsString("Deactivate my account")));
+//    }
+//
+//    @Test
+//    @WithMockUser(username = "alice@test.com", roles = "buyer")
+//    void shouldDeactivateUser() throws Exception {
+//
+//        User buyer = new User();
+//        buyer.setId(1);
+//        buyer.setEmail("alice@test.com");
+//
+//        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+//
+//        mvc.perform(post("buyerProfile/deactivate/{id}", buyer.getId()).with(csrf()))
+//                .andExpect(status().is3xxRedirection())
+//                .andExpect(redirectedUrl("/login"));
+//
+//        verify(returningUserRepository).deactivateUser(buyer.getId());
 //    }
 //
 //}

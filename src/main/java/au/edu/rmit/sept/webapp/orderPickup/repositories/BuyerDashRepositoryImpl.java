@@ -7,8 +7,11 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
+import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Time;
+import java.time.LocalTime;
 import java.util.*;
 
 @Repository
@@ -196,7 +199,6 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
                 getPickupDetails(order.getOrderItems().get(0).getListingID(), order);
             }
         }
-
         return results;
     }
 

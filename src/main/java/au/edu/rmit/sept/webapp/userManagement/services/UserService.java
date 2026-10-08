@@ -14,4 +14,5 @@ public interface UserService {
     void registerUser(User user);
     User getUserByEmail(String email);
     void updateCookProfile(User user);
+    User findUserById(int id);
 }

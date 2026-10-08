@@ -29,6 +29,7 @@ public class ReturningUserRepositoryImpl implements ReturningUserRepository{
         return jdbcTemplate.update(update, buyer.getFirstName(), buyer.getLastName(), buyer.getPhoneNum(), buyer.getEmail());
     }
 
+    @Override
     public ReturningUser findExistingUserByEmail(String email) {
         RowMapper<ReturningUser> userRowMapper = (rs, rowNum) -> new ReturningUser(rs.getString("EMAIL"), rs.getString("PASSWORD"), rs.getString("USERTYPE"));
         List<ReturningUser> userList = jdbcTemplate.query("SELECT email, password, usertype FROM users WHERE email = ?", userRowMapper, email);
@@ -36,6 +37,12 @@ public class ReturningUserRepositoryImpl implements ReturningUserRepository{
             throw new RuntimeException("User not found!");
         }
         return userList.get(0);
+    }
+
+    @Override
+    public int deactivateUser(int id) {
+        String query = "DELETE FROM users WHERE id = ?";
+        return jdbcTemplate.update(query, id);
     }
 
 }
