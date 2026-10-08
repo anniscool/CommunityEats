@@ -74,6 +74,8 @@ public class ReviewRatingsApiController {
         int id = reviewRating.getId();
         ReviewRating currReviewRating = getReviewRatingById(id);
 
+        System.out.println("ReviewRating: " + reviewRating.getRating());
+
         if (buyer.getId() == currReviewRating.getBuyerId()){
             currReviewRating.setReview(reviewRating.getReview());
             currReviewRating.setRating(reviewRating.getRating());
@@ -84,5 +86,10 @@ public class ReviewRatingsApiController {
         return new ResponseEntity<>(headers, HttpStatus.FOUND);
     }
 
+    //if there is a review for an order item and listing
+    @GetMapping("/reviewRating/{orderId}/{listingId}")
+    public ReviewRating getReviewByOrderIdAndListingId(@PathVariable long orderId, @PathVariable long listingId){
+        return service.getReviewByOrderIdAndListingId(orderId, listingId);
+    }
 
 }

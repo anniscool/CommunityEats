@@ -5,67 +5,110 @@
     <meta charset="UTF-8">
     <meta name="viewport">
     <title>CommunityEats | Review</title>
-    <script th:src="@{/js/reviewModal.js}" defer></script>
-
 </head>
 <body>
 
 <div th:fragment="reviewRatingModal" id="wrapper">
     <div class="modal fade" id="reviewRatingModal" tabindex="-1" aria-labelledby="reviewRatingModal" aria-hidden="true">
-        <form th:method="POST">
+        <form th:method="POST" >
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h1 class="modal-title fs-5" id="exampleModalLabel">Write review</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div>
+                    <div id="inputData">
+                        <input type="hidden" id="id">
                         <input type="hidden" id="listingId">
+                        <input type="hidden" id="datePosted">
+                        <input type="hidden" id="orderItemId">
+                        <input type="hidden" id="buyerId">
+                        <input type="hidden" id="cookId">
+                        <input type="hidden" id="orderId">
                     </div>
                     <div class="modal-body">
                         <form>
                             <div id="starDisplay" name="starDisplay">
-
+                                <div id="rating"></div>
                             </div>
                             <h1 th:text="${prevOrderItem}"></h1>
 
                             <div class="mb-3">
-                                <label for="recipient-name" class="col-form-label">Meal</label>
-                                <input type="text" class="form-control" id="recipient-name">
-                            </div>
-                            <div class="mb-3">
-                                <label for="review" class="col-form-label">Message:</label>
+                                <label for="review" class="col-form-label">Review:</label>
                                 <textarea class="form-control" id="review"></textarea>
                             </div>
                         </form>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary">Send message</button>
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
                     </div>
                 </div>
             </div>
         </form>
         </div>
 <script>
-    const getReviewRatingModal = document.getElementById("reviewRatingModal");
+    let getReviewRatingModal = document.getElementById("reviewRatingModal");
 
     getReviewRatingModal.addEventListener('show.bs.modal', function (event) {
 
-        const listingId = event.relatedTarget.getAttribute('data-bs-listingId');
-        const orderId = event.relatedTarget.getAttribute('data-bs-orderId');
+        //get the html fields
+        const modalId = document.getElementById("id");
+        const modalListingId = document.getElementById("listingId");
+        const modalRating = document.getElementById("rating");
+        const modalReview = document.getElementById("review")
+        const modalDatePosted = document.getElementById("datePosted");
+        const modalOrderItemId = document.getElementById("orderItemId");
+        const modalBuyerId = document.getElementById("buyerId");
+        const modalCookId = document.getElementById("cookId");
+        const modalOrderId = document.getElementById("orderId");
 
-        console.log("listing id " + listingId);
-        console.log("order id " + orderId);
+        const listId = event.relatedTarget.getAttribute('data-bs-listingId');
+        const ordId = event.relatedTarget.getAttribute('data-bs-orderId');
 
-        // POSTING AND FORM
-        //const form = deleteModal.querySelector("form");
+        let reviewData;
+        async function getReview() {
+            let apiString = "http://localhost:8080/reviewApi/reviewRating/" + ordId + "/" + listId;
+            try {
+                const response = await fetch(apiString);
+                if (response.ok) {
+                    reviewData = await response.json();
+                    const {id, review, rating, cookId, buyerId, orderId, orderItemId, listingId, datePosted} = reviewData;
+                    modalId.value=id;
+                    modalReview.value=review;
+                    modalRating.value=rating;
+                    modalBuyerId.value=buyerId;
+                    modalOrderId.value=ordId;
+                    modalOrderItemId.value=orderItemId;
+                    modalListingId.value=listId;
+                    modalDatePosted.value=datePosted;
+                    modalCookId.value=cookId;
+                    console.log(reviewData);
+                    console.log(id + " " + review + " " + rating + " " + cookId + " " + buyerId + " " + orderId + " ");
+                    //get the csfr tokens
+                    const csrfToken = document.querySelector('input[name="_csrf"]').value;
+                    const csrfParam = document.querySelector('input[name="_csrf"]').getAttribute('name');
+                    const form = getReviewRatingModal.querySelector("form");
+                    if (reviewData){
+                        form.action = `/reviewApi/reviewRating/${id}?${csrfParam}=${csrfToken}`;
+                    }
+                } else {
+                    throw new Error('Failed to fetch data');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        getReview()
 
-        //get the csfr tokens
-        //const csrfToken = document.querySelector('input[name="_csrf"]').value;
-        //const csrfParam = document.querySelector('input[name="_csrf"]').getAttribute('name');
+        /*
+        function displayStars(stars){
+            const printStars = Math.max(1, Math.min(5, Math.round(stars)));
+            modalRating.value = "★".repeat(printStars);
+        }
 
-        //form.action = `/api/listing/delete/${id}`;
+        */
     });
 </script>
 </div>

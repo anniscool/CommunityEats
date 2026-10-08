@@ -74,4 +74,8 @@ public class ReviewRatingServiceImpl implements ReviewRatingService {
         return repository.getAllCookAverageRatings();
     }
 
+    @Override
+    public ReviewRating getReviewByOrderIdAndListingId(long orderId, long listingId) {
+        return repository.getReviewByOrderIdAndListingId(orderId, listingId);
+    }
 }
