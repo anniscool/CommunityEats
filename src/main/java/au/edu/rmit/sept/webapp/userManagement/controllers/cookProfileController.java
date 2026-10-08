@@ -20,6 +20,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import au.edu.rmit.sept.webapp.userManagement.services.UserService;
+import au.edu.rmit.sept.webapp.admin.services.AdminService;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 import java.util.List;
 
@@ -28,6 +31,9 @@ public class cookProfileController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private AdminService adminService;
 
     @Autowired
     private UserRepository userRepository;
@@ -142,6 +148,29 @@ public class cookProfileController {
         model.addAttribute("cook", cook);
         System.out.println("Cook2: " + cook.getCuisines());
         return "user/cookProfile.html";
+    }
+
+    @PostMapping("/cookProfile/deactivate")
+    //httpServletRequest allows access to current session
+    public String deactivateAccount(HttpServletRequest request) {
+
+        //ask spring security who is currenly logged in
+        //using this instead of an id, so a cook can only ever delete their own account.
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        //name = logged in user's email
+        User cook = userService.getUserByEmail(authentication.getName());
+
+        //reuses admin delete account method, to remove this user from the table
+        adminService.deleteUser(cook.getId());
+
+        //clears session so they get logged out
+        SecurityContextHolder.clearContext();
+
+        //invalidates the current session, so the login cookie is rendered useless
+        request.getSession().invalidate();
+
+        return "redirect:/login";
     }
 
 }
