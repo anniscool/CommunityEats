@@ -25,6 +25,11 @@ public class ReviewRatingServiceImpl implements ReviewRatingService {
     }
 
     @Override
+    public boolean reviewRatingExistsForOrderItem(int buyerId, long orderItemId) {
+        return repository.reviewRatingExistsForOrderItem(buyerId, orderItemId);
+    }
+
+    @Override
     public List<ReviewRating> getAllReviewRatings() {
         return repository.getAllReviewRatings();
     }
