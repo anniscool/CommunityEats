@@ -30,7 +30,12 @@
 
                 <div class="cook-sidebar-card" style="margin-top: 10px;">
                     <p style="color: red; font-weight:bold;">DANGER ZONE</p>
-                    <a style="color: red; cursor: pointer;">Deactivate my cook account</a>
+                    <form th:action="@{/cookProfile/deactivate}" method="post"
+                          onsubmit="return confirm('Are you sure you want to deactivate your account? This cannot be undone.');">
+                        <button type="submit" style="color: red; background: none; border: none; padding:0; cursor:pointer;">
+                            Deactivate my cook account
+                        </button>
+                    </form>
                 </div>
             </aside>
 

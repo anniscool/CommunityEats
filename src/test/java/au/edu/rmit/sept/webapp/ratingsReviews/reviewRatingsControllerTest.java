@@ -119,18 +119,20 @@
 //    }
 //
 //    @Test
-//    void shouldDisplayRatingToOneDecimalPlaceIfNeeded() throws Exception {
+//    void shouldDisplayRatingToTwoDecimalPlacesIfNeeded() throws Exception {
 //        //create a random listing
 //        ListingWithCook listing = new ListingWithCook();
-//        listing.setRating(4.2);
-//
+//        listing.setId(1);
 //        List<ListingWithCook> listings = List.of(listing);
+//
+//        //create review for that listing
+//        ReviewRating review = new ReviewRating();
 //
 //        when(this.listingRepository.getListingsAndCooks(any(SearchFilterSort.class)))
 //                .thenReturn(listings);
 //
 //        mvc.perform(get("/search")).andExpect(status().isOk())
-//                .andExpect(content().string(containsString("4.2")))
+//                .andExpect(content().string(containsString("0.00")))
 //        ;
 //
 //    }

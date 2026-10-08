@@ -67,6 +67,11 @@ public class ListingServiceImpl implements listingService {
     }
 
     @Override
+    public List<ListingWithCook> getRecommendedListings(int id) {
+        return repository.getRecommendedListings(id);
+    }
+
+    @Override
     public Optional<Integer> getCookIdByListingId(int id) {
         return repository.getCookIdByListingId(id);
     }
