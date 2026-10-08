@@ -301,20 +301,20 @@ public class buyerProfileControllerTests {
     }
 
     @Test
-    @WithMockUser(username = "alice@test.com", roles = "buyer")
+    @WithMockUser(username = "buyer@test.com", roles = "buyer")
     void shouldDeactivateUser() throws Exception {
 
         User buyer = new User();
-        buyer.setId(1);
-        buyer.setEmail("alice@test.com");
+        buyer.setId(3);
+        buyer.setEmail("buyer@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(returningUserRepository.findUserByEmail("buyer@test.com")).thenReturn(buyer);
 
-        mvc.perform(post("buyerProfile/deactivate/{id}", buyer.getId()).with(csrf()))
+        mvc.perform(post("/buyerProfile/deactivate").with(csrf()))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/login"));
+                .andExpect(redirectedUrl("/login?logout"));
 
-        verify(returningUserRepository).deactivateUser(buyer.getId());
+        verify(returningUserRepository).deactivateUser(3);
     }
 
 }
