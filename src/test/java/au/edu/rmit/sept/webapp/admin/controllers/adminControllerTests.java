@@ -497,5 +497,66 @@ public class adminControllerTests {
                 .andExpect(content().string(containsString("No Reviews Posted")));
     }
 
+    //deleting a review should strike the buyer who posted it
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void deleteReviewStrikesBuyer() throws Exception {
+
+        //review 1 is deleted by buyer 4
+        when(reviewRatingsRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
+
+        mvc.perform(post("/admin/review/delete/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+
+        verify(reviewRatingsRepository).deleteReviewById(1);
+        verify(adminRepository).addStrike(4);
+    }
+
+    //deleting a review that doesnt exist will not strike anyone
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void deletingNonExistentReviewNotStrikes() throws Exception {
+
+        when(reviewRatingsRepository.getBuyerIdByReviewId(9999)).thenReturn(Optional.empty());
+
+        mvc.perform(post("/admin/review/delete/{id}", 9999).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+
+        verify(adminRepository, never()).addStrike(anyInt());
+    }
+
+    //buyer on their first strike remains active (account is not deleted)
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void firstStrikeAccountNotDeleted() throws Exception {
+
+        when(reviewRatingsRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
+        when(adminRepository.getStrikes(4)).thenReturn(1);
+
+        mvc.perform(post("/admin/review/delete/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+
+        verify(adminRepository).addStrike(4);
+        verify(adminRepository, never()).deleteUser(anyInt());
+    }
+
+    //buyer hitting their 3rd strike gets deactivated
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void thirdStrikeBuyerDeactivated() throws Exception {
+
+        when(reviewRatingsRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
+        when(adminRepository.getStrikes(4)).thenReturn(3);
+
+        mvc.perform(post("/admin/review/delete/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+
+        verify(adminRepository).addStrike(4);
+        verify(adminRepository).deleteUser(4);
+    }
 
 }
