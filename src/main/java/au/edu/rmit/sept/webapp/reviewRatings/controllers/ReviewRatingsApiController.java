@@ -20,6 +20,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import javax.swing.text.html.parser.Entity;
 import java.net.URI;
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 
@@ -76,21 +77,22 @@ public class ReviewRatingsApiController {
 
     @PostMapping("/reviewRating/{id}")
     public ResponseEntity<Void> updateRating(@PathVariable int id,
-                                             @RequestParam("review") String review
-                                             ) {
+                                             @RequestParam("review") String review,
+                                             @RequestParam("rating") int rating) {
         //get user id
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User buyer = userRepository.findUserByEmail(email);
         ReviewRating currReviewRating = getReviewRatingById(id);
-        System.out.println("id: " + id);
-        System.out.println("Review: " + review);
-        System.out.println("CURR REVIEW: " + currReviewRating);
+        //System.out.println("id: " + id);
+        //System.out.println("Review: " + review);
+        //System.out.println("CURR REVIEW: " + currReviewRating);
 
         if (buyer.getId() == currReviewRating.getBuyerId()){
             currReviewRating.setReview(review);
+            currReviewRating.setRating(rating);
             service.updateReviewRating(currReviewRating);
-            //currReviewRating.setRating(reviewRating.getRating());
+            service.updateReviewRating(currReviewRating);
         }
 
         HttpHeaders headers = new HttpHeaders();

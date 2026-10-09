@@ -1,11 +1,20 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="en">
-<html lang="en" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en" >
 <head>
     <meta charset="UTF-8">
     <meta name="viewport">
     <link rel="stylesheet" href="/static/reviewRating/reviewRating.css">
+    <style>
+        .modal-body .starRating {
+            --size: 2rem;
+            height: var(--size);
+            width: calc(5 * var(--size));
+            appearance: none;
+            border: 0;
+        }
+    </style>
     <title>CommunityEats | Review</title>
+
 </head>
 <body>
 
@@ -30,30 +39,16 @@
                     </div>
 
                     <div class="modal-body">
-                        <form>
-                            <div id="starDisplay" name="starDisplay">
-                                <div class="ratingLabel">
-                                    <span>1 </span>
-                                    <span>2 </span>
-                                    <span>3 </span>
-                                    <span>4 </span>
-                                    <span>5</span>
-                                </div>
-                                <div>
-                                    <input name="rating" type="radio" id=1 value=1>
-                                    <input name="rating" type="radio" id="2" value=2>
-                                    <input name="rating" type="radio" id="3" value=3>
-                                    <input name="rating" type="radio" id="4" value=4>
-                                    <input name="rating" type="radio" id="5" value=5>
-                                </div>
-                            </div>
-                            <h1 th:text="${prevOrderItem}"></h1>
+                        <h1 th:text="${prevOrderItem}"></h1>
 
-                            <div class="mb-3">
-                                <label for="review" class="col-form-label">Review:</label>
-                                <textarea name="review" class="form-control" id="review"></textarea>
+                        <div class="mb-3">
+                            <div class="center">
+                                <input type="range" min="1" max="5" class="starRating" id="rating" name="rating">
+
                             </div>
-                        </form>
+                            <label for="review" class="col-form-label">Review:</label>
+                            <textarea name="review" class="form-control" id="review"></textarea>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -83,8 +78,13 @@
         const ordId = event.relatedTarget.getAttribute('data-bs-orderId');
 
         let reviewData;
+
+        //port
+        const port = window.location.port;
+
         async function getReview() {
-            let apiString = "http://localhost:8080/reviewApi/reviewRating/" + ordId + "/" + listId;
+            let apiString = "http://localhost:" + port + "/reviewApi/reviewRating/" + ordId + "/" + listId;
+            //console.log("PORT: " + port);
             try {
                 const response = await fetch(apiString);
                 if (response.ok) {
@@ -99,12 +99,12 @@
                     modalListingId.value=listId;
                     modalDatePosted.value=datePosted;
                     modalCookId.value=cookId;
-                    console.log(reviewData);
-                    console.log(id + " " + review + " " + rating + " " + cookId + " " + buyerId + " " + orderItemId + " ");
-                    //get the csfr tokens
-                    const csrfToken = document.querySelector('input[name="_csrf"]').value;
-                    const csrfParam = document.querySelector('input[name="_csrf"]').getAttribute('name');
+                    modalRating.value=rating;
+                    //console.log(reviewData);
+                    //console.log(id + " " + review + " " + rating + " " + cookId + " " + buyerId + " " + orderItemId + " ");
+
                     const form = getReviewRatingModal.querySelector("form");
+
                     if (reviewData){
                         form.action = `/reviewApi/reviewRating/${id}`;
                     }
@@ -128,5 +128,4 @@
 </script>
 </div>
 </body>
-</html>
 </html>
