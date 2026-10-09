@@ -33,4 +33,5 @@ public interface BuyerDashRepository {
     // remove from cart
     void deleteOrderItem(long orderItemID);
 
+    OrderItem getOrderItemById(int id);
 }

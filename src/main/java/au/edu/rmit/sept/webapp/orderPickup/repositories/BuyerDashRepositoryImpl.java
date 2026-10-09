@@ -1,8 +1,10 @@
 package au.edu.rmit.sept.webapp.orderPickup.repositories;
 
+import au.edu.rmit.sept.webapp.mealListing.models.Listing;
 import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -207,6 +209,13 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     public void deleteOrderItem(long orderItemID) {
         String query = "DELETE FROM OrderItems WHERE id = ?;";
         jdbcTemplate.update(query, orderItemID);
+    }
+
+    @Override
+    public OrderItem getOrderItemById(int id) {
+        String selectByIdQuery = "select id, listingId, buyerId, itemName, quantity, unitPrice, prepared, datePickup, timePickup orderItems where id = ?";
+        OrderItem orderItem = jdbcTemplate.queryForObject(selectByIdQuery, BeanPropertyRowMapper.newInstance(OrderItem.class), id);
+        return orderItem;
     }
 
 }
