@@ -9,6 +9,7 @@ import java.util.Map;
 
 public interface ReviewRatingsRepository {
     int addReviewRating(ReviewRating reviewRatings);
+    boolean reviewRatingExistsForOrderItem(int buyerId, long orderItemId);
     List<ReviewRating> getAllReviewRatings();
     String updateReviewRating(ReviewRating reviewRating);
     void deleteRatingById(int id);

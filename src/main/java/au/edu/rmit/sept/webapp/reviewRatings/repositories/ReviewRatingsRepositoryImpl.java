@@ -27,10 +27,111 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
     @Autowired
     private ReturningUserRepository userRepository;
 
+    public static final int MAX_REVIEW_LENGTH = 2048;
+
+    // adds ReviewRating for an order (item specific)
     @Override
     public int addReviewRating(ReviewRating reviewRatings) {
 
-          return 1;
+        // validate rating
+        double rating = reviewRatings.getRating();
+
+        if (!Double.isFinite(rating) || rating < 1 || rating > 5) {
+            throw new IllegalArgumentException(
+                    "Rating must be between 1 and 5"
+            );
+        }
+
+        // validate review length
+        if (reviewRatings.getReview() != null &&
+                reviewRatings.getReview().length() > MAX_REVIEW_LENGTH) {
+            throw new IllegalArgumentException(
+                    "Review exceeds maximum character length"
+            );
+        }
+
+        // check buyer, order, item, listing and cook eligibility
+        String validationQuery = """
+            SELECT COUNT(*)
+            FROM OrderItems oi
+            JOIN Orders o ON oi.orderID = o.id
+            JOIN Listings l ON oi.listingID = l.id
+            JOIN Users u ON o.buyerID = u.id
+            WHERE oi.id = ?
+            AND oi.orderID = ?
+            AND oi.buyerID = ?
+            AND oi.listingID = ?
+            AND o.buyerID = ?
+            AND l.cookId = ?
+            AND u.userType = 'buyer'
+            AND o.orderStatus = 'accepted'
+            AND o.cookStatus = 'pickedUp'
+            """;
+
+        Integer validOrder = jdbcTemplate.queryForObject(
+                validationQuery,
+                Integer.class,
+                reviewRatings.getOrderItemId(),
+                reviewRatings.getOrderId(),
+                reviewRatings.getBuyerId(),
+                reviewRatings.getListingId(),
+                reviewRatings.getBuyerId(),
+                reviewRatings.getCookId()
+        );
+
+        if (validOrder == null || validOrder == 0) {
+            throw new IllegalArgumentException(
+                    "Invalid buyer, order, listing or order status"
+            );
+        }
+
+        // check whether buyer already reviewed this order item
+        if (reviewRatingExistsForOrderItem(
+                reviewRatings.getBuyerId(),
+                reviewRatings.getOrderItemId())) {
+            throw new IllegalArgumentException(
+                    "Review already exists for this order item"
+            );
+        }
+
+        // insert valid review
+        String sql = """
+            INSERT INTO Reviews
+            (review, rating, cookId, buyerId, orderId,
+             orderItemId, listingId, datePosted)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """;
+
+        return jdbcTemplate.update(
+                sql,
+                reviewRatings.getReview(),
+                reviewRatings.getRating(),
+                reviewRatings.getCookId(),
+                reviewRatings.getBuyerId(),
+                reviewRatings.getOrderId(),
+                reviewRatings.getOrderItemId(),
+                reviewRatings.getListingId(),
+                LocalDate.now()
+        );
+    }
+
+    // checks whether a review already exists for an order item
+    @Override
+    public boolean reviewRatingExistsForOrderItem(int buyerId, long orderItemId) {
+        String sql = """
+        SELECT COUNT(*)
+        FROM Reviews
+        WHERE buyerId = ? AND orderItemId = ?
+        """;
+
+        Integer count = jdbcTemplate.queryForObject(
+                sql,
+                Integer.class,
+                buyerId,
+                orderItemId
+        );
+
+        return count != null && count > 0;
     }
 
     @Override

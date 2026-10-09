@@ -91,5 +91,37 @@ public class ReviewRatingsApiController {
     public ReviewRating getReviewByOrderIdAndListingId(@PathVariable long orderId, @PathVariable long listingId){
         return service.getReviewByOrderIdAndListingId(orderId, listingId);
     }
+    // create a new review and rating
+    @PostMapping("/reviewRating")
+    public ModelAndView createReviewRating(
+            @RequestParam long orderItemId,
+            @RequestParam double rating,
+            @RequestParam(required = false) String review,
+            Authentication authentication) {
 
+        // get logged-in user
+        if (authentication == null ||
+                !authentication.isAuthenticated() ||
+                authentication instanceof
+                        org.springframework.security.authentication.AnonymousAuthenticationToken) {
+            return new ModelAndView("redirect:/login");
+        }
+
+        String email = authentication.getName();
+        User buyer = userRepository.findUserByEmail(email);
+
+        if (buyer == null) {
+            return new ModelAndView("redirect:/login");
+        }
+
+        // create review through service
+        service.createReviewRating(
+                buyer.getId(),
+                orderItemId,
+                rating,
+                review
+        );
+
+        return new ModelAndView("redirect:/buyerDashboard");
+    }
 }
