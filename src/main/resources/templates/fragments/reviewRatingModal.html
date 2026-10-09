@@ -10,7 +10,7 @@
 
 <div th:fragment="reviewRatingModal" id="wrapper">
     <div class="modal fade" id="reviewRatingModal" tabindex="-1" aria-labelledby="reviewRatingModal" aria-hidden="true">
-        <form th:method="POST" >
+        <form method="POST">
             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -20,12 +20,19 @@
                     </div>
                     <div id="inputData">
                         <input type="hidden" id="id">
-                        <input type="hidden" id="listingId">
-                        <input type="hidden" id="datePosted">
-                        <input type="hidden" id="orderItemId">
-                        <input type="hidden" id="buyerId">
-                        <input type="hidden" id="cookId">
-                        <input type="hidden" id="orderId">
+                        <input type="hidden"  id="listingId">
+                        <input type="hidden"  id="datePosted">
+                        <input type="hidden"  id="orderItemId">
+                        <input type="hidden"  id="buyerId">
+                        <input type="hidden"  id="cookId">
+                        <input type="hidden"  id="orderId">
+                    </div>
+                    <div id="stars" >
+                        <input type="radio" value=1>
+                        <input type="radio" value=2>
+                        <input type="radio" value=3>
+                        <input type="radio" value=4>
+                        <input type="radio" value=5>
                     </div>
                     <div class="modal-body">
                         <form>
@@ -36,7 +43,7 @@
 
                             <div class="mb-3">
                                 <label for="review" class="col-form-label">Review:</label>
-                                <textarea class="form-control" id="review"></textarea>
+                                <textarea name="review" class="form-control" id="review"></textarea>
                             </div>
                         </form>
                     </div>
@@ -47,7 +54,7 @@
                 </div>
             </div>
         </form>
-        </div>
+    </div>
 <script>
     let getReviewRatingModal = document.getElementById("reviewRatingModal");
 
@@ -85,13 +92,13 @@
                     modalDatePosted.value=datePosted;
                     modalCookId.value=cookId;
                     console.log(reviewData);
-                    console.log(id + " " + review + " " + rating + " " + cookId + " " + buyerId + " " + orderId + " ");
+                    console.log(id + " " + review + " " + rating + " " + cookId + " " + buyerId + " " + orderItemId + " ");
                     //get the csfr tokens
                     const csrfToken = document.querySelector('input[name="_csrf"]').value;
                     const csrfParam = document.querySelector('input[name="_csrf"]').getAttribute('name');
                     const form = getReviewRatingModal.querySelector("form");
                     if (reviewData){
-                        form.action = `/reviewApi/reviewRating/${id}?${csrfParam}=${csrfToken}`;
+                        form.action = `/reviewApi/reviewRating/${id}`;
                     }
                 } else {
                     throw new Error('Failed to fetch data');

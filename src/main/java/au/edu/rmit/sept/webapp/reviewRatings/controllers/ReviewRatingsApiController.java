@@ -6,6 +6,7 @@ import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +20,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import javax.swing.text.html.parser.Entity;
 import java.net.URI;
+import java.util.Date;
 
 @RestController
 @RequestMapping("/reviewApi")
@@ -66,23 +68,26 @@ public class ReviewRatingsApiController {
     }
 
     @PostMapping("/reviewRating/{id}")
-    public ResponseEntity<Void> updateRating(@ModelAttribute ReviewRating reviewRating) {
+    public ResponseEntity<Void> updateRating(@PathVariable int id,
+                                             @RequestParam("review") String review
+                                             ) {
         //get user id
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User buyer = userRepository.findUserByEmail(email);
-        int id = reviewRating.getId();
         ReviewRating currReviewRating = getReviewRatingById(id);
-
-        System.out.println("ReviewRating: " + reviewRating.getRating());
+        System.out.println("id: " + id);
+        System.out.println("Review: " + review);
+        System.out.println("CURR REVIEW: " + currReviewRating);
 
         if (buyer.getId() == currReviewRating.getBuyerId()){
-            currReviewRating.setReview(reviewRating.getReview());
-            currReviewRating.setRating(reviewRating.getRating());
+            currReviewRating.setReview(review);
+            service.updateReviewRating(currReviewRating);
+            //currReviewRating.setRating(reviewRating.getRating());
         }
 
         HttpHeaders headers = new HttpHeaders();
-        headers.setLocation(URI.create("/search"));
+        headers.setLocation(URI.create("/buyerDashboard"));
         return new ResponseEntity<>(headers, HttpStatus.FOUND);
     }
 
