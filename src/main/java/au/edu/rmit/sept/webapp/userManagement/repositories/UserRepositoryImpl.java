@@ -69,11 +69,12 @@ public class UserRepositoryImpl implements UserRepository {
 
 
                     //strip quotation marks before and after []
-                    cuisinesJSON = cuisinesJSON.substring(1, cuisinesJSON.length() - 1);
+//                    cuisinesJSON = cuisinesJSON.substring(1, cuisinesJSON.length() - 1);
                     cuisinesJSON = cuisinesJSON.replace("\\", "");
                     System.out.println("cuisinesJSON " + cuisinesJSON);
 
                     try {
+                        System.out.println("trying to parse");
                         List<String> cuisinesParse = objectMapper.readValue(cuisinesJSON, new TypeReference<List<String>>() {
                         });
                         System.out.println("List string cuisines parse: " + cuisinesParse);
