@@ -20,15 +20,18 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
 
+import java.time.LocalDate;
 import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -328,4 +331,313 @@ public class reviewRatingsApiControllerTest {
                 3, 14L, 5.0, "Amazing!"
         );
     }
+
+
+    // ---------------------- Ananya's Tests ------------------------------------------
+
+    @Test
+    @WithMockUser(username = "sylvia@test.com", roles="buyer")
+        // should be deleting a review that's been posted within the previous week
+    void shouldDeleteRecentReview() throws Exception {
+
+        ReviewRating mock = new ReviewRating();
+        mock.setId(13);
+        mock.setRating(5);
+        mock.setReview("delectable");
+        mock.setDatePosted(LocalDate.now());
+        mock.setBuyerId(4);
+
+        User mockUser = new User();
+        mockUser.setId(4);
+        mockUser.setEmail("sylvia@test.com");
+        mockUser.setUserType("buyer");
+
+        when(this.service.getReviewRatingById(13)).thenReturn(mock);
+        when(userRepo.findUserByEmail("sylvia@test.com")).thenReturn(mockUser);
+
+        mockMvc.perform(post("/reviewApi/delete/review/{id}", 13).with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(13);
+        verify(this.service, times(1)).deleteReviewById(13);
+    }
+
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles="buyer")
+        // should not be deleting a review that id older than 1 week old
+    void shouldNotDeleteHistoricalReview() throws Exception {
+
+        ReviewRating mock = new ReviewRating();
+        mock.setId(2);
+        mock.setRating(5);
+        mock.setReview("delectable");
+        mock.setDatePosted(LocalDate.now().minusMonths(1));
+        mock.setBuyerId(3);
+
+        User mockUser = new User();
+        mockUser.setId(3);
+        mockUser.setEmail("buyer@test.com");
+        mockUser.setUserType("buyer");
+
+        when(this.service.getReviewRatingById(2)).thenReturn(mock);
+        when(userRepo.findUserByEmail("buyer@test.com")).thenReturn(mockUser);
+
+        mockMvc.perform(post("/reviewApi/delete/review/{id}", 2).with(csrf()))
+                .andExpect(status().isNotAcceptable())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(2);
+        verify(this.service, times(0)).deleteReviewById(2);
+    }
+
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles="buyer")
+        // should not delete a review that does not exist
+    void shouldNotDeleteFakeReview() throws Exception {
+
+        ReviewRating mock = new ReviewRating();
+        when(this.service.getReviewRatingById(2)).thenReturn(mock);
+
+        mockMvc.perform(post("/reviewApi/delete/review/{id}", 0).with(csrf()))
+                .andExpect(status().isNotFound())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(0);
+        verify(this.service, times(0)).deleteReviewById(0);
+    }
+
+    @Test
+    @WithMockUser(username = "cook@test.com", roles="cook")
+        // a cook should not be able to delete a review
+    void cookShouldNotBeAbleToDeleteReview() throws Exception {
+
+        ReviewRating mock = new ReviewRating();
+        mock.setId(2);
+        mock.setRating(5);
+        mock.setReview("delectable");
+        mock.setDatePosted(LocalDate.now());
+        mock.setBuyerId(3);
+
+        User mockUser = new User();
+        mockUser.setId(3);
+        mockUser.setEmail("cook@test.com");
+        mockUser.setUserType("cook");
+
+        when(this.service.getReviewRatingById(2)).thenReturn(mock);
+        when(userRepo.findUserByEmail("cook@test.com")).thenReturn(mockUser);
+
+        mockMvc.perform(post("/reviewApi/delete/review/{id}", 2).with(csrf()))
+                .andExpect(status().isForbidden())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(2);
+        verify(this.service, times(0)).deleteReviewById(2);
+    }
+
+    @Test
+    @WithMockUser(username = "admin@test.com", roles="admin")
+        // an admin should be able to delete a review
+    void adminShouldBeAbleToDeleteReview() throws Exception {
+
+        ReviewRating mock = new ReviewRating();
+        mock.setId(2);
+        mock.setRating(5);
+        mock.setReview("delectable");
+        mock.setDatePosted(LocalDate.now());
+        mock.setBuyerId(3);
+
+        User mockUser = new User();
+        mockUser.setId(5);
+        mockUser.setEmail("admin@test.com");
+        mockUser.setUserType("admin");
+
+        when(this.service.getReviewRatingById(2)).thenReturn(mock);
+        when(userRepo.findUserByEmail("admin@test.com")).thenReturn(mockUser);
+
+        mockMvc.perform(post("/reviewApi/delete/review/{id}", 2).with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(2);
+        verify(this.service, times(1)).deleteReviewById(2);
+    }
+
+    @Test
+    @WithMockUser(username = "sylvia@test.com", roles="buyer")
+        // one buyer shouldn't be able to delete a review posted by another buyer
+    void otherBuyerShouldNotBeAbleToDeleteReview() throws Exception {
+
+        ReviewRating mock = new ReviewRating();
+        mock.setId(2);
+        mock.setRating(5);
+        mock.setReview("delectable");
+        mock.setDatePosted(LocalDate.now());
+        mock.setBuyerId(3);
+
+        User mockUser = new User();
+        mockUser.setId(4);
+        mockUser.setEmail("sylvia@test.com");
+        mockUser.setUserType("buyer");
+
+        when(this.service.getReviewRatingById(2)).thenReturn(mock);
+        when(userRepo.findUserByEmail("sylvia@test.com")).thenReturn(mockUser);
+
+        mockMvc.perform(post("/reviewApi/delete/review/{id}", 2).with(csrf()))
+                .andExpect(status().isForbidden())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(2);
+        verify(this.service, times(0)).deleteReviewById(2);
+    }
+
+    @Test
+    @WithMockUser(username = "sylvia@test.com", roles="buyer")
+        // should be deleting a rating that's been posted within the previous week
+    void shouldDeleteRecentRating() throws Exception {
+
+        ReviewRating mock = new ReviewRating();
+        mock.setId(13);
+        mock.setRating(5);
+        mock.setReview("delectable");
+        mock.setDatePosted(LocalDate.now());
+        mock.setBuyerId(4);
+
+        User mockUser = new User();
+        mockUser.setId(4);
+        mockUser.setEmail("sylvia@test.com");
+        mockUser.setUserType("buyer");
+
+        when(this.service.getReviewRatingById(13)).thenReturn(mock);
+        when(userRepo.findUserByEmail("sylvia@test.com")).thenReturn(mockUser);
+
+        mockMvc.perform(post("/reviewApi/delete/rating/{id}", 13).with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(13);
+        verify(this.service, times(1)).deleteRatingById(13);
+    }
+
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles="buyer")
+        // should not be deleting a rating that id older than 1 week old
+    void shouldNotDeleteHistoricalRating() throws Exception {
+
+        ReviewRating mock = new ReviewRating();
+        mock.setId(2);
+        mock.setRating(5);
+        mock.setReview("delectable");
+        mock.setDatePosted(LocalDate.now().minusMonths(1));
+        mock.setBuyerId(3);
+
+        User mockUser = new User();
+        mockUser.setId(3);
+        mockUser.setEmail("buyer@test.com");
+        mockUser.setUserType("buyer");
+
+        when(this.service.getReviewRatingById(2)).thenReturn(mock);
+        when(userRepo.findUserByEmail("buyer@test.com")).thenReturn(mockUser);
+
+        mockMvc.perform(post("/reviewApi/delete/rating/{id}", 2).with(csrf()))
+                .andExpect(status().isNotAcceptable())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(2);
+        verify(this.service, times(0)).deleteRatingById(2);
+    }
+
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles="buyer")
+        // should not delete a rating that does not exist
+    void shouldNotDeleteFakeRating() throws Exception {
+
+        User mockUser = new User();
+        mockUser.setId(3);
+        mockUser.setEmail("buyer@test.com");
+        mockUser.setUserType("buyer");
+
+        when(this.service.getReviewRatingById(2)).thenReturn(new ReviewRating());
+        when(userRepo.findUserByEmail("buyer@test.com")).thenReturn(mockUser);
+
+        mockMvc.perform(post("/reviewApi/delete/rating/{id}", 0).with(csrf()))
+                .andExpect(status().isNotFound())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(0);
+        verify(this.service, times(0)).deleteRatingById(0);
+    }
+
+    @Test
+    @WithMockUser(username = "cook@test.com", roles="cook")
+        // a cook should not be able to delete a rating
+    void cookShouldNotBeAbleToDeleteRating() throws Exception {
+
+        ReviewRating mock = new ReviewRating();
+        mock.setId(2);
+        mock.setRating(5);
+        mock.setReview("delectable");
+        mock.setDatePosted(LocalDate.now());
+        mock.setBuyerId(3);
+
+        User mockUser = new User();
+        mockUser.setId(3);
+        mockUser.setEmail("cook@test.com");
+        mockUser.setUserType("cook");
+
+        when(this.service.getReviewRatingById(2)).thenReturn(mock);
+        when(userRepo.findUserByEmail("cook@test.com")).thenReturn(mockUser);
+
+        mockMvc.perform(post("/reviewApi/delete/rating/{id}", 2).with(csrf()))
+                .andExpect(status().isForbidden())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(2);
+        verify(this.service, times(0)).deleteRatingById(2);
+    }
+
+    @Test
+    @WithMockUser(username = "admin@test.com", roles="admin")
+        // an admin should be able to delete a rating
+    void adminShouldBeAbleToDeleteRating() throws Exception {
+
+        ReviewRating mock = new ReviewRating();
+        mock.setId(2);
+        mock.setRating(5);
+        mock.setReview("delectable");
+        mock.setDatePosted(LocalDate.now());
+        mock.setBuyerId(3);
+
+        User mockUser = new User();
+        mockUser.setId(5);
+        mockUser.setEmail("admin@test.com");
+        mockUser.setUserType("admin");
+
+        when(this.service.getReviewRatingById(2)).thenReturn(mock);
+        when(userRepo.findUserByEmail("admin@test.com")).thenReturn(mockUser);
+
+        mockMvc.perform(post("/reviewApi/delete/rating/{id}", 2).with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(2);
+        verify(this.service, times(1)).deleteRatingById(2);
+    }
+
+    @Test
+    @WithMockUser(username = "sylvia@test.com", roles="buyer")
+        // one buyer shouldn't be able to delete a rating posted by another buyer
+    void otherBuyerShouldNotBeAbleToDeleteRating() throws Exception {
+
+        ReviewRating mock = new ReviewRating();
+        mock.setId(2);
+        mock.setRating(5);
+        mock.setReview("delectable");
+        mock.setDatePosted(LocalDate.now());
+        mock.setBuyerId(3);
+
+        User mockUser = new User();
+        mockUser.setId(4);
+        mockUser.setEmail("sylvia@test.com");
+        mockUser.setUserType("buyer");
+
+        when(this.service.getReviewRatingById(2)).thenReturn(mock);
+        when(userRepo.findUserByEmail("sylvia@test.com")).thenReturn(mockUser);
+
+        mockMvc.perform(post("/reviewApi/delete/rating/{id}", 2).with(csrf()))
+                .andExpect(status().isForbidden())
+                .andExpect(redirectedUrl("/buyerDashboard"));
+        verify(this.service, times(1)).getReviewRatingById(2);
+        verify(this.service, times(0)).deleteRatingById(2);
+    }
+
 }
