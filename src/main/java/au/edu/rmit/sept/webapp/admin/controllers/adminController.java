@@ -18,6 +18,8 @@ import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 import java.util.Optional;
 
 import au.edu.rmit.sept.webapp.admin.services.AdminService;
+import java.util.HashMap;
+import java.util.Map;
 
 
 @Controller
@@ -43,13 +45,23 @@ public class adminController {
 
         List<ListingWithCook> listings = listingRepository.getListingsAndCooks(new SearchFilterSort());
 
-        List<ReviewRating> reviews = reviewRatingService.getAllReviewRatings();
+        List<ReviewRating> reviews = reviewRatingService.getAllReviewRatings().stream()
+                        .filter(r -> r.getReview() != null && !r.getReview().isBlank())
+                        .toList();
+
 
         model.addAttribute("users", users);
 
         model.addAttribute("listings", listings);
 
         model.addAttribute("reviews", reviews);
+        //review cards can warn about a last strike
+        Map<Integer, Integer> strikesByUser = new HashMap<>();
+
+        for (User user : users) {
+            strikesByUser.put(user.getId(), user.getStrikes());
+        }
+        model.addAttribute("strikesByUser", strikesByUser);
 
         return "admin/adminDashboard.html";
     }
@@ -97,7 +109,21 @@ public class adminController {
 
     @PostMapping("/admin/review/delete/{id}")
     public String deleteReview(@PathVariable int id) {
-        reviewRatingsRepository.deleteReviewById(id);
+
+
+        //look up buyer before deleting
+        Optional<Integer> buyerId = adminService.getBuyerIdByReviewId(id);
+
+        adminService.adminClearReviewById(id);
+
+        buyerId.ifPresent(buyer -> {
+            adminService.addStrike(buyer);
+
+            //3 strikes and account is deactivated
+            if (adminService.getStrikes(buyer) >= 3) {
+                adminService.deleteUser(buyer);
+            }
+        });
         return "redirect:/adminDashboard";
     }
 
