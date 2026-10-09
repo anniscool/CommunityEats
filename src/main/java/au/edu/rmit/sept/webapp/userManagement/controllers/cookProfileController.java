@@ -86,6 +86,16 @@ public class cookProfileController {
         return "user/cookProfileView.html";
     }
 
+    // for cook profile navbar
+    @GetMapping("/cookProfile/view")
+    public String viewOwnCookProfile() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User cook = userRepository.findByEmail(email);
+
+        return "redirect:/cookProfile/view/" + cook.getId();
+    }
+
     @PostMapping("/cookProfile")
     public String saveProfile(@ModelAttribute User formCook, Model model) {
 

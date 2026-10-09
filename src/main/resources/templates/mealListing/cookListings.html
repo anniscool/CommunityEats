@@ -70,46 +70,46 @@
                                 <p class="p-0 m-0 fw-bold text-truncate" th:text="${listing.name}" style="font-family: 'Playfair Display';">
                                 </p>
                                 <span class="rightAlignNoMargin">
-                                    <div class="flex gap-4">
-                                    <button class="editBtn" data-bs-toggle="modal" data-bs-target="#cookMealModal"
-                                            th:attr="
-                                        data-bs-id=${listing.id},
-                                        data-bs-cookId=${listing.cookId},
-                                        data-bs-name=${listing.name},
-                                        data-bs-price=${listing.price},
-                                        data-bs-description=${listing.description},
-                                        data-bs-ingredients=${listing.ingredients},
-                                        data-bs-cuisine=${listing.cuisineType},
-                                        data-bs-dietary=${listing.dietaryType},
-                                        data-bs-streetAddress=${listing.streetAddress},
-                                        data-bs-cityAddress=${listing.cityAddress},
-                                        data-bs-stateAddress=${listing.stateAddress},
-                                        data-bs-postcodeAddress=${listing.postcodeAddress},
-                                        data-bs-portions=${listing.portions},
-                                        data-bs-pickupDate=${listing.pickupDate},
-                                        data-bs-pickupTimes=${listing.pickupTimes},
-                                        data-bs-image=${listing.img}
-                                        ">Edit</button>
-                                        <button class="deleteBtn" data-bs-toggle="modal" data-bs-target="#deleteModal"
-                                                th:attr="
-                                        data-bs-id=${listing.id},
-                                        data-bs-cookId=${listing.cookId},
-                                        data-bs-name=${listing.name},
-                                        data-bs-price=${listing.price},
-                                        data-bs-description=${listing.description},
-                                        data-bs-ingredients=${listing.ingredients},
-                                        data-bs-cuisine=${listing.cuisineType},
-                                        data-bs-dietary=${listing.dietaryType},
-                                        data-bs-streetAddress=${listing.streetAddress},
-                                        data-bs-cityAddress=${listing.cityAddress},
-                                        data-bs-stateAddress=${listing.stateAddress},
-                                        data-bs-postcodeAddress=${listing.postcodeAddress},
-                                        data-bs-portions=${listing.portions},
-                                        data-bs-pickupDate=${listing.pickupDate},
-                                        data-bs-pickupTimes=${listing.pickupTimes},
-                                        data-bs-image=${listing.img}
-                                        ">Delete</button>
-                                    </div>
+                                <button class="editBtn" data-bs-toggle="modal" data-bs-target="#cookMealModal"
+                                    th:attr="
+                                    data-bs-id=${listing.id},
+                                    data-bs-cookId=${listing.cookId},
+                                    data-bs-name=${listing.name},
+                                    data-bs-price=${listing.price},
+                                    data-bs-description=${listing.description},
+                                    data-bs-ingredients=${listing.ingredients},
+                                    data-bs-cuisine=${listing.cuisineType},
+                                    data-bs-dietary=${listing.dietaryType},
+                                    data-bs-dietaryPreference=${listing.dietaryPreferences},
+                                    data-bs-streetAddress=${listing.streetAddress},
+                                    data-bs-cityAddress=${listing.cityAddress},
+                                    data-bs-stateAddress=${listing.stateAddress},
+                                    data-bs-postcodeAddress=${listing.postcodeAddress},
+                                    data-bs-portions=${listing.portions},
+                                    data-bs-pickupDate=${listing.pickupDate},
+                                    data-bs-pickupTimes=${listing.pickupTimes},
+                                    data-bs-image=${listing.img}
+                                    ">Edit</button>
+                                    <button class="deleteBtn" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                        th:attr="
+                                    data-bs-id=${listing.id},
+                                    data-bs-cookId=${listing.cookId},
+                                    data-bs-name=${listing.name},
+                                    data-bs-price=${listing.price},
+                                    data-bs-description=${listing.description},
+                                    data-bs-ingredients=${listing.ingredients},
+                                    data-bs-cuisine=${listing.cuisineType},
+                                    data-bs-dietaryPreference=${listing.dietaryPreferences},
+                                    data-bs-dietary=${listing.dietaryType},
+                                    data-bs-streetAddress=${listing.streetAddress},
+                                    data-bs-cityAddress=${listing.cityAddress},
+                                    data-bs-stateAddress=${listing.stateAddress},
+                                    data-bs-postcodeAddress=${listing.postcodeAddress},
+                                    data-bs-portions=${listing.portions},
+                                    data-bs-pickupDate=${listing.pickupDate},
+                                    data-bs-pickupTimes=${listing.pickupTimes},
+                                    data-bs-image=${listing.img}
+                                    ">Delete</button>
                                 </span>
                             </div>
                             <div>
@@ -118,6 +118,7 @@
                             <div class="d-flex justify-content-between">
                                 <p class="label"></p>
                                 <p class="label" th:text="${listing.price}"></p>
+
                             </div>
                         </div>
                         </a>

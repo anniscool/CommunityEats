@@ -98,8 +98,8 @@ public class buyerProfileController {
         return "user/buyerProfile.html";
     }
 
-    @PostMapping("buyerProfile/deactivate/{id}")
-    public String deactivateUser(@PathVariable int id, HttpServletRequest request) throws ServletException {
+    @PostMapping("buyerProfile/deactivate")
+    public String deactivateUser(HttpServletRequest request) {
         //checks for which users have been authenticated
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         //gets the username or in our case the email of that user

@@ -14,6 +14,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const listingDescription = event.relatedTarget.getAttribute('data-bs-description');
     const listingImg = event.relatedTarget.getAttribute("data-bs-image");
     let listingDietary = event.relatedTarget.getAttribute('data-bs-dietary');
+    let listingDietaryPreference = event.relatedTarget.getAttribute('data-bs-dietaryPreference');
     const listingIngredients = event.relatedTarget.getAttribute('data-bs-ingredients');
 
     const listingStreetAddress = event.relatedTarget.getAttribute('data-bs-streetAddress');
@@ -34,6 +35,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const modalCuisine = cookMealModal.querySelector('.cuisineType');
     const modalDescription = cookMealModal.querySelector('.description');
     const modalDietary = cookMealModal.querySelector('.dietaryType');
+    const modalDietaryPreference = cookMealModal.querySelector('.dietaryPreference');
     const modalIngredients = cookMealModal.querySelector('.ingredients');
     const modalPortions = cookMealModal.querySelector('.portions');
 
@@ -334,6 +336,69 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     } catch (e){
         console.log("error: ",e);
     }
+
+
+    //Dietary preferences
+
+    const modalChecklistVegetarian = document.getElementById("VEGETARIAN");
+    const modalChecklistVegan = document.getElementById("VEGAN");
+    const modalChecklistKosher = document.getElementById("KOSHER");
+    const modalChecklistHalal = document.getElementById("HALAL");
+    const modalChecklistKeto = document.getElementById("KETO");
+    const modalChecklistPaleo = document.getElementById("PALEO");
+
+    try {
+        //parses from json to string
+        const parse = JSON.parse(listingDietaryPreference);
+        const newParse = String.fromCharCode(...parse);
+        //console.log("listing parse:" + newParse);
+        //get it into a normal format and remove []
+        const parseAgain = JSON.parse(newParse).slice(1, -1);
+        const removeQuotes = parseAgain.replace(/"/g, "");
+        const removeExtraSpaces = removeQuotes.replace(/ /g, "");
+        //console.log("remove: " + removeExtraSpaces);
+
+        //split into array
+        const dietaryPreferenceList = removeExtraSpaces.split(",");
+
+        modalDietaryPreference.textContent=removeExtraSpaces;
+
+        //set all false
+        modalChecklistVegetarian.checked=false;
+        modalChecklistVegan.checked=false;
+        modalChecklistKosher.checked=false;
+        modalChecklistHalal.checked=false;
+        modalChecklistKeto.checked=false;
+        modalChecklistPaleo.checked=false;
+
+
+        for (let i = 0; i < dietaryPreferenceList.length; i++) {
+            const currDietaryPreference = dietaryPreferenceList[i];
+            if (currDietaryPreference === "VEGETARIAN") {
+                modalChecklistVegetarian.checked = true;
+            }
+            if (currDietaryPreference === "VEGAN") {
+                modalChecklistVegan.checked = true;
+            }
+            if (currDietaryPreference === "KOSHER") {
+                modalChecklistKosher.checked = true;
+            }
+            if (currDietaryPreference === "HALAL") {
+                modalChecklistHalal.checked = true;
+            }
+            if (currDietaryPreference === "KETO") {
+                modalChecklistKeto.checked = true;
+            }
+            if (currDietaryPreference === "PALEO"){
+                modalChecklistPaleo.checked = true;
+            }
+        }
+
+    } catch (e){
+        console.log("error: ",e);
+    }
+
+
 
     //IMAGE UPDATING
     //update image in api
