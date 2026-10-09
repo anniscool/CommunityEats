@@ -15,9 +15,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
 
+import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
+import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepository;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,6 +52,9 @@ public class adminControllerTests {
 
     @MockBean
     private listingRepository listingRepository;
+
+    @MockBean
+    private ReviewRatingsRepository reviewRatingsRepository;
 
     //helper : builds a listing for card rendering assertions
     private ListingWithCook buildListing(int id, String name) {
@@ -452,6 +458,40 @@ public class adminControllerTests {
         verify(adminRepository).deleteUser(1);
     }
 
+
+    //TESTS FOR REVIEWS
+
+    //testing that all reviews are visible on admin dashboard
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayAllReviews() throws Exception {
+
+        ReviewRating review = new ReviewRating();
+        review.setId(1);
+        review.setReview("Amazing food! Really Yummy!");
+        review.setRating(5);
+        review.setCookId(1);
+        review.setBuyerId(4);
+        review.setOrderItemId(1);
+        review.setListingId(1);
+        review.setDatePosted(LocalDate.parse("2026-09-11"));
+
+        when(reviewRatingsRepository.getAllReviewRatings()).thenReturn(Collections.singletonList(review));
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Amazing food! Really Yummy!")))
+                .andExpect(content().string(containsString("2026-09-11")));
+    }
+
+    //testing if no reviews are posted
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayThatNoReviewsAreAvailable() throws Exception {
+        when(reviewRatingsRepository.getAllReviewRatings()).thenReturn(Collections.emptyList());
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("No Reviews Posted")));
+    }
 
 
 }
