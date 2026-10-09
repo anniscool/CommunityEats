@@ -7,6 +7,7 @@ import java.util.Map;
 
 public interface ReviewRatingService {
     int addReviewRating(ReviewRating reviewRatings);
+    boolean reviewRatingExistsForOrderItem(int buyerId, long orderItemId);
     List<ReviewRating> getAllReviewRatings();
     String updateReviewRating(ReviewRating reviewRating);
     void deleteRatingById(int id);
@@ -17,4 +18,5 @@ public interface ReviewRatingService {
     ReviewRating getReviewRatingById(int id);
     Map<Integer, Double> getAllMealListingAverageRatings();
     Map<Integer, Double> getAllCookAverageRatings();
+    void createReviewRating(int buyerId, long orderItemId, double rating, String review);
 }
