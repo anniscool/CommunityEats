@@ -20,6 +20,8 @@ import org.springframework.web.servlet.ModelAndView;
 
 import javax.swing.text.html.parser.Entity;
 import java.net.URI;
+import java.time.LocalDate;
+import java.util.Optional;
 import java.util.Date;
 import java.util.List;
 
@@ -57,21 +59,91 @@ public class ReviewRatingsApiController {
 
     // delete the review
     @PostMapping("/delete/review/{id}")
-    public ModelAndView deleteReview(@PathVariable int id) {
+    public ResponseEntity<Void> deleteReview(@PathVariable int id) {
+
+        // get the rating to be deleted
+        ReviewRating reviewRating = service.getReviewRatingById(id);
+
+        // check if it exists
+        if (reviewRating == null) {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setLocation(URI.create("/buyerDashboard"));
+            return new ResponseEntity<>(headers, HttpStatus.NOT_FOUND);
+            //return new ModelAndView("/buyerDashboard");
+        }
+
+        // make sure that it's been posted within the last week
+        LocalDate today = LocalDate.now();
+        if (reviewRating.getDatePosted().plusWeeks(1).isBefore(today)) {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setLocation(URI.create("/buyerDashboard"));
+            return new ResponseEntity<>(headers, HttpStatus.NOT_ACCEPTABLE);
+            //return new ModelAndView("/buyerDashboard");
+        }
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User user = userRepository.findUserByEmail(email);
+
+        // make sure that only the buyer who posted it, or an admin is deleting it
+        if ((user.getUserType().equals("buyer") && user.getId() != reviewRating.getBuyerId())
+                || user.getUserType().equals("cook")) {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setLocation(URI.create("/buyerDashboard"));
+            return new ResponseEntity<>(headers, HttpStatus.FORBIDDEN);
+            //return new ModelAndView("/");
+        }
+
+        // delete the review text BUT keep the rating
         service.deleteReviewById(id);
 
-        // TODO: change as necessary - idk where to route to
-        return new ModelAndView("/buyerDashboard");
+        HttpHeaders headers = new HttpHeaders();
+        headers.setLocation(URI.create("/buyerDashboard"));
+        return new ResponseEntity<>(headers, HttpStatus.OK);
+        //return new ModelAndView("/buyerDashboard");
     }
 
     // delete the rating
         // means the entire object gets deleted
     @PostMapping("/delete/rating/{id}")
-    public ModelAndView deleteRating(@PathVariable int id) {
+    public ResponseEntity<Void> deleteRating(@PathVariable int id) {
+
+        // get the rating to be deleted
+        ReviewRating reviewRating = service.getReviewRatingById(id);
+
+        // check if it exists
+        if (reviewRating == null) {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setLocation(URI.create("/buyerDashboard"));
+            return new ResponseEntity<>(headers, HttpStatus.NOT_FOUND);
+        }
+
+        // make sure that it's been posted within the last week
+        LocalDate today = LocalDate.now();
+        if (reviewRating.getDatePosted().plusWeeks(1).isBefore(today)) {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setLocation(URI.create("/buyerDashboard"));
+            return new ResponseEntity<>(headers, HttpStatus.NOT_ACCEPTABLE);
+        }
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User user = userRepository.findUserByEmail(email);
+
+        // make sure that only the buyer who posted it, or an admin is deleting it
+        if ((user.getUserType().equals("buyer") && user.getId() != reviewRating.getBuyerId())
+                || user.getUserType().equals("cook")) {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setLocation(URI.create("/buyerDashboard"));
+            return new ResponseEntity<>(headers, HttpStatus.FORBIDDEN);
+        }
+
+        // delete the entire review rating object
         service.deleteRatingById(id);
 
-        // TODO: change as necessary - idk where to route to
-        return new ModelAndView("/buyerDashboard");
+        HttpHeaders headers = new HttpHeaders();
+        headers.setLocation(URI.create("/buyerDashboard"));
+        return new ResponseEntity<>(headers, HttpStatus.OK);
     }
 
     @PostMapping("/reviewRating/{id}")
