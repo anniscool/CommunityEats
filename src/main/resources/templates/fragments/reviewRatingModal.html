@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport">
+    <link rel="stylesheet" href="/static/reviewRating/reviewRating.css">
     <title>CommunityEats | Review</title>
 </head>
 <body>
@@ -27,17 +28,24 @@
                         <input type="hidden"  id="cookId">
                         <input type="hidden"  id="orderId">
                     </div>
-                    <div id="stars" >
-                        <input type="radio" value=1>
-                        <input type="radio" value=2>
-                        <input type="radio" value=3>
-                        <input type="radio" value=4>
-                        <input type="radio" value=5>
-                    </div>
+
                     <div class="modal-body">
                         <form>
                             <div id="starDisplay" name="starDisplay">
-                                <div id="rating"></div>
+                                <div class="ratingLabel">
+                                    <span>1 </span>
+                                    <span>2 </span>
+                                    <span>3 </span>
+                                    <span>4 </span>
+                                    <span>5</span>
+                                </div>
+                                <div>
+                                    <input name="rating" type="radio" id=1 value=1>
+                                    <input name="rating" type="radio" id="2" value=2>
+                                    <input name="rating" type="radio" id="3" value=3>
+                                    <input name="rating" type="radio" id="4" value=4>
+                                    <input name="rating" type="radio" id="5" value=5>
+                                </div>
                             </div>
                             <h1 th:text="${prevOrderItem}"></h1>
 

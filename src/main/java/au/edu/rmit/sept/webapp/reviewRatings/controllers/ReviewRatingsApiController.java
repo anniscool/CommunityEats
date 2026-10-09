@@ -21,6 +21,7 @@ import org.springframework.web.servlet.ModelAndView;
 import javax.swing.text.html.parser.Entity;
 import java.net.URI;
 import java.util.Date;
+import java.util.List;
 
 @RestController
 @RequestMapping("/reviewApi")
@@ -42,6 +43,12 @@ public class ReviewRatingsApiController {
     }
 
     //use service here not repo?
+
+    //fetch all reviews
+    @GetMapping("reviewRating")
+    public List<ReviewRating> getAllReviewRatings(){
+        return service.getAllReviewRatings();
+    }
 
     @GetMapping("/reviewRating/{id}")
     public ReviewRating getReviewRatingById(@PathVariable("id") int id){
