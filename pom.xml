@@ -57,12 +57,12 @@
 			<optional>true</optional>
 		</dependency>
 
-<!--		<dependency>-->
-<!--			<groupId>com.h2database</groupId>-->
-<!--			<artifactId>h2</artifactId>-->
-<!--&lt;!&ndash;			make it run for tests only&ndash;&gt;-->
-<!--			<scope>test</scope>-->
-<!--		</dependency>-->
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+<!--			make it run for tests only-->
+			<scope>test</scope>
+		</dependency>
 
 		<!-- mysql dependencies-->
 		<dependency>
