@@ -503,13 +503,13 @@ public class adminControllerTests {
     void deleteReviewStrikesBuyer() throws Exception {
 
         //review 1 is deleted by buyer 4
-        when(reviewRatingsRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
+        when(adminRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
 
         mvc.perform(post("/admin/review/delete/{id}", 1).with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/adminDashboard"));
 
-        verify(reviewRatingsRepository).deleteReviewById(1);
+        verify(adminRepository).adminClearReviewById(1);
         verify(adminRepository).addStrike(4);
     }
 
@@ -518,7 +518,7 @@ public class adminControllerTests {
     @WithMockUser(username = "admin@test.com", roles = "admin")
     void deletingNonExistentReviewNotStrikes() throws Exception {
 
-        when(reviewRatingsRepository.getBuyerIdByReviewId(9999)).thenReturn(Optional.empty());
+        when(adminRepository.getBuyerIdByReviewId(9999)).thenReturn(Optional.empty());
 
         mvc.perform(post("/admin/review/delete/{id}", 9999).with(csrf()))
                 .andExpect(status().is3xxRedirection())
@@ -532,7 +532,7 @@ public class adminControllerTests {
     @WithMockUser(username = "admin@test.com", roles = "admin")
     void firstStrikeAccountNotDeleted() throws Exception {
 
-        when(reviewRatingsRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
+        when(adminRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
         when(adminRepository.getStrikes(4)).thenReturn(1);
 
         mvc.perform(post("/admin/review/delete/{id}", 1).with(csrf()))
@@ -548,7 +548,7 @@ public class adminControllerTests {
     @WithMockUser(username = "admin@test.com", roles = "admin")
     void thirdStrikeBuyerDeactivated() throws Exception {
 
-        when(reviewRatingsRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
+        when(adminRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
         when(adminRepository.getStrikes(4)).thenReturn(3);
 
         mvc.perform(post("/admin/review/delete/{id}", 1).with(csrf()))
