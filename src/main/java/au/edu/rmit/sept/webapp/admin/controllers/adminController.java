@@ -1,6 +1,9 @@
 package au.edu.rmit.sept.webapp.admin.controllers;
 
 
+import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
+import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepository;
+import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -26,6 +29,12 @@ public class adminController {
     @Autowired
     private listingRepository listingRepository;
 
+    @Autowired
+    private ReviewRatingsRepository reviewRatingsRepository;
+
+    @Autowired
+    private ReviewRatingService reviewRatingService;
+
 
     @GetMapping("/adminDashboard")
     public String home(Model model){
@@ -34,9 +43,13 @@ public class adminController {
 
         List<ListingWithCook> listings = listingRepository.getListingsAndCooks(new SearchFilterSort());
 
+        List<ReviewRating> reviews = reviewRatingService.getAllReviewRatings();
+
         model.addAttribute("users", users);
 
         model.addAttribute("listings", listings);
+
+        model.addAttribute("reviews", reviews);
 
         return "admin/adminDashboard.html";
     }
@@ -79,6 +92,12 @@ public class adminController {
         if (strikes == 3) {
             adminService.deleteUser(id);
         }
+        return "redirect:/adminDashboard";
+    }
+
+    @PostMapping("/admin/review/delete/{id}")
+    public String deleteReview(@PathVariable int id) {
+        reviewRatingsRepository.deleteReviewById(id);
         return "redirect:/adminDashboard";
     }
 

@@ -475,10 +475,14 @@ public class adminControllerTests {
         review.setOrderItemId(1);
         review.setListingId(1);
         review.setDatePosted(LocalDate.parse("2026-09-11"));
+        review.setBuyerFirstName("Alice");
+        review.setBuyerLastName("Smith");
 
         when(reviewRatingsRepository.getAllReviewRatings()).thenReturn(Collections.singletonList(review));
         mvc.perform(get(URL))
                 .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Alice")))
+                .andExpect(content().string(containsString("Smith")))
                 .andExpect(content().string(containsString("Amazing food! Really Yummy!")))
                 .andExpect(content().string(containsString("2026-09-11")));
     }
