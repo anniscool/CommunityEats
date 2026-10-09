@@ -159,10 +159,17 @@ public class ReviewRatingsApiController {
         //System.out.println("CURR REVIEW: " + currReviewRating);
 
         if (buyer.getId() == currReviewRating.getBuyerId()){
-            currReviewRating.setReview(review);
-            currReviewRating.setRating(rating);
-            service.updateReviewRating(currReviewRating);
-            service.updateReviewRating(currReviewRating);
+            if (!review.isEmpty()){
+                currReviewRating.setReview(review);
+                service.updateReviewRating(currReviewRating);
+            } else {
+                currReviewRating.setReview("");
+                service.updateReviewRating(currReviewRating);
+            }
+            if (rating > 0 && rating <= 5){
+                currReviewRating.setRating(rating);
+                service.updateReviewRating(currReviewRating);
+            }
         }
 
         HttpHeaders headers = new HttpHeaders();
