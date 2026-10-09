@@ -16,7 +16,8 @@ Ananya Venkatesh Babu <br> Annabell Jong <br> Hannah Pham <br> Fevie Llave <br> 
 -----------------------------------
 
 ## 1. Demo Notes
-
+- The website crashes when a buyer has already ordered a meal, but the cook deletes the listing, 
+need to ensure that order is deleted in that case
 
 ## 2.  What Was Planned (but not completed)
 - Cook responding to reviews was not completed - this was a planned extension task 
