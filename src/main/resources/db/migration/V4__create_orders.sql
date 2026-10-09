@@ -38,7 +38,7 @@ CREATE TABLE OrderItems (
 
                             FOREIGN KEY (listingID)
                                 REFERENCES Listings(id)
-                                ON DELETE SET NULL,
+                                ON DELETE CASCADE,
 
                             FOREIGN KEY (buyerID)
                                 REFERENCES Users(id)

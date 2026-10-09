@@ -102,6 +102,8 @@ if (mealModal && checkoutSidebar) {
         let dateList = parseDate;
         console.log(typeof dateList[0]);
         console.log("the first item in dateList is: " + dateList[0]);
+        dateList = dateList[0].toString().split(",");
+        console.log("this is after the split: " + dateList);
         let parseTime = listingPickupTimes.slice(1, -1);
         let timeList = parseTime.split(",");
         console.log("dates: " + dateList);
