@@ -287,17 +287,17 @@ public class buyerProfileControllerTests {
     }
 
     @Test
-    @WithMockUser(username = "alice@test.com", roles = "buyer")
+    @WithMockUser(username = "buyer@test.com", roles = "buyer")
     void shouldDisplayDeactivateUserButton() throws Exception {
         User buyer = new User();
         buyer.setId(1);
-        buyer.setEmail("alice@test.com");
+        buyer.setEmail("buyer@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(returningUserRepository.findUserByEmail("buyer@test.com")).thenReturn(buyer);
 
         mvc.perform(get(URL))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Deactivate my account")));
+                .andExpect(content().string(containsString("Deactivate my buyer account")));
     }
 
     @Test
