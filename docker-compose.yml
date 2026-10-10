@@ -10,7 +10,7 @@ services:
       spring.datasource.url: jdbc:mysql://mysql-db:3306/community_eats
       spring.datasource.driverClassName: com.mysql.cj.jdbc.Driver
       spring.datasource.username: root
-      spring.datasource.password: ${DB_PASSWORD}
+      spring.datasource.password: ${DB_PASSWORD:-rootpass}
     depends_on:
       database:
         condition: service_healthy
@@ -23,14 +23,14 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: community_eats
-      MYSQL_PASSWORD: ${DB_PASSWORD}
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-rootpass}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-rootpass}
     ports:
       - "3306:3306"
     volumes:
       - db:/var/lib/mysql
     healthcheck:
-      test: mysqladmin ping -h 127.0.0.1 -u $$root --password=$$DB_PASSWORD
+      test: mysqladmin ping -h 127.0.0.1 -u root --password=$$MYSQL_ROOT_PASSWORD
       start_period: 5s
       interval: 5s
       timeout: 5s
