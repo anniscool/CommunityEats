@@ -124,15 +124,15 @@
                         <div class="hstack gap-3 justify-content-between">
                             <p>ORD-<span th:text="${order.id}">ID</span></p>
                             <div class="status px-3 py-2 rounded-4"
-                                 th:classappend="${order.orderStatus == 'accepted'} ? 'bg-success-subtle' :'bg-danger-subtle'">
+                                 th:classappend="${order.orderStatus.toString() == 'accepted'} ? 'bg-success-subtle' :'bg-danger-subtle'">
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${order.orderStatus == 'accepted'}
+                                     th:classappend="${order.orderStatus.toString() == 'accepted'}
                                       ? 'bg-success' : 'bg-danger'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${#strings.capitalize(order.orderStatus)}">Confirmed</p>
                             </div>
-                            <div th:if="${order.orderStatus == 'accepted'}"
+                            <div
                                  class="status px-3 py-2 rounded-4 me-auto"
                                  th:classappend="${order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
                                  || order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
@@ -219,16 +219,16 @@
                         <div class="hstack gap-3 justify-content-between">
                             <p th:text="'ORD-' + ${past.id}">ORDER ID</p>
                             <div class="status px-3 py-2 rounded-4"
-                                 th:classappend="${past.orderStatus == 'accepted'}? 'bg-success-subtle' : 'bg-danger-subtle'">
+                                 th:classappend="${past.orderStatus.toString() == 'accepted'}? 'bg-success-subtle' : 'bg-danger-subtle'">
 
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${past.orderStatus == 'accepted'}
+                                     th:classappend="${past.orderStatus.toString() == 'accepted'}
                                       ? 'bg-success' : 'bg-danger'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${#strings.capitalize(past.orderStatus)}">Confirmed</p>
                             </div>
-                            <div th:if="${past.orderStatus == 'accepted'}"
+                            <div
                                  class="status px-3 py-2 rounded-4 me-auto"
                                  th:classappend="${past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
                                  || past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
