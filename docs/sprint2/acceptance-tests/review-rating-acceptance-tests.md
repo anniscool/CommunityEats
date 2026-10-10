@@ -1,4 +1,71 @@
 # Acceptance Tests for Reviews and Ratings Epic
 The structure of this file is: there is 1 table per user story, with the user story being the title just above the table. All acceptance tests covered under the order pickup epic can be found below.
 
+## User Story: As a buyer, I want to delete my review of a cook so thatI can retract my prior review as I no longer want my review displayed on the cook’s profile.
+### Scenario 1: Delete Review
+Note: I am assuming that you have a review that has been posted within the past week.
+
+| Step | Step Details                                                                                            | Expected Results                                              | Actual Results                                | Pass/Fail |
+|------|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|-----------------------------------------------|-----------|
+| 1    | Navigate to http://localhost:8080                                                                       | Site should open on homepage                                  | Site opened to homepage                       | PASS      |
+| 2    | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard                                   | Land on the buyer dashboard                   | PASS      |
+| 3    | Select the 'My Reviews' tab.                                                                            | Shows all the reviews posted by the buyer                     | All reviews posted by the buyer are displayed | PASS      |
+| 4    | Find your desired review to delete and click the 'Delete Review' button.                                | Popup displaying confirmation shows                           | Popup displays confirmation message           | PASS      |
+| 5    | Click the 'Delete Review' button in the popup.                                                          | The Buyer Dashboard switches back to the 'Current Orders' tab | Switches back to the 'Current Orders' tab     | PASS      |
+| 6    | Switch back to the 'My Reviews' tab and find the review you deleted.                                    | The text should be cleared                                    | Text is cleared                               | PASS      |
+
+### Scenario 2: Cancel
+| Step | Step Details                                                                                            | Expected Results                          | Actual Results                                | Pass/Fail |
+|------|---------------------------------------------------------------------------------------------------------|-------------------------------------------|-----------------------------------------------|-----------|
+| 1    | Navigate to http://localhost:8080                                                                       | Site should open on homepage              | Site opened to homepage                       | PASS      |
+| 2    | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard               | Land on the buyer dashboard                   | PASS      |
+| 3    | Select the 'My Reviews' tab.                                                                            | Shows all the reviews posted by the buyer | All reviews posted by the buyer are displayed | PASS      |
+| 4    | Find your desired review to delete and click the 'Delete Review' button.                                | Popup displaying confirmation shows       | Popup displays confirmation message           | PASS      |
+| 5    | Click the 'Cancel' button in the popup.                                                                 | The popup closes and the review remains   | Popup closes and the review remains unchanged | PASS      |
+
+### Scenario 3: Review older than 1 week old
+Note: I am assuming that you have a review that is older than 1 week old.
+
+| Step | Step Details                                                                                            | Expected Results                                              | Actual Results                                | Pass/Fail |
+|------|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|-----------------------------------------------|-----------|
+| 1    | Navigate to http://localhost:8080                                                                       | Site should open on homepage                                  | Site opened to homepage                       | PASS      |
+| 2    | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard                                   | Land on the buyer dashboard                   | PASS      |
+| 3    | Select the 'My Reviews' tab.                                                                            | Shows all the reviews posted by the buyer                     | All reviews posted by the buyer are displayed | PASS      |
+| 4    | Find your desired review to delete and click the 'Delete Review' button.                                | Popup displaying confirmation shows                           | Popup displays confirmation message           | PASS      |
+| 5    | Click the 'Delete Review' button in the popup.                                                          | The Buyer Dashboard switches back to the 'Current Orders' tab | Switches back to the 'Current Orders' tab     | PASS      |
+| 6    | Switch back to the 'My Reviews' tab and find the review you deleted.                                    | The review should remain unchanged.                           | Entire review remains unchanged               | PASS      |
+
+
+## User Story: As a buyer, I want to delete my rating of a cook so that I can retract my prior rating as I no longer want my rating displayed on the cook’s profile.
+### Scenario 1: Delete Review
+Note: I am assuming that you have a review that has been posted within the past week.
+
+| Step | Step Details                                                                                            | Expected Results                                 | Actual Results                                  | Pass/Fail |
+|------|---------------------------------------------------------------------------------------------------------|--------------------------------------------------|-------------------------------------------------|-----------|
+| 1    | Navigate to http://localhost:8080                                                                       | Site should open on homepage                     | Site opened to homepage                         | PASS      |
+| 2    | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard                      | Land on the buyer dashboard                     | PASS      |
+| 3    | Select the 'My Reviews' tab.                                                                            | Shows all the reviews posted by the buyer        | All reviews posted by the buyer are displayed   | PASS      |
+| 4    | Find your desired review to delete and click the 'Delete Rating' button.                                | Popup displaying confirmation shows              | Popup displays confirmation message             | PASS      |
+| 5    | Click the 'Delete Rating' button in the popup.                                                          | The review disappears from the 'My Reviews' tab. | The review disappears from the 'My Reviews' tab | PASS      |
+
+### Scenario 2: Cancel
+| Step | Step Details                                                                                            | Expected Results                                                           | Actual Results                                                           | Pass/Fail |
+|------|---------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|--------------------------------------------------------------------------|-----------|
+| 1    | Navigate to http://localhost:8080                                                                       | Site should open on homepage                                               | Site opened to homepage                                                  | PASS      |
+| 2    | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard                                                | Land on the buyer dashboard                                              | PASS      |
+| 3    | Select the 'My Reviews' tab.                                                                            | Shows all the reviews posted by the buyer                                  | All reviews posted by the buyer are displayed                            | PASS      |
+| 4    | Find your desired review to delete and click the 'Delete Rating' button.                                | Popup displaying confirmation shows                                        | Popup displays confirmation message                                      | PASS      |
+| 5    | Click the 'Cancel' button in the popup.                                                                 | The popup closes and the review remains unchanged in the 'My Reviews' tab. | Popup is closed and the review remains unchanged in the 'My Reviews' tab | PASS      |
+
+### Scenario 3: Review older than 1 week old
+Note: I am assuming that you have a review that is older than 1 week old.
+
+| Step | Step Details                                                                                            | Expected Results                                              | Actual Results                                | Pass/Fail |
+|------|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|-----------------------------------------------|-----------|
+| 1    | Navigate to http://localhost:8080                                                                       | Site should open on homepage                                  | Site opened to homepage                       | PASS      |
+| 2    | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard                                   | Land on the buyer dashboard                   | PASS      |
+| 3    | Select the 'My Reviews' tab.                                                                            | Shows all the reviews posted by the buyer                     | All reviews posted by the buyer are displayed | PASS      |
+| 4    | Find your desired review to delete and click the 'Delete Rating' button.                                | Popup displaying confirmation shows                           | Popup displays confirmation message           | PASS      |
+| 5    | Click the 'Delete Rating' button in the popup.                                                          | The Buyer Dashboard switches back to the 'Current Orders' tab | Switches back to the 'Current Orders' tab     | PASS      |
+| 6    | Switch back to the 'My Reviews' tab and find the review you deleted.                                    | The review should remain unchanged.                           | Entire review remains unchanged               | PASS      |
 
