@@ -1,7 +1,7 @@
 # System Architecture
 
 [//]: # (![Architecture Diagram of CommunityEats application]&#40;../images/SEPT_architecture_diagram.png&#41;)
-![Architecture Diagram of CommunityEats application](../images/SEPT_Architecture_Diagram_Updated.png)
+![Architecture Diagram of CommunityEats application](../images/sept_architecture_diagram_updated_sprint2.png)
 
 # Component Descriptions
 Frontend

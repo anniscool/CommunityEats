@@ -15,9 +15,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
 
+import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
+import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepository;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,6 +52,9 @@ public class adminControllerTests {
 
     @MockBean
     private listingRepository listingRepository;
+
+    @MockBean
+    private ReviewRatingsRepository reviewRatingsRepository;
 
     //helper : builds a listing for card rendering assertions
     private ListingWithCook buildListing(int id, String name) {
@@ -453,5 +459,104 @@ public class adminControllerTests {
     }
 
 
+    //TESTS FOR REVIEWS
+
+    //testing that all reviews are visible on admin dashboard
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayAllReviews() throws Exception {
+
+        ReviewRating review = new ReviewRating();
+        review.setId(1);
+        review.setReview("Amazing food! Really Yummy!");
+        review.setRating(5);
+        review.setCookId(1);
+        review.setBuyerId(4);
+        review.setOrderItemId(1);
+        review.setListingId(1);
+        review.setDatePosted(LocalDate.parse("2026-09-11"));
+        review.setBuyerFirstName("Alice");
+        review.setBuyerLastName("Smith");
+
+        when(reviewRatingsRepository.getAllReviewRatings()).thenReturn(Collections.singletonList(review));
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Alice")))
+                .andExpect(content().string(containsString("Smith")))
+                .andExpect(content().string(containsString("Amazing food! Really Yummy!")))
+                .andExpect(content().string(containsString("2026-09-11")));
+    }
+
+    //testing if no reviews are posted
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void shouldDisplayThatNoReviewsAreAvailable() throws Exception {
+        when(reviewRatingsRepository.getAllReviewRatings()).thenReturn(Collections.emptyList());
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("No Reviews Posted")));
+    }
+
+    //deleting a review should strike the buyer who posted it
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void deleteReviewStrikesBuyer() throws Exception {
+
+        //review 1 is deleted by buyer 4
+        when(adminRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
+
+        mvc.perform(post("/admin/review/delete/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+
+        verify(adminRepository).adminClearReviewById(1);
+        verify(adminRepository).addStrike(4);
+    }
+
+    //deleting a review that doesnt exist will not strike anyone
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void deletingNonExistentReviewNotStrikes() throws Exception {
+
+        when(adminRepository.getBuyerIdByReviewId(9999)).thenReturn(Optional.empty());
+
+        mvc.perform(post("/admin/review/delete/{id}", 9999).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+
+        verify(adminRepository, never()).addStrike(anyInt());
+    }
+
+    //buyer on their first strike remains active (account is not deleted)
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void firstStrikeAccountNotDeleted() throws Exception {
+
+        when(adminRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
+        when(adminRepository.getStrikes(4)).thenReturn(1);
+
+        mvc.perform(post("/admin/review/delete/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+
+        verify(adminRepository).addStrike(4);
+        verify(adminRepository, never()).deleteUser(anyInt());
+    }
+
+    //buyer hitting their 3rd strike gets deactivated
+    @Test
+    @WithMockUser(username = "admin@test.com", roles = "admin")
+    void thirdStrikeBuyerDeactivated() throws Exception {
+
+        when(adminRepository.getBuyerIdByReviewId(1)).thenReturn(Optional.of(4));
+        when(adminRepository.getStrikes(4)).thenReturn(3);
+
+        mvc.perform(post("/admin/review/delete/{id}", 1).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/adminDashboard"));
+
+        verify(adminRepository).addStrike(4);
+        verify(adminRepository).deleteUser(4);
+    }
 
 }

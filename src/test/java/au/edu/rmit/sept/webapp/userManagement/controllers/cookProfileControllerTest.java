@@ -68,7 +68,7 @@ public class cookProfileControllerTest {
                         .param("lastName", "Doe")
                         .param("phoneNum", phone))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Enter a valid 10-digit Australian phone number.")));
+                .andExpect(content().string(containsString("Enter a valid phone number (8 to 10 digits).")));
 
         verify(userRepository, never()).updateCookProfile(any(User.class));
     }
@@ -173,17 +173,17 @@ public class cookProfileControllerTest {
                         .param("lastName", "Doe")
                         .param("phoneNum", "123"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Enter a valid 10-digit Australian phone number.")));
+                .andExpect(content().string(containsString("Enter a valid phone number (8 to 10 digits).")));
 
         verify(userRepository, never()).updateCookProfile(any(User.class));
 
     }
 
-    //boundary test, 9 digits is 1 digit too short
+    //boundary test, 7 digits is 1 digit too short
     @Test
     @WithMockUser(username = "johndoe@email.com", roles = "cook")
-    void phoneNumber9DigitsRejected() throws Exception {
-        assertPhoneRejected("041234567");
+    void phoneNumber7DigitsRejected() throws Exception {
+        assertPhoneRejected("0412345");
     }
 
     //boundary test, 11 digits is one too long

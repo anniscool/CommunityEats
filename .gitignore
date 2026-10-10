@@ -6,6 +6,9 @@ target/
 .DS_Store
 compose-vars.env
 
+.env
+.env.*
+
 ### STS ###
 .apt_generated
 .classpath
@@ -34,3 +37,5 @@ build/
 
 ### VS Code ###
 .vscode/
+
+.env*

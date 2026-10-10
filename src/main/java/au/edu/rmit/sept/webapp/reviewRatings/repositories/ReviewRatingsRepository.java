@@ -2,6 +2,7 @@ package au.edu.rmit.sept.webapp.reviewRatings.repositories;
 
 
 import au.edu.rmit.sept.webapp.reviewRatings.models.*;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 import java.util.Map;
@@ -19,5 +20,6 @@ public interface ReviewRatingsRepository {
     ReviewRating getReviewRatingById(int id);
     Map<Integer, Double> getAllMealListingAverageRatings();
     Map<Integer, Double> getAllCookAverageRatings();
-}
+    ReviewRating getReviewByOrderIdAndListingId(long orderId, long listingId);
+    }
 

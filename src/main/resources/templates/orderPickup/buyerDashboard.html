@@ -124,29 +124,28 @@
                         <div class="hstack gap-3 justify-content-between">
                             <p>ORD-<span th:text="${order.id}">ID</span></p>
                             <div class="status px-3 py-2 rounded-4"
-                                 th:classappend="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
-                                  ? 'bg-success-subtle' : 'bg-danger-subtle'">
+                                 th:classappend="${order.orderStatus.toString() == 'accepted'} ? 'bg-success-subtle' :'bg-danger-subtle'">
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
+                                     th:classappend="${order.orderStatus.toString() == 'accepted'}
                                       ? 'bg-success' : 'bg-danger'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${#strings.capitalize(order.orderStatus)}">Confirmed</p>
                             </div>
-                            <div th:if="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}"
+                            <div th:if="${order.orderStatus.toString() == 'accepted'}"
                                  class="status px-3 py-2 rounded-4 me-auto"
-                                 th:classappend="${order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
-                                 || order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                 th:classappend="${order.cookStatus.getDatabaseValue() == 'ready'
+                                 || order.cookStatus.getDatabaseValue() == 'pickedUp'}
                                   ? 'bg-success-subtle' : 'bg-warning-subtle'">
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
-                                 || order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                     th:classappend="${order.cookStatus.getDatabaseValue() == 'ready'
+                                 || order.cookStatus.getDatabaseValue() == 'pickedUp'}
                                   ? 'bg-success' : 'bg-warning'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${order.cookStatus.getDatabaseValue().toUpperCase()}">Confirmed</p>
                             </div>
-                            <p>Placed at <span th:text="${order.timePlaced}">9:14 AM</span></p>
+                            <p>Placed at <span th:text="${#dates.format(order.timePlaced, 'hh:mm a')}">9:14 AM</span></p>
                         </div>
                     </div>
                     <div class="card-body">
@@ -157,7 +156,7 @@
                             </div>
                             <div class="vstack">
                                 <p>PICKUP TIME</p>
-                                <h5 th:text="${order.pickupTime}">12:30 PM</h5>
+                                <h5 th:text="${#dates.format(order.pickupDate, 'dd/MM/yyyy')} + ', ' + ${#dates.format(order.pickupTime, 'hh:mm a')}">12:30 PM</h5>
 
                                 <button type="button" class="btn bg-danger-subtle" data-bs-toggle="modal" data-bs-target="#cancelOrder">
                                     Cancel
@@ -199,7 +198,7 @@
                                 <li class="list-group-item total">
                                     <div class="hstack justify-content-between">
                                         <h6>TOTAL</h6>
-                                        <h6 th:text="'$' + ${order.total}">$40.00</h6>
+                                        <h6 th:text="'$' + ${#numbers.formatDecimal(order.total, 1, 2)}">$40.00</h6>
                                     </div>
                                 </li>
                             </ul>
@@ -220,29 +219,29 @@
                         <div class="hstack gap-3 justify-content-between">
                             <p th:text="'ORD-' + ${past.id}">ORDER ID</p>
                             <div class="status px-3 py-2 rounded-4"
-                                 th:classappend="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
-                                  ? 'bg-success-subtle' : 'bg-danger-subtle'">
+                                 th:classappend="${past.orderStatus.toString() == 'accepted'}? 'bg-success-subtle' : 'bg-danger-subtle'">
+
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
+                                     th:classappend="${past.orderStatus.toString() == 'accepted'}
                                       ? 'bg-success' : 'bg-danger'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${#strings.capitalize(past.orderStatus)}">Confirmed</p>
                             </div>
-                            <div th:if="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}"
+                            <div th:if="${past.orderStatus.toString() == 'accepted'}"
                                  class="status px-3 py-2 rounded-4 me-auto"
-                                 th:classappend="${past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
-                                 || past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                 th:classappend="${past.cookStatus.getDatabaseValue() == 'ready'
+                                 || past.cookStatus.getDatabaseValue() == 'pickedUp'}
                                   ? 'bg-success-subtle' : 'bg-warning-subtle'">
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
-                                 || past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                     th:classappend="${past.cookStatus.getDatabaseValue() == 'ready'
+                                 || past.cookStatus.getDatabaseValue() == 'pickedUp'}
                                   ? 'bg-success' : 'bg-warning'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${past.cookStatus.getDatabaseValue().toUpperCase()}">Confirmed</p>
                             </div>
-                            <p th:text="${past.pickupDate} + ', ' + ${past.pickupTime}">3/12/2025, 12:00 PM</p>
+                            <p th:text="'Picked up: ' + ${#dates.format(past.pickupDate, 'dd/MM/yyyy')} + ', ' + ${#dates.format(past.pickupTime, 'hh:mm a')}">3/12/2025, 12:00 PM</p>
                         </div>
                     </div>
                     <div class="card-body">
@@ -257,21 +256,27 @@
                                                 <p><span th:text="${item.quantity} + ' x ' + ${item.itemName}">2 x Jerk Chicken Plate</span></p>
                                                 <p th:text="${item.quantity} + ' x $' + ${item.unitPrice}">2</p>
                                                 <p th:text="'$' + ${item.getSubtotal()}">$20.00</p>
+                                                <div class="end">
+                                                    <button class="reviewBtn justify-content-end ml-5" id="reviewBtn" name="reviewBtn"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#reviewRatingModal"
+                                                            th:data-bs-listingId="${item.listingID}"
+                                                            th:data-bs-orderId="${item.orderID}"
+                                                    >Review</button>
+                                                </div>
                                             </div>
                                         </li>
                                         <li class="list-group-item total">
                                             <div class="hstack justify-content-between">
                                                 <h6>TOTAL</h6>
-                                                <h6 th:text="'$' + ${past.total}">$40.00</h6>
+                                                <h6 th:text="'$' + ${#numbers.formatDecimal(past.total, 1, 2)}">$40.00</h6>
                                             </div>
                                         </li>
                                     </ul>
                                 </div>
-                                <div class="end">
-                                    <button class="reviewBtn justify-content-end" id="reviewBtn" name="reviewBtn" data-bs-target="#reviewRatingModal">Review</button>
-                                </div>
                             </div>
                         </div>
+                        <div th:replace="~{fragments/reviewRatingModal :: reviewRatingModal}"></div>
                     </div>
                 </div>
 
@@ -350,10 +355,19 @@
                             </button>
 
                             <button type="button"
+                                    title="Clears the review but keeps the rating"
                                     class="reviewDeleteBtn"
                                     data-bs-toggle="modal"
                                     th:attr="data-bs-target='#deleteReviewModal-' + ${entry.id}">
-                                Delete
+                                Delete Review
+                            </button>
+
+                            <button type="button"
+                                    title="Deletes the review entirely (including the rating)"
+                                    class="ratingDeleteBtn"
+                                    data-bs-toggle="modal"
+                                    th:attr="data-bs-target='#deleteRatingModal-' + ${entry.id}">
+                                Delete Rating
                             </button>
                         </div>
                     </div>
@@ -430,6 +444,7 @@
 
                                 <div class="modal-body">
                                     <p>Are you sure you want to delete this review?</p>
+                                    <p><i>This will only clear the review and keep the rating.</i></p>
                                     <p><strong>This cannot be reversed!</strong></p>
                                 </div>
 
@@ -440,7 +455,7 @@
                                         Cancel
                                     </button>
 
-                                    <form th:action="@{/buyerDashboard/reviews/{id}/delete(id=${entry.id})}"
+                                    <form th:action="@{/reviewApi/delete/review/{id}(id=${entry.id})}"
                                           method="post">
                                         <button type="submit" class="reviewDeleteBtn">
                                             Delete Review
@@ -451,9 +466,51 @@
                         </div>
                     </div>
 
+
+                    <!-- delete rating modal -->
+                    <div class="modal fade"
+                         th:id="'deleteRatingModal-' + ${entry.id}"
+                         tabindex="-1"
+                         aria-hidden="true">
+
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Delete Rating</h5>
+                                    <button type="button" class="btn-close"
+                                            data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                </div>
+
+                                <div class="modal-body">
+                                    <p>Are you sure you want to delete this review?</p>
+                                    <p><i>This will delete your entire review permanently. It will no longer count towards a cook's rating.</i></p>
+                                    <p><strong>This cannot be reversed!</strong></p>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="button"
+                                            class="btn btn-secondary"
+                                            data-bs-dismiss="modal">
+                                        Cancel
+                                    </button>
+
+                                    <form th:action="@{/reviewApi/delete/rating/{id}(id=${entry.id})}"
+                                          method="post">
+                                        <button type="submit" class="ratingDeleteBtn">
+                                            Delete Rating
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
+    </div>
 
         </div>
     <div th:replace="~{fragments/reviewRatingModal :: reviewRatingModal}"></div>

@@ -19,4 +19,5 @@ public interface ReviewRatingService {
     Map<Integer, Double> getAllMealListingAverageRatings();
     Map<Integer, Double> getAllCookAverageRatings();
     void createReviewRating(int buyerId, long orderItemId, double rating, String review);
+    ReviewRating getReviewByOrderIdAndListingId(long orderId, long listingId);
 }

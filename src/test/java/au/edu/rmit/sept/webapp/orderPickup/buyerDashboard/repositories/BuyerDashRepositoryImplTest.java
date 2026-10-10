@@ -178,4 +178,22 @@ public class BuyerDashRepositoryImplTest {
         repo.delete(1000L);
         assertEquals(20, repo.findAll().size());
     }
+
+    @Test
+    void shouldFindOrderItem() {
+        var item = repo.getOrderItemById(1L);
+        assertNotNull(item);
+    }
+
+    @Test
+    void shouldReturnEmptyForFakeOrderItem() {
+        var item = repo.getOrderItemById(100L);
+        assertSame(Optional.empty(), item);
+    }
+
+    @Test
+    void shouldReturnOrderItem() {
+        var item = repo.getOrderItemById(1);
+        assertNotNull(item);
+    }
 }
