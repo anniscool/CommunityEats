@@ -172,13 +172,13 @@
                         <label class="mealLabel">Pricing per serve ($) <span style="color:darkred" >
                         *
                     </span></label>
-                        <input name="price" id="price" placeholder="0.00" class="inputShortText" type="number" step="0.01" required>
+                        <input name="price" id="price" placeholder="$10.00" class="inputShortText" type="number" step="any" min="0"  required>
                     </div>
                     <div>
                         <label class="mealLabel">Portions <span style="color:darkred">
                         *
                         </span></label>
-                        <input name="portions" id="portions"  placeholder="e.g 4" class="inputShortText" type="number" required>
+                        <input name="portions" id="portions" min="1" placeholder="e.g 4" class="inputShortText" type="number" required>
                     </div>
                 </div>
 
