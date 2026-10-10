@@ -8,6 +8,7 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/styles.css">
     <title>CommunityEats</title>
+    <link rel="stylesheet" href="mealListing/search.css">
 
     <style>
         .search-cta-btn {
@@ -26,6 +27,35 @@
 
         .search-cta-btn:hover {
             background-color: var(--mandarin-dark);
+        }
+
+        .buyerRecsDiv {
+            background-color: var(--offwhite-yellow);
+            margin: 0px;
+        }
+
+        :root {
+            /*--star-size: 60px;*/
+            --star-color: #fff;
+            --star-background: #fc0;
+        }
+
+        .star-rating {
+            --percent: calc(var(--rating) / 5 * 100%);
+            font-family: Times;
+            text-align:left;
+            padding-left:2px;
+            padding-right:2px;
+        }
+
+        .star-rating::before {
+            content: '★★★★★';
+            background:
+                    linear-gradient(90deg, var(--star-background) 0%, var(--star-background) var(--percent), rgba(0,0,0,1) var(--percent), rgba(0,0,0,1) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            font-family: Times;
         }
     </style>
 </head>
@@ -76,12 +106,80 @@
         </section>
 
 <!--         sprint 2 extension: buyers personalised recommendations-->
-        <div sec:authorize="hasRole('buyer')">
-<!--            <h3>Recommended Listings</h3>-->
-            <!-- -->
-            <div>
+        <div class="buyerRecsDiv py-5" sec:authorize="hasRole('buyer')">
+            <h3>Recommended Listings</h3>
+
+            <div class="col">
+                <!-- not-hardcoded stuff!!! thymeleaf takes the modal attribute, dynamically displays. bootstrap deals with layout-->
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+
+                    <!-- wrapper div to put col on, so that margin around mealCards doesn't mess up bootstrap-->
+                    <div class="col" th:each="listing : ${recommendedListings}">
+                        <div class="mealCard border border-1 rounded-2" >
+
+                            <!-- onclick of each one, call getReviewById and send as attribute -->
+                            <a data-bs-toggle="modal" data-bs-target="#mealModal"
+                               th:id="${listing.id}"
+                               th:attr="
+                            data-bs-reviews=${reviews.get(listing.id)},
+                            data-bs-mealRating=${averageMealListings.get(listing.id)},
+                            data-bs-id=${listing.id},
+                            data-bs-name=${listing.name},
+                            data-bs-price=${listing.price},
+                            data-bs-description=${listing.description},
+                            data-bs-ingredients=${listing.ingredients},
+                            data-bs-cuisine=${listing.cuisineType},
+                            data-bs-dietary=${listing.dietaryType},
+                            data-bs-streetAddress=${listing.streetAddress},
+                            data-bs-cityAddress=${listing.cityAddress},
+                            data-bs-postcodeAddress=${listing.postcodeAddress},
+                            data-bs-stateAddress=${listing.stateAddress},
+                            data-bs-portions=${listing.portions},
+                            data-bs-pickupDate=${listing.pickupDate},
+                            data-bs-image=${listing.img},
+
+                            data-bs-cookFirstName=${listing.firstName},
+                            data-bs-cookId=${listing.cookId},
+                            data-bs-cookLastName=${listing.lastName},
+                            data-bs-cookBio=${listing.bio},
+                            data-bs-cookRating=${averageCookRatings.get(listing.cookId)},
+                            data-bs-cookCuisines=${listing.cuisines},
+                            data-bs-pickupTimes=${listing.pickupTimes},
+                            data-bs-dietaryPref=${listing.dietaryPreferences}
+                            "
+                            >
+
+                                <!-- image. replace w not-hardcoded stuff -->
+                                <div class="overflow-hidden ratio ratio-16x9">
+                                    <img th:src="${listing.img}" class="img-fluid object-fit-cover zoom-effect" alt="Meal listing image">
+                                </div>
+
+                                <!-- details div -->
+                                <div class="p-3">
+                                    <div class="d-flex justify-content-between">
+                                        <p class="p-0 m-0 fw-bold text-truncate" style="font-family: 'Playfair Display';" th:text="${listing.name}"></p>
+                                        <p class='tag p-1' th:text="${listing.cuisineType}"></p>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between">
+                                        <p class="label" th:text="${listing.firstName + ' ' + listing.lastName}">Unknown Chef</p>
+                                        <p class="label" th:text="'$' + ${#numbers.formatDecimal(listing.price, 1, 2)}"></p>
+                                    </div>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
 
             </div>
+
+<!--            make another couple add-ons to current page?-->
+<!--            <h3>Order Again</h3>-->
+
+            <div th:replace="~{fragments/mealModal :: mealModal}"></div>
+
 
         </div>
     </div>

@@ -28,4 +28,7 @@ public interface BuyerDashService {
 //    public Collection<OrderWithMealCook> getAllOrderDetailsByBuyerID(long buyerID);
 //    public Collection<OrderWithMealCook> getAllPastOrderDetailsByBuyerID(long buyerID);
 //    public Collection<OrderWithMealCook> getAllCurrentOrderDetailsByBuyerID(long buyerID);
+
+    OrderItem getOrderItemById(int id);
+
 }

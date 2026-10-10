@@ -1,6 +1,9 @@
 package au.edu.rmit.sept.webapp.userManagement.controllers;
 
 import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.services.ReturningUserService;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -9,6 +12,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
@@ -16,6 +20,9 @@ public class buyerProfileController {
 
     @Autowired
     private ReturningUserRepository returningUserRepository;
+
+    @Autowired
+    private ReturningUserService returningUserService;
 
     @GetMapping("/buyerProfile")
     public String home(Model model){
@@ -26,7 +33,7 @@ public class buyerProfileController {
         //gets the username or in our case the email of that user
         String email = authentication.getName();
         //use that email and pass it to a query in ur repository that will retrieve all the information of that user
-        User buyer = returningUserRepository.findUserByEmail(email);
+        User buyer = returningUserService.findByEmail(email);
         model.addAttribute("buyer", buyer);
         return "user/buyerProfile.html";
     }
@@ -36,7 +43,7 @@ public class buyerProfileController {
         //retrieving the email of the current logged in user
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
-        User buyer = returningUserRepository.findUserByEmail(email);
+        User buyer = returningUserService.findByEmail(email);
 
         boolean error = false;
 
@@ -47,7 +54,7 @@ public class buyerProfileController {
         }
 
         //checking if first name contains any digits or whitespace
-        if (user.getFirstName().matches(".*\\d.*") || user.getFirstName().matches(".*\\s.*")) {
+        else if (user.getFirstName().matches(".*\\d.*") || user.getFirstName().matches(".*\\s.*")) {
             model.addAttribute("firstNameError", "First name cannot include any digits or whitespace");
             error = true;
         }
@@ -59,7 +66,7 @@ public class buyerProfileController {
         }
 
         //checking if last name contains any digits or whitespace
-        if (user.getLastName().matches(".*\\d.*") || user.getLastName().matches(".*\\s.*")) {
+        else if (user.getLastName().matches(".*\\d.*") || user.getLastName().matches(".*\\s.*")) {
             model.addAttribute("lastNameError", "Last name cannot include any digits or whitespace");
             error = true;
         }
@@ -71,8 +78,8 @@ public class buyerProfileController {
         }
 
         //checking if phone number is all digits, number is 10 digits in length and does not include any white spaces
-        if (!user.getPhoneNum().matches(".*\\d.*") || !user.getPhoneNum().matches("\\d{10}") || user.getPhoneNum().matches(".*\\s.*")) {
-            model.addAttribute("phoneNumError", "Phone number must only include digits, must be 10 digits in length and cannot include white spaces");
+        else if (!user.getPhoneNum().matches("^(?=(?:\\D*\\d){8,10}\\D*$)[0-9 ]+$")) {
+            model.addAttribute("phoneNumError", "Enter a valid phone number (8 to 10 digits).");
             error = true;
         }
 
@@ -85,9 +92,27 @@ public class buyerProfileController {
         buyer.setLastName(user.getLastName());
         buyer.setPhoneNum(user.getPhoneNum());
 
-        returningUserRepository.updateBuyerProfile(buyer);
+        returningUserService.updateProfile(buyer);
 
         model.addAttribute("buyer", buyer);
         return "user/buyerProfile.html";
+    }
+
+    @PostMapping("buyerProfile/deactivate")
+    public String deactivateUser(HttpServletRequest request) {
+        //checks for which users have been authenticated
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        //gets the username or in our case the email of that user
+        String email = authentication.getName();
+        //use that email and pass it to a query in ur repository that will retrieve all the information of that user
+        User buyer = returningUserService.findByEmail(email);
+
+        returningUserService.deleteUser(buyer.getId());
+
+        SecurityContextHolder.clearContext();
+
+        request.getSession().invalidate();
+
+        return "redirect:/login?logout";
     }
 }

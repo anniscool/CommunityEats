@@ -54,8 +54,10 @@ if (mealModal && checkoutSidebar) {
         const cookFirstName = event.relatedTarget.getAttribute("data-bs-cookFirstName");
         const cookLastName = event.relatedTarget.getAttribute("data-bs-cookLastName");
         const cookBio = event.relatedTarget.getAttribute("data-bs-cookBio");
-        const cookCuisines = event.relatedTarget.getAttribute("data-bs-cookCuisines");
+        const cookCuisines = event.relatedTarget.getAttribute("data-bs-cookCuisines").replace(/[\["\]\\]/g, "");
         const cookRating = event.relatedTarget.getAttribute("data-bs-cookRating");
+        const cookId = event.relatedTarget.getAttribute("data-bs-cookId");
+        console.log("cook id is ", cookId);
         //console.log(listingIngredients);
 
         //get modal content
@@ -126,7 +128,7 @@ if (mealModal && checkoutSidebar) {
             displayPickup.appendChild(createDateTime);
         }
 
-            //update image
+        //update image
         const modalImage = document.getElementById("listingImage");
         modalImage.src = listingImg;
 
@@ -235,6 +237,9 @@ if (mealModal && checkoutSidebar) {
         const cookStarRating = document.getElementById("cookStarRating");
         cookStarRating.style.setProperty("--rating", cookRating);
 
+        //update cook's public profile link
+        const cookProfileLink = document.getElementById("cookProfileLink");
+        cookProfileLink.setAttribute("href", "/cookProfile/view/" + cookId);
 
     // ananya's checkout stuff ---------------------------------------------------------
 
@@ -326,6 +331,7 @@ if (mealModal && checkoutSidebar) {
         // console.log("the selected time is " + selectedTime.value);
         // console.log("the selected date is " + selectedDate.value);
 
+        // update the pickup combo selected
         pickupSelect.addEventListener("change", function () {
             // selectedTime.value = String(pickupSelect.value).split(" ").at(1);
             // selectedDate.value = String(pickupSelect.value).split(" ").at(0);
@@ -348,7 +354,15 @@ if (mealModal && checkoutSidebar) {
         //     console.log("the selected date element is updated to " + selectedDate.value);
         // })
 
+        // updates the total price each time the quantity changes
         orderQuantity.addEventListener("change", (e) => {
+
+            // validation to make sure the field cannot be submitted blank
+            console.log("order quantity value is: '" + orderQuantity.value + "'");
+            if (!orderQuantity.value) {
+                orderQuantity.value = 1;
+            }
+
             totalPrice.value = listingPrice * orderQuantity.value;
             //console.log("the total price is updated to: " + totalPrice.value);
         })

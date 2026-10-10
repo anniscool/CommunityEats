@@ -1,12 +1,14 @@
 package au.edu.rmit.sept.webapp.orderPickup.repositories;
 
-import au.edu.rmit.sept.webapp.mealListing.services.listingService;
+import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
+import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
@@ -22,7 +24,7 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     }
 
     @Autowired
-    private listingService mealService;
+    private listingRepository repo;
 
     @Autowired
     JdbcTemplate jdbcTemplate;
@@ -130,6 +132,9 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
             if (rows == 0) {
                 throw new RuntimeException("Failed to set orderID on item: " + item.getId());
             }
+
+            jdbcTemplate.update("UPDATE Listings SET portions = portions - ?" +
+                    " WHERE id = ?", item.getQuantity(), item.getListingID());
         //}
     }
 
@@ -150,7 +155,7 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
         // sort by the cookID
         // https://steelcityamir.com/blog/sort-list-of-objects-by-field-java/
         result.sort(Comparator.comparingInt(item ->
-                mealService.getCookIdByListingId(item.getListingID()).get()));
+                repo.getCookIdByListingId(item.getListingID()).get()));
 
         return result;
     }
@@ -183,6 +188,8 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
 
         List<OrderWithMealCook> results = jdbcTemplate.query(query, (rs, rowNum) -> extractOrderDetails(rs), buyerID);
 
+        List<OrderWithMealCook> removeVoidOrders = new ArrayList<>();
+
         for (OrderWithMealCook order : results) {
             // load all the order items into each order
             order.setOrderItems(getOrderItems(order.getId()));
@@ -191,7 +198,25 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
             if (!order.getOrderItems().isEmpty()) {
                 // get the pickup details of the order
                 getPickupDetails(order.getOrderItems().get(0).getListingID(), order);
+
+                // update the total to account for any changes in order items
+                query = "UPDATE Orders SET total = ? WHERE id = ?;";
+                BigDecimal total = new BigDecimal(0);
+                for (OrderItem list : order.getOrderItems()) {
+                    total = total.add(list.getSubtotal());
+                }
+                jdbcTemplate.update(query, total, order.getId());
+                order.setTotal(total.doubleValue());
+
+            } else {
+                removeVoidOrders.add(order);
             }
+        }
+
+        // clear all orders with no valid order items remaining
+        for (OrderWithMealCook order : removeVoidOrders) {
+            results.remove(order);
+            delete(order.getId());
         }
 
         return results;
@@ -202,6 +227,13 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     public void deleteOrderItem(long orderItemID) {
         String query = "DELETE FROM OrderItems WHERE id = ?;";
         jdbcTemplate.update(query, orderItemID);
+    }
+
+    @Override
+    public OrderItem getOrderItemById(int id) {
+        String selectByIdQuery = "select id, listingId, buyerId, itemName, quantity, unitPrice, prepared, datePickup, timePickup orderItems where id = ?";
+        OrderItem orderItem = jdbcTemplate.queryForObject(selectByIdQuery, BeanPropertyRowMapper.newInstance(OrderItem.class), id);
+        return orderItem;
     }
 
 }

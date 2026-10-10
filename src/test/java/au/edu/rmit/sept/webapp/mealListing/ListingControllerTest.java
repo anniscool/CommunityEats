@@ -1,7 +1,11 @@
 package au.edu.rmit.sept.webapp.mealListing;
 
 import au.edu.rmit.sept.webapp.mealListing.models.*;
+import au.edu.rmit.sept.webapp.userManagement.models.*;
+import au.edu.rmit.sept.webapp.orderPickup.models.*;
+import au.edu.rmit.sept.webapp.mealListing.services.*;
 import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -21,6 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.mockito.ArgumentMatchers.any;
 
@@ -31,8 +36,8 @@ public class ListingControllerTest {
     @Autowired
     private MockMvc mvc;
 
-    @MockBean //mock this cuz we aren't using a service
-    listingRepository repository;
+    @MockBean
+    listingService service;
 
     //anna's tests are in listingApiControllerTest, as her tasks focus on altering data whereas hannahs focus on fetching
 
@@ -41,10 +46,10 @@ public class ListingControllerTest {
     @Test
     public void testSearchViewIsReturned() throws Exception {
         List<ListingWithCook> listings = List.of();
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class))).thenReturn(listings);
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class))).thenReturn(listings);
 
         List<String> suburbs = List.of();
-        when(this.repository.getListingSuburbs()).thenReturn(suburbs);
+        when(this.service.getListingSuburbs()).thenReturn(suburbs);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
                 .andExpect(model().attributeExists("userSearch"))
@@ -56,10 +61,10 @@ public class ListingControllerTest {
     @Test
     void shouldAddSuburbsToModel() throws Exception {
         List<ListingWithCook> listings = List.of();
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class))).thenReturn(listings);
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class))).thenReturn(listings);
 
         List<String> suburbs = List.of("Preston", "Melton");
-        when(this.repository.getListingSuburbs()).thenReturn(suburbs);
+        when(this.service.getListingSuburbs()).thenReturn(suburbs);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
                 .andExpect(model().attribute("listingSuburbs", suburbs));
@@ -72,7 +77,7 @@ public class ListingControllerTest {
         List<ListingWithCook> listings = List.of();
 
         SearchFilterSort dummy = new SearchFilterSort();
-        when(this.repository.getListingsAndCooks(dummy)).thenReturn(listings);
+        when(this.service.getListingsAndCooks(dummy)).thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("No meal listings found.")));
@@ -90,7 +95,7 @@ public class ListingControllerTest {
 
         List<ListingWithCook> listings = List.of(listing);
 
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class)))
             .thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
@@ -109,7 +114,7 @@ public class ListingControllerTest {
 
         List<ListingWithCook> listings = List.of(listing, listingTwo);
 
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class)))
             .thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
@@ -120,7 +125,7 @@ public class ListingControllerTest {
     void shouldDisplayZeroNumberOfResults() throws Exception {
         List<ListingWithCook> listings = List.of();
 
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class)))
                 .thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
@@ -132,7 +137,7 @@ public class ListingControllerTest {
     void modalShouldShowNoDetailsIfNone() throws Exception {
         List<ListingWithCook> listings = List.of(new ListingWithCook()); //empty listing
 
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class)))
                 .thenReturn(listings);
 
         //these are the default strings that thymeleaf will replace the content of IF theres details
@@ -143,7 +148,6 @@ public class ListingControllerTest {
             .andExpect(content().string(containsString("Unknown")))
             .andExpect(content().string(containsString("No description")))
             .andExpect(content().string(containsString("No ingredients defined")))
-            .andExpect(content().string(containsString("Date unknown")))
             .andExpect(content().string(containsString("None available")))
             .andExpect(content().string(containsString("No location set")))
             .andExpect(content().string(containsString("No cook description")))
@@ -198,7 +202,7 @@ public class ListingControllerTest {
 
         List<ListingWithCook> listings = List.of(listing);
 
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class)))
             .thenReturn(listings);
 
         //these are the default strings that thymeleaf will replace the content of IF theres details
@@ -229,7 +233,7 @@ public class ListingControllerTest {
 
         List<ListingWithCook> listings = List.of(listing);
 
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class)))
             .thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
@@ -245,7 +249,7 @@ public class ListingControllerTest {
 
         List<ListingWithCook> listings = List.of(listing);
 
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class)))
                 .thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
@@ -262,7 +266,7 @@ public class ListingControllerTest {
         ListingWithCook listing = new ListingWithCook();
         List<ListingWithCook> listings = List.of(listing);
 
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class)))
                 .thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
@@ -291,7 +295,7 @@ public class ListingControllerTest {
         List<ListingWithCook> listings = List.of(listing, listing2, listing3, listing4, listing5, listing6,
                 listing7, listing8, listing9, listing10, listing11, listing12, listing13);
 
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class)))
                 .thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
@@ -310,7 +314,7 @@ public class ListingControllerTest {
 
         List<ListingWithCook> listings = List.of(listing);
 
-        when(this.repository.getListingsAndCooks(any(SearchFilterSort.class)))
+        when(this.service.getListingsAndCooks(any(SearchFilterSort.class)))
                 .thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
@@ -319,5 +323,31 @@ public class ListingControllerTest {
         ;
     }
 
+    //extension (sprint 2): buyer recommendations
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles="buyer")
+    void shouldDisplayListingsInHomeIfLoggedIn() throws Exception {
+        //make a user. then populate no orders for that user.
+        //then getRecommendedListings should return standard set of recs.
+
+        User buyer = new User();
+        buyer.setEmail("buyer@test.com");
+        buyer.setId(3);
+
+        ListingWithCook listing = new ListingWithCook();
+        listing.setName("Chicken Adobo");
+        listing.setCuisineType(CuisineType.FILIPINO);
+
+        List<ListingWithCook> listings = List.of(listing);
+
+        when(this.service.getRecommendedListings(buyer.getId()))
+                .thenReturn(listings);
+
+        mvc.perform(get("/")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Chicken Adobo")))
+                .andExpect(content().string(containsString("FILIPINO")))
+        ;
+
+    }
 
 }

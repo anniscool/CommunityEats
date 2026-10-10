@@ -36,7 +36,7 @@ public class User {
     private String userType;
 
     @NotBlank(message = "Phone number is required")
-    @Pattern(regexp = "^0[0-9]{9}$", message = "Enter a valid 10-digit Australian phone number.")
+    @Pattern(regexp = "^(?=(?:\\D*\\d){8,10}\\D*$)[0-9 ]+$", message = "Enter a valid phone number (8-10 digits).")
     private String phoneNum;
 
     //fields for cook profile begin here:

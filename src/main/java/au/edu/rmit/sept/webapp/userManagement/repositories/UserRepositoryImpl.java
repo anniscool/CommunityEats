@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.htmlunit.corejs.javascript.interpreterv2.instruction.Int;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -63,24 +64,40 @@ public class UserRepositoryImpl implements UserRepository {
                 User cook = super.mapRow(rs, rowNum);
 
                 String cuisinesJSON = rs.getString("cuisines");
-                ObjectMapper objectMapper = new ObjectMapper();
-                //strip quotation marks before and after []
-                cuisinesJSON = cuisinesJSON.substring(1, cuisinesJSON.length() - 1);
-                cuisinesJSON = cuisinesJSON.replace("\\", "");
-                System.out.println("cuisinesJSON " + cuisinesJSON);
+                if (cuisinesJSON != null) {
+                    ObjectMapper objectMapper = new ObjectMapper();
 
-                try {
-                    List<String> cuisinesParse = objectMapper.readValue(cuisinesJSON, new TypeReference<List<String>>() {});
-                    System.out.println("List string cuisines parse: " + cuisinesParse);
-                    cook.setCuisines(cuisinesParse);
-                } catch (JsonProcessingException e) {
-                    throw new RuntimeException(e);
+
+                    //strip quotation marks before and after []
+                    cuisinesJSON = cuisinesJSON.substring(1, cuisinesJSON.length() - 1);
+                    cuisinesJSON = cuisinesJSON.replace("\\", "");
+                    System.out.println("cuisinesJSON " + cuisinesJSON);
+
+                    try {
+                        List<String> cuisinesParse = objectMapper.readValue(cuisinesJSON, new TypeReference<List<String>>() {
+                        });
+                        System.out.println("List string cuisines parse: " + cuisinesParse);
+                        cook.setCuisines(cuisinesParse);
+                    } catch (JsonProcessingException e) {
+                        throw new RuntimeException(e);
+                    }
                 }
 
                 return cook;
             }
         }, email);
         return user;
+    }
+
+    @Override
+    public User findById(int id) {
+        String query = "select * from users where id = ?";
+
+        try {
+            return jdbcTemplate.queryForObject(query, new UserRowMapper(), id);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
     }
 
     @Override
@@ -127,13 +144,37 @@ public class UserRepositoryImpl implements UserRepository {
             user.setBio(rs.getString("bio"));
             user.setCity(rs.getString("city"));
             //user.setCuisines(rs.getString("cuisines"));
-            user.setRating(rs.getFloat("rating"));
+            //user.setRating(rs.getFloat("rating"));
+            String cuisinesJSON = rs.getString("cuisines");
+
+            if (cuisinesJSON != null && !cuisinesJSON.isBlank()) {
+                if (cuisinesJSON.startsWith("[")) {
+                    try {
+                        ObjectMapper objectMapper = new ObjectMapper();
+
+                        List<String> cuisines =
+                                objectMapper.readValue(
+                                        cuisinesJSON,
+                                        new TypeReference<List<String>>() {}
+                                );
+
+                        user.setCuisines(cuisines);
+
+                    } catch (JsonProcessingException e) {
+                        throw new RuntimeException(e);
+                    }
+                } else {
+                    user.setCuisines(List.of(cuisinesJSON));
+                }
+            }
 
             user.setStreet(rs.getString("street"));
             int postcode = rs.getInt("postcode");
             user.setPostcode(rs.wasNull() ? "" : String.valueOf(postcode));
             user.setState(rs.getString("state"));
             return user;
+
+
         }
     }
 
