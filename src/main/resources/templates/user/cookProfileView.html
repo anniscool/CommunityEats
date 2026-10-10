@@ -70,6 +70,36 @@
                     </div>
                 </div>
 
+                <!-- cook account strikes -->
+                <section class="account-strikes" th:if="${showStrikes}">
+
+                    <div>
+                        <h2>Your Account Strikes</h2>
+                        <p>Private account information — only visible to you.</p>
+
+                        <p th:if="${strikeCount == 0}">
+                            No strikes have been recorded on your account.
+                        </p>
+
+                        <p th:if="${strikeCount > 0}">
+                            You have strikes recorded on your account.
+                        </p>
+                    </div>
+
+                    <div class="account-strikes-counter">
+                        <strong th:text="${strikeCount}">0</strong>
+                        <span th:text="${strikeCount == 1 ? 'strike' : 'strikes'}">
+                            strikes
+                        </span>
+
+                        <div th:if="${strikeCount > 0}">
+                            <span class="strike-marker" th:each="i : ${#numbers.sequence(1, strikeCount > 5 ? 5 : strikeCount)}">
+                                !
+                            </span>
+                        </div>
+                    </div>
+
+                </section>
 
                 <!-- cook profile tabs -->
                 <div class="profile-tabs" role="tablist" aria-label="Cook profile sections">

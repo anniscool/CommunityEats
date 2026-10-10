@@ -130,6 +130,22 @@ public class UserRepositoryImpl implements UserRepository {
 
     }
 
+    //
+    @Override
+    public int getStrikeCountByCookId(int cookID) {
+        String sql = """
+        SELECT COALESCE(strikes, 0)
+        FROM users
+        WHERE id = ? AND userType = 'cook'
+        """;
+
+        return jdbcTemplate.query(
+                sql,
+                rs -> rs.next() ? rs.getInt(1) : 0,
+                cookID
+        );
+    }
+
     private static class UserRowMapper implements RowMapper<User> {
         @Override
         public User mapRow(ResultSet rs, int rowNum) throws SQLException {

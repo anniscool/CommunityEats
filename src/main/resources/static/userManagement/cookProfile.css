@@ -633,3 +633,47 @@ footer {
     display: block;
     border-radius: 12px 12px 0 0;
 }
+
+.account-strikes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    margin: 20px 0;
+    background: #fff5e5;
+    border: 1px solid #d9b992;
+    border-radius: 16px;
+}
+
+.account-strikes h2 {
+    color: #352217;
+    font-size: 22px;
+}
+
+.account-strikes p {
+    color: #6b4c32;
+}
+
+.account-strikes-counter {
+    background: #ffefdb;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 140px;
+    text-align: center;
+}
+
+.account-strikes-counter strong {
+    display: block;
+    font-size: 40px;
+    color: #e78027;
+}
+
+.strike-marker {
+    display: inline-block;
+    background: #e78027;
+    color: white;
+    border-radius: 50%;
+    padding: 3px 9px;
+    margin: 4px;
+}

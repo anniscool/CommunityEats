@@ -13,4 +13,6 @@ public interface UserRepository {
 
     String updateCookProfile(User user);
 
+    int getStrikeCountByCookId(int cookID);
+
 }

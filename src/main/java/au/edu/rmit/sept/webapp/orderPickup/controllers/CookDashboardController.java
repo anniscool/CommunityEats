@@ -49,8 +49,8 @@ public class CookDashboardController {
 
     // get all items belonging to an order
     @GetMapping("/{orderID}/items")
-    public ResponseEntity<List<OrderItem>> getOrderItems(@PathVariable long orderID) {
-        List<OrderItem> items = cookDashboardService.getItemsByOrderID(orderID);
+    public ResponseEntity<List<OrderItem>> getOrderItems(@PathVariable long orderID, @PathVariable int cookID) {
+        List<OrderItem> items = cookDashboardService.getItemsByOrderID(orderID, cookID);
         return ResponseEntity.ok(items);
     }
 
@@ -93,9 +93,11 @@ public class CookDashboardController {
 
     // put an individual order item as prepared/not prepared
     @PutMapping("/{orderID}/items/{orderItemID}/prepared")
-    public ResponseEntity<Void> updateItemPrepared(@PathVariable long orderID, @PathVariable long orderItemID,
+    public ResponseEntity<Void> updateItemPrepared(@PathVariable long orderID,
+                                                   @PathVariable long orderItemID,
+                                                   @RequestParam int cookID,
                                                    @RequestParam boolean prepared) {
-        boolean updated = cookDashboardService.updateItemPrepared(orderItemID, orderID, prepared);
+        boolean updated = cookDashboardService.updateItemPrepared(orderItemID, orderID, cookID, prepared);
 
         if (!updated) {
             return ResponseEntity.notFound().build();

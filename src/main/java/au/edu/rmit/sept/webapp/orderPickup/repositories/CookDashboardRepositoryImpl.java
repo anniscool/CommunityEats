@@ -27,7 +27,12 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
     public List<Order> findActiveOrdersByCookID(int cookID) {
 
         String sql = """
-            SELECT o.*,
+                SELECT o.*,
+                TRIM(CONCAT(
+                    COALESCE(u.firstName, ''),
+                    ' ',
+                    COALESCE(u.lastName, '')
+                )) AS customerName,
                    COALESCE(
                        (
                            SELECT SUM(oi2.quantity)
@@ -39,6 +44,7 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
                        0
                    ) AS totalQuantity
             FROM Orders o
+            LEFT JOIN Users u ON u.id = o.buyerID
             WHERE EXISTS (
                 SELECT 1
                 FROM OrderItems oi
@@ -50,7 +56,18 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
             ORDER BY o.pickupDate ASC, o.pickupTime ASC;
             """;
 
-        return jdbcTemplate.query(sql, (rs, rowNum) -> mapOrder(rs), cookID, cookID);
+
+        return jdbcTemplate.query(
+                sql,
+                (rs, rowNum) -> {
+                    Order order = mapOrder(rs);
+                    order.setCustomerName(rs.getString("customerName"));
+                    return order;
+                },
+                cookID,
+                cookID
+        );
+
     }
 
     @Override
@@ -58,6 +75,11 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
 
         String sql = """
             SELECT o.*,
+                TRIM(CONCAT(
+                    COALESCE(u.firstName, ''),
+                    ' ',
+                    COALESCE(u.lastName, '')
+                )) AS customerName,
                    COALESCE(
                        (
                            SELECT SUM(oi2.quantity)
@@ -69,6 +91,7 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
                        0
                    ) AS totalQuantity
             FROM Orders o
+            LEFT JOIN Users u ON u.id = o.buyerID
             WHERE EXISTS (
                 SELECT 1
                 FROM OrderItems oi
@@ -80,7 +103,19 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
             ORDER BY o.pickupDate ASC, o.pickupTime ASC;
             """;
 
-        return jdbcTemplate.query(sql, (rs, rowNum) -> mapOrder(rs), cookID, cookID, status.getDatabaseValue());
+
+        return jdbcTemplate.query(
+                sql,
+                (rs, rowNum) -> {
+                    Order order = mapOrder(rs);
+                    order.setCustomerName(rs.getString("customerName"));
+                    return order;
+                },
+                cookID,
+                cookID,
+                status.getDatabaseValue()
+        );
+
     }
 
     @Override
@@ -105,16 +140,19 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
     }
 
     @Override
-    public List<OrderItem> findItemsByOrderID(long orderID) {
+    public List<OrderItem> findItemsByOrderID(long orderID, int cookID) {
 
         String sql = """
-                SELECT *
-                FROM OrderItems
-                WHERE orderID = ?
-                ORDER BY id ASC;
-                """;
+        SELECT oi.*
+        FROM OrderItems oi
+        JOIN Listings l ON oi.listingID = l.id
+        WHERE oi.orderID = ?
+          AND l.cookID = ?
+        ORDER BY oi.id ASC;
+        """;
 
-        return jdbcTemplate.query(sql, (rs, rowNum) -> mapOrderItem(rs), orderID);
+        return jdbcTemplate.query(sql,
+                (rs, rowNum) -> mapOrderItem(rs), orderID, cookID);
     }
 
     @Override
@@ -133,8 +171,7 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
               AND o.cookStatus NOT IN ('pickedUp', 'cancelled');
             """;
 
-        Long count = jdbcTemplate.queryForObject(sql, Long.class, cookID);
-        return count != null ? count : 0;
+        return jdbcTemplate.queryForObject(sql, Long.class, cookID);
     }
 
     @Override
@@ -153,8 +190,7 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
               AND o.cookStatus = ?;
             """;
 
-        Long count = jdbcTemplate.queryForObject(sql, Long.class, cookID, status.getDatabaseValue());
-        return count != null ? count : 0;
+        return jdbcTemplate.queryForObject(sql, Long.class, cookID, status.getDatabaseValue());
     }
 
     @Override
@@ -198,16 +234,21 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
     }
 
     @Override
-    public int updateItemPrepared(long orderItemID, long orderID, boolean prepared) {
+    public int updateItemPrepared(long orderItemID, long orderID, int cookID, boolean prepared) {
 
         String sql = """
-                UPDATE OrderItems
-                SET prepared = ?
-                WHERE id = ?
-                  AND orderID = ?;
-                """;
+        UPDATE OrderItems
+        SET prepared = ?
+        WHERE id = ?
+          AND orderID = ?
+          AND listingID IN (
+              SELECT id
+              FROM Listings
+              WHERE cookID = ?
+          );
+        """;
 
-        return jdbcTemplate.update(sql, prepared, orderItemID, orderID);
+        return jdbcTemplate.update(sql, prepared, orderItemID, orderID, cookID);
     }
 
     @Override
@@ -261,6 +302,11 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
 
         String sql = """
             SELECT o.*,
+                TRIM(CONCAT(
+                    COALESCE(u.firstName, ''),
+                    ' ',
+                    COALESCE(u.lastName, '')
+                )) AS customerName,
                    COALESCE(
                        (
                            SELECT SUM(oi2.quantity)
@@ -273,6 +319,7 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
                        0
                    ) AS totalQuantity
             FROM Orders o
+            LEFT JOIN Users u ON u.id = o.buyerID
             WHERE EXISTS (
                 SELECT 1
                 FROM OrderItems oi
@@ -286,13 +333,28 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
             LIMIT 10;
             """;
 
-        return jdbcTemplate.query(sql, (rs, rowNum) -> mapOrder(rs), cookID, cookID);
+        return jdbcTemplate.query(
+                sql,
+                (rs, rowNum) -> {
+                    Order order = mapOrder(rs);
+                    order.setCustomerName(rs.getString("customerName"));
+                    return order;
+                },
+                cookID,
+                cookID
+        );
+
     }
 
     @Override
     public List<Order> fetchPickedUpOrdersByOrderID(long cookID) {
         String sql = """
                 SELECT o.*,
+                TRIM(CONCAT(
+                    COALESCE(u.firstName, ''),
+                    ' ',
+                    COALESCE(u.lastName, '')
+                )) AS customerName,
                    COALESCE(
                        (
                            SELECT SUM(oi2.quantity)
@@ -304,7 +366,8 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
                        ),
                        0
                    ) AS totalQuantity
-            FROM Orders o
+                FROM Orders o
+                LEFT JOIN Users u ON u.id = o.buyerID
             WHERE EXISTS (
                 SELECT 1
                 FROM OrderItems oi
@@ -317,7 +380,16 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
             ORDER BY COALESCE(o.completedAt, o.timePlaced) DESC;
             """;
 
-        return jdbcTemplate.query(sql, (rs, rowNum) -> mapOrder(rs), cookID);
+        return jdbcTemplate.query(
+                sql,
+                (rs, rowNum) -> {
+                    Order order = mapOrder(rs);
+                    order.setCustomerName(rs.getString("customerName"));
+                    return order;
+                },
+                cookID,
+                cookID
+        );
     }
 
     // helper functions!!

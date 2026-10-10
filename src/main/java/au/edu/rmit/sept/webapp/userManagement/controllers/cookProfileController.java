@@ -62,6 +62,26 @@ public class cookProfileController {
 
         User cook = userRepository.findById(cookID);
 
+        // gatekeeps the strikes for cook's view only (the owner of the profile)
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        boolean showStrikes = cook != null
+                && authentication != null
+                && authentication.isAuthenticated()
+                && !"anonymousUser".equals(authentication.getName())
+                && cook.getEmail() != null
+                && cook.getEmail().equalsIgnoreCase(authentication.getName());
+
+        model.addAttribute("showStrikes", showStrikes);
+
+        if (showStrikes) {
+            model.addAttribute(
+                    "strikeCount",
+                    userRepository.getStrikeCountByCookId(cookID)
+            );
+        }
+
         if (cook == null) {
             return "redirect:/search";
         }

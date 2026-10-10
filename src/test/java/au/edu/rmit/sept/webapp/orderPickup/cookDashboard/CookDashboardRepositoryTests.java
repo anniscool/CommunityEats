@@ -97,7 +97,7 @@ class CookDashboardRepositoryTests {
 
     @Test
     void findItemsByOrderIDShouldReturnItems() {
-        List<OrderItem> items = repo.findItemsByOrderID(1003L);
+        List<OrderItem> items = repo.findItemsByOrderID(1003L, 1);
 
         assertNotNull(items);
         assertEquals(1, items.size());
@@ -105,7 +105,7 @@ class CookDashboardRepositoryTests {
 
     @Test
     void findItemsByInvalidOrderIDShouldReturnEmptyList() {
-        List<OrderItem> items = repo.findItemsByOrderID(99999L);
+        List<OrderItem> items = repo.findItemsByOrderID(99999L, 2);
 
         assertNotNull(items);
         assertTrue(items.isEmpty());
@@ -172,16 +172,16 @@ class CookDashboardRepositoryTests {
 
     @Test
     void updateItemPreparedShouldUpdateItem() {
-        List<OrderItem> items = repo.findItemsByOrderID(1003L);
+        List<OrderItem> items = repo.findItemsByOrderID(1003L, 1);
 
         assertFalse(items.isEmpty());
 
         OrderItem item = items.get(0);
-        int updated = repo.updateItemPrepared(item.getId(), 1003L, true);
+        int updated = repo.updateItemPrepared(item.getId(), 1003L, 1, true);
 
         assertEquals(1, updated);
 
-        List<OrderItem> updatedItems = repo.findItemsByOrderID(1003L);
+        List<OrderItem> updatedItems = repo.findItemsByOrderID(1003L, 1);
         OrderItem updatedItem = updatedItems.stream()
                 .filter(i -> i.getId() == item.getId())
                 .findFirst()
@@ -193,7 +193,7 @@ class CookDashboardRepositoryTests {
 
     @Test
     void updateItemPreparedShouldReturnZeroForInvalidItem() {
-        int updated = repo.updateItemPrepared(99999L, 1003L, true);
+        int updated = repo.updateItemPrepared(99999L, 1003L, 2,true);
 
         assertEquals(0, updated);
     }
