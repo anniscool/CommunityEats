@@ -4,6 +4,7 @@ import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserReposito
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 import au.edu.rmit.sept.webapp.mealListing.models.*;
+import au.edu.rmit.sept.webapp.userManagement.services.ReturningUserService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -55,17 +56,16 @@ public class listingRepositoryImpl implements listingRepository {
     private UserRepository userRepository;
 
     @Autowired
-    private ReturningUserRepository userRepo;
+    private ReturningUserService userService;
 
     @Override
     public int addListing(Listing listing) throws JsonProcessingException {
-        String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryPreferences, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, cookId) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         //retrieve userid
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
-        User cook = userRepo.findUserByEmail(email);
-        //System.out.println("cookid: " + cook.getId());
-
+        User cook = userService.findByEmail(email);
+        System.out.println("cookid: " + cook.getId());
+        String insertQuery = "insert into listings(name, description, img, cuisineType, dietaryPreferences, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, cookId) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         ObjectMapper objectMapper = new ObjectMapper();
         String jsonPickupTime = objectMapper.writeValueAsString(listing.getPickupTimes());
         System.out.println("JSON pick up time update: " + jsonPickupTime);
