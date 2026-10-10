@@ -18,6 +18,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const listingIngredients = event.relatedTarget.getAttribute('data-bs-ingredients');
 
     const listingStreetAddress = event.relatedTarget.getAttribute('data-bs-streetAddress');
+    console.log(listingStreetAddress);
     const listingCityAddress = event.relatedTarget.getAttribute('data-bs-cityAddress');
     const listingPostcodeAddress = event.relatedTarget.getAttribute('data-bs-postcodeAddress');
     const listingStateAddress = event.relatedTarget.getAttribute('data-bs-stateAddress');
@@ -25,7 +26,10 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
 
     const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
+    console.log(listingPickupDate);
     const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
+    console.log(listingPickupTimes);
+    console.log("the type of the pickup times is: " + typeof listingPickupTimes);
 
     //get modal content
     const modalId = cookMealModal.querySelector('.id');
@@ -50,28 +54,30 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
 
     //parsing pickup time and date to string
     const parsePickupTime = JSON.parse(listingPickupTimes);
+    console.log("after json parse: " + parsePickupTime);
+    console.log("type after parse: " + typeof parsePickupTime);
 
-    const parsePickupTimeCharCode = String.fromCharCode(...parsePickupTime);
-    let parseTime = JSON.parse(parsePickupTimeCharCode);
-    parseTime = parseTime.slice(1, -1);
-    parseTime = parseTime.replace(/"/g, "");
+    // const parsePickupTimeCharCode = String.fromCharCode(...parsePickupTime);
+    // let parseTime = JSON.parse(parsePickupTimeCharCode);
+    // parseTime = parseTime.slice(1, -1);
+    // parseTime = parseTime.replace(/"/g, "");
 
-    let timeList = parseTime.split(", ");
+    let timeList = parsePickupTime.toString().split(", ");
     console.log("final parse: " + timeList);
 
     //parse pickup dates
     const parsePickupDate = JSON.parse(listingPickupDate);
-    const parsePickupDateCharCode = String.fromCharCode(...parsePickupDate);
+    // const parsePickupDateCharCode = String.fromCharCode(...parsePickupDate);
 
     //array
-    let parseDate = parsePickupDateCharCode.replace(/\[/g, "");
-    parseDate = parseDate.replace(/]/g, "");
-    parseDate = parseDate.replace(/"/g, "");
-    parseDate = parseDate.replace(/ /g, "");
-    //rid of all backslashes
-    parseDate = parseDate.replace(/\\/g, "");
+    // let parseDate = parsePickupDateCharCode.replace(/\[/g, "");
+    // parseDate = parseDate.replace(/]/g, "");
+    // parseDate = parseDate.replace(/"/g, "");
+    // parseDate = parseDate.replace(/ /g, "");
+    // //rid of all backslashes
+    // parseDate = parseDate.replace(/\\/g, "");
 
-    let dateList = parseDate.split(",");
+    let dateList = parsePickupDate.toString().split(", ");
     console.log("pickup date list:" + dateList);
 
 
@@ -166,7 +172,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const dateInput = document.getElementById("pickupDateInput");
     const timeInput = document.getElementById("pickupTimeInput");
 
-    //retrict min date, if the month is over 2 digits then dont add 0, otherwise add it
+    //restrict min date, if the month is over 2 digits then don't add 0, otherwise add it
     //as months start at 0, we have to add a +1
     const currMonth = parseInt(new Date().getMonth() + 1);
     if (currMonth > 9){
