@@ -1,6 +1,5 @@
 package au.edu.rmit.sept.webapp.orderPickup.repositories;
 
-import au.edu.rmit.sept.webapp.mealListing.models.Listing;
 import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,8 +11,6 @@ import javax.sql.DataSource;
 import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Time;
-import java.time.LocalTime;
 import java.util.*;
 
 @Repository
@@ -191,6 +188,8 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
 
         List<OrderWithMealCook> results = jdbcTemplate.query(query, (rs, rowNum) -> extractOrderDetails(rs), buyerID);
 
+        List<OrderWithMealCook> removeVoidOrders = new ArrayList<>();
+
         for (OrderWithMealCook order : results) {
             // load all the order items into each order
             order.setOrderItems(getOrderItems(order.getId()));
@@ -199,8 +198,27 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
             if (!order.getOrderItems().isEmpty()) {
                 // get the pickup details of the order
                 getPickupDetails(order.getOrderItems().get(0).getListingID(), order);
+
+                // update the total to account for any changes in order items
+                query = "UPDATE Orders SET total = ? WHERE id = ?;";
+                BigDecimal total = new BigDecimal(0);
+                for (OrderItem list : order.getOrderItems()) {
+                    total = total.add(list.getSubtotal());
+                }
+                jdbcTemplate.update(query, total, order.getId());
+                order.setTotal(total.doubleValue());
+
+            } else {
+                removeVoidOrders.add(order);
             }
         }
+
+        // clear all orders with no valid order items remaining
+        for (OrderWithMealCook order : removeVoidOrders) {
+            results.remove(order);
+            delete(order.getId());
+        }
+
         return results;
     }
 

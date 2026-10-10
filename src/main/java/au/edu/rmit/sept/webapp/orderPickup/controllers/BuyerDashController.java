@@ -16,6 +16,7 @@ import java.math.BigDecimal;
 import java.sql.Time;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.sql.Date;
@@ -81,29 +82,45 @@ public class BuyerDashController {
         Collection<OrderItem> cartItems = this.service.getCartItems(buyer.getId());
 
         // check whether each order item is valid
-        // TODO: else pop
+        // else, remove them after checking all
+        ArrayList<Long> removeItems = new ArrayList<>();
+
         for (OrderItem orderItem : cartItems) {
+            System.out.println("i'm trying to get the meal listing of id: " + orderItem.getListingID());
             Listing curr = mealService.getListingById(orderItem.getListingID());
 
-            //curr.setPortions(0);
+            // orderItem.setDatePickup(Date.from(LocalDate.now().minusMonths(1).atStartOfDay(ZoneId.systemDefault()).toInstant()));
 
             if (curr == null) {
-                model.addAttribute("error", "Meal Listing cannot be found.");
+                removeItems.add(orderItem.getId());
+                continue;
+                //model.addAttribute("error", "Meal Listing cannot be found.");
                 //return new ModelAndView("redirect:/buyerDashboard/checkout");
             }
 
             if (curr.getPortions() < orderItem.getQuantity()) {
-                model.addAttribute("error", "Quantity exceeds portions available on one or more items. These items have been removed.");
+                removeItems.add(orderItem.getId());
+                continue;
+                //model.addAttribute("error", "Quantity exceeds portions available on one or more items. These items have been removed.");
                 //return new ModelAndView("redirect:/buyerDashboard/checkout");
             }
 
-//            for (String date : curr.getPickupDate()) {
-//                if (Date.valueOf(date).before(new java.util.Date())) {
-//                    model.addAttribute("error", "Pickup is now unavailable for this item");
-//                return new ModelAndView("orderPickup/checkout.html");
-//                }
-//            }
+            // if the pickup date is before the current date
+            if (orderItem.getDatePickup().before(new java.util.Date())) {
+                removeItems.add(orderItem.getId());
+                continue;
+                //model.addAttribute("error", "Pickup is now unavailable for this item");
+                //return new ModelAndView("orderPickup/checkout.html");
+            }
         }
+
+        // remove all the invalid items
+        for (Long id : removeItems) {
+            this.service.removeFromCart(id.longValue());
+        }
+
+        // get the updated cart
+        cartItems = this.service.getCartItems(buyer.getId());
 
         System.out.println("printing cart items now: ");
         for (OrderItem orderItem : cartItems) {
@@ -287,6 +304,7 @@ public class BuyerDashController {
     }
 
 
+    // get the total price of the order
     private BigDecimal getTotalInCart(Collection<OrderItem> list) {
         BigDecimal totalPrice = new BigDecimal("0");
         for (OrderItem orderItem : list) {
@@ -295,6 +313,7 @@ public class BuyerDashController {
         return totalPrice;
     }
 
+    // get the total number of items to be prepared by the cook
     private int getQuantity(Collection<OrderItem> list) {
         int quantity = 0;
         for (OrderItem orderItem : list) {
@@ -303,14 +322,14 @@ public class BuyerDashController {
         return quantity;
     }
 
+    // find the latest date and time pickup combination
     private void setPickup(Order order, Collection<OrderItem> list) {
         LocalDate latestDate = LocalDate.now();
         LocalTime latestTime = LocalTime.now();
 
         List<OrderItem> items = new ArrayList<OrderItem>(list);
 
-        for (int i = 0; i < items.size(); ++i) {
-            OrderItem item = items.get(i);
+        for (OrderItem item : items) {
             LocalDate currDate = LocalDate.parse(item.getDatePickup().toString());
 //            LocalDate currDate = item.getDatePickup().toInstant()
 //                            .atZone(ZoneId.systemDefault()).toLocalDate();
