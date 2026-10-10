@@ -8,7 +8,6 @@ a concise guide covering:
 ```bash
 mvn clean spring-boot:run     # run the application
 ```
-Alternatively, run via play button. Access on: http://localhost:8080/
 You can access the H2 Database at: http://localhost:8080/h2-console
 
 ## All features & how to use them
