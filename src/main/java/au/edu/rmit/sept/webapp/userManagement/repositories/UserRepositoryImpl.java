@@ -64,7 +64,8 @@ public class UserRepositoryImpl implements UserRepository {
                 User cook = super.mapRow(rs, rowNum);
 
                 String cuisinesJSON = rs.getString("cuisines");
-                if (cuisinesJSON != null) {
+                String nullString = "\"" + null + "\"";
+                if (cuisinesJSON != null && !cuisinesJSON.equals(nullString)) {
                     ObjectMapper objectMapper = new ObjectMapper();
 
 
