@@ -351,6 +351,7 @@ public class BuyerDashController {
 
         // only the buyer who has ordered it, or an admin should be able to delete this
         if (item.get().getBuyerID() != buyer.getId() && !buyer.getUserType().equals("admin")) {
+            System.out.println("you are either a cook or an unauthorized buyer");
             return new ModelAndView("redirect:/");
         }
 
