@@ -26,39 +26,58 @@ if (mealModal && checkoutSidebar) {
         }
 
         const listingName = event.relatedTarget.getAttribute('data-bs-name');
+        console.log("listing name: " + listingName);
         const listingPrice = parseFloat(event.relatedTarget.getAttribute('data-bs-price'));
+        console.log("listing price: " + listingPrice);
         const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
+        console.log("listing cuisine: " + listingCuisine);
         const listingDescription = event.relatedTarget.getAttribute('data-bs-description');
+        console.log("listing description: " + listingDescription);
 
         //get listingDietary as an array. first remove json brackets at start and end. then split
         let listingDietary = event.relatedTarget.getAttribute('data-bs-dietary').slice(1, -1);
         listingDietary = listingDietary.split(',');
+        console.log("listing dietary: " + listingDietary);
 
         let listingDietaryPref = event.relatedTarget.getAttribute('data-bs-dietaryPref').slice(1, -1);
         listingDietaryPref = listingDietaryPref.split(',');
+        console.log("listing dietary: " + listingDietaryPref);
 
         const listingIngredients = event.relatedTarget.getAttribute('data-bs-ingredients');
+        console.log("listing ingredients: " + listingIngredients);
         const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
+        console.log("listing portions: " + listingPortions);
         const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
-
-        console.log("here are the dates: " + listingPickupDate);
+        console.log("listing pickupDate: " + listingPickupDate);
 
         const listingImg = event.relatedTarget.getAttribute("data-bs-image");
+        console.log("listing img: " + listingImg);
         const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
+        console.log("listing pickupTimes: " + listingPickupTimes);
         const listingMealRating = event.relatedTarget.getAttribute("data-bs-mealRating");
+        console.log("listing meal: " + listingMealRating);
 
         //address stuff
         const listingStreetAddress = event.relatedTarget.getAttribute("data-bs-streetAddress");
+        console.log("listing streetAddress: " + listingStreetAddress);
         const listingCityAddress = event.relatedTarget.getAttribute("data-bs-cityAddress");
+        console.log("listing city: " + listingCityAddress);
         const listingStateAddress = event.relatedTarget.getAttribute("data-bs-stateAddress");
+        console.log("listing state: " + listingStateAddress);
         const listingPostcodeAddress = event.relatedTarget.getAttribute("data-bs-postcodeAddress");
+        console.log("listing postcode: " + listingPostcodeAddress);
 
         //cook information
         const cookFirstName = event.relatedTarget.getAttribute("data-bs-cookFirstName");
+        console.log("cookFirstName: " + cookFirstName);
         const cookLastName = event.relatedTarget.getAttribute("data-bs-cookLastName");
-        const cookBio = event.relatedTarget.getAttribute("data-bs-cookBio");
-        const cookCuisines = event.relatedTarget.getAttribute("data-bs-cookCuisines").replace(/[\["\]\\]/g, "");
-        const cookRating = event.relatedTarget.getAttribute("data-bs-cookRating");
+        console.log("cookLastName: " + cookLastName);
+        const cookBio = event.relatedTarget.getAttribute("data-bs-cookBio") == null ? "No bio provided" : event.relatedTarget.getAttribute("data-bs-cookBio");
+        console.log("the bio is: " + cookBio);
+        const cookCuisines = event.relatedTarget.getAttribute("data-bs-cookCuisines") == null ? "" : event.relatedTarget.getAttribute("data-bs-cookCuisines").replace(/[\["\]\\]/g, "");
+        console.log("cookCuisines: " + cookCuisines);
+        const cookRating = event.relatedTarget.getAttribute("data-bs-cookRating") === -1 ? 0 : event.relatedTarget.getAttribute("data-bs-cookRating");
+        console.log("cookRating: " + cookRating);
         const cookId = event.relatedTarget.getAttribute("data-bs-cookId");
         console.log("cook id is ", cookId);
         //console.log(listingIngredients);
