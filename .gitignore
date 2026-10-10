@@ -37,3 +37,5 @@ build/
 .vscode/
 
 .env*
+
+src/main/resources/static/images/mealListingImages
