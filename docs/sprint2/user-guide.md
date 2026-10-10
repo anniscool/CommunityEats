@@ -98,6 +98,21 @@ To delete a cook profile:
 
 
 ## Reviews and Ratings
+### Delete Rating
+1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
+2. You should land on the Buyer Dashboard page.
+3. Click on the 'My Reviews' tab.
+4. Find your desired review to delete and press the 'Delete Rating button'.
+5. In the popup, again press the 'Delete Rating' button.
+6. The rating should disappear, provided it was posted within the past week.
+
+### Delete Review
+1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
+2. You should land on the Buyer Dashboard page.
+3. Click on the 'My Reviews' tab.
+4. Find your desired review to delete and press the 'Delete Review button'.
+5. In the popup, again press the 'Delete Review' button.
+6. The rating should disappear, provided it was posted within the past week.
 
 
 ## Admin Tools
