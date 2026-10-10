@@ -11,6 +11,7 @@
     <script th:src="@{/js/deleteModal.js}" defer></script>
 
     <title>CommunityEats | Cook Listings</title>
+
 </head>
 <body>
 
@@ -80,6 +81,7 @@
                                     data-bs-ingredients=${listing.ingredients},
                                     data-bs-cuisine=${listing.cuisineType},
                                     data-bs-dietary=${listing.dietaryType},
+                                    data-bs-dietaryPreference=${listing.dietaryPreferences},
                                     data-bs-streetAddress=${listing.streetAddress},
                                     data-bs-cityAddress=${listing.cityAddress},
                                     data-bs-stateAddress=${listing.stateAddress},
@@ -98,6 +100,7 @@
                                     data-bs-description=${listing.description},
                                     data-bs-ingredients=${listing.ingredients},
                                     data-bs-cuisine=${listing.cuisineType},
+                                    data-bs-dietaryPreference=${listing.dietaryPreferences},
                                     data-bs-dietary=${listing.dietaryType},
                                     data-bs-streetAddress=${listing.streetAddress},
                                     data-bs-cityAddress=${listing.cityAddress},
@@ -116,7 +119,6 @@
                             <div class="d-flex justify-content-between">
                                 <p class="label"></p>
                                 <p class="label" th:text="${listing.price}"></p>
-                                <p class="label" th:text="${listing.cookId}"></p>
 
                             </div>
                         </div>

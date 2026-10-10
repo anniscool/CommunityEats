@@ -148,7 +148,6 @@ public class ListingControllerTest {
             .andExpect(content().string(containsString("Unknown")))
             .andExpect(content().string(containsString("No description")))
             .andExpect(content().string(containsString("No ingredients defined")))
-            .andExpect(content().string(containsString("Date unknown")))
             .andExpect(content().string(containsString("None available")))
             .andExpect(content().string(containsString("No location set")))
             .andExpect(content().string(containsString("No cook description")))

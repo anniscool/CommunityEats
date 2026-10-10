@@ -11,4 +11,6 @@ public interface ReturningUserService {
 
     ReturningUser findExistingByEmail(String email);
 
+    int deleteUser(int id);
+
 }
