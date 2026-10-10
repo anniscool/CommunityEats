@@ -4,6 +4,8 @@ import au.edu.rmit.sept.webapp.mealListing.models.Listing;
 import au.edu.rmit.sept.webapp.mealListing.services.listingService;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
+import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
+import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -41,6 +43,9 @@ public class BuyerDashController {
     private listingService mealService;
 
     @Autowired
+    private ReviewRatingService reviewService;
+
+    @Autowired
     public BuyerDashController(BuyerDashService service) {
         this.service = service;
     }
@@ -60,10 +65,12 @@ public class BuyerDashController {
 
         Collection<OrderWithMealCook> orders = service.getOrderDetails(buyer.getId(), true);
         Collection<OrderWithMealCook> pastOrders = service.getOrderDetails(buyer.getId(), false);
+        Collection<ReviewRating> reviews = reviewService.getReviewRatingByBuyerId(buyer.getId());
 
         model.addAttribute("orders", orders);
         model.addAttribute("buyer", buyer);
         model.addAttribute("pastOrders", pastOrders);
+        model.addAttribute("buyerReviews", reviews);
 
         return new ModelAndView("orderPickup/buyerDashboard.html");
     }
