@@ -48,8 +48,8 @@
                 <li th:each="item : ${orderItems}" class="list-group-item">
                     <div class="hstack justify-content-between">
                         <p><span th:text="${item.quantity} + ' x ' + ${item.itemName}">2 x Jerk Chicken Plate</span></p>
-                        <p th:text="${item.quantity} + ' x $' + ${item.unitPrice}">2</p>
-                        <p th:text="'$' + ${item.getSubtotal()}">$20.00</p>
+                        <p th:text="${item.quantity} + ' x $' + ${#numbers.formatDecimal(item.unitPrice, 1, 2)}">2</p>
+                        <p th:text="'$' + ${#numbers.formatDecimal(item.getSubtotal(), 1, 2)}">$20.00</p>
                         <form th:action="@{/buyerDashboard/cart/delete/{id}(id=${item.id})}" method="post">
                             <button type="submit" class="bg-danger-subtle">Remove</button>
                         </form>
@@ -59,7 +59,7 @@
         </div>
 
         <div class="hstack gap-5 ms-auto">
-            <h5 th:text="'Total: $' + ${totalPrice}">Total: $0.00</h5>
+            <h5 th:text="'Total: $' + ${#numbers.formatDecimal(totalPrice, 1, 2)}">Total: $0.00</h5>
             <form th:action="@{/buyerDashboard/order/new}" method="post">
                 <button type="submit" class="bg-success-subtle">Checkout All Items</button>
             </form>

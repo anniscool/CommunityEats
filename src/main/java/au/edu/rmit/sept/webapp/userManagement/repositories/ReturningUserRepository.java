@@ -11,4 +11,6 @@ public interface ReturningUserRepository {
 
     ReturningUser findExistingUserByEmail(String email);
 
+    int deactivateUser(int id);
+
 }

@@ -15,7 +15,6 @@ Group-P6-07
 ```bash
 mvn clean spring-boot:run     # run the application
 ```
-Alternatively, run via play button. Access on: http://localhost:8080/
 
 ## Records
 * Github repository: https://github.com/rmit-cosc2299/sept-2026-group-project-hannahhpham 

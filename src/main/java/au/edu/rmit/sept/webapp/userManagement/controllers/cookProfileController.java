@@ -60,7 +60,7 @@ public class cookProfileController {
     @GetMapping("/cookProfile/view/{cookID}")
     public String viewCookProfile(@PathVariable int cookID, Model model) {
 
-        User cook = userRepository.findById(cookID);
+        User cook = userService.findUserById(cookID);
 
         // gatekeeps the strikes for cook's view only (the owner of the profile)
         Authentication authentication =
@@ -139,8 +139,8 @@ public class cookProfileController {
         if (formCook.getPhoneNum() == null || formCook.getPhoneNum().isBlank()) {
             model.addAttribute("phoneNumError", "Phone number is required.");
             hasError = true;
-        } else if (!formCook.getPhoneNum().matches("^0[0-9]{9}$")) {
-            model.addAttribute("phoneNumError", "Enter a valid 10-digit Australian phone number.");
+        } else if (!formCook.getPhoneNum().matches("^(?=(?:\\D*\\d){8,10}\\D*$)[0-9 ]+$")) {
+            model.addAttribute("phoneNumError", "Enter a valid phone number (8 to 10 digits).");
             hasError = true;
         }
 

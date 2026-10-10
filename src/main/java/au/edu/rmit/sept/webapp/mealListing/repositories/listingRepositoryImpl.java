@@ -108,7 +108,7 @@ public class listingRepositoryImpl implements listingRepository {
     public List<Listing> getAllListings() {
         //hannah tbd: apply filtering and sorting logic her
 
-        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, dateReleased from listings";
+        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryPreferences, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, dateReleased from listings";
         //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
         List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class){
             @Override
@@ -277,7 +277,7 @@ public class listingRepositoryImpl implements listingRepository {
 
     @Override
     public Listing getListingById(int id) {
-        String selectByIdQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, dateReleased from listings where id = ?";
+        String selectByIdQuery = "select id, name, description, img, cuisineType, dietaryPreferences, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, dateReleased from listings where id = ?";
         Listing listing = jdbcTemplate.queryForObject(selectByIdQuery, BeanPropertyRowMapper.newInstance(Listing.class), id);
         System.out.println("individual listing:" + listing.getIngredients());
         return listing;
@@ -293,7 +293,7 @@ public class listingRepositoryImpl implements listingRepository {
         String jsonPickupDate = objectMapper.writeValueAsString(listing.getPickupDate());
         System.out.println("JSON pick up date update: " + jsonPickupDate);
 
-        String updateQuery = "update listings set name = ?, description = ?, img = ?, cuisineType = ?, dietaryType = ?, ingredients = ?, price = ?, portions = ?,  streetAddress = ?, cityAddress = ?, stateAddress = ?, postcodeAddress = ?, pickupDate = ?, pickupTimes=? where id = ?";
+        String updateQuery = "update listings set name = ?, description = ?, img = ?, cuisineType = ?, dietaryPreferences = ?, dietaryType = ?, ingredients = ?, price = ?, portions = ?,  streetAddress = ?, cityAddress = ?, stateAddress = ?, postcodeAddress = ?, pickupDate = ?, pickupTimes=? where id = ?";
             try {
                 String jsonIngredients = objectMapper.writeValueAsString(listing.getIngredients());
                 //System.out.println("JSON ingredients: " + jsonIngredients);
@@ -301,7 +301,9 @@ public class listingRepositoryImpl implements listingRepository {
                 String jsonDietaryType = objectMapper.writeValueAsString(listing.getDietaryType());
                 //System.out.println("JSON dietary type:" + jsonDietaryType);
 
-                jdbcTemplate.update(updateQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), jsonPickupDate, jsonPickupTime, listing.getId());
+                String jsonDietaryPreference = objectMapper.writeValueAsString(listing.getDietaryPreferences());
+
+                jdbcTemplate.update(updateQuery,listing.getName(),listing.getDescription(), listing.getImg(), listing.getCuisineType().name(), jsonDietaryPreference, jsonDietaryType, jsonIngredients, listing.getPrice(), listing.getPortions(), listing.getStreetAddress(), listing.getCityAddress(), listing.getStateAddress(), listing.getPostcodeAddress(), jsonPickupDate, jsonPickupTime, listing.getId());
 
             } catch (JsonProcessingException e) {
                 throw new RuntimeException(e);
@@ -318,7 +320,7 @@ public class listingRepositoryImpl implements listingRepository {
 
     @Override
     public List<Listing> getListingsByCookId(int id){
-        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, dateReleased, cookId from listings where COOKId=?";
+        String selectAllQuery = "select id, name, description, img, cuisineType, dietaryPreferences, dietaryType, ingredients, price, portions, streetAddress, cityAddress, stateAddress, postcodeAddress, pickupDate, pickupTimes, dateReleased, cookId from listings where COOKId=?";
         //Manually set using Bean with custom logic for ingredients (also dietaryType and pickupTimes in the future)
         List<Listing> allListingsList = jdbcTemplate.query(selectAllQuery, new BeanPropertyRowMapper<Listing>(Listing.class){
             @Override

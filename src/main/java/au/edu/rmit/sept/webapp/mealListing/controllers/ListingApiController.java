@@ -145,10 +145,9 @@ public class ListingApiController {
                             @RequestParam(value = "pickupTime") @DateTimeFormat(pattern="HH:mm") String inputPickupTime,
                             @RequestParam ("ingredients") String inputIngredients,
                             @RequestParam(value = "dietaryType", defaultValue = "") List<String> inputDietaryType,
+                            @RequestParam(value = "dietaryPreference", defaultValue = "") List<String> inputDietaryPreference,
                             @RequestParam("imageFile") MultipartFile imageFile)
             throws JsonProcessingException {
-        //FUTURE ME implement a checker for the user
-
         //retrieve userid
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
@@ -202,6 +201,13 @@ public class ListingApiController {
                 currListing.setDietaryType(null);
             } else {
                 currListing.setDietaryType(inputDietaryType);
+            }
+
+            //if empty then assign NULL
+            if (inputDietaryPreference == null){
+                currListing.setDietaryPreferences(null);
+            } else {
+                currListing.setDietaryPreferences(inputDietaryPreference);
             }
 
             //checks if file was posted

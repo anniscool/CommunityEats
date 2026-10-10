@@ -32,4 +32,8 @@ public class UserServiceImpl implements UserService {
     public void updateCookProfile(User user) {
         userRepository.updateCookProfile(user);
     }
+
+    public User findUserById(int id) {
+        return userRepository.findById(id);
+    }
 }

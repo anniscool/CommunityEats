@@ -4,6 +4,8 @@ import au.edu.rmit.sept.webapp.mealListing.models.Listing;
 import au.edu.rmit.sept.webapp.mealListing.services.listingService;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import au.edu.rmit.sept.webapp.orderPickup.services.BuyerDashService;
+import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
+import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -20,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.sql.Date;
 import java.util.List;
+import java.util.Optional;
 
 import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
 import org.springframework.web.servlet.ModelAndView;
@@ -40,6 +43,9 @@ public class BuyerDashController {
     private listingService mealService;
 
     @Autowired
+    private ReviewRatingService reviewService;
+
+    @Autowired
     public BuyerDashController(BuyerDashService service) {
         this.service = service;
     }
@@ -52,15 +58,23 @@ public class BuyerDashController {
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
 
+        // only a buyer should be able to access the buyer dashboard
+        if (!buyer.getUserType().equals("buyer")) {
+            return new ModelAndView("redirect:/");
+        }
+
         Collection<OrderWithMealCook> orders = service.getOrderDetails(buyer.getId(), true);
         Collection<OrderWithMealCook> pastOrders = service.getOrderDetails(buyer.getId(), false);
+        Collection<ReviewRating> reviews = reviewService.getReviewRatingByBuyerId(buyer.getId());
 
         model.addAttribute("orders", orders);
         model.addAttribute("buyer", buyer);
         model.addAttribute("pastOrders", pastOrders);
+        model.addAttribute("buyerReviews", reviews);
 
         return new ModelAndView("orderPickup/buyerDashboard.html");
     }
+
 
     @PostMapping(value = "/order/new")
     public ModelAndView placeNewOrder(Model model) {
@@ -72,6 +86,11 @@ public class BuyerDashController {
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
 
+        // ensure that the orderer is a buyer - cooks and admins shouldn't be able to place an order
+        if (!buyer.getUserType().equals("buyer")) {
+            return new ModelAndView("redirect:/");
+        }
+
         // set order fields which are default / pre-determined
         order.setBuyerID(buyer.getId());
         order.setOrderStatus(OrderStatus.unconfirmed);
@@ -81,29 +100,46 @@ public class BuyerDashController {
         Collection<OrderItem> cartItems = this.service.getCartItems(buyer.getId());
 
         // check whether each order item is valid
-        // TODO: else pop
+        // else, remove them after checking all
+        ArrayList<Long> removeItems = new ArrayList<>();
+
         for (OrderItem orderItem : cartItems) {
+            System.out.println("i'm trying to get the meal listing of id: " + orderItem.getListingID());
             Listing curr = mealService.getListingById(orderItem.getListingID());
 
-            //curr.setPortions(0);
+            // for testing purposes
+            // orderItem.setDatePickup(Date.from(LocalDate.now().minusMonths(1).atStartOfDay(ZoneId.systemDefault()).toInstant()));
 
             if (curr == null) {
-                model.addAttribute("error", "Meal Listing cannot be found.");
+                removeItems.add(orderItem.getId());
+                continue;
+                //model.addAttribute("error", "Meal Listing cannot be found.");
                 //return new ModelAndView("redirect:/buyerDashboard/checkout");
             }
 
             if (curr.getPortions() < orderItem.getQuantity()) {
-                model.addAttribute("error", "Quantity exceeds portions available on one or more items. These items have been removed.");
+                removeItems.add(orderItem.getId());
+                continue;
+                //model.addAttribute("error", "Quantity exceeds portions available on one or more items. These items have been removed.");
                 //return new ModelAndView("redirect:/buyerDashboard/checkout");
             }
 
-//            for (String date : curr.getPickupDate()) {
-//                if (Date.valueOf(date).before(new java.util.Date())) {
-//                    model.addAttribute("error", "Pickup is now unavailable for this item");
-//                return new ModelAndView("orderPickup/checkout.html");
-//                }
-//            }
+            // if the pickup date is before the current date
+            if (orderItem.getDatePickup().before(new java.util.Date())) {
+                removeItems.add(orderItem.getId());
+                continue;
+                //model.addAttribute("error", "Pickup is now unavailable for this item");
+                //return new ModelAndView("orderPickup/checkout.html");
+            }
         }
+
+        // remove all the invalid items
+        for (Long id : removeItems) {
+            this.service.removeFromCart(id.longValue());
+        }
+
+        // get the updated cart
+        cartItems = this.service.getCartItems(buyer.getId());
 
         System.out.println("printing cart items now: ");
         for (OrderItem orderItem : cartItems) {
@@ -185,6 +221,10 @@ public class BuyerDashController {
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
 
+        if (!buyer.getUserType().equals("buyer")) {
+            return new ModelAndView("redirect:/");
+        }
+
 
         // System.out.println("item: " + itemName);
 
@@ -248,6 +288,23 @@ public class BuyerDashController {
      * Use a POST request instead of delete to cancel an order
      */
     public ModelAndView delete(@PathVariable long id) {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User buyer = userRepo.findUserByEmail(email);
+
+        Optional<Order> order = this.service.getOrderById(id);
+
+        // if the order is not found
+        if (order.isEmpty()) {
+            return new ModelAndView("redirect:/");
+        }
+
+        // only the buyer who has ordered it, or an admin should be able to delete this
+        if (order.get().getBuyerID() != buyer.getId() && !buyer.getUserType().equals("admin")) {
+            return new ModelAndView("redirect:/");
+        }
+
         this.service.cancelOrder(id);
         return new ModelAndView("redirect:/buyerDashboard");
     }
@@ -260,6 +317,11 @@ public class BuyerDashController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
+
+        // only buyers should be able to place orders
+        if (!buyer.getUserType().equals("buyer")) {
+            return new ModelAndView("redirect:/");
+        }
 
         Collection<OrderItem> cartItems = this.service.getCartItems(buyer.getId());
 
@@ -281,12 +343,25 @@ public class BuyerDashController {
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
 
+        Optional<OrderItem> item = this.service.getOrderItemById(id);
+
+        if (item.isEmpty()) {
+            return new ModelAndView("redirect:/");
+        }
+
+        // only the buyer who has ordered it, or an admin should be able to delete this
+        if (item.get().getBuyerID() != buyer.getId() && !buyer.getUserType().equals("admin")) {
+            System.out.println("you are either a cook or an unauthorized buyer");
+            return new ModelAndView("redirect:/");
+        }
+
         this.service.removeFromCart(id);
 
         return new ModelAndView("redirect:/buyerDashboard/checkout");
     }
 
 
+    // get the total price of the order
     private BigDecimal getTotalInCart(Collection<OrderItem> list) {
         BigDecimal totalPrice = new BigDecimal("0");
         for (OrderItem orderItem : list) {
@@ -295,6 +370,7 @@ public class BuyerDashController {
         return totalPrice;
     }
 
+    // get the total number of items to be prepared by the cook
     private int getQuantity(Collection<OrderItem> list) {
         int quantity = 0;
         for (OrderItem orderItem : list) {
@@ -303,14 +379,14 @@ public class BuyerDashController {
         return quantity;
     }
 
+    // find the latest date and time pickup combination
     private void setPickup(Order order, Collection<OrderItem> list) {
         LocalDate latestDate = LocalDate.now();
         LocalTime latestTime = LocalTime.now();
 
         List<OrderItem> items = new ArrayList<OrderItem>(list);
 
-        for (int i = 0; i < items.size(); ++i) {
-            OrderItem item = items.get(i);
+        for (OrderItem item : items) {
             LocalDate currDate = LocalDate.parse(item.getDatePickup().toString());
 //            LocalDate currDate = item.getDatePickup().toInstant()
 //                            .atZone(ZoneId.systemDefault()).toLocalDate();

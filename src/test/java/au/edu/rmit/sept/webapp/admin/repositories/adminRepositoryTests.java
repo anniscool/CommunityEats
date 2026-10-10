@@ -13,6 +13,7 @@ import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import java.util.Optional;
 
 @SpringBootTest
 @Transactional //reverts db state after each test
@@ -141,4 +142,27 @@ public class adminRepositoryTests {
 
     }
 
+    //looking up a buyer of a review returns the review's buyerID
+    @Test
+    void shouldGetBuyerIdFromReviewId() {
+
+        int reviewId = jdbcTemplate.queryForObject("SELECT id FROM Reviews LIMIT 1", Integer.class);
+        int expectedBuyerId = jdbcTemplate.queryForObject(
+                "SELECT buyerID FROM Reviews WHERE id = ?", Integer.class, reviewId);
+
+        assertEquals(expectedBuyerId, adminRepository.getBuyerIdByReviewId(reviewId).get());
+    }
+
+    //clearing review sets the text to null
+    @Test
+    void shouldClearReview() {
+
+        int reviewId = jdbcTemplate.queryForObject("SELECT id FROM Reviews LIMIT 1", Integer.class);
+
+        adminRepository.adminClearReviewById(reviewId);
+
+        String review = jdbcTemplate.queryForObject(
+                "SELECT review from Reviews WHERE id = ?", String.class, reviewId);
+        assertNull(review);
+    }
 }

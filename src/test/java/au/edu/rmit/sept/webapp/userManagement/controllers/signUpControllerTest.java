@@ -349,15 +349,15 @@ public class signUpControllerTest {
                         .param("phoneNum", phone)
                         .param("agreeTerms", "true"))
                 .andExpect(status().isOk()) //no redirect occurs
-                .andExpect(content().string(containsString("Enter a valid 10-digit Australian phone number.")));
+                .andExpect(content().string(containsString("Enter a valid phone number (8 to 10 digits).")));
 
         verify(userRepository, never()).insertUser(any(User.class));
     }
 
-    //boundary test; 9 digits is 1 digit too short
+    //boundary test; 7 digits is 1 digit too short
     @Test
-    void signupPhone9DigitsRejected() throws Exception {
-        assertSignupPhoneRejected("045689978");
+    void signupPhone7DigitsRejected() throws Exception {
+        assertSignupPhoneRejected("0456899");
     }
 
     //boundary test; 11 digits is 1 digit too long
