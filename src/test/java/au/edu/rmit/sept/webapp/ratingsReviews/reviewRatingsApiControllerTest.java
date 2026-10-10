@@ -361,7 +361,7 @@ public class reviewRatingsApiControllerTest {
         when(userRepo.findUserByEmail("sylvia@test.com")).thenReturn(mockUser);
 
         mockMvc.perform(post("/reviewApi/delete/review/{id}", 13).with(csrf()))
-                .andExpect(status().isOk())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(13);
         verify(this.service, times(1)).deleteReviewById(13);
@@ -388,7 +388,7 @@ public class reviewRatingsApiControllerTest {
         when(userRepo.findUserByEmail("buyer@test.com")).thenReturn(mockUser);
 
         mockMvc.perform(post("/reviewApi/delete/review/{id}", 2).with(csrf()))
-                .andExpect(status().isNotAcceptable())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(2);
         verify(this.service, times(0)).deleteReviewById(2);
@@ -403,7 +403,7 @@ public class reviewRatingsApiControllerTest {
         when(this.service.getReviewRatingById(2)).thenReturn(mock);
 
         mockMvc.perform(post("/reviewApi/delete/review/{id}", 0).with(csrf()))
-                .andExpect(status().isNotFound())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(0);
         verify(this.service, times(0)).deleteReviewById(0);
@@ -430,7 +430,7 @@ public class reviewRatingsApiControllerTest {
         when(userRepo.findUserByEmail("cook@test.com")).thenReturn(mockUser);
 
         mockMvc.perform(post("/reviewApi/delete/review/{id}", 2).with(csrf()))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(2);
         verify(this.service, times(0)).deleteReviewById(2);
@@ -457,7 +457,7 @@ public class reviewRatingsApiControllerTest {
         when(userRepo.findUserByEmail("admin@test.com")).thenReturn(mockUser);
 
         mockMvc.perform(post("/reviewApi/delete/review/{id}", 2).with(csrf()))
-                .andExpect(status().isOk())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(2);
         verify(this.service, times(1)).deleteReviewById(2);
@@ -484,7 +484,7 @@ public class reviewRatingsApiControllerTest {
         when(userRepo.findUserByEmail("sylvia@test.com")).thenReturn(mockUser);
 
         mockMvc.perform(post("/reviewApi/delete/review/{id}", 2).with(csrf()))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(2);
         verify(this.service, times(0)).deleteReviewById(2);
@@ -511,7 +511,7 @@ public class reviewRatingsApiControllerTest {
         when(userRepo.findUserByEmail("sylvia@test.com")).thenReturn(mockUser);
 
         mockMvc.perform(post("/reviewApi/delete/rating/{id}", 13).with(csrf()))
-                .andExpect(status().isOk())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(13);
         verify(this.service, times(1)).deleteRatingById(13);
@@ -538,7 +538,7 @@ public class reviewRatingsApiControllerTest {
         when(userRepo.findUserByEmail("buyer@test.com")).thenReturn(mockUser);
 
         mockMvc.perform(post("/reviewApi/delete/rating/{id}", 2).with(csrf()))
-                .andExpect(status().isNotAcceptable())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(2);
         verify(this.service, times(0)).deleteRatingById(2);
@@ -558,7 +558,7 @@ public class reviewRatingsApiControllerTest {
         when(userRepo.findUserByEmail("buyer@test.com")).thenReturn(mockUser);
 
         mockMvc.perform(post("/reviewApi/delete/rating/{id}", 0).with(csrf()))
-                .andExpect(status().isNotFound())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(0);
         verify(this.service, times(0)).deleteRatingById(0);
@@ -585,7 +585,7 @@ public class reviewRatingsApiControllerTest {
         when(userRepo.findUserByEmail("cook@test.com")).thenReturn(mockUser);
 
         mockMvc.perform(post("/reviewApi/delete/rating/{id}", 2).with(csrf()))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(2);
         verify(this.service, times(0)).deleteRatingById(2);
@@ -612,7 +612,7 @@ public class reviewRatingsApiControllerTest {
         when(userRepo.findUserByEmail("admin@test.com")).thenReturn(mockUser);
 
         mockMvc.perform(post("/reviewApi/delete/rating/{id}", 2).with(csrf()))
-                .andExpect(status().isOk())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(2);
         verify(this.service, times(1)).deleteRatingById(2);
@@ -639,7 +639,7 @@ public class reviewRatingsApiControllerTest {
         when(userRepo.findUserByEmail("sylvia@test.com")).thenReturn(mockUser);
 
         mockMvc.perform(post("/reviewApi/delete/rating/{id}", 2).with(csrf()))
-                .andExpect(status().isForbidden())
+                .andExpect(status().isFound())
                 .andExpect(redirectedUrl("/buyerDashboard"));
         verify(this.service, times(1)).getReviewRatingById(2);
         verify(this.service, times(0)).deleteRatingById(2);

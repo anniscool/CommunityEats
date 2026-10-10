@@ -67,7 +67,7 @@ public class ReviewRatingsApiController {
         if (reviewRating == null) {
             HttpHeaders headers = new HttpHeaders();
             headers.setLocation(URI.create("/buyerDashboard"));
-            return new ResponseEntity<>(headers, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(headers, HttpStatus.FOUND);
             //return new ModelAndView("/buyerDashboard");
         }
 
@@ -76,7 +76,7 @@ public class ReviewRatingsApiController {
         if (reviewRating.getDatePosted().plusWeeks(1).isBefore(today)) {
             HttpHeaders headers = new HttpHeaders();
             headers.setLocation(URI.create("/buyerDashboard"));
-            return new ResponseEntity<>(headers, HttpStatus.NOT_ACCEPTABLE);
+            return new ResponseEntity<>(headers, HttpStatus.FOUND);
             //return new ModelAndView("/buyerDashboard");
         }
 
@@ -89,7 +89,7 @@ public class ReviewRatingsApiController {
                 || user.getUserType().equals("cook")) {
             HttpHeaders headers = new HttpHeaders();
             headers.setLocation(URI.create("/buyerDashboard"));
-            return new ResponseEntity<>(headers, HttpStatus.FORBIDDEN);
+            return new ResponseEntity<>(headers, HttpStatus.FOUND);
             //return new ModelAndView("/");
         }
 
@@ -98,7 +98,7 @@ public class ReviewRatingsApiController {
 
         HttpHeaders headers = new HttpHeaders();
         headers.setLocation(URI.create("/buyerDashboard"));
-        return new ResponseEntity<>(headers, HttpStatus.OK);
+        return new ResponseEntity<>(headers, HttpStatus.FOUND);
         //return new ModelAndView("/buyerDashboard");
     }
 
@@ -114,7 +114,7 @@ public class ReviewRatingsApiController {
         if (reviewRating == null) {
             HttpHeaders headers = new HttpHeaders();
             headers.setLocation(URI.create("/buyerDashboard"));
-            return new ResponseEntity<>(headers, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(headers, HttpStatus.FOUND);
         }
 
         // make sure that it's been posted within the last week
@@ -122,7 +122,7 @@ public class ReviewRatingsApiController {
         if (reviewRating.getDatePosted().plusWeeks(1).isBefore(today)) {
             HttpHeaders headers = new HttpHeaders();
             headers.setLocation(URI.create("/buyerDashboard"));
-            return new ResponseEntity<>(headers, HttpStatus.NOT_ACCEPTABLE);
+            return new ResponseEntity<>(headers, HttpStatus.FOUND);
         }
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -134,7 +134,7 @@ public class ReviewRatingsApiController {
                 || user.getUserType().equals("cook")) {
             HttpHeaders headers = new HttpHeaders();
             headers.setLocation(URI.create("/buyerDashboard"));
-            return new ResponseEntity<>(headers, HttpStatus.FORBIDDEN);
+            return new ResponseEntity<>(headers, HttpStatus.FOUND);
         }
 
         // delete the entire review rating object
@@ -142,7 +142,7 @@ public class ReviewRatingsApiController {
 
         HttpHeaders headers = new HttpHeaders();
         headers.setLocation(URI.create("/buyerDashboard"));
-        return new ResponseEntity<>(headers, HttpStatus.OK);
+        return new ResponseEntity<>(headers, HttpStatus.FOUND);
     }
 
     @PostMapping("/reviewRating/{id}")
