@@ -1,6 +1,9 @@
 package au.edu.rmit.sept.webapp.admin.controllers;
 
 
+import au.edu.rmit.sept.webapp.reviewRatings.models.ReviewRating;
+import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepository;
+import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -15,6 +18,8 @@ import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 import java.util.Optional;
 
 import au.edu.rmit.sept.webapp.admin.services.AdminService;
+import java.util.HashMap;
+import java.util.Map;
 
 
 @Controller
@@ -26,6 +31,12 @@ public class adminController {
     @Autowired
     private listingRepository listingRepository;
 
+    @Autowired
+    private ReviewRatingsRepository reviewRatingsRepository;
+
+    @Autowired
+    private ReviewRatingService reviewRatingService;
+
 
     @GetMapping("/adminDashboard")
     public String home(Model model){
@@ -34,9 +45,23 @@ public class adminController {
 
         List<ListingWithCook> listings = listingRepository.getListingsAndCooks(new SearchFilterSort());
 
+        List<ReviewRating> reviews = reviewRatingService.getAllReviewRatings().stream()
+                        .filter(r -> r.getReview() != null && !r.getReview().isBlank())
+                        .toList();
+
+
         model.addAttribute("users", users);
 
         model.addAttribute("listings", listings);
+
+        model.addAttribute("reviews", reviews);
+        //review cards can warn about a last strike
+        Map<Integer, Integer> strikesByUser = new HashMap<>();
+
+        for (User user : users) {
+            strikesByUser.put(user.getId(), user.getStrikes());
+        }
+        model.addAttribute("strikesByUser", strikesByUser);
 
         return "admin/adminDashboard.html";
     }
@@ -79,6 +104,26 @@ public class adminController {
         if (strikes == 3) {
             adminService.deleteUser(id);
         }
+        return "redirect:/adminDashboard";
+    }
+
+    @PostMapping("/admin/review/delete/{id}")
+    public String deleteReview(@PathVariable int id) {
+
+
+        //look up buyer before deleting
+        Optional<Integer> buyerId = adminService.getBuyerIdByReviewId(id);
+
+        adminService.adminClearReviewById(id);
+
+        buyerId.ifPresent(buyer -> {
+            adminService.addStrike(buyer);
+
+            //3 strikes and account is deactivated
+            if (adminService.getStrikes(buyer) >= 3) {
+                adminService.deleteUser(buyer);
+            }
+        });
         return "redirect:/adminDashboard";
     }
 

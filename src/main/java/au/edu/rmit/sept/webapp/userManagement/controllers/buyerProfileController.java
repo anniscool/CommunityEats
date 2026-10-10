@@ -54,7 +54,7 @@ public class buyerProfileController {
         }
 
         //checking if first name contains any digits or whitespace
-        if (user.getFirstName().matches(".*\\d.*") || user.getFirstName().matches(".*\\s.*")) {
+        else if (user.getFirstName().matches(".*\\d.*") || user.getFirstName().matches(".*\\s.*")) {
             model.addAttribute("firstNameError", "First name cannot include any digits or whitespace");
             error = true;
         }
@@ -66,7 +66,7 @@ public class buyerProfileController {
         }
 
         //checking if last name contains any digits or whitespace
-        if (user.getLastName().matches(".*\\d.*") || user.getLastName().matches(".*\\s.*")) {
+        else if (user.getLastName().matches(".*\\d.*") || user.getLastName().matches(".*\\s.*")) {
             model.addAttribute("lastNameError", "Last name cannot include any digits or whitespace");
             error = true;
         }
@@ -78,8 +78,8 @@ public class buyerProfileController {
         }
 
         //checking if phone number is all digits, number is 10 digits in length and does not include any white spaces
-        if (!user.getPhoneNum().matches(".*\\d.*") || !user.getPhoneNum().matches("\\d{10}") || user.getPhoneNum().matches(".*\\s.*")) {
-            model.addAttribute("phoneNumError", "Phone number must only include digits, must be 10 digits in length and cannot include white spaces");
+        else if (!user.getPhoneNum().matches("^(?=(?:\\D*\\d){8,10}\\D*$)[0-9 ]+$")) {
+            model.addAttribute("phoneNumError", "Enter a valid phone number (8 to 10 digits).");
             error = true;
         }
 

@@ -9,12 +9,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.stream.Collectors;
+
+import static java.lang.Integer.parseInt;
 
 @Repository
 public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
@@ -307,4 +310,16 @@ public class ReviewRatingsRepositoryImpl implements ReviewRatingsRepository {
         return "redirect:/search";
     }
 
+    @Override
+    public ReviewRating getReviewByOrderIdAndListingId(long orderId, long listingId){
+        String query = "select id, rating, review, datePosted, orderItemId, buyerId, cookId from reviews where orderId = ? and listingid=?";
+        ReviewRating reviewRating = jdbcTemplate.queryForObject(query, BeanPropertyRowMapper.newInstance(ReviewRating.class), orderId, listingId);
+        if (reviewRating == null){
+            return null;
+        }
+        return reviewRating;
+    }
+
 }
+
+

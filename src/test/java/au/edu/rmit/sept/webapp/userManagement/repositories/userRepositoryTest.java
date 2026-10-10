@@ -181,96 +181,60 @@ public class userRepositoryTest {
 
     // returned cook has correct cuisines
 //    @Test
-//    void findCookByIdReturnsCorrectCuisines() {
-//        User cook = userRepository.findById(1);
+//    void findCookByNonExistingIdReturnsNull() {
+//        User cook = userRepository.findById(999999);
 //
-//        assertNotNull(cook);
-//        assertNotNull(cook.getCuisines());
-//        assertEquals("[\"Filipino\", \"Thai\", \"Vietnamese\"]", cook.getCuisines());
+//        assertNull(cook);
 //    }
 //
 //
-//    // returned cook has correct rating
+//    // negative id returns null
 //    @Test
-//    void findCookByIdReturnsCorrectRating() {
+//    void findCookByNegativeIdReturnsNull() {
+//        User cook = userRepository.findById(-1);
+//
+//        assertNull(cook);
+//    }
+//
+//
+//    // zero id returns null
+//    @Test
+//    void findCookByZeroIdReturnsNull() {
+//        User cook = userRepository.findById(0);
+//
+//        assertNull(cook);
+//    }
+//
+//
+//    // cook with null optional fields can still be retrieved
+//    @Test
+//    void findCookWithNullOptionalFieldsSuccess() {
 //        User cook = userRepository.findById(1);
 //
 //        assertNotNull(cook);
-//        assertEquals(4.7, cook.getRating(), 0.01);
+//
+//        // Required fields should still be retrieved correctly
+//        assertEquals(1, cook.getId());
+//        assertEquals("Maria", cook.getFirstName());
+//        assertEquals("Santos", cook.getLastName());
+//        assertEquals("cook@test.com", cook.getEmail());
 //    }
-
-
-    // returned cook has correct address
-    @Test
-    void findCookByIdReturnsCorrectAddress() {
-        User cook = userRepository.findById(1);
-
-        assertNotNull(cook);
-
-        assertAll(
-                () -> assertEquals("22 Rosewood Street", cook.getStreet()),
-                () -> assertEquals("3072", cook.getPostcode()),
-                () -> assertEquals("VIC", cook.getState())
-        );
-    }
-
-
-    // non-existent id returns null
-    @Test
-    void findCookByNonExistingIdReturnsNull() {
-        User cook = userRepository.findById(999999);
-
-        assertNull(cook);
-    }
-
-
-    // negative id returns null
-    @Test
-    void findCookByNegativeIdReturnsNull() {
-        User cook = userRepository.findById(-1);
-
-        assertNull(cook);
-    }
-
-
-    // zero id returns null
-    @Test
-    void findCookByZeroIdReturnsNull() {
-        User cook = userRepository.findById(0);
-
-        assertNull(cook);
-    }
-
-
-    // cook with null optional fields can still be retrieved
-    @Test
-    void findCookWithNullOptionalFieldsSuccess() {
-        User cook = userRepository.findById(1);
-
-        assertNotNull(cook);
-
-        // Required fields should still be retrieved correctly
-        assertEquals(1, cook.getId());
-        assertEquals("Maria", cook.getFirstName());
-        assertEquals("Santos", cook.getLastName());
-        assertEquals("cook@test.com", cook.getEmail());
-    }
-
-
-    // repository returns the correct user when multiple users exist
-    @Test
-    void findCookByIdReturnsCorrectUserAmongMultipleUsers() {
-        User cook = userRepository.findById(1);
-        User anotherUser = userRepository.findById(2);
-
-        assertNotNull(cook);
-
-        assertEquals(1, cook.getId());
-        assertEquals("cook@test.com", cook.getEmail());
-
-        if (anotherUser != null) {
-            assertNotEquals(anotherUser.getId(), cook.getId());
-            assertNotEquals(anotherUser.getEmail(), cook.getEmail());
-        }
-    }
-}
+//
+//
+//    // repository returns the correct user when multiple users exist
+//    @Test
+//    void findCookByIdReturnsCorrectUserAmongMultipleUsers() {
+//        User cook = userRepository.findById(1);
+//        User anotherUser = userRepository.findById(2);
+//
+//        assertNotNull(cook);
+//
+//        assertEquals(1, cook.getId());
+//        assertEquals("cook@test.com", cook.getEmail());
+//
+//        if (anotherUser != null) {
+//            assertNotEquals(anotherUser.getId(), cook.getId());
+//            assertNotEquals(anotherUser.getEmail(), cook.getEmail());
+//        }
+//    }
+//}

@@ -439,6 +439,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         display.appendChild(createTag);
     }
 
+
     //Dynamically create tags (UI) and retrieve from the database
     const addIngredientsBtn = document.getElementById("addIngredientsBtn");
     const ingredientsInput = document.getElementById("ingredientsInput");
@@ -473,16 +474,21 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     //look into the display div for each item, remove if clicked on
     displayTagElements.forEach((item) => {
         item.addEventListener('click', (e) => {
-            const currTag = e.target.textContent.trim();
-            const index = ingredientsList.includes(currTag);
-            //console.log("index of ignredient: " + index);
-            ingredientsList = ingredientsList.filter(ingredient => ingredient !== currTag);
-            ingredients.value = ingredientsList.join(', ');
-            modalIngredients.value = ingredientsList.join(', ');
-            //console.log("updatedIngredients: " + ingredientsList);
-            //console.log("val removed: " + currTag);
-            ingredients = ingredientsList;
-            e.target.remove();
+            if (ingredientsList.length > 1){
+                const currTag = e.target.textContent.trim();
+                const index = ingredientsList.includes(currTag);
+                //console.log("index of ignredient: " + index);
+                ingredientsList = ingredientsList.filter(ingredient => ingredient !== currTag);
+                ingredients.value = ingredientsList.join(', ');
+                modalIngredients.value = ingredientsList.join(', ');
+                //console.log("updatedIngredients: " + ingredientsList);
+                //console.log("val removed: " + currTag);
+                ingredients = ingredientsList;
+                e.target.remove();
+            } else {
+                //so that it won't have no ingredients
+                alert("Must have at least one ingredient");
+            }
         })
     });
 
