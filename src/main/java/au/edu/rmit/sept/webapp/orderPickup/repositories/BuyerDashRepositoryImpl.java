@@ -231,9 +231,18 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
 
     @Override
     public OrderItem getOrderItemById(int id) {
-        String selectByIdQuery = "select id, listingId, buyerId, itemName, quantity, unitPrice, prepared, datePickup, timePickup orderItems where id = ?";
-        OrderItem orderItem = jdbcTemplate.queryForObject(selectByIdQuery, BeanPropertyRowMapper.newInstance(OrderItem.class), id);
+        String selectByIdQuery = "SELECT * FROM OrderItems WHERE id = ?";
+        OrderItem orderItem = jdbcTemplate.queryForObject(selectByIdQuery, new BeanPropertyRowMapper<>(OrderItem.class), (long) id);
         return orderItem;
+    }
+
+    @Override
+    public Optional<OrderItem> getOrderItemById(long id) {
+        String selectByIdQuery = "SELECT * FROM OrderItems WHERE id = ?";
+        List<OrderItem> orderItem = jdbcTemplate.query(selectByIdQuery, (rs, rowNum) -> extractOrderItem(rs), id);
+
+        if (orderItem.isEmpty()) return Optional.empty();
+        return Optional.of(orderItem.get(0));
     }
 
 }

@@ -16,11 +16,11 @@ import java.math.BigDecimal;
 import java.sql.Time;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.sql.Date;
 import java.util.List;
+import java.util.Optional;
 
 import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
 import org.springframework.web.servlet.ModelAndView;
@@ -53,6 +53,11 @@ public class BuyerDashController {
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
 
+        // only a buyer should be able to access the buyer dashboard
+        if (!buyer.getUserType().equals("buyer")) {
+            return new ModelAndView("redirect:/");
+        }
+
         Collection<OrderWithMealCook> orders = service.getOrderDetails(buyer.getId(), true);
         Collection<OrderWithMealCook> pastOrders = service.getOrderDetails(buyer.getId(), false);
 
@@ -63,6 +68,7 @@ public class BuyerDashController {
         return new ModelAndView("orderPickup/buyerDashboard.html");
     }
 
+
     @PostMapping(value = "/order/new")
     public ModelAndView placeNewOrder(Model model) {
 
@@ -72,6 +78,11 @@ public class BuyerDashController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
+
+        // ensure that the orderer is a buyer - cooks and admins shouldn't be able to place an order
+        if (!buyer.getUserType().equals("buyer")) {
+            return new ModelAndView("redirect:/");
+        }
 
         // set order fields which are default / pre-determined
         order.setBuyerID(buyer.getId());
@@ -89,6 +100,7 @@ public class BuyerDashController {
             System.out.println("i'm trying to get the meal listing of id: " + orderItem.getListingID());
             Listing curr = mealService.getListingById(orderItem.getListingID());
 
+            // for testing purposes
             // orderItem.setDatePickup(Date.from(LocalDate.now().minusMonths(1).atStartOfDay(ZoneId.systemDefault()).toInstant()));
 
             if (curr == null) {
@@ -202,6 +214,10 @@ public class BuyerDashController {
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
 
+        if (!buyer.getUserType().equals("buyer")) {
+            return new ModelAndView("redirect:/");
+        }
+
 
         // System.out.println("item: " + itemName);
 
@@ -265,6 +281,23 @@ public class BuyerDashController {
      * Use a POST request instead of delete to cancel an order
      */
     public ModelAndView delete(@PathVariable long id) {
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User buyer = userRepo.findUserByEmail(email);
+
+        Optional<Order> order = this.service.getOrderById(id);
+
+        // if the order is not found
+        if (order.isEmpty()) {
+            return new ModelAndView("redirect:/");
+        }
+
+        // only the buyer who has ordered it, or an admin should be able to delete this
+        if (order.get().getBuyerID() != buyer.getId() && !buyer.getUserType().equals("admin")) {
+            return new ModelAndView("redirect:/");
+        }
+
         this.service.cancelOrder(id);
         return new ModelAndView("redirect:/buyerDashboard");
     }
@@ -277,6 +310,11 @@ public class BuyerDashController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
+
+        // only buyers should be able to place orders
+        if (!buyer.getUserType().equals("buyer")) {
+            return new ModelAndView("redirect:/");
+        }
 
         Collection<OrderItem> cartItems = this.service.getCartItems(buyer.getId());
 
@@ -297,6 +335,17 @@ public class BuyerDashController {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
         User buyer = userRepo.findUserByEmail(email);
+
+        Optional<OrderItem> item = this.service.getOrderItemById(id);
+
+        if (item.isEmpty()) {
+            return new ModelAndView("redirect:/");
+        }
+
+        // only the buyer who has ordered it, or an admin should be able to delete this
+        if (item.get().getBuyerID() != buyer.getId() && !buyer.getUserType().equals("admin")) {
+            return new ModelAndView("redirect:/");
+        }
 
         this.service.removeFromCart(id);
 
