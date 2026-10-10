@@ -71,18 +71,8 @@ public class BuyerDashServiceImpl implements BuyerDashService {
         return repository.getOrderItemById(id);
     }
 
-//    @Override
-//    public Collection<OrderWithMealCook> getAllOrderDetailsByBuyerID(long buyerID) {
-//        return repository.getAllOrderData(buyerID);
-//    }
-//
-//    @Override
-//    public Collection<OrderWithMealCook> getAllPastOrderDetailsByBuyerID(long buyerID) {
-//        return repository.getAllPastOrderData(buyerID);
-//    }
-//
-//    @Override
-//    public Collection<OrderWithMealCook> getAllCurrentOrderDetailsByBuyerID(long buyerID) {
-//        return repository.getAllCurrentOrderData(buyerID);
-//    }
+    @Override
+    public Optional<OrderItem> getOrderItemById(long id) {
+        return repository.getOrderItemById(id);
+    }
 }

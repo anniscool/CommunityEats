@@ -31,4 +31,6 @@ public interface BuyerDashService {
 
     OrderItem getOrderItemById(int id);
 
+    Optional<OrderItem> getOrderItemById(long id);
+
 }

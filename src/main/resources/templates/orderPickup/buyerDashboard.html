@@ -145,7 +145,7 @@
                                 </div>
                                 <p class="d-inline" th:text="${order.cookStatus.getDatabaseValue().toUpperCase()}">Confirmed</p>
                             </div>
-                            <p>Placed at <span th:text="${order.timePlaced}">9:14 AM</span></p>
+                            <p>Placed at <span th:text="${#dates.format(order.timePlaced, 'hh:mm a')}">9:14 AM</span></p>
                         </div>
                     </div>
                     <div class="card-body">
@@ -156,7 +156,7 @@
                             </div>
                             <div class="vstack">
                                 <p>PICKUP TIME</p>
-                                <h5 th:text="${#dates.format(order.pickupDate, 'dd/MM/yyyy')} + ', ' + ${order.pickupTime}">12:30 PM</h5>
+                                <h5 th:text="${#dates.format(order.pickupDate, 'dd/MM/yyyy')} + ', ' + ${#dates.format(order.pickupTime, 'hh:mm a')}">12:30 PM</h5>
 
                                 <button type="button" class="btn bg-danger-subtle" data-bs-toggle="modal" data-bs-target="#cancelOrder">
                                     Cancel
@@ -241,7 +241,7 @@
                                 </div>
                                 <p class="d-inline" th:text="${past.cookStatus.getDatabaseValue().toUpperCase()}">Confirmed</p>
                             </div>
-                            <p th:text="'Picked up: ' + ${#dates.format(past.pickupDate, 'dd/MM/yyyy')} + ', ' + ${past.pickupTime}">3/12/2025, 12:00 PM</p>
+                            <p th:text="'Picked up: ' + ${#dates.format(past.pickupDate, 'dd/MM/yyyy')} + ', ' + ${#dates.format(past.pickupTime, 'hh:mm a')}">3/12/2025, 12:00 PM</p>
                         </div>
                     </div>
                     <div class="card-body">

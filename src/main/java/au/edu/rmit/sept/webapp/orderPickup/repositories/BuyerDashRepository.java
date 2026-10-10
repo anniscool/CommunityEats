@@ -34,4 +34,6 @@ public interface BuyerDashRepository {
     void deleteOrderItem(long orderItemID);
 
     OrderItem getOrderItemById(int id);
+
+    Optional<OrderItem> getOrderItemById(long id);
 }
