@@ -23,5 +23,5 @@ public interface CookDashboardRepository {
     long countCompletedBetween(int cookID, LocalDateTime start, LocalDateTime end);
     BigDecimal getEarningsBetween(int cookID, LocalDateTime start, LocalDateTime end);
     List<Order> findLastTenHistoryOrders(int cookID);
-
+    List<Order> fetchPickedUpOrdersByOrderID(long cookID);
 }

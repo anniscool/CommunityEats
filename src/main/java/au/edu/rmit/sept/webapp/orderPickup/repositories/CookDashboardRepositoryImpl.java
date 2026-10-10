@@ -289,6 +289,37 @@ public class CookDashboardRepositoryImpl implements CookDashboardRepository {
         return jdbcTemplate.query(sql, (rs, rowNum) -> mapOrder(rs), cookID, cookID);
     }
 
+    @Override
+    public List<Order> fetchPickedUpOrdersByOrderID(long cookID) {
+        String sql = """
+                SELECT o.*,
+                   COALESCE(
+                       (
+                           SELECT SUM(oi2.quantity)
+                           FROM OrderItems oi2
+                           JOIN Listings l2
+                               ON l2.id = oi2.listingID
+                           WHERE oi2.orderID = o.id
+                             AND l2.cookID = ?
+                       ),
+                       0
+                   ) AS totalQuantity
+            FROM Orders o
+            WHERE EXISTS (
+                SELECT 1
+                FROM OrderItems oi
+                JOIN Listings l
+                    ON l.id = oi.listingID
+                WHERE oi.orderID = o.id
+                  AND l.cookID = ?
+            )
+              AND o.cookStatus IN ('pickedUp', 'cancelled')
+            ORDER BY COALESCE(o.completedAt, o.timePlaced) DESC;
+            """;
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> mapOrder(rs), cookID);
+    }
+
     // helper functions!!
 
     // repetitive so helper function is used to keep implementation clean
