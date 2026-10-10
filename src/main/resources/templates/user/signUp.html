@@ -43,7 +43,7 @@
 
             </div>
 
-            <div class="col-6 d-flex align-items-center">
+            <div class="col-6 d-flex align-items-center mt-4">
                 <form th:action="@{/signup}" th:object="${user}" method="post" class="w-100 px-5">
                     <h1 class="text-center mb-4">Join the table.</h1>
                     <p class="text-center text-muted mb-4 small">Already have an account? <a th:href="@{/login}" class="fw-semibold text-decoration-underline text-primary">Sign in</a></p>
@@ -137,7 +137,7 @@
                         <label class="form-check-label" for="agreeTerms">I agree to CommunityEats' Terms of Service and Privacy Policy</label>
                         <div class="text-danger small" th:if="${#fields.hasErrors('agreeTerms')}" th:errors="*{agreeTerms}"></div>
                     </div>
-                    <button type="submit" class="btn btn-primary w-100">Create my account</button>
+                    <button type="submit" class="btn btn-primary w-100 mb-4">Create my account</button>
 
                 </form>
 

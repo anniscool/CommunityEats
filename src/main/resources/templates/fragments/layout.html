@@ -29,6 +29,11 @@
         .total {
             background-color: var(--offwhite-yellow);
         }
+
+        a {
+            font-weight: bold;
+            font-family: 'Raleway', Arial, sans-serif;
+        }
     </style>
 </head>
 
@@ -36,36 +41,50 @@
 
 <div>
     <nav class="navbar navbar-expand-lg px-5 py-2">
-        <a href="/">
-            <img class="logo" src="/logo.png" alt="logo" style="width:50px">
-        </a>
+        <!-- logo redirection dependant on user type -->
+        <div sec:authorize="hasRole('buyer')">
+            <a href="/">
+                <img class="logo" src="/logo.png" alt="logo" style="width:50px">
+            </a>
+        </div>
+        <div sec:authorize="hasRole('cook')">
+            <a href="/cookDashboard">
+                <img class="logo" src="/logo.png" alt="logo" style="width:50px">
+            </a>
+        </div>
+        <div sec:authorize="!isAuthenticated()">
+            <a href="/">
+                <img class="logo" src="/logo.png" alt="logo" style="width:50px">
+            </a>
+        </div>
 
 <!--        links -->
-            <div class='navbar sticky-md-top text-white' sec:authorize="!isAuthenticated()">
+            <div class='navbar sticky-md-top text-white px-3 w-100' sec:authorize="!isAuthenticated()">
+                <a href="/">Home</a>
                 <a href="/aboutUs">About Us</a>
                 <a href="/search">Search Meals</a>
                 <a href="/signup">Sign Up</a>
                 <a href="/login">Log in</a>
             </div>
-            <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('buyer')">
-                <a href="/aboutUs">About Us</a>
+
+            <div class='navbar sticky-md-top text-white w-100 px-3' sec:authorize="hasRole('buyer')">
                 <a href="/search">Search Meals</a>
                 <a href="/buyerDashboard/checkout">My Cart</a>
                 <a href="/buyerProfile">Buyer Profile</a>
                 <a href="/buyerDashboard">Buyer Dashboard</a>
                 <form th:action="@{/logout}" method="post">
-                    <button type="submit">Logout</button>
+                    <button  class="btn btn-danger" type="submit">Logout</button>
                 </form>
+
             </div>
-            <div class='navbar sticky-md-top text-white' sec:authorize="hasRole('cook')">
-                <a href="/aboutUs">About Us</a>
+            <div class='navbar sticky-md-top text-white w-100 px-3' sec:authorize="hasRole('cook')">
+                <a href="/cookDashboard">Cook Dashboard</a>
                 <a href="/listing">Add Listing</a>
                 <a href="/cooklisting">Your Meals</a>
                 <a href="/cookProfile">Edit Cook Profile</a>
                 <a href="/cookProfile/view">View Cook Profile</a>
-                <a href="/cookDashboard">Cook Dashboard</a>
                 <form th:action="@{/logout}" method="post">
-                    <button type="submit">Logout</button>
+                    <button class="btn btn-danger" type="submit">Logout</button>
                 </form>
             </div>
 
@@ -73,7 +92,7 @@
             <a href="/aboutUs">About Us</a>
             <a href="/adminDashboard">Admin Dashboard</a>
             <form th:action="@{/logout}" method="post">
-                <button type="submit">Logout</button>
+                <button  type="submit">Logout</button>
             </form>
         </div>
     </nav>
