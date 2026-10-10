@@ -180,61 +180,61 @@ public class userRepositoryTest {
 
 
     // returned cook has correct cuisines
-//    @Test
-//    void findCookByNonExistingIdReturnsNull() {
-//        User cook = userRepository.findById(999999);
-//
-//        assertNull(cook);
-//    }
-//
-//
-//    // negative id returns null
-//    @Test
-//    void findCookByNegativeIdReturnsNull() {
-//        User cook = userRepository.findById(-1);
-//
-//        assertNull(cook);
-//    }
-//
-//
-//    // zero id returns null
-//    @Test
-//    void findCookByZeroIdReturnsNull() {
-//        User cook = userRepository.findById(0);
-//
-//        assertNull(cook);
-//    }
-//
-//
-//    // cook with null optional fields can still be retrieved
-//    @Test
-//    void findCookWithNullOptionalFieldsSuccess() {
-//        User cook = userRepository.findById(1);
-//
-//        assertNotNull(cook);
-//
-//        // Required fields should still be retrieved correctly
-//        assertEquals(1, cook.getId());
-//        assertEquals("Maria", cook.getFirstName());
-//        assertEquals("Santos", cook.getLastName());
-//        assertEquals("cook@test.com", cook.getEmail());
-//    }
-//
-//
-//    // repository returns the correct user when multiple users exist
-//    @Test
-//    void findCookByIdReturnsCorrectUserAmongMultipleUsers() {
-//        User cook = userRepository.findById(1);
-//        User anotherUser = userRepository.findById(2);
-//
-//        assertNotNull(cook);
-//
-//        assertEquals(1, cook.getId());
-//        assertEquals("cook@test.com", cook.getEmail());
-//
-//        if (anotherUser != null) {
-//            assertNotEquals(anotherUser.getId(), cook.getId());
-//            assertNotEquals(anotherUser.getEmail(), cook.getEmail());
-//        }
-//    }
-//}
+    @Test
+    void findCookByNonExistingIdReturnsNull() {
+        User cook = userRepository.findById(999999);
+
+        assertNull(cook);
+    }
+
+
+    // negative id returns null
+    @Test
+    void findCookByNegativeIdReturnsNull() {
+        User cook = userRepository.findById(-1);
+
+        assertNull(cook);
+    }
+
+
+    // zero id returns null
+    @Test
+    void findCookByZeroIdReturnsNull() {
+        User cook = userRepository.findById(0);
+
+        assertNull(cook);
+    }
+
+
+    // cook with null optional fields can still be retrieved
+    @Test
+    void findCookWithNullOptionalFieldsSuccess() {
+        User cook = userRepository.findById(1);
+
+        assertNotNull(cook);
+
+        // Required fields should still be retrieved correctly
+        assertEquals(1, cook.getId());
+        assertEquals("Maria", cook.getFirstName());
+        assertEquals("Santos", cook.getLastName());
+        assertEquals("cook@test.com", cook.getEmail());
+    }
+
+
+    // repository returns the correct user when multiple users exist
+    @Test
+    void findCookByIdReturnsCorrectUserAmongMultipleUsers() {
+        User cook = userRepository.findById(1);
+        User anotherUser = userRepository.findById(2);
+
+        assertNotNull(cook);
+
+        assertEquals(1, cook.getId());
+        assertEquals("cook@test.com", cook.getEmail());
+
+        if (anotherUser != null) {
+            assertNotEquals(anotherUser.getId(), cook.getId());
+            assertNotEquals(anotherUser.getEmail(), cook.getEmail());
+        }
+    }
+}
