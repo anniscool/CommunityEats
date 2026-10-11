@@ -24,11 +24,23 @@ You can access the H2 Database at: http://localhost:8080/h2-console
 8. Click "Create my account"
 
 ### Login
+1. Navigate to the Login page using the "Login" button in the navigation bar
+2. Enter a valid email (e.g. "buyer@test.com")
+3. Enter a valid password (e.g. "password")
+4. Click "Login"
+5. You should be redirected to Buyer Dashboard upon successful login
 
+### Logout
+1. Navigate to the Login page using the "Login" button in the navigation bar
+2. Login in using valid credentials (e.g. username = "buyer@test.com", password = "password")
+3. Click "Login"
+4. You should be redirected to Buyer Dashboard upon successful login
+5. Click on "Logout" button in navigation bar
+6. You should be redirected to the Login page and should see a message on the screen saying that you have been logged out
 
 ### Cooks - Edit Profile
 1. Navigate to the "Log in" page via navigation bar and enter details: username = "cook@test.com" and password = "password"
-2. Click "Cook Profile" on navigation bar
+2. Click "Edit Cook Profile" on navigation bar
 3. Edit the address field: replace current address with "64 Zoo Lane"
 4. Press "Save changes" on the bottom right of the page
 5. Changes are saved. Open H2 database to confirm.
@@ -41,7 +53,19 @@ To delete a cook profile:
 
 
 ### Buyers - Edit Profile
+1. Navigate to the "Log in" page via navigation bar and enter valid details (e.g. username = "buyer@test.com", password = "password")
+2. You should be redirected to Buyer Dashboard upon successful login
+3. Click "Buyer Profile" in the navigation bar
+4. Edit the name field (e.g. change from "Maria" to "Mary")
+5. Click "Save Changes" at the bottom of the form
+6. Changes are saved and should be visible in profile and should be reflected in the database.
 
+To delete a buyer profile:
+1. Navigate to the "Log in" page via navigation bar and enter valid details (e.g. username = "buyer@test.com", password = "password")
+2. You should be redirected to Buyer Dashboard upon successful login
+3. Click "Buyer Profile" in the navigation bar
+4. Click "Deactivate my buyer account" and confirm "Delete" in the popup.
+5. You should be redirected to the login page and the user should be deleted from the database
 
 
 ## Meal Listings
@@ -117,6 +141,12 @@ To delete a cook profile:
 
 ## Admin Tools
 ### View and Deactivate Users
+1. Navigate to the "Log in" page via navigation bar and enter valid details: username = "admin@test.com" and password = "password"
+2. You should be redirected to Admin Dashboard upon successful login
+3. Be default, you should be on the "Platform Users"
+4. You should see all users on the platform or if there are no users you should see a message saying "No current users"
+5. Click "Deactivate User" button on a user card and confirm in the popup
+6. You should now see that the user is no longer visible
 
 
 ### View and Delete Meal Listings
@@ -128,8 +158,16 @@ To delete a cook profile:
 6. Confirm "Ok" in popup
 7. Meal listing is now deleted and under "Maria Santos" user, "Strikes" is updated to 1. [because "Chicken Adobo" meal listing belonged to Maria Santos, upon deletion, cook is striked for making an inappropriate listing].
 
+### View and Delete Reviews
+1. Navigate to the "Log in" page via navigation bar and enter details: username = "admin@test.com" and password = "password"
+2. Click "Reviews" tab
+3. All reviews are viewable.
+4. Click "Delete Review" on a review card and confirm in the popup
+5. The review should be deleted and if you navigate to the "Platform Users" tab, you should see that the buyer that left the review now has a strike
+
 
 ## Dietary Preference Filters and Personalised Suggestions
 
 
 ## KNOWN LIMITATIONS
+1. Currently, admin users are seeded in and to add more admin users you must seed them in. 
