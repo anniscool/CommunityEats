@@ -136,12 +136,13 @@ To delete a buyer profile:
 
 ## Reviews and Ratings
 ### Delete Rating (For Buyers)
-1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
+1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "sylvia@test.com" and password = "password"
 2. You should land on the Buyer Dashboard page.
 3. Click on the 'My Reviews' tab.
-4. Find your desired review to delete and press the 'Delete Rating button'.
+4. Find your desired review (for order 1009 with content 'The pork was delicious and the herbs added a lot of flavor.') to delete and press the 'Delete Rating button'.
 5. In the popup, again press the 'Delete Rating' button.
 6. The rating should disappear, provided it was posted within the past week.
+Please note: currently only one of the pre-existing data meets this criterion, as shown above
 
 ### Delete Review (For Buyers)
 #### Please note: This functionality has been merged into the update review functionality
