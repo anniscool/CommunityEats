@@ -59,6 +59,13 @@
 - https://spring.io/guides/gs/validating-form-input
 - https://medium.com/@gauravshah97/crud-operations-using-spring-boot-jdbctemplate-and-mysql-aa9cc7855025
 
+# shravani's sprint 2 references:
+- https://dev.mysql.com/doc/refman/8.0/en/identifier-case-sensitivity.html?ref=blog.haposoft.com
+- https://dev.mysql.com/doc/refman/8.4/en/date-and-time-functions.html
+- https://www.geeksforgeeks.org/sql/sql-date-functions/
+- https://docs.spring.io/spring-security/reference/servlet/test/method.html
+- https://www.baeldung.com/mockito-argumentcaptor
+
 # Ananya's References
 - https://www.baeldung.com/spring-mvc-thymeleaf-conditional-css-classes
 - https://www.baeldung.com/thymeleaf-enums
