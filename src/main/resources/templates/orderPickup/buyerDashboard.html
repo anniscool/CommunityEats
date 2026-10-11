@@ -265,7 +265,6 @@
                                                             th:data-bs-orderId="${item.orderID}"
                                                     >Review</button>
                                                 </div>
-                                                <div th:replace="~{fragments/reviewRatingModal :: reviewRatingModal}"></div>
                                             </div>
                                         </li>
                                         <li class="list-group-item total">
@@ -381,8 +380,6 @@
                                     th:data-bs-listingId="${entry.listingId}"
                                     th:data-bs-orderId="${entry.orderId}"
                             >Review</button>
-                            <div th:replace="~{fragments/reviewRatingModal :: reviewRatingModal}"></div>
-
                             <button type="button"
                                     title="Clears the review but keeps the rating"
                                     class="reviewBtn"
@@ -540,7 +537,7 @@
             </div>
 
     </div>
-
+        <div th:replace="~{fragments/reviewRatingModal :: reviewRatingModal}"></div>
     </div>
 </main>
 
