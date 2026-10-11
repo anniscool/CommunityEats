@@ -75,17 +75,19 @@ class CookDashboardControllerTests {
         verify(cookDashboardService).getOrderByID(orderID);
     }
 
-//    @Test
-//    void getOrderItemsReturnsOk() throws Exception {
-//        long orderID = 1L;
-//        int cookID = 1;
-//
-//        when(cookDashboardService.getItemsByOrderID(orderID, cookID)).thenReturn(List.of());
-//        mockMvc.perform(get("/api/orders/{orderID}/items", orderID))
-//                .andExpect(status().isOk()).andExpect(content().json("[]"));
-//
-//        verify(cookDashboardService).getItemsByOrderID(orderID, cookID);
-//    }
+    @Test
+    void getOrderItemsReturnsOk() throws Exception {
+        long orderID = 1L;
+        int cookID = 1;
+
+        when(cookDashboardService.getItemsByOrderID(orderID, cookID)).thenReturn(List.of());
+        mockMvc.perform(get("/api/orders/1/items")
+                        .param("orderID", "1")
+                        .param("cookID", "1"))
+                .andExpect(status().isOk());
+
+        verify(cookDashboardService).getItemsByOrderID(orderID, cookID);
+    }
 
     @Test
     void getActiveOrderCountReturnsCount() throws Exception {
@@ -156,29 +158,35 @@ class CookDashboardControllerTests {
                 .andExpect(status().isNotFound());
     }
 
-//    @Test
-//    void updateItemPreparedSuccessfulReturnsNoContent() throws Exception {
-//        long orderID = 1L;
-//        long itemID = 10L;
-//        int cookID = 2;
-//
-//        when(cookDashboardService.updateItemPrepared(itemID, orderID, cookID,true)).thenReturn(true);
-//        mockMvc.perform(put("/api/orders/{orderID}/items/{itemID}/prepared", orderID, itemID)
-//                        .param("prepared", "true").with(csrf())).andExpect(status().isNoContent());
-//
-//        verify(cookDashboardService).updateItemPrepared(itemID, orderID, cookID,true);
-//    }
+    @Test
+    void updateItemPreparedSuccessfulReturnsNoContent() throws Exception {
+        long orderID = 1L;
+        long itemID = 10L;
+        int cookID = 2;
 
-//    @Test
-//    void updateItemPreparedMissingItemReturnsNotFound() throws Exception {
-//        long orderID = 1L;
-//        long itemID = 999L;
-//        int cookID = 2;
-//
-//        when(cookDashboardService.updateItemPrepared(itemID, orderID, cookID, true)).thenReturn(false);
-//        mockMvc.perform(put("/api/orders/{orderID}/items/{itemID}/prepared", orderID, itemID)
-//                        .param("prepared", "true").with(csrf())).andExpect(status().isNotFound());
-//    }
+        when(cookDashboardService.updateItemPrepared(itemID, orderID, cookID,true)).thenReturn(true);
+        mockMvc.perform(put("/api/orders/1/items/10/prepared")
+                        .param("prepared", "true")
+                        .param("cookID", "2")
+                        .with(csrf()))
+                .andExpect(status().isNoContent());
+
+        verify(cookDashboardService).updateItemPrepared(itemID, orderID, cookID,true);
+    }
+
+    @Test
+    void updateItemPreparedMissingItemReturnsNotFound() throws Exception {
+        long orderID = 1L;
+        long itemID = 999L;
+        int cookID = 2;
+
+        when(cookDashboardService.updateItemPrepared(itemID, orderID, cookID, true)).thenReturn(false);
+        mockMvc.perform(put("/api/orders/1/items/999/prepared")
+                        .param("prepared", "true")
+                        .param("cookID", "1")
+                        .with(csrf()))
+                .andExpect(status().isNotFound());
+    }
 
     @Test
     void getCompletedOrderCountReturnsCount() throws Exception {
