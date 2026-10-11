@@ -71,7 +71,7 @@
                         <div class="row">
 
                             <div>
-                                <input name="name" id="name" type="text" class="inputShortText name" style="font-family: 'Playfair Display';" placeholder="Meal name" pattern="^[A-Za-z\s-]{1,25}$">
+                                <input name="name" id="name" type="text" class="inputShortText name" style="font-family: 'Playfair Display';" placeholder="Meal name" pattern="^[A-Za-z \-]{1,25}$">
                                 <!--
                                 <div class="d-flex">
                                     <p class="p-0 m-0">★★★★★  <span class="fw-bold small">4.9</span> <span class="small">(28)</span></p>
@@ -236,12 +236,12 @@
                                 <div class="row">
                                     <div class="col border-end border-1">
                                         <p class="label">Cost per serve ($)</p>
-                                        <input name="price" id="price"  class="inputShortText price" value="placeholder">
+                                        <input name="price" id="price" min="0"  class="inputShortText price" value="placeholder">
                                     </div>
 
                                     <div class="col border-end border-1">
                                         <p class="label">Portions</p>
-                                        <input name="portions" id="portions"  class="inputShortText portions" value="placeholder">
+                                        <input name="portions" id="portions" min="1" class="inputShortText portions" value="placeholder">
                                     </div>
                                 </div>
 
@@ -302,7 +302,7 @@
                         <h1>Pickup Information</h1>
                         <!-- hidden inputs -->
                         <input type="hidden" class="pickupDate" id="pickupDate" name="pickupDate">
-                        <input type="hidden" class="pickupTime" id="pickupTime" name="pickupTime">
+                        <input type="hidden"  class="pickupTime" id="pickupTime" name="pickupTime">
                         <!-- 2 different columns -->
                         <div class="row">
 

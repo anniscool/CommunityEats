@@ -49,37 +49,17 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const modalCityAddress = cookMealModal.querySelector('.cityAddress');
     const modalStateAddress = cookMealModal.querySelector('.stateAddress');
     const modalPostcodeAddress = cookMealModal.querySelector('.postcodeAddress');
-
     const displayPickup = document.getElementById('displayPickup');
 
     //parsing pickup time and date to string
-    const parsePickupTime = JSON.parse(listingPickupTimes);
-    console.log("after json parse: " + parsePickupTime);
-    console.log("type after parse: " + typeof parsePickupTime);
-
-    // const parsePickupTimeCharCode = String.fromCharCode(...parsePickupTime);
-    // let parseTime = JSON.parse(parsePickupTimeCharCode);
-    // parseTime = parseTime.slice(1, -1);
-    // parseTime = parseTime.replace(/"/g, "");
-
-    let timeList = parsePickupTime.toString().split(", ");
-    console.log("final parse: " + timeList);
+    let timeList = JSON.parse(listingPickupTimes).flat();
+    console.log("time list parse: " + timeList);
 
     //parse pickup dates
-    const parsePickupDate = JSON.parse(listingPickupDate);
-    // const parsePickupDateCharCode = String.fromCharCode(...parsePickupDate);
-
-    //array
-    // let parseDate = parsePickupDateCharCode.replace(/\[/g, "");
-    // parseDate = parseDate.replace(/]/g, "");
-    // parseDate = parseDate.replace(/"/g, "");
-    // parseDate = parseDate.replace(/ /g, "");
-    // //rid of all backslashes
-    // parseDate = parseDate.replace(/\\/g, "");
-
-    let dateList = parsePickupDate.toString().split(", ");
+    let dateList = JSON.parse(listingPickupDate).flat();
     console.log("pickup date list:" + dateList);
 
+    console.log(JSON.stringify(dateList), JSON.stringify(timeList), dateList.length, timeList.length);
 
     //mutable element
     let pickupDateElement = document.getElementById('pickupDate');
@@ -90,6 +70,8 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
 
     /* Dynamically populate pickup date time */
     for (let i = 0; i < dateList.length; i++){
+        console.log("DATE IN DATELIST: " + dateList[i]);
+
         //Div to display the date and time
         const createDivRow = document.createElement('div');
         createDivRow.className = "rowDateTime";
@@ -116,8 +98,8 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         const date = dateList[i];
         const time = timeList[i];
 
-        createDateInput.value=String(date);
-        createTimeInput.value=String(time);
+        createDateInput.value=String(date).trim();
+        createTimeInput.value=String(time).trim();
 
         createDivRow.appendChild(createDateInput);
         createDivRow.appendChild(createTimeInput);
@@ -130,8 +112,8 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
                 //cannot delete if only one pickup time
                 if (dateList.length === 1 && timeList.length === 1){
                     alert("Must have at least one pickup date and time")
-
                 }
+
                 else {
                     //get parent element of the delete btn
                     const currDiv = e.target.parentElement;
@@ -295,19 +277,9 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
 
     try {
         //parses from json to string
-        const parse = JSON.parse(listingDietary);
-        const newParse = String.fromCharCode(...parse);
-        //console.log("listing parse:" + newParse);
-        //get it into a normal format and remove []
-        const parseAgain = JSON.parse(newParse).slice(1, -1);
-        const removeQuotes = parseAgain.replace(/"/g, "");
-        const removeExtraSpaces = removeQuotes.replace(/ /g, "");
-        //console.log("remove: " + removeExtraSpaces);
-
-        //split into array
-        const dietaryTypeList = removeExtraSpaces.split(",");
-
-        modalDietary.textContent=removeExtraSpaces;
+        const dietaryTypeList = JSON.parse(listingDietary).flat();
+        console.log("dietary type list: " + JSON.stringify(dietaryTypeList), dietaryTypeList.length);
+        modalDietary.textContent=JSON.stringify(dietaryTypeList);
 
         //set all false
         modalChecklistNutFree.checked=false;
@@ -355,19 +327,9 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
 
     try {
         //parses from json to string
-        const parse = JSON.parse(listingDietaryPreference);
-        const newParse = String.fromCharCode(...parse);
-        //console.log("listing parse:" + newParse);
-        //get it into a normal format and remove []
-        const parseAgain = JSON.parse(newParse).slice(1, -1);
-        const removeQuotes = parseAgain.replace(/"/g, "");
-        const removeExtraSpaces = removeQuotes.replace(/ /g, "");
-        //console.log("remove: " + removeExtraSpaces);
-
-        //split into array
-        const dietaryPreferenceList = removeExtraSpaces.split(",");
-
-        modalDietaryPreference.textContent=removeExtraSpaces;
+        const dietaryPreferenceList = JSON.parse(listingDietaryPreference).flat();
+        console.log("modal dietary pref: " + JSON.stringify(dietaryPreferenceList), dietaryPreferenceList.length);
+        modalDietaryPreference.textContent=JSON.stringify(dietaryPreferenceList);
 
         //set all false
         modalChecklistVegetarian.checked=false;
@@ -376,7 +338,6 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         modalChecklistHalal.checked=false;
         modalChecklistKeto.checked=false;
         modalChecklistPaleo.checked=false;
-
 
         for (let i = 0; i < dietaryPreferenceList.length; i++) {
             const currDietaryPreference = dietaryPreferenceList[i];

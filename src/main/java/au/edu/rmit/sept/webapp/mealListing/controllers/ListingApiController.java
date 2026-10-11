@@ -154,14 +154,15 @@ public class ListingApiController {
         User cook = userRepo.findUserByEmail(email);
         //System.out.println("cookid to update: " + cook.getId());
 
-        List<String> pickupTimeList = new ArrayList<>();
-        pickupTimeList.add(inputPickupTime.toString());
-
-        List<String> pickupDateList = new ArrayList<>();
-        pickupDateList.add(inputPickupDate.toString());
+        List<String> pickupTimeList = Arrays.asList(inputPickupTime.split(","));
+        List<String> pickupDateList = Arrays.asList(inputPickupDate.split(","));
 
         System.out.println("UPDATE PICKUP TIMES: " + pickupTimeList);
         System.out.println("UPDATE PICKUP DATE: " + pickupDateList);
+        for (int i = 0; i < pickupDateList.toArray().length; i++){
+            System.out.println("UPDATE PICKUP TIMES " + i + " " + pickupTimeList.get(i));
+            System.out.println("UPDATE PICKUP DATE: " + i + " " + pickupDateList.get(i));
+        }
 
         //find listing
         Listing currListing = listingService.getListingById(id);

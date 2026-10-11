@@ -19,7 +19,7 @@
                     <label class="mealLabel">Meal name <span style="color:darkred">
                         *
                     </span></label>
-                    <input name="name" id="name" placeholder="e.g Pasta" class="inputShortText" type="text" pattern="^[A-Za-z\s-]{1,25}$" required>
+                    <input name="name" id="name" placeholder="e.g Pasta" class="inputShortText" type="text"  pattern="^[A-Za-z \-]{1,25}$" required>
                 </div>
                 <label class="mealLabel">Images <span style="color:darkred">
                         *
@@ -172,13 +172,13 @@
                         <label class="mealLabel">Pricing per serve ($) <span style="color:darkred" >
                         *
                     </span></label>
-                        <input name="price" id="price" placeholder="0.00" class="inputShortText" type="number" step="0.01" required>
+                        <input min="0" name="price" id="price" placeholder="$10.00" class="inputShortText" type="number" required>
                     </div>
                     <div>
                         <label class="mealLabel">Portions <span style="color:darkred">
                         *
                         </span></label>
-                        <input name="portions" id="portions"  placeholder="e.g 4" class="inputShortText" type="number" required>
+                        <input name="portions" id="portions"  placeholder="e.g 4" class="inputShortText" type="number" min="1" required>
                     </div>
                 </div>
 
