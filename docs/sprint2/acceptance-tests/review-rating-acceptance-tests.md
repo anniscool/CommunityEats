@@ -69,3 +69,13 @@ Note: I am assuming that you have a review that is older than 1 week old.
 | 5    | Click the 'Delete Rating' button in the popup.                                                          | The Buyer Dashboard switches back to the 'Current Orders' tab | Switches back to the 'Current Orders' tab     | PASS      |
 | 6    | Switch back to the 'My Reviews' tab and find the review you deleted.                                    | The review should remain unchanged.                           | Entire review remains unchanged               | PASS      |
 
+## User Story: As a prospective buyer, I want to view the ratings and reviews of cooks so that I can see other people's experience of a cook I order and I can determine the cook that I want to order from
+| Step | Step Details                               | Expected Results                                                       | Actual Results | Pass/Fail |
+|------|--------------------------------------------|------------------------------------------------------------------------|----------------|-----------|
+| 1    | Navigate to http://localhost:8080/search   | The searchpage of CommunityEats appears, with meal listing cards       | As expected    | Pass      |
+| 2    | Click on a meal listing                    | The meal listing modal should appear                                   | As expected    | Pass      |
+| 3    | Click on the reviews tab of the modal      | Reviews and ratings for the meal listing should appear                 | As expected    | Pass      |
+| 4    | Click on the Cook Details tab of the modal | Details about the cook, including their average rating, should appear  | As expected    | Pass      |
+| 5    | Click on the 'view full cook profile' link | Should redirect user to the cook's profile view page                   | As expected    | Pass      |
+| 6    | Click on the 'reviews' button              | Reviews and ratings related to that cook's meal listings should appear | As expected    | Pass      |
+

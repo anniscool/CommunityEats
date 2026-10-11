@@ -6,8 +6,6 @@ A Concise Guide Covering:
 
 ## Run Using
 ```bash
-mvn clean spring-boot:run     # run the application locally
-
 docker-compose build          # to build the docker images
 docker-compose up             # starts the website and adminer
 ```
@@ -79,7 +77,12 @@ To delete a buyer profile:
 
 
 ## Meal Listings
-
+### Viewing meal listings 
+1. Navigate to the 'search' page via navigation bar. All meal listings will be displayed as cards.
+2. (Optional) Click the 'filter' button to filter for specific items, use the 'sort' button to sort results via desired sorting option, or use the search bar to find specific meal listing names. Click submit in order to apply filter/search/sorting options.
+3. Click any meal listing card, and a modal will appear with all details for that meal listing. Click the 'Cook Details' button to view specific information about that meal listing's cook, and click the 'Reviews' button to view that meal listing's reviews.
+4. If logged in as a buyer, on the bottom-right of the modal, there will be a button displayed allowing you to add the meal listing to your cart. 
+5. Pagination is available towards the end of the searching page (for when there are more than 12 available meal listings). Click the pagination navigation buttons to move to another page and view more listings.
 
 
 ## Ordering and Pickup
@@ -148,6 +151,9 @@ To delete a buyer profile:
 5. In the popup, again press the 'Delete Review' button.
 6. The rating should disappear, provided it was posted within the past week.
 
+### Viewing reviews and ratings of a meal listing 
+1. Navigate to the 'search' page via the navigation bar. Click on a meal listing
+2. In the header of the meal listing modal, click the 'reviews' button. Specific reviews/ratings for that meal listing will then appear.
 
 ## Admin Tools
 ### View and Deactivate Users
@@ -175,9 +181,15 @@ To delete a buyer profile:
 4. Click "Delete Review" on a review card and confirm in the popup
 5. The review should be deleted and if you navigate to the "Platform Users" tab, you should see that the buyer that left the review now has a strike
 
+## Dietary Preference Filters
+1. Navigate to the 'search meals' and click the 'Filters' button.
+2. Dietary preference filters can be found alongside other filtering options. Select the desired filters and click 'Filter'
+3. The page will reload, displaying the meal listings matching the entered filters.
 
-## Dietary Preference Filters and Personalised Suggestions
-
+## Personalised Recommendations
+1. Personalised recommendations are viewable only to buyer accounts on the homepage (and therefore, found on the root page).
+2. In order for buyer recommendations to be personalised, buyers must have previous order history. From there, the cuisine that the buyer buys most is calculated from previous order items.
+3. The homepage will then display up to 4 meal listings that are of the same cuisine as the buyer's most bought cuisine.
 
 ## KNOWN LIMITATIONS
 1. Currently, admin users are seeded in and to add more admin users you must seed them in. 

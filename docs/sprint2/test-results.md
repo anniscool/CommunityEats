@@ -15,12 +15,21 @@
 ## UNIT/INTEGRATION TESTS
 Screenshots of the test pass/fail log are present below. Any failing tests will have notes attached.
 
-### All Tests
-These are all test results from all the below subcategories, run via the command 'mvn clean test'.
-[insert image here](add path here)
+### Terminal Test Output
+Terminal output for all tests can be found below:
 
-### Order and Pickup: Buyer Dashboard Controller Tests
-![../images/BuyerDashControllerTestSprint2.png](../images/BuyerDashControllerTestSprint2.png)
-
-### Order and Pickup: Buyer Dashboard Repository Tests
-![../images/BuyerDashRepoTestSprint2.png](../images/BuyerDashRepoTestSprint2.png)
+### Individual file test output
+![Listing repository tests](../images/listing-repository-s2.png)
+![Listing controller tests](../images/listing-controller-s2.png)
+![Listing api controller tests](../images/listing-api-controller-s2.png)
+![Admin controller tests](../images/admin-controller-s2.png)
+![Admin repository tests](../images/admin-repo-s2.png)
+![buyer dash controller tests](../images/buyer-dash-controller.png)
+![buyer dash repo tests](../images/buyer-dash-repo-s2.png)
+![buyer profile controller tests](../images/buyer-profile-controller-s2.png)
+![cook dashboard repo tests](../images/cook-dash-repo-s2.png)
+![cook profile controller tests](../images/cook-profile-controller-s2.png)
+![login controller tests](../images/login-controller-s2.png)
+![review rating controller tests](../images/review-rating-controller-s2.png)
+![review rating repo tests](../images/review-rating-repo-s2.png)
+![signup controller tests](../images/signup-controller-s2.png)

@@ -80,10 +80,9 @@ The structure of this file is: there is 1 table per user story, with the user st
 | 4    | View meal listing results by clicking on a meal card | The meal listing should match the user's requested dietary preference | As expected    | Pass      |
 
 ## As a buyer I want to be able to see personalised meal recommendations so that I can find meal listings I like faster.
-this is to be done
-| Step | Step Details | Expected Results | Actual Results | Pass/Fail |
-|------|--------------|------------------|----------------|-----------|
-| 1    | dc           | x                | As expected    | Pass      |
-| 2    | x            | c                | As expected    | Pass      |
-| 3    | x            | c                | As expected    | Pass      |
-| 4    | Rng          | c                | As expected    | Pass      |
+| Step | Step Details                                                                  | Expected Results                                                                             | Actual Results | Pass/Fail |
+|------|-------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|----------------|-----------|
+| 1    | Add a meal listing of cuisine type X (eg: Vietnamese), and checkout the order | The order should appear on the buyer dashboard                                               | As expected    | Pass      |
+| 2    | Click on the CommuntiyEats logo on the top-left of the navigation bar         | The page should direct to the index/home page                                                | As expected    | Pass      |
+| 3    | Scroll down until the 'Recommended Listings' section is visible               | The page should display up to 4 listings of cuisine X                                        | As expected    | Pass      |
+| 4    | Clik on a listing                                                             | A modal should appear with details of the listing, allowing the user to add it to their cart | As expected    | Pass      |
