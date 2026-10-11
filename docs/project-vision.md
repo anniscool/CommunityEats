@@ -44,27 +44,18 @@ Many local communities have limited takeaway options, with most choices consisti
 * spring-boot-starter-security (User Authentication)
 * h2 (in memory database with JDBC)
 * Lombok (Removes boilerplate code)
-
-#### Address Validation
-* Addresses API (AusPost)
+* Javascript
 
 #### Testing
 1. spring-boot-starter-test (incl. JUnit Jupiter, Hamcrest and Mockito)
 
-### Extension (Subject to change)
-#### Geolocation
-1. Dietary preferences filtering
-2. Community dining events
-
-#### Notification and Messaging
-1. spring-boot-starter-websocket
-
 ## Change Log
-| Date | Change                                         | Author   | 
-|------|------------------------------------------------|----------| 
-| 3/8  | Initial Setup                                  | Hannah   |
-| 7/8  | Adding vision details                          | All      |
-| 17/8 | Adding dependencies details                    | Annabell |
-| 28/8 | Revised User Roles to reflect signed-in status | Ananya   |
-| 16/9 | Updating dependencies                          | Annabell |
-| 21/9 | Updated extension features                     | Shravani |
+| Date  | Change                                         | Author   | 
+|-------|------------------------------------------------|----------| 
+| 3/8   | Initial Setup                                  | Hannah   |
+| 7/8   | Adding vision details                          | All      |
+| 17/8  | Adding dependencies details                    | Annabell |
+| 28/8  | Revised User Roles to reflect signed-in status | Ananya   |
+| 16/9  | Updating dependencies                          | Annabell |
+| 21/9  | Updated extension features                     | Shravani |
+| 11/10 | Updated Dependencies                           | Annabell |
