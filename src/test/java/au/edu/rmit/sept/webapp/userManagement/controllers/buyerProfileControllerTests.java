@@ -323,6 +323,7 @@ public class buyerProfileControllerTests {
     }
 
     @Test
+    @WithMockUser(username = "alice@test.com", roles = "buyer")
     void shouldShowZeroStrikes() throws Exception {
         User buyer = new User();
         buyer.setId(1);
@@ -340,6 +341,7 @@ public class buyerProfileControllerTests {
     }
 
     @Test
+    @WithMockUser(username = "alice@test.com", roles = "buyer")
     void shouldShow1Strike() throws Exception {
         User buyer = new User();
         buyer.setId(1);

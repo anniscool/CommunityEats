@@ -23,6 +23,35 @@
 <!--                            </div>-->
                         </div>
                     </div>
+
+                    <!-- buyer account strikes. stole this code from fevie -->
+                    <section class="account-strikes">
+
+                        <div>
+                            <h5>Your Account Strikes</h5>
+                            <div>
+                                <p>Private account information — only visible to you.</p>
+
+                                <p th:if="${buyer.strikes > 0}">
+                                    You have strikes recorded on your account.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="account-strikes-counter">
+                            <strong th:text="${buyer.strikes}">0</strong>
+                            <span th:text="${buyer.strikes == 1 ? 'strike' : 'strikes'}">
+                            strikes
+                        </span>
+
+                            <div th:if="${buyer.strikes > 0}">
+                            <span class="strike-marker" th:each="i : ${#numbers.sequence(1, buyer.strikes > 5 ? 5 : buyer.strikes)}">
+                                !
+                            </span>
+                            </div>
+                        </div>
+                    </section>
+
                     <div class="deactivate">
                         <div class="content">
                             <p style="color: red; font-weight:bold;">DANGER ZONE</p>
