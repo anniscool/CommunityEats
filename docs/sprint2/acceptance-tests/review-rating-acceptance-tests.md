@@ -80,3 +80,46 @@ Note: I am assuming that you have a review that is older than 1 week old.
 | 5    | Click on the 'view full cook profile' link | Should redirect user to the cook's profile view page                   | As expected    | Pass      |
 | 6    | Click on the 'reviews' button              | Reviews and ratings related to that cook's meal listings should appear | As expected    | Pass      |
 
+## User Story: As a buyer, I want to edit or adjust my rating of a cook, so that I can amend any mistakes on my prior rating.
+### Scenario 1: Amend Rating
+
+| Step | Step Details                                                                                            | Expected Results                                              | Actual Results                                | Pass/Fail |
+|------|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|-----------------------------------------------|-----------|
+| 1    | Navigate to http://localhost:8080                                                                       | Site should open on homepage                                  | Site opened to homepage                       | PASS      |
+| 2    | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard                                   | Land on the buyer dashboard                   | PASS      |
+| 3    | Select the 'My Reviews' tab.                                                                            | Shows all the reviews posted by the buyer                     | All reviews posted by the buyer are displayed | PASS      |
+| 4    | Find your desired review to update and click the 'Review' button.                                       | Popup displaying confirmation shows                           | Popup displays confirmation message           | PASS      |
+| 5    | Change the stars on the modal                                                                           | The stars change                                              | Switches back to the 'Current Orders' tab     | PASS      |
+| 6    | Click submit review                                                                                     | The Buyer Dashboard switches back to the 'Current Orders' tab | Switches back to the 'Current Orders' tab     | PASS      |
+
+### Scenario 2: Invalid input
+| Step | Step Details                                                                                            | Expected Results                                              | Actual Results                                | Pass/Fail |
+|------|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|-----------------------------------------------|-----------|
+| 1    | Navigate to http://localhost:8080                                                                       | Site should open on homepage                                  | Site opened to homepage                       | PASS      |
+| 2    | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard                                   | Land on the buyer dashboard                   | PASS      |
+| 3    | Select the 'My Reviews' tab.                                                                            | Shows all the reviews posted by the buyer                     | All reviews posted by the buyer are displayed | PASS      |
+| 4    | Find your desired review to update and click the 'Review' button.                                       | Popup displaying confirmation shows                           | Popup displays confirmation message           | PASS      |
+| 5    | Don't change the stars                                                                                  | The stars change                                              | Switches back to the 'Current Orders' tab     | PASS      |
+| 6    | Click submit review                                                                                     | The Buyer Dashboard switches back to the 'Current Orders' tab | Switches back to the 'Current Orders' tab     | PASS      |
+
+## User Story: As a buyer, I want to edit or adjust my review of a cook, so that I can amend any mistakes on my prior review.
+### Scenario 1: Amend Review
+
+| Step | Step Details                                                                                            | Expected Results                                              | Actual Results                                | Pass/Fail |
+|------|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|-----------------------------------------------|-----------|
+| 1    | Navigate to http://localhost:8080                                                                       | Site should open on homepage                                  | Site opened to homepage                       | PASS      |
+| 2    | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard                                   | Land on the buyer dashboard                   | PASS      |
+| 3    | Select the 'My Reviews' tab.                                                                            | Shows all the reviews posted by the buyer                     | All reviews posted by the buyer are displayed | PASS      |
+| 4    | Find your desired review to delete and click the 'Review' button.                                       | Popup displaying confirmation shows                           | Popup displays confirmation message           | PASS      |
+| 5    | Type in your review                                                                                     | The review is changed                                         | Input is changed                              | PASS      |
+| 6    | Click submit review                                                                                     | The Buyer Dashboard switches back to the 'Current Orders' tab | Switches back to the 'Current Orders' tab     | PASS      |
+
+### Scenario 2: Invalid input
+| Step | Step Details                                                                                            | Expected Results                                              | Actual Results                                | Pass/Fail |
+|------|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|-----------------------------------------------|-----------|
+| 1    | Navigate to http://localhost:8080                                                                       | Site should open on homepage                                  | Site opened to homepage                       | PASS      |
+| 2    | Sign in to Jack's account (username: buyer@test.com, password: password) at http://localhost:8080/login | Land on the buyer dashboard                                   | Land on the buyer dashboard                   | PASS      |
+| 3    | Select the 'My Reviews' tab.                                                                            | Shows all the reviews posted by the buyer                     | All reviews posted by the buyer are displayed | PASS      |
+| 4    | Find your desired review to delete and click the 'Review' button.                                       | Popup displaying confirmation shows                           | Popup displays confirmation message           | PASS      |
+| 5    | Don't change the review box                                                                             | The prior review persists                                     | The input is persistant                       | PASS      |
+| 6    | Click submit review                                                                                     | The Buyer Dashboard switches back to the 'Current Orders' tab | Switches back to the 'Current Orders' tab     | PASS      |
