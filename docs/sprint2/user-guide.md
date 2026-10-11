@@ -14,7 +14,7 @@ You can access Adminer to see the MySQL Database at: http://localhost:9000
 System: MySQL / MariaDB
 Server: mysql-db
 Username: root
-Password: rootpass            # (as set by MYSQL_ROOT_PASSWORD in docker-compose.yml) NOTE: this is a development-only credential for local use.
+Password: rootpass            # (or as set by MYSQL_ROOT_PASSWORD in docker-compose.yml) NOTE: this is a development-only credential for local use.
 Database: community_eats
 ```
 
