@@ -152,6 +152,8 @@ public class listingRepositoryImpl implements listingRepository {
         }
         query += " where (UPPER(l.name) like UPPER('%" + search + "%') or UPPER(l.description) like UPPER('%" + search + "%'))";
 
+        query += " and l.portions > 0 ";
+
         //filtering
         if (userSearch.getCuisineType() != null && !userSearch.getCuisineType().isEmpty()) {
             query += " and l.cuisineType = '" +  userSearch.getCuisineType() + "'";

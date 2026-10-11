@@ -2,6 +2,7 @@
 The structure of this file is: there is 1 table per user story, with the user story being the title just above the table. All acceptance tests covered under the order pickup epic can be found below.
 
 ## User Story: As a buyer, I want to delete my review of a cook so thatI can retract my prior review as I no longer want my review displayed on the cook’s profile.
+#### Please note: This has been merged into the update review user story
 ### Scenario 1: Delete Review
 Note: I am assuming that you have a review that has been posted within the past week.
 
@@ -68,6 +69,16 @@ Note: I am assuming that you have a review that is older than 1 week old.
 | 4    | Find your desired review to delete and click the 'Delete Rating' button.                                | Popup displaying confirmation shows                           | Popup displays confirmation message           | PASS      |
 | 5    | Click the 'Delete Rating' button in the popup.                                                          | The Buyer Dashboard switches back to the 'Current Orders' tab | Switches back to the 'Current Orders' tab     | PASS      |
 | 6    | Switch back to the 'My Reviews' tab and find the review you deleted.                                    | The review should remain unchanged.                           | Entire review remains unchanged               | PASS      |
+
+## User Story: As a prospective buyer, I want to view the ratings and reviews of cooks so that I can see other people's experience of a cook I order and I can determine the cook that I want to order from
+| Step | Step Details                               | Expected Results                                                       | Actual Results | Pass/Fail |
+|------|--------------------------------------------|------------------------------------------------------------------------|----------------|-----------|
+| 1    | Navigate to http://localhost:8080/search   | The searchpage of CommunityEats appears, with meal listing cards       | As expected    | Pass      |
+| 2    | Click on a meal listing                    | The meal listing modal should appear                                   | As expected    | Pass      |
+| 3    | Click on the reviews tab of the modal      | Reviews and ratings for the meal listing should appear                 | As expected    | Pass      |
+| 4    | Click on the Cook Details tab of the modal | Details about the cook, including their average rating, should appear  | As expected    | Pass      |
+| 5    | Click on the 'view full cook profile' link | Should redirect user to the cook's profile view page                   | As expected    | Pass      |
+| 6    | Click on the 'reviews' button              | Reviews and ratings related to that cook's meal listings should appear | As expected    | Pass      |
 
 ## User Story: As a buyer, I want to edit or adjust my rating of a cook, so that I can amend any mistakes on my prior rating.
 ### Scenario 1: Amend Rating

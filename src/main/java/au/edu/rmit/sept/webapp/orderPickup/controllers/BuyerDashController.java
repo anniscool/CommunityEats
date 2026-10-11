@@ -194,7 +194,7 @@ public class BuyerDashController {
             this.service.placeOrder(order, list);
         }
 
-        // display the current orders on the buyer dashbaord
+        // display the current orders on the buyer dashboard
         return new ModelAndView("redirect:/buyerDashboard");
     }
 
