@@ -11,6 +11,8 @@ services:
       spring.datasource.driverClassName: com.mysql.cj.jdbc.Driver
       spring.datasource.username: root
       spring.datasource.password: ${DB_PASSWORD:-rootpass}
+      app.upload-dir: /uploads
+
     depends_on:
       database:
         condition: service_healthy
@@ -46,3 +48,4 @@ services:
 
 volumes:
   db:
+  uploads:

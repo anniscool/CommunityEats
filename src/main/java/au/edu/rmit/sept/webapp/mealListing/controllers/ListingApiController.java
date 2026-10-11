@@ -18,6 +18,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -41,11 +42,10 @@ import java.util.*;
 @RestController
 @RequestMapping("/api")
 public class ListingApiController {
-    private final static String uploadDirectory = "src/main/resources/static/images/mealListingImages";
 
-//    @Autowired
-//    listingRepository listingRepository;
-//
+    //private final String uploadDirectory = "/src/main/resources/static/images/mealListingImages";
+    private String uploadDirectory = "/uploads/";
+
     @Autowired
     private ReturningUserRepository userRepo;
 
@@ -108,13 +108,13 @@ public class ListingApiController {
                 Files.write(filePath, imageFile.getBytes());
 
                 //fixing up filepath so that spring knows where the images are
-                String result = filePath.toString().replace('\\', '/');
-                result = result.replace("src/main/resources/static/", ""); //cant just change the upload directory - need this here
+                //String result = filePath.toString().replace('\\', '/');
+                //result = result.replace("src/main/resources/static/", ""); //cant just change the upload directory - need this here
 
                 //save img link to listing
-                listing.setImg(result);
+                listing.setImg(filePath.toString());
 
-                //System.out.println("saved to: " + filePath.toAbsolutePath());
+                System.out.println("saved to: " + filePath.toAbsolutePath());
                 //redirect the user
                 response.sendRedirect("/listing/success");
 
@@ -225,13 +225,13 @@ public class ListingApiController {
                     Files.write(filePath, imageFile.getBytes());
 
                     //fixing up filepath so that spring knows where the images are
-                    String result = filePath.toString().replace('\\', '/');
-                    result = result.replace("src/main/resources/static/", ""); //cant just change the upload directory - need this here
+                    //String result = filePath.toString().replace('\\', '/');
+                    //result = result.replace("src/main/resources/static/", ""); //cant just change the upload directory - need this here
 
                     //save img link to listing
-                    currListing.setImg(result);
+                    currListing.setImg(filePath.toString());
 
-                    //System.out.println("saved to: " + filePath.toAbsolutePath());
+                    System.out.println("saved to: " + filePath.toAbsolutePath());
 
                 } catch (IOException e) {
                     e.printStackTrace();
