@@ -44,6 +44,8 @@ Please find the Official User Guide [here](docs/sprint2/user-guide.md) for a sum
 ## CI/CD and Containerisation 
 - Evidence that Github Actions CI runs successfully (please note that due to credits running out, we are unable to provide a more current screenshot)
 ![Github Actions](docs/images/github-actions.png)
+- On Act, this outputs
+![Act Output](docs/images/ci-workflow-through-act.png)
 - Clean 'docker-compose up'
 ![Terminal Output](docs/images/docker-compose-up.png)
 ![Docker Desktop](docs/images/docker-desktop.png)
