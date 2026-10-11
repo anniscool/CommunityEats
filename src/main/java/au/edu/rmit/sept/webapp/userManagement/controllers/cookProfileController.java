@@ -7,15 +7,14 @@ import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import au.edu.rmit.sept.webapp.orderPickup.services.CookDashboardService;
 
 import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.*;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
@@ -25,6 +24,7 @@ import au.edu.rmit.sept.webapp.admin.services.AdminService;
 import jakarta.servlet.http.HttpServletRequest;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 @Controller
 public class cookProfileController {
@@ -58,7 +58,10 @@ public class cookProfileController {
 
     // public view of the cook's profile
     @GetMapping("/cookProfile/view/{cookID}")
-    public String viewCookProfile(@PathVariable int cookID, Model model) {
+    public String viewCookProfile(@PathVariable int cookID,
+                                  Model model,
+                                  @RequestParam(defaultValue = "1") int reviewPage,
+                                  @RequestParam(defaultValue = "overview") String tab) {
 
         User cook = userService.findUserById(cookID);
 
@@ -88,9 +91,25 @@ public class cookProfileController {
 
         List<Listing> dishes = listingRepository.getListingsByCookId(cookID);
 
-        List<ReviewRating> reviews = reviewRatingService.getReviewRatingByCookId(cookID);
+        List<ReviewRating> allReviews = reviewRatingService.getReviewRatingByCookId(cookID);
 
-        double averageRating = reviews.stream()
+        int pageSize = 10;
+
+        int totalPages = (allReviews.size() + pageSize - 1) / pageSize;
+        int currentPage = Math.max(1, Math.min(reviewPage, Math.max(1, totalPages)));
+
+        int start = (currentPage - 1) * pageSize;
+        int end = Math.min(start + pageSize, allReviews.size());
+
+        List<ReviewRating> pagedReviews = allReviews.subList(start, end);
+
+        Page<ReviewRating> reviewsPage = new PageImpl<>(
+                pagedReviews,
+                PageRequest.of(currentPage - 1, pageSize),
+                allReviews.size()
+        );
+
+        double averageRating = allReviews.stream()
                 .mapToDouble(ReviewRating::getRating)
                 .average()
                 .orElse(0.0);
@@ -99,9 +118,16 @@ public class cookProfileController {
 
         model.addAttribute("cook", cook);
         model.addAttribute("dishes", dishes);
-        model.addAttribute("reviews", reviews);
         model.addAttribute("averageRating", averageRating);
         model.addAttribute("orderCount", orderCount);
+        model.addAttribute("reviews", reviewsPage.getContent());
+        model.addAttribute("reviewsPage", reviewsPage);
+        model.addAttribute("pageNumbers",
+                IntStream.rangeClosed(1, reviewsPage.getTotalPages())
+                        .boxed()
+                        .toList()
+        );
+        model.addAttribute("activeTab", tab);
 
         return "user/cookProfileView.html";
     }
