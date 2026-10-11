@@ -14,5 +14,7 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Run change permissions on mvnw script
+        run: chmod +x ./mvnw
       - name: Build with Maven
-        run: ./mvnw test
+        run: ./mvnw --batch-mode --update-snapshots package

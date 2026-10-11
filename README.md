@@ -27,6 +27,12 @@ Password: rootpass            # (or as set by MYSQL_ROOT_PASSWORD in docker-comp
 Database: community_eats
 ```
 
+## Testing the Workflow
+To test the workflow, please run act in the terminal
+```bash
+act
+```
+
 ## Guidance
 Please find the Official User Guide [here](docs/sprint2/user-guide.md) for a summary of how to use the application.
 
