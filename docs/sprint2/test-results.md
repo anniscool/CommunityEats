@@ -33,3 +33,6 @@ Terminal output for all tests can be found below:
 ![review rating controller tests](../images/review-rating-controller-s2.png)
 ![review rating repo tests](../images/review-rating-repo-s2.png)
 ![signup controller tests](../images/signup-controller-s2.png)
+![returning user repo tests](../images/returning-user-repo-tests-s2.png)
+![user details service tests](../images/user-details-service-test-s2.png)
+![user repo tests](../images/user-repo-tests-s2.png)
