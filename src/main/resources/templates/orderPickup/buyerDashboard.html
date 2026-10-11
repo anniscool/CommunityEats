@@ -380,13 +380,6 @@
                                     th:data-bs-listingId="${entry.listingId}"
                                     th:data-bs-orderId="${entry.orderId}"
                             >Review</button>
-                            <button type="button"
-                                    title="Clears the review but keeps the rating"
-                                    class="reviewBtn"
-                                    data-bs-toggle="modal"
-                                    th:attr="data-bs-target='#deleteReviewModal-' + ${entry.id}">
-                                Delete Review
-                            </button>
 
                             <button type="button"
                                     title="Deletes the review entirely (including the rating)"
@@ -452,47 +445,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- delete review modal -->
-                    <div class="modal fade"
-                         th:id="'deleteReviewModal-' + ${entry.id}"
-                         tabindex="-1"
-                         aria-hidden="true">
-
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-
-                                <div class="modal-header">
-                                    <h5 class="modal-title">Delete Review</h5>
-                                    <button type="button" class="btn-close"
-                                            data-bs-dismiss="modal"
-                                            aria-label="Close"></button>
-                                </div>
-
-                                <div class="modal-body">
-                                    <p>Are you sure you want to delete this review?</p>
-                                    <p><i>This will only clear the review and keep the rating.</i></p>
-                                    <p><strong>This cannot be reversed!</strong></p>
-                                </div>
-
-                                <div class="modal-footer">
-                                    <button type="button"
-                                            class="btn btn-secondary"
-                                            data-bs-dismiss="modal">
-                                        Cancel
-                                    </button>
-
-                                    <form th:action="@{/reviewApi/delete/review/{id}(id=${entry.id})}"
-                                          method="post">
-                                        <button type="submit" class="reviewDeleteBtn">
-                                            Delete Review
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
 
                     <!-- delete rating modal -->
                     <div class="modal fade"

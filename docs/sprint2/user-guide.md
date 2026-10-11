@@ -14,7 +14,7 @@ You can access Adminer to see the MySQL Database at: http://localhost:9000
 System: MySQL / MariaDB
 Server: mysql-db
 Username: root
-Password: rootpass (as set by MYSQL_ROOT_PASSWORD in docker-compose.yml) NOTE: this is a development-only credential for local use.
+Password: rootpass            # (as set by MYSQL_ROOT_PASSWORD in docker-compose.yml) NOTE: this is a development-only credential for local use.
 Database: community_eats
 ```
 
@@ -144,6 +144,7 @@ To delete a buyer profile:
 6. The rating should disappear, provided it was posted within the past week.
 
 ### Delete Review (For Buyers)
+#### Please note: This functionality has been merged into the update review functionality
 1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
 2. You should land on the Buyer Dashboard page.
 3. Click on the 'My Reviews' tab.

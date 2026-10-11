@@ -2,6 +2,7 @@
 The structure of this file is: there is 1 table per user story, with the user story being the title just above the table. All acceptance tests covered under the order pickup epic can be found below.
 
 ## User Story: As a buyer, I want to delete my review of a cook so thatI can retract my prior review as I no longer want my review displayed on the cook’s profile.
+#### Please note: This has been merged into the update review user story
 ### Scenario 1: Delete Review
 Note: I am assuming that you have a review that has been posted within the past week.
 
