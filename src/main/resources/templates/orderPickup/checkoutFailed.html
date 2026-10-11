@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/mealListing/listing.css">
+    <title>CommunityEats</title>
+</head>
+<body>
+
+<main>
+    <div layout:fragment="content">
+        <div class="parent">
+            <div class="alert alert-danger" role="alert">
+                <h1>Error!</h1>
+                <h4>Please note that some items could not be checked out!</h4>
+                <p>This could be because:</p>
+                <ul>
+                    <li>There is not enough stock available to satisfy your desired amount</li>
+                    <li>There are historical orders for which the pickup date has passed</li>
+                    <li>The meal is no longer advertised</li>
+                </ul>
+                <br>
+                <h4>We apologize for any inconvenience</h4>
+                <br>
+                <h5>Check out our other amazing meals on the Search page or view your current orders on the Buyer Dashboard page!</h5>
+            </div>
+
+            <br>
+
+            <div class="alert alert-info" role="alert">
+                <h5>Check out our other amazing meals on the Search page or view your current orders on the Buyer Dashboard page!</h5>
+                <hr>
+                <p><i>Please note: All valid orders have been placed.</i></p>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+</body>
+
+
+</html>

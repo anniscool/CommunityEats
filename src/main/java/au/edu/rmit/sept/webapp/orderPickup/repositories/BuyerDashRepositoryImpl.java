@@ -143,8 +143,9 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
 
     // used for both create and delete orders to ensure meal listings have the correct portion left
     public void updatePortions(OrderItem item) {
-        String query = "UPDATE Listings SET portions = portions - ? WHERE id = ?;";
+        String query = "UPDATE Listings SET portions = (portions - ?) WHERE id = ?;";
         jdbcTemplate.update(query, item.getQuantity(), item.getListingID());
+        System.out.println(query);
     }
 
 
@@ -158,9 +159,9 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
 
         List<OrderItem> orderItems = order.get().getOrderItems();
 
-        for (OrderItem orderItem : orderItems) {
-            orderItem.setQuantity(orderItem.getQuantity() * -1);                    // e.g. if 3 were ordered --> 3 should be added back
-            updatePortions(orderItem);
+        for (OrderItem currItem : orderItems) {
+            currItem.setQuantity(currItem.getQuantity() * -1);                    // e.g. if 3 were ordered --> 3 should be added back
+            updatePortions(currItem);
         }
 
         // the order items should cascade upon deletion

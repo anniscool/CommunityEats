@@ -521,7 +521,7 @@ public class reviewRatingsApiControllerTest {
 
         mockMvc.perform(post("/reviewApi/delete/rating/{id}", 2).with(csrf()))
                 .andExpect(status().isFound())
-                .andExpect(redirectedUrl("/buyerDashboard"));
+                .andExpect(redirectedUrl("/buyerDashboard/fail"));
         verify(this.service, times(1)).getReviewRatingById(2);
         verify(this.service, times(0)).deleteRatingById(2);
     }
