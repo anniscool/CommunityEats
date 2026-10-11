@@ -677,3 +677,25 @@ footer {
     padding: 3px 9px;
     margin: 4px;
 }
+
+/* pagination */
+.pagination .page-link {
+    background-color: #fff5e5;
+    color: #352217;
+    border: 1px solid #d9b992;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #e78027;
+    border-color: #e78027;
+    color: white;
+}
+
+.pagination .page-link:hover {
+    background-color: #ffefdb;
+    color: #352217;
+}
+
+.pagination .page-item.disabled .page-link {
+    opacity: 0.5;
+}

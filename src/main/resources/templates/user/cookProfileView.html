@@ -149,7 +149,6 @@
 
                                 <div class="row g-3 dish-grid">
 
-                                    <!-- TODO: add the images to the meal listing -->
                                     <div class="col-md-6 dish-slot"
                                          th:each="dish : ${dishes}">
 
@@ -302,8 +301,6 @@
 
                                 </div>
 
-
-                                <!-- TODO: add pagination -->
                                 <article class="review-card"
                                          th:each="review : ${reviews}">
 
@@ -341,6 +338,51 @@
 
                                 </article>
 
+                                <!-- pagination -->
+                                <nav th:if="${reviewsPage.totalPages > 1}"
+                                     aria-label="Reviews pagination">
+
+                                    <ul class="pagination justify-content-center mt-4">
+
+                                        <!-- Previous -->
+                                        <li class="page-item"
+                                            th:classappend="${reviewsPage.first} ? 'disabled'">
+
+                                            <a class="page-link"
+                                               th:href="${reviewsPage.first} ? '#' :
+                                               @{/cookProfile/view/{cookID}(cookID=${cook.id},
+                                               reviewPage=${reviewsPage.number},tab='reviews')}">
+                                                Previous
+                                            </a>
+                                        </li>
+
+                                        <!-- Page numbers -->
+                                        <li class="page-item"
+                                            th:each="pageNumber : ${pageNumbers}"
+                                            th:classappend="${pageNumber == reviewsPage.number + 1} ? 'active'">
+
+                                            <a class="page-link"
+                                               th:href="@{/cookProfile/view/{cookID}(cookID=${cook.id},
+                                               reviewPage=${pageNumber},tab='reviews')}"
+                                               th:text="${pageNumber}">
+                                            </a>
+                                        </li>
+
+                                        <!-- Next -->
+                                        <li class="page-item"
+                                            th:classappend="${reviewsPage.last} ? 'disabled'">
+
+                                            <a class="page-link"
+                                               th:href="${reviewsPage.last} ? '#' :
+                                               @{/cookProfile/view/{cookID}(cookID=${cook.id},
+                                               reviewPage=${reviewsPage.number + 2},tab='reviews')}">
+                                                Next
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </nav>
+
                                 <p th:if="${reviews == null || #lists.isEmpty(reviews)}">
                                     No reviews yet.
                                 </p>
@@ -356,17 +398,17 @@
 
 
         <script>
-            (() => {
-                const tabs = document.querySelectorAll('[data-tab]');
-                const panels = document.querySelectorAll('.tab-panel');
+            document.addEventListener("DOMContentLoaded", function () {
+
+                const tabs = document.querySelectorAll(".profile-tabs .tab");
+                const panels = document.querySelectorAll(".tab-panel");
 
                 function showTab(name) {
-                    if (!document.getElementById(name)) name = 'menu';
-
                     tabs.forEach(tab => {
-                        const selected = tab.dataset.tab === name;
-                        tab.classList.toggle('active', selected);
-                        tab.setAttribute('aria-selected', String(selected));
+                        const isActive = tab.dataset.tab === name;
+
+                        tab.classList.toggle("active", isActive);
+                        tab.setAttribute("aria-selected", String(isActive));
                     });
 
                     panels.forEach(panel => {
@@ -374,40 +416,33 @@
                     });
                 }
 
-                tabs.forEach(tab => tab.addEventListener('click', () => {
-                    showTab(tab.dataset.tab);
-                    history.replaceState(null, '', '#' + tab.dataset.tab);
-                }));
+                tabs.forEach(tab => {
+                    tab.addEventListener("click", function () {
+                        const tabName = this.dataset.tab;
 
-                window.addEventListener(
-                    'hashchange',
-                    () => showTab(location.hash.slice(1))
-                );
+                        showTab(tabName);
+                        history.replaceState(null, "", "#" + tabName);
+                    });
+                });
 
-                if (['menu', 'about', 'reviews'].includes(location.hash.slice(1))) {
-                    showTab(location.hash.slice(1));
+                const params = new URLSearchParams(window.location.search);
+                const requestedTab = params.get("tab") || window.location.hash.substring(1);
+
+                if (["menu", "about", "reviews"].includes(requestedTab)) {
+                    showTab(requestedTab);
+                } else {
+                    showTab("menu");
                 }
 
-                // for menu filtering
-                // document.querySelectorAll('[data-filter]').forEach(
-                //     button => button.addEventListener('click', () => {
-                //
-                //         const category = button.dataset.filter;
-                //
-                //         document.querySelectorAll('[data-filter]').forEach(filter => {
-                //             const active = filter === button;
-                //             filter.classList.toggle('active', active);
-                //             filter.setAttribute('aria-pressed', String(active));
-                //         });
-                //
-                //         document.querySelectorAll('.dish-slot').forEach(slot => {
-                //             slot.hidden =
-                //                 category !== 'All' &&
-                //                 slot.dataset.category !== category;
-                //         });
-                //     })
-                // );
-            })();
+                window.addEventListener("hashchange", function () {
+                    const tabName = window.location.hash.substring(1);
+
+                    if (["menu", "about", "reviews"].includes(tabName)) {
+                        showTab(tabName);
+                    }
+                });
+
+            });
         </script>
 
     </div>
