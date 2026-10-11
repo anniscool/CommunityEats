@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,6 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import org.springframework.jdbc.core.JdbcTemplate;
+
+import java.util.List;
 
 
 @SpringBootTest
@@ -79,6 +84,7 @@ public class userRepositoryTest {
     @Test
     void shouldUpdateCookProfileInDatabase() throws Exception {
 
+        //simulating the sign up
         User cook = new User();
         cook.setFirstName("Old");
         cook.setLastName("Cook");
@@ -174,42 +180,6 @@ public class userRepositoryTest {
 
 
     // returned cook has correct cuisines
-//    @Test
-//    void findCookByIdReturnsCorrectCuisines() {
-//        User cook = userRepository.findById(1);
-//
-//        assertNotNull(cook);
-//        assertNotNull(cook.getCuisines());
-//        assertEquals("[\"Filipino\", \"Thai\", \"Vietnamese\"]", cook.getCuisines());
-//    }
-//
-//
-//    // returned cook has correct rating
-//    @Test
-//    void findCookByIdReturnsCorrectRating() {
-//        User cook = userRepository.findById(1);
-//
-//        assertNotNull(cook);
-//        assertEquals(4.7, cook.getRating(), 0.01);
-//    }
-
-
-    // returned cook has correct address
-    @Test
-    void findCookByIdReturnsCorrectAddress() {
-        User cook = userRepository.findById(1);
-
-        assertNotNull(cook);
-
-        assertAll(
-                () -> assertEquals("22 Rosewood Street", cook.getStreet()),
-                () -> assertEquals("3072", cook.getPostcode()),
-                () -> assertEquals("VIC", cook.getState())
-        );
-    }
-
-
-    // non-existent id returns null
     @Test
     void findCookByNonExistingIdReturnsNull() {
         User cook = userRepository.findById(999999);

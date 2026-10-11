@@ -19,7 +19,7 @@
                     <label class="mealLabel">Meal name <span style="color:darkred">
                         *
                     </span></label>
-                    <input name="name" id="name" placeholder="e.g Pasta" class="inputShortText" type="text" pattern="^[A-Za-z ]{1,25}$" required>
+                    <input name="name" id="name" placeholder="e.g Pasta" class="inputShortText" type="text" pattern="^[A-Za-z\s-]{1,25}$" required>
                 </div>
                 <label class="mealLabel">Images <span style="color:darkred">
                         *
@@ -67,7 +67,7 @@
                     </select>
 
                 </div>
-                <label>Dietary information</label>
+                <label class="mt-2">Dietary information</label>
                 <div>
                     <label class="mealLabel">Dietary Preference</label>
                     <p class="p2">Select all that apply</p>
@@ -151,10 +151,9 @@
 
                 </div>
                 <div>
-                    <label class="mealLabel">Ingredients <span style="color:darkred" >
+                    <label class="mealLabel">Ingredients (Click to remove) <span style="color:darkred" >
                         *
                     </span></label>
-
                     <div id="display" name="display" class="tagDisplay display">
 
                     </div>
@@ -183,7 +182,7 @@
                     </div>
                 </div>
 
-                <div>
+                <div class="mt-2">
                     <label>Address information</label>
                 </div>
                 <fieldset>
@@ -197,7 +196,7 @@
                         </div>
                         <div>
                             <label class="mealLabel">City/Suburb<span style="color:darkred" >*</span></label>
-                            <input name = "cityAddress" id = "cityAddress" type="text" class="cityAddress inputShortText" pattern="^[A-Za-z ]{1,100}$" required>
+                            <input placeholder="eg Melbourne" name = "cityAddress" id = "cityAddress" type="text" class="cityAddress inputShortText" pattern="^[A-Za-z ]{1,100}$" required>
                         </div>
                     </div>
 
@@ -206,7 +205,7 @@
                             <label class="mealLabel">
                                 Postcode <span style="color:darkred" >*</span>
                             </label>
-                            <input name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText postcodeAddress" pattern="\d{4}" required>
+                            <input placeholder="eg 3000" name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText postcodeAddress" pattern="\d{4}" required>
                         </div>
                         <div>
                             <label class="mealLabel">
@@ -227,8 +226,7 @@
 
                     </div>
                 </fieldset>
-                <!-- CHANGE IN SPRINT 2 pickup times, should be multiple -->
-                <label>Pick up date time</label>
+                <label class="mt-2">Pick up date time</label>
                 <fieldset>
                     <div class="center displayPickup" id="displayPickup" name="displayPickup">
                         <!-- hidden inputs -->
@@ -258,7 +256,7 @@
                 <!-- hidden list to post -->
                 <input type="hidden" class="ingredients" name="ingredients" id = ingredients>
 
-                <div class="rightAlign">
+                <div class="rightAlign mt-5">
                     <button id="submitBtn" name="submitBtn" class="submitBtn" type="submit">Publish</button>
                 </div>
             </form>
@@ -266,6 +264,7 @@
         <script>
             const addIngredientsBtn = document.getElementById("addIngredientsBtn");
             const ingredientsInput = document.getElementById("ingredientsInput");
+            const ingredientsDeleteMsg = document.getElementById("ingredientsDeleteMsg")
             const display = document.getElementById("display");
             let ingredients = document.getElementById("ingredients");
             let ingredientsList = [];
@@ -290,6 +289,11 @@
                     ingredientsInput.value ="";
                 }
             )
+
+            //display message if there are items in the list
+            if (ingredients.value !== ""){
+                ingredientsDeleteMsg.textContent = "Click on ingredient tags to remove them";
+            }
 
             //delete items by clicking on them
 

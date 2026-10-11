@@ -26,36 +26,60 @@ if (mealModal && checkoutSidebar) {
         }
 
         const listingName = event.relatedTarget.getAttribute('data-bs-name');
+        console.log("listing name: " + listingName);
         const listingPrice = parseFloat(event.relatedTarget.getAttribute('data-bs-price'));
+        console.log("listing price: " + listingPrice);
         const listingCuisine = event.relatedTarget.getAttribute('data-bs-cuisine');
+        console.log("listing cuisine: " + listingCuisine);
         const listingDescription = event.relatedTarget.getAttribute('data-bs-description');
+        console.log("listing description: " + listingDescription);
 
         //get listingDietary as an array. first remove json brackets at start and end. then split
         let listingDietary = event.relatedTarget.getAttribute('data-bs-dietary').slice(1, -1);
         listingDietary = listingDietary.split(',');
+        console.log("listing dietary: " + listingDietary);
 
         let listingDietaryPref = event.relatedTarget.getAttribute('data-bs-dietaryPref').slice(1, -1);
         listingDietaryPref = listingDietaryPref.split(',');
+        console.log("listing dietary: " + listingDietaryPref);
 
         const listingIngredients = event.relatedTarget.getAttribute('data-bs-ingredients');
+        console.log("listing ingredients: " + listingIngredients);
         const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
+        console.log("listing portions: " + listingPortions);
         const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
+        console.log("listing pickupDate: " + listingPickupDate);
+
         const listingImg = event.relatedTarget.getAttribute("data-bs-image");
+        console.log("listing img: " + listingImg);
         const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
+        console.log("listing pickupTimes: " + listingPickupTimes);
         const listingMealRating = event.relatedTarget.getAttribute("data-bs-mealRating");
+        console.log("listing meal: " + listingMealRating);
 
         //address stuff
         const listingStreetAddress = event.relatedTarget.getAttribute("data-bs-streetAddress");
+        console.log("listing streetAddress: " + listingStreetAddress);
         const listingCityAddress = event.relatedTarget.getAttribute("data-bs-cityAddress");
+        console.log("listing city: " + listingCityAddress);
         const listingStateAddress = event.relatedTarget.getAttribute("data-bs-stateAddress");
+        console.log("listing state: " + listingStateAddress);
         const listingPostcodeAddress = event.relatedTarget.getAttribute("data-bs-postcodeAddress");
+        console.log("listing postcode: " + listingPostcodeAddress);
 
         //cook information
         const cookFirstName = event.relatedTarget.getAttribute("data-bs-cookFirstName");
+        console.log("cookFirstName: " + cookFirstName);
         const cookLastName = event.relatedTarget.getAttribute("data-bs-cookLastName");
-        const cookBio = event.relatedTarget.getAttribute("data-bs-cookBio");
-        const cookCuisines = event.relatedTarget.getAttribute("data-bs-cookCuisines").replace(/[\["\]\\]/g, "");
-        const cookRating = event.relatedTarget.getAttribute("data-bs-cookRating");
+        console.log("cookLastName: " + cookLastName);
+        const cookBio = event.relatedTarget.getAttribute("data-bs-cookBio") == null ? "No bio provided" : event.relatedTarget.getAttribute("data-bs-cookBio");
+        console.log("the bio is: " + cookBio);
+        const cookCuisines = event.relatedTarget.getAttribute("data-bs-cookCuisines") == null ? "" : event.relatedTarget.getAttribute("data-bs-cookCuisines").replace(/[\["\]\\]/g, "");
+        console.log("cookCuisines: " + cookCuisines);
+        const cookRating = event.relatedTarget.getAttribute("data-bs-cookRating") === -1 ? 0 : event.relatedTarget.getAttribute("data-bs-cookRating");
+        console.log("cookRating: " + cookRating);
+        const cookId = event.relatedTarget.getAttribute("data-bs-cookId");
+        console.log("cook id is ", cookId);
         //console.log(listingIngredients);
 
         //get modal content
@@ -83,18 +107,25 @@ if (mealModal && checkoutSidebar) {
 
         //parse date and time, i'm not sure of a better method because at the moment this is hardcoded -- anna
         let parseDate = JSON.parse(listingPickupDate);
-        parseDate = String.fromCharCode(...parseDate);
-        //array
-        parseDate = parseDate.replace(/\[/g, "");
-        parseDate = parseDate.replace(/]/g, "");
-        parseDate = parseDate.replace(/"/g, "");
-        parseDate = parseDate.replace(/ /g, "");
-        //rid of all backslashes
-        parseDate = parseDate.replace(/\\/g, "");
-        let dateList = parseDate.split(",");
+        console.log(typeof parseDate);
+        console.log("after json.parse: " + parseDate);
+        // parseDate = String.fromCharCode(...parseDate);
+        // console.log("initial parse: " + parseDate);
+        // //array
+        // parseDate = parseDate.replace(/\[/g, "");
+        // parseDate = parseDate.replace(/]/g, "");
+        // parseDate = parseDate.replace(/"/g, "");
+        // parseDate = parseDate.replace(/ /g, "");
+        // //rid of all backslashes
+        // parseDate = parseDate.replace(/\\/g, "");
+        let dateList = parseDate;
+        console.log(typeof dateList[0]);
+        console.log("the first item in dateList is: " + dateList[0]);
+        dateList = dateList[0].toString().split(",");
+        console.log("this is after the split: " + dateList);
         let parseTime = listingPickupTimes.slice(1, -1);
         let timeList = parseTime.split(",");
-        //console.log("timeList: " + timeList);
+        console.log("dates: " + dateList);
 
         //update modal content
         modalName.textContent=listingName;
@@ -126,7 +157,7 @@ if (mealModal && checkoutSidebar) {
             displayPickup.appendChild(createDateTime);
         }
 
-            //update image
+        //update image
         const modalImage = document.getElementById("listingImage");
         modalImage.src = listingImg;
 
@@ -235,6 +266,9 @@ if (mealModal && checkoutSidebar) {
         const cookStarRating = document.getElementById("cookStarRating");
         cookStarRating.style.setProperty("--rating", cookRating);
 
+        //update cook's public profile link
+        const cookProfileLink = document.getElementById("cookProfileLink");
+        cookProfileLink.setAttribute("href", "/cookProfile/view/" + cookId);
 
     // ananya's checkout stuff ---------------------------------------------------------
 

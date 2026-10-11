@@ -5,6 +5,7 @@ import java.util.List;
 import au.edu.rmit.sept.webapp.admin.repositories.AdminRepository;
 import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.springframework.stereotype.Service;
+import java.util.Optional;
 
 @Service
 public class AdminServiceImpl implements AdminService {
@@ -33,5 +34,13 @@ public class AdminServiceImpl implements AdminService {
 
     public int getStrikes(int id) {
         return adminRepository.getStrikes(id);
+    }
+
+    public Optional<Integer> getBuyerIdByReviewId(int id) {
+        return adminRepository.getBuyerIdByReviewId(id);
+    }
+
+    public int adminClearReviewById(int id) {
+        return adminRepository.adminClearReviewById(id);
     }
 }

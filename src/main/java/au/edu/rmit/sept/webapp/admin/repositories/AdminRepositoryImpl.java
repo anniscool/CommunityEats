@@ -7,6 +7,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class AdminRepositoryImpl implements AdminRepository {
@@ -41,5 +42,17 @@ public class AdminRepositoryImpl implements AdminRepository {
     public int getStrikes(int id) {
         String query = "SELECT strikes FROM users where id = ?";
         return jdbcTemplate.queryForObject(query, Integer.class, id);
+    }
+
+    @Override
+    public Optional<Integer> getBuyerIdByReviewId(int id) {
+        String query = "SELECT buyerID FROM Reviews WHERE id = ?";
+        return jdbcTemplate.queryForList(query, Integer.class, id).stream().findFirst();
+    }
+
+    @Override
+    public int adminClearReviewById(int id) {
+        String query = "UPDATE Reviews SET review = NULL WHERE id = ?";
+        return jdbcTemplate.update(query, id);
     }
 }

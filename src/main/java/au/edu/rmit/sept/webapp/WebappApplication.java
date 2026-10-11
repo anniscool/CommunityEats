@@ -26,7 +26,7 @@ public class WebappApplication {
 //		}
 		try {
 			// The database exists, so insert some data into it
-			Connection connection = H2DatabaseConnection.getConnection();
+			Connection connection = MySQLDatabaseConnection.getConnection();
 //			String insertDataSQL = "INSERT INTO users (firstName, lastName, email, password, userType) VALUES (?, ?, ?, ?, ?)";
 //
 //			try (PreparedStatement insertDataStatement = connection.prepareStatement(insertDataSQL)) {

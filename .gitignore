@@ -4,6 +4,10 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .DS_Store
+compose-vars.env
+
+.env
+.env.*
 
 ### STS ###
 .apt_generated
@@ -13,6 +17,7 @@ target/
 .settings
 .springBeans
 .sts4-cache
+.env
 
 ### IntelliJ IDEA ###
 .idea
@@ -32,3 +37,5 @@ build/
 
 ### VS Code ###
 .vscode/
+
+.env*

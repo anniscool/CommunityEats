@@ -3,10 +3,12 @@ package au.edu.rmit.sept.webapp.orderPickup.repositories;
 import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 import au.edu.rmit.sept.webapp.orderPickup.models.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
+import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
@@ -131,14 +133,37 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
                 throw new RuntimeException("Failed to set orderID on item: " + item.getId());
             }
 
-            jdbcTemplate.update("UPDATE Listings SET portions = portions - ?" +
-                    " WHERE id = ?", item.getQuantity(), item.getListingID());
+            updatePortions(item);
+
+//            jdbcTemplate.update("UPDATE Listings SET portions = portions - ?" +
+//                    " WHERE id = ?", item.getQuantity(), item.getListingID());
         //}
+    }
+
+
+    // used for both create and delete orders to ensure meal listings have the correct portion left
+    public void updatePortions(OrderItem item) {
+        String query = "UPDATE Listings SET portions = portions - ? WHERE id = ?;";
+        jdbcTemplate.update(query, item.getQuantity(), item.getListingID());
     }
 
 
     @Override
     public void delete(long orderID) {
+        Optional<Order> order = findById(orderID);
+
+        if (order.isEmpty()) {
+            throw new RuntimeException("Failed to find order with id: " + orderID);
+        }
+
+        List<OrderItem> orderItems = order.get().getOrderItems();
+
+        for (OrderItem orderItem : orderItems) {
+            orderItem.setQuantity(orderItem.getQuantity() * -1);                    // e.g. if 3 were ordered --> 3 should be added back
+            updatePortions(orderItem);
+        }
+
+        // the order items should cascade upon deletion
         String query = "DELETE FROM Orders WHERE id = ?;";
         jdbcTemplate.update(query, orderID);
     }
@@ -186,6 +211,8 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
 
         List<OrderWithMealCook> results = jdbcTemplate.query(query, (rs, rowNum) -> extractOrderDetails(rs), buyerID);
 
+        List<OrderWithMealCook> removeVoidOrders = new ArrayList<>();
+
         for (OrderWithMealCook order : results) {
             // load all the order items into each order
             order.setOrderItems(getOrderItems(order.getId()));
@@ -194,7 +221,25 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
             if (!order.getOrderItems().isEmpty()) {
                 // get the pickup details of the order
                 getPickupDetails(order.getOrderItems().get(0).getListingID(), order);
+
+                // update the total to account for any changes in order items
+                query = "UPDATE Orders SET total = ? WHERE id = ?;";
+                BigDecimal total = new BigDecimal(0);
+                for (OrderItem list : order.getOrderItems()) {
+                    total = total.add(list.getSubtotal());
+                }
+                jdbcTemplate.update(query, total, order.getId());
+                order.setTotal(total.doubleValue());
+
+            } else {
+                removeVoidOrders.add(order);
             }
+        }
+
+        // clear all orders with no valid order items remaining
+        for (OrderWithMealCook order : removeVoidOrders) {
+            results.remove(order);
+            delete(order.getId());
         }
 
         return results;
@@ -205,6 +250,22 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
     public void deleteOrderItem(long orderItemID) {
         String query = "DELETE FROM OrderItems WHERE id = ?;";
         jdbcTemplate.update(query, orderItemID);
+    }
+
+    @Override
+    public OrderItem getOrderItemById(int id) {
+        String selectByIdQuery = "SELECT * FROM OrderItems WHERE id = ?";
+        OrderItem orderItem = jdbcTemplate.queryForObject(selectByIdQuery, new BeanPropertyRowMapper<>(OrderItem.class), (long) id);
+        return orderItem;
+    }
+
+    @Override
+    public Optional<OrderItem> getOrderItemById(long id) {
+        String selectByIdQuery = "SELECT * FROM OrderItems WHERE id = ?";
+        List<OrderItem> orderItem = jdbcTemplate.query(selectByIdQuery, (rs, rowNum) -> extractOrderItem(rs), id);
+
+        if (orderItem.isEmpty()) return Optional.empty();
+        return Optional.of(orderItem.get(0));
     }
 
 }
