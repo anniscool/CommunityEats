@@ -24,6 +24,8 @@ import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 
+import static java.lang.Integer.parseInt;
+
 @RestController
 @RequestMapping("/reviewApi")
 
@@ -148,7 +150,7 @@ public class ReviewRatingsApiController {
     @PostMapping("/reviewRating/{id}")
     public ResponseEntity<Void> updateRating(@PathVariable int id,
                                              @RequestParam("review") String review,
-                                             @RequestParam("rating") int rating) {
+                                             @RequestParam("rating") String rating) {
         //get user id
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String email = authentication.getName();
@@ -158,6 +160,9 @@ public class ReviewRatingsApiController {
         //System.out.println("Review: " + review);
         //System.out.println("CURR REVIEW: " + currReviewRating);
 
+        //parse rating
+        int newRating = parseInt(rating);
+
         if (buyer.getId() == currReviewRating.getBuyerId()){
             if (!review.isEmpty()){
                 currReviewRating.setReview(review);
@@ -166,8 +171,8 @@ public class ReviewRatingsApiController {
                 currReviewRating.setReview("");
                 service.updateReviewRating(currReviewRating);
             }
-            if (rating > 0 && rating <= 5){
-                currReviewRating.setRating(rating);
+            if (newRating > 0 && newRating <= 5){
+                currReviewRating.setRating(newRating);
                 service.updateReviewRating(currReviewRating);
             }
         }

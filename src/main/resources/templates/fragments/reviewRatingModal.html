@@ -4,21 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport">
     <link rel="stylesheet" href="/static/reviewRating/reviewRating.css">
-    <style>
-        .modal-body .starRating {
-            --size: 2rem;
-            height: var(--size);
-            width: calc(5 * var(--size));
-            appearance: none;
-            border: 0;
-        }
-    </style>
+
     <title>CommunityEats | Review</title>
 
 </head>
 <body>
 
 <div th:fragment="reviewRatingModal" id="wrapper">
+    <style>
+        .ratingsWrapper{
+            border: thin solid #555;
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 0 10px;
+        }
+
+        .ratings{
+            display: flex;
+            flex-direction: row-reverse;
+        }
+
+        .ratings span{
+            cursor: pointer;
+            transition: color .2s, transform .2s;
+            font-size: 35px;
+        }
+
+        .ratings span:hover{
+            color: orange;
+        }
+
+        .ratings span:hover ~span{
+            color: orange;
+        }
+
+        .ratings span[data-clicked]{
+            color: orange;
+        }
+
+        .ratings span[data-clicked] ~span{
+            color: orange;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
     <div class="modal fade" id="reviewRatingModal" tabindex="-1" aria-labelledby="reviewRatingModal" aria-hidden="true">
         <form method="POST">
             <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
@@ -36,15 +68,28 @@
                         <input type="hidden"  id="buyerId">
                         <input type="hidden"  id="cookId">
                         <input type="hidden"  id="orderId">
+                        <input type="hidden" name="rating" id="rating">
                     </div>
 
                     <div class="modal-body">
                         <h1 th:text="${prevOrderItem}"></h1>
-
+                        <label>Rating:</label>
+                        <div class="center">
+                            <div id="ratingsWrapper" class="ratingsWrapper">
+                                <div class="ratings">
+                                    <span id="5" data-rating="5">★</span>
+                                    <span id="4" data-rating="4">★</span>
+                                    <span id="3" data-rating="3">★</span>
+                                    <span id="2" data-rating="2">★</span>
+                                    <span id="1" data-rating="1">★</span>
+                                </div>
+                            </div>
+                        </div>
                         <div class="mb-3">
                             <div class="center">
+                                <!--
                                 <input type="range" min="1" max="5" class="starRating" id="rating" name="rating">
-
+                                -->
                             </div>
                             <label for="review" class="col-form-label">Review:</label>
                             <textarea name="review" class="form-control" id="review"></textarea>
@@ -81,6 +126,7 @@
 
         //port
         const port = window.location.port;
+        let stars = document.querySelectorAll(".ratings span");
 
         async function getReview() {
             let apiString = "http://localhost:" + port + "/reviewApi/reviewRating/" + ordId + "/" + listId;
@@ -103,6 +149,30 @@
                     //console.log(reviewData);
                     //console.log(id + " " + review + " " + rating + " " + cookId + " " + buyerId + " " + orderItemId + " ");
 
+                    //Star rating
+                    for (let star of stars){
+                        star.addEventListener("click", function(){
+                            //Clear previous rating
+                            stars.forEach(s => {
+                                s.classList.remove("active");
+                                s.removeAttribute("data-clicked", "true");
+                            })
+                            this.classList.add("active");
+                            this.setAttribute("data-clicked", "true");
+                            let thisRating = this.dataset.rating;
+                            modalRating.value=thisRating;
+                            console.log("rating in star: " + thisRating);
+                        });
+                    }
+
+                    if (rating){
+                        //Get inside the span element, and click it as the css should look after this behaviour
+                        const tar = document.querySelector(`.ratings span[data-rating="${rating}"]`);
+                        if (tar){
+                            tar.setAttribute("data-clicked", "true");
+                        }
+
+                    }
                     const form = getReviewRatingModal.querySelector("form");
 
                     if (reviewData){
@@ -117,13 +187,16 @@
         }
         getReview()
 
-        /*
-        function displayStars(stars){
-            const printStars = Math.max(1, Math.min(5, Math.round(stars)));
-            modalRating.value = "★".repeat(printStars);
-        }
+        document.addEventListener("click", function (e){
+            if (!getReviewRatingModal.contains(e.target)){
+                //Clear previous rating
+                stars.forEach(s => {
+                    s.classList.remove("active");
+                    s.removeAttribute("data-clicked", "true");
+                })
+            }
+        });
 
-        */
     });
 </script>
 </div>
