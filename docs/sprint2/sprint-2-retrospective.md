@@ -41,4 +41,5 @@ Ananya Venkatesh Babu <br> Annabell Jong <br> Bhargavi Patil <br> Fevie Llave <b
 
 # Burndown chart
 Please note that this burndown chart was created based off the Github Projects board.
+![Burndown chart for sprint 2](../images/sprint2-burndown.png)
 
