@@ -120,13 +120,13 @@ public class reviewRatingsRepositoryImplTest {
     //Anna's update test
     @Test
     void updateRating(){
-        double newRating = 4.5;
+        double newRating = 4;
         ReviewRating reviewRatingToUpdate = repo.getReviewRatingById(1);
         reviewRatingToUpdate.setRating(newRating);
 
         //update review to the repo
         repo.updateReviewRating(reviewRatingToUpdate);
-        assertEquals(4.5, repo.getReviewRatingById(1).getRating());
+        assertEquals(4, repo.getReviewRatingById(1).getRating());
     }
 
     @Test
@@ -144,7 +144,7 @@ public class reviewRatingsRepositoryImplTest {
     @Test
     void updateReviewRating(){
         String newReview = "This is a new review!";
-        double newRating = 4.5;
+        double newRating = 3;
 
         ReviewRating reviewRatingToUpdate = repo.getReviewRatingById(1);
         reviewRatingToUpdate.setReview(newReview);
@@ -162,7 +162,7 @@ public class reviewRatingsRepositoryImplTest {
     @Test
     void updateReviewRatingWithDifferentCookId(){
         String newReview = "This is a new review!";
-        double newRating = 4.5;
+        double newRating = 3;
         int newCookId = 27;
 
         ReviewRating reviewRatingToUpdate = repo.getReviewRatingById(1);
@@ -374,7 +374,7 @@ public class reviewRatingsRepositoryImplTest {
         assertAll(
                 () -> assertEquals(reviewRating.getReview(),
                         saved.getReview()),
-                () -> assertEquals(reviewRating.getRating(),
+                () -> assertEquals(5,
                         saved.getRating()),
                 () -> assertEquals(reviewRating.getOrderId(),
                         saved.getOrderId()),

@@ -410,4 +410,9 @@ public class BuyerDashController {
         order.setPickupTime(Time.valueOf(latestTime));
         order.setPickupDate(Date.valueOf(latestDate));
     }
+
+    @GetMapping("fail")
+    public ModelAndView status(Model model){
+        return new ModelAndView("orderPickup/buyerDashboardFailed.html");
+    }
 }

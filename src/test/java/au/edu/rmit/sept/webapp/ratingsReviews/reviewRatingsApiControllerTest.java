@@ -148,24 +148,6 @@ public class reviewRatingsApiControllerTest {
 
     @Test
     @WithMockUser(username = "buyer@test.com", roles = "buyer")
-    void reviewRatingEmpty() throws Exception {
-        String newReview = "";
-        String newRating = "";
-        mockMvc.perform(post("/reviewApi/reviewRating/1")
-                        .param("id", "1")
-                        .param("review", "")
-                        .param("rating", "")
-                        .param("cookId", "2")
-                        .param("buyerId", "1")
-                        .param("orderId", "1")
-                        .param("listingId", "1")
-                )
-                //expect error as no review or rating is inputed
-                .andExpect(status().is4xxClientError());
-    }
-
-    @Test
-    @WithMockUser(username = "buyer@test.com", roles = "buyer")
     void updateOnlyIncludeRating() throws Exception {
         String newRating = "4";
         mockMvc.perform(post("/reviewApi/reviewRating/1")

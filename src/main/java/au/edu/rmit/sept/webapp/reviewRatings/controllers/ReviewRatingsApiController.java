@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import au.edu.rmit.sept.webapp.reviewRatings.repositories.ReviewRatingsRepository;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import javax.swing.text.html.parser.Entity;
 import java.net.URI;
@@ -107,7 +108,7 @@ public class ReviewRatingsApiController {
     // delete the rating
         // means the entire object gets deleted
     @PostMapping("/delete/rating/{id}")
-    public ResponseEntity<Void> deleteRating(@PathVariable int id) {
+    public ResponseEntity<Void> deleteRating(@PathVariable int id, RedirectAttributes redirectAttributes) {
 
         // get the rating to be deleted
         ReviewRating reviewRating = service.getReviewRatingById(id);
@@ -123,7 +124,7 @@ public class ReviewRatingsApiController {
         LocalDate today = LocalDate.now();
         if (reviewRating.getDatePosted().plusWeeks(1).isBefore(today)) {
             HttpHeaders headers = new HttpHeaders();
-            headers.setLocation(URI.create("/buyerDashboard"));
+            headers.setLocation(URI.create("/buyerDashboard/fail"));
             return new ResponseEntity<>(headers, HttpStatus.FOUND);
         }
 
