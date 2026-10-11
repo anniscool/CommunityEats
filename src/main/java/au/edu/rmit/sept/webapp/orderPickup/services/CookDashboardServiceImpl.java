@@ -42,11 +42,11 @@ public class CookDashboardServiceImpl implements CookDashboardService {
     }
 
     @Override
-    public List<OrderItem> getItemsByOrderID(long orderID) {
+    public List<OrderItem> getItemsByOrderID(long orderID, int cookID) {
         if (orderID <= 0) {
             throw new IllegalArgumentException("Order ID must be greater than 0");
         }
-        return cookDashboardRepository.findItemsByOrderID(orderID);
+        return cookDashboardRepository.findItemsByOrderID(orderID, cookID);
     }
 
     @Override
@@ -88,7 +88,7 @@ public class CookDashboardServiceImpl implements CookDashboardService {
     }
 
     @Override
-    public boolean updateItemPrepared(long orderItemID, long orderID, boolean prepared) {
+    public boolean updateItemPrepared(long orderItemID, long orderID, int cookID, boolean prepared) {
 
         if (orderItemID <= 0) {
             throw new IllegalArgumentException("Order item ID must be greater than 0");
@@ -98,7 +98,7 @@ public class CookDashboardServiceImpl implements CookDashboardService {
             throw new IllegalArgumentException("Order ID must be greater than 0");
         }
 
-        int rowsUpdated = cookDashboardRepository.updateItemPrepared(orderItemID, orderID, prepared);
+        int rowsUpdated = cookDashboardRepository.updateItemPrepared(orderItemID, orderID, cookID, prepared);
         return rowsUpdated > 0;
     }
 
@@ -122,6 +122,11 @@ public class CookDashboardServiceImpl implements CookDashboardService {
     @Override
     public List<Order> getLastTenHistoryOrders(int cookID) {
         return cookDashboardRepository.findLastTenHistoryOrders(cookID);
+    }
+
+    @Override
+    public List<Order> getAllHistoryOrders(int cookID) {
+        return cookDashboardRepository.fetchPickedUpOrdersByOrderID(cookID);
     }
 
     private void validateDateRange(LocalDateTime start, LocalDateTime end) {

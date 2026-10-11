@@ -1,9 +1,12 @@
 //Helpful https://ranjeetborate.medium.com/mastering-junit-testing-for-rest-controllers-458d9629bf31
 package au.edu.rmit.sept.webapp.mealListing;
-import au.edu.rmit.sept.webapp.mealListing.api.ListingApiController;
-import au.edu.rmit.sept.webapp.mealListing.internal.*;
-import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.mealListing.services.listingService;
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
+import au.edu.rmit.sept.webapp.mealListing.controllers.ListingApiController;
+import au.edu.rmit.sept.webapp.mealListing.models.*;
+import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
+import au.edu.rmit.sept.webapp.mealListing.services.listingService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -26,8 +29,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -41,8 +42,11 @@ public class ListingApiControllerTest {
     @Autowired
     private ObjectMapper objectMapper;
 
+//    @MockBean
+//    private listingRepository listingRepository;
+
     @MockBean
-    private listingRepository listingRepository;
+    private listingService service;
 
     //user
     @MockBean
@@ -98,7 +102,7 @@ public class ListingApiControllerTest {
         priorListing.setPickupTimes(pickupTimeTest);
         priorListing.setPickupDate(pickupDateTest);
         priorListing.setCookId(123);
-        listingRepository.addListing(priorListing);
+        service.addListing(priorListing);
     }
 
     @Test

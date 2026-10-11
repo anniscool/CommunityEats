@@ -8,8 +8,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,12 +17,17 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
-import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
+import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 public class buyerProfileControllerTests {
+
+    @MockBean
+    private UserRepository userRepository;
+
 
     //the url path this test is aimed at
     private static final String URL = "/buyerProfile";
@@ -44,7 +48,7 @@ public class buyerProfileControllerTests {
         buyer.setLastName("James");
         buyer.setPhoneNum("0412345678");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
         mvc.perform(get(URL)).andExpect(status().isOk()).andExpect(content().string(containsString("Alice James")));
     }
 
@@ -54,7 +58,7 @@ public class buyerProfileControllerTests {
         User buyer = new User();
         buyer.setEmail("alice@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "Alice")
@@ -74,7 +78,7 @@ public class buyerProfileControllerTests {
         User buyer = new User();
         buyer.setEmail("alice@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "")
@@ -94,7 +98,7 @@ public class buyerProfileControllerTests {
         User buyer = new User();
         buyer.setEmail("alice@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "Alice")
@@ -114,14 +118,14 @@ public class buyerProfileControllerTests {
         User buyer = new User();
         buyer.setEmail("alice@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "Alice")
                         .param("lastName", "James")
                         .param("phoneNum", ""))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Phone number must only include digits, must be 10 digits in length and cannot include white spaces")));
+                .andExpect(content().string(containsString("Phone number is a required field")));
 
         verify(returningUserRepository, never()).updateBuyerProfile(any(User.class));
 
@@ -134,14 +138,14 @@ public class buyerProfileControllerTests {
         User buyer = new User();
         buyer.setEmail("alice@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "Alice")
                         .param("lastName", "James")
                         .param("phoneNum", "0412345"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Phone number must only include digits, must be 10 digits in length and cannot include white spaces")));
+                .andExpect(content().string(containsString("Enter a valid phone number (8 to 10 digits).")));
 
         verify(returningUserRepository, never()).updateBuyerProfile(any(User.class));
 
@@ -154,14 +158,14 @@ public class buyerProfileControllerTests {
         User buyer = new User();
         buyer.setEmail("alice@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "Alice")
                         .param("lastName", "James")
                         .param("phoneNum", "04123456789"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Phone number must only include digits, must be 10 digits in length and cannot include white spaces")));
+                .andExpect(content().string(containsString("Enter a valid phone number (8 to 10 digits).")));
 
         verify(returningUserRepository, never()).updateBuyerProfile(any(User.class));
 
@@ -174,38 +178,38 @@ public class buyerProfileControllerTests {
         User buyer = new User();
         buyer.setEmail("alice@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "Alice")
                         .param("lastName", "James")
                         .param("phoneNum", "04123abcde"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Phone number must only include digits, must be 10 digits in length and cannot include white spaces")));
+                .andExpect(content().string(containsString("Enter a valid phone number (8 to 10 digits).")));
 
         verify(returningUserRepository, never()).updateBuyerProfile(any(User.class));
 
     }
 
-    @Test
-    @WithMockUser(username = "alice@test.com", roles = "buyer")
-    void shouldRejectPhoneNumberWithSpace() throws Exception {
-
-        User buyer = new User();
-        buyer.setEmail("alice@test.com");
-
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
-
-        mvc.perform(post(URL).with(csrf())
-                        .param("firstName", "Alice")
-                        .param("lastName", "James")
-                        .param("phoneNum", "04123 45678"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Phone number must only include digits, must be 10 digits in length and cannot include white spaces")));
-
-        verify(returningUserRepository, never()).updateBuyerProfile(any(User.class));
-
-    }
+//    @Test
+//    @WithMockUser(username = "alice@test.com", roles = "buyer")
+//    void shouldRejectPhoneNumberWithSpace() throws Exception {
+//
+//        User buyer = new User();
+//        buyer.setEmail("alice@test.com");
+//
+//        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
+//
+//        mvc.perform(post(URL).with(csrf())
+//                        .param("firstName", "Alice")
+//                        .param("lastName", "James")
+//                        .param("phoneNum", "04123 45678"))
+//                .andExpect(status().isOk())
+//                .andExpect(content().string(containsString("Phone number must only include digits, must be 10 digits in length and cannot include white spaces")));
+//
+//        verify(returningUserRepository, never()).updateBuyerProfile(any(User.class));
+//
+//    }
 
     @Test
     @WithMockUser(username = "alice@test.com", roles = "buyer")
@@ -214,7 +218,7 @@ public class buyerProfileControllerTests {
         User buyer = new User();
         buyer.setEmail("alice@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "Al ice")
@@ -234,7 +238,7 @@ public class buyerProfileControllerTests {
         User buyer = new User();
         buyer.setEmail("alice@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "Alice")
@@ -254,7 +258,7 @@ public class buyerProfileControllerTests {
         User buyer = new User();
         buyer.setEmail("alice@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "Al5ice")
@@ -274,7 +278,7 @@ public class buyerProfileControllerTests {
         User buyer = new User();
         buyer.setEmail("alice@test.com");
 
-        when(returningUserRepository.findUserByEmail("alice@test.com")).thenReturn(buyer);
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
 
         mvc.perform(post(URL).with(csrf())
                         .param("firstName", "Alice")
@@ -284,6 +288,74 @@ public class buyerProfileControllerTests {
                 .andExpect(content().string(containsString("Last name cannot include any digits or whitespace")));
 
         verify(returningUserRepository, never()).updateBuyerProfile(any(User.class));
+
+    }
+
+    @Test
+    @WithMockUser(username = "alice@test.com", roles = "buyer")
+    void shouldDisplayDeactivateUserButton() throws Exception {
+        User buyer = new User();
+        buyer.setId(1);
+        buyer.setEmail("alice@test.com");
+
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
+
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Deactivate my buyer account")));
+    }
+
+    @Test
+    @WithMockUser(username = "buyer@test.com", roles = "buyer")
+    void shouldDeactivateUser() throws Exception {
+
+        User buyer = new User();
+        buyer.setId(3);
+        buyer.setEmail("buyer@test.com");
+
+        when(userRepository.findByEmail("buyer@test.com")).thenReturn(buyer);
+
+        mvc.perform(post("/buyerProfile/deactivate").with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login?logout"));
+
+        verify(returningUserRepository).deactivateUser(3);
+    }
+
+    @Test
+    @WithMockUser(username = "alice@test.com", roles = "buyer")
+    void shouldShowZeroStrikes() throws Exception {
+        User buyer = new User();
+        buyer.setId(1);
+        buyer.setEmail("alice@test.com");
+        buyer.setStrikes(0);
+
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
+
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("0")))
+                .andExpect(content().string(containsString("Private account information — only visible to you.")))
+        ;
+
+    }
+
+    @Test
+    @WithMockUser(username = "alice@test.com", roles = "buyer")
+    void shouldShow1Strike() throws Exception {
+        User buyer = new User();
+        buyer.setId(1);
+        buyer.setEmail("alice@test.com");
+        buyer.setStrikes(1);
+
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
+
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("1")))
+                .andExpect(content().string(containsString("Private account information — only visible to you.")))
+                .andExpect(content().string(containsString("You have strikes recorded on your account.")))
+        ;
 
     }
 

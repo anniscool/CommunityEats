@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="en" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport">
+    <link rel="stylesheet" href="/static/reviewRating/reviewRating.css">
+
+    <title>CommunityEats | Review</title>
+
+</head>
+<body>
+
+<div th:fragment="reviewRatingModal" id="wrapper">
+    <style>
+        .ratingsWrapper{
+            border: thin solid #555;
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 0 10px;
+        }
+
+        .ratings{
+            display: flex;
+            flex-direction: row-reverse;
+        }
+
+        .ratings span{
+            cursor: pointer;
+            transition: color .2s, transform .2s;
+            font-size: 35px;
+        }
+
+        .ratings span:hover{
+            color: orange;
+        }
+
+        .ratings span:hover ~span{
+            color: orange;
+        }
+
+        .ratings span[data-clicked]{
+            color: orange;
+        }
+
+        .ratings span[data-clicked] ~span{
+            color: orange;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+    <div class="modal fade" id="reviewRatingModal" tabindex="-1" aria-labelledby="reviewRatingModal" aria-hidden="true">
+        <form method="POST">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">Write review</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div id="inputData">
+                        <input type="hidden" id="id">
+                        <input type="hidden"  id="listingId">
+                        <input type="hidden"  id="datePosted">
+                        <input type="hidden"  id="orderItemId">
+                        <input type="hidden"  id="buyerId">
+                        <input type="hidden"  id="cookId">
+                        <input type="hidden"  id="orderId">
+                        <input type="hidden" name="rating" id="rating">
+                    </div>
+
+                    <div class="modal-body">
+                        <h1 th:text="${prevOrderItem}"></h1>
+                        <label>Rating:</label>
+                        <div class="center">
+                            <div id="ratingsWrapper" class="ratingsWrapper">
+                                <div class="ratings">
+                                    <span id="5" data-rating="5">★</span>
+                                    <span id="4" data-rating="4">★</span>
+                                    <span id="3" data-rating="3">★</span>
+                                    <span id="2" data-rating="2">★</span>
+                                    <span id="1" data-rating="1">★</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="center">
+                                <!--
+                                <input type="range" min="1" max="5" class="starRating" id="rating" name="rating">
+                                -->
+                            </div>
+                            <label for="review" class="col-form-label">Review:</label>
+                            <textarea name="review" class="form-control" id="review"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Submit Review</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+<script>
+    let getReviewRatingModal = document.getElementById("reviewRatingModal");
+
+    getReviewRatingModal.addEventListener('show.bs.modal', function (event) {
+
+        //get the html fields
+        const modalId = document.getElementById("id");
+        const modalListingId = document.getElementById("listingId");
+        const modalRating = document.getElementById("rating");
+        const modalReview = document.getElementById("review")
+        const modalDatePosted = document.getElementById("datePosted");
+        const modalOrderItemId = document.getElementById("orderItemId");
+        const modalBuyerId = document.getElementById("buyerId");
+        const modalCookId = document.getElementById("cookId");
+        const modalOrderId = document.getElementById("orderId");
+
+        const listId = event.relatedTarget.getAttribute('data-bs-listingId');
+        const ordId = event.relatedTarget.getAttribute('data-bs-orderId');
+
+        let reviewData;
+
+        //port
+        const port = window.location.port;
+        let stars = document.querySelectorAll(".ratings span");
+
+        async function getReview() {
+            let apiString = "http://localhost:" + port + "/reviewApi/reviewRating/" + ordId + "/" + listId;
+            //console.log("PORT: " + port);
+            try {
+                const response = await fetch(apiString);
+                if (response.ok) {
+                    reviewData = await response.json();
+                    const {id, review, rating, cookId, buyerId, orderId, orderItemId, listingId, datePosted} = reviewData;
+                    modalId.value=id;
+                    modalReview.value=review;
+                    modalRating.value=rating;
+                    modalBuyerId.value=buyerId;
+                    modalOrderId.value=ordId;
+                    modalOrderItemId.value=orderItemId;
+                    modalListingId.value=listId;
+                    modalDatePosted.value=datePosted;
+                    modalCookId.value=cookId;
+                    modalRating.value=rating;
+                    //console.log(reviewData);
+                    //console.log(id + " " + review + " " + rating + " " + cookId + " " + buyerId + " " + orderItemId + " ");
+
+                    //Star rating
+                    for (let star of stars){
+                        star.addEventListener("click", function(){
+                            //Clear previous rating
+                            stars.forEach(s => {
+                                s.classList.remove("active");
+                                s.removeAttribute("data-clicked", "true");
+                            })
+                            this.classList.add("active");
+                            this.setAttribute("data-clicked", "true");
+                            let thisRating = this.dataset.rating;
+                            modalRating.value=thisRating;
+                            console.log("rating in star: " + thisRating);
+                        });
+                    }
+
+                    if (rating){
+                        //Get inside the span element, and click it as the css should look after this behaviour
+                        const tar = document.querySelector(`.ratings span[data-rating="${rating}"]`);
+                        if (tar){
+                            tar.setAttribute("data-clicked", "true");
+                        }
+
+                    }
+                    const form = getReviewRatingModal.querySelector("form");
+
+                    if (reviewData){
+                        form.action = `/reviewApi/reviewRating/${id}`;
+                    }
+                } else {
+                    throw new Error('Failed to fetch data');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        getReview()
+
+        document.addEventListener("click", function (e){
+            if (!getReviewRatingModal.contains(e.target)){
+                //Clear previous rating
+                stars.forEach(s => {
+                    s.classList.remove("active");
+                    s.removeAttribute("data-clicked", "true");
+                })
+            }
+        });
+
+    });
+</script>
+</div>
+</body>
+</html>

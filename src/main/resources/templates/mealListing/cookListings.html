@@ -11,6 +11,7 @@
     <script th:src="@{/js/deleteModal.js}" defer></script>
 
     <title>CommunityEats | Cook Listings</title>
+
 </head>
 <body>
 
@@ -63,7 +64,6 @@
                         <div class="overflow-hidden ratio ratio-16x9">
                             <img th:src="${listing.img}" class="img-fluid object-fit-cover zoom-effect" alt="${listing.name}">
                         </div>
-
                                 <!-- details div -->
                         <div class="p-3">
                             <div class="containerHeadingButton">
@@ -80,6 +80,7 @@
                                     data-bs-ingredients=${listing.ingredients},
                                     data-bs-cuisine=${listing.cuisineType},
                                     data-bs-dietary=${listing.dietaryType},
+                                    data-bs-dietaryPreference=${listing.dietaryPreferences},
                                     data-bs-streetAddress=${listing.streetAddress},
                                     data-bs-cityAddress=${listing.cityAddress},
                                     data-bs-stateAddress=${listing.stateAddress},
@@ -98,6 +99,7 @@
                                     data-bs-description=${listing.description},
                                     data-bs-ingredients=${listing.ingredients},
                                     data-bs-cuisine=${listing.cuisineType},
+                                    data-bs-dietaryPreference=${listing.dietaryPreferences},
                                     data-bs-dietary=${listing.dietaryType},
                                     data-bs-streetAddress=${listing.streetAddress},
                                     data-bs-cityAddress=${listing.cityAddress},
@@ -116,7 +118,6 @@
                             <div class="d-flex justify-content-between">
                                 <p class="label"></p>
                                 <p class="label" th:text="${listing.price}"></p>
-                                <p class="label" th:text="${listing.cookId}"></p>
 
                             </div>
                         </div>

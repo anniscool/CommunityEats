@@ -14,9 +14,11 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const listingDescription = event.relatedTarget.getAttribute('data-bs-description');
     const listingImg = event.relatedTarget.getAttribute("data-bs-image");
     let listingDietary = event.relatedTarget.getAttribute('data-bs-dietary');
+    let listingDietaryPreference = event.relatedTarget.getAttribute('data-bs-dietaryPreference');
     const listingIngredients = event.relatedTarget.getAttribute('data-bs-ingredients');
 
     const listingStreetAddress = event.relatedTarget.getAttribute('data-bs-streetAddress');
+    console.log(listingStreetAddress);
     const listingCityAddress = event.relatedTarget.getAttribute('data-bs-cityAddress');
     const listingPostcodeAddress = event.relatedTarget.getAttribute('data-bs-postcodeAddress');
     const listingStateAddress = event.relatedTarget.getAttribute('data-bs-stateAddress');
@@ -24,7 +26,10 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const listingPortions = event.relatedTarget.getAttribute('data-bs-portions');
 
     const listingPickupDate = event.relatedTarget.getAttribute("data-bs-pickupDate");
+    console.log(listingPickupDate);
     const listingPickupTimes = event.relatedTarget.getAttribute("data-bs-pickupTimes");
+    console.log(listingPickupTimes);
+    console.log("the type of the pickup times is: " + typeof listingPickupTimes);
 
     //get modal content
     const modalId = cookMealModal.querySelector('.id');
@@ -34,6 +39,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const modalCuisine = cookMealModal.querySelector('.cuisineType');
     const modalDescription = cookMealModal.querySelector('.description');
     const modalDietary = cookMealModal.querySelector('.dietaryType');
+    const modalDietaryPreference = cookMealModal.querySelector('.dietaryPreference');
     const modalIngredients = cookMealModal.querySelector('.ingredients');
     const modalPortions = cookMealModal.querySelector('.portions');
 
@@ -43,35 +49,17 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const modalCityAddress = cookMealModal.querySelector('.cityAddress');
     const modalStateAddress = cookMealModal.querySelector('.stateAddress');
     const modalPostcodeAddress = cookMealModal.querySelector('.postcodeAddress');
-
     const displayPickup = document.getElementById('displayPickup');
 
     //parsing pickup time and date to string
-    const parsePickupTime = JSON.parse(listingPickupTimes);
-
-    const parsePickupTimeCharCode = String.fromCharCode(...parsePickupTime);
-    let parseTime = JSON.parse(parsePickupTimeCharCode);
-    parseTime = parseTime.slice(1, -1);
-    parseTime = parseTime.replace(/"/g, "");
-
-    let timeList = parseTime.split(", ");
-    console.log("final parse: " + timeList);
+    let timeList = JSON.parse(listingPickupTimes).flat();
+    console.log("time list parse: " + timeList);
 
     //parse pickup dates
-    const parsePickupDate = JSON.parse(listingPickupDate);
-    const parsePickupDateCharCode = String.fromCharCode(...parsePickupDate);
-
-    //array
-    let parseDate = parsePickupDateCharCode.replace(/\[/g, "");
-    parseDate = parseDate.replace(/]/g, "");
-    parseDate = parseDate.replace(/"/g, "");
-    parseDate = parseDate.replace(/ /g, "");
-    //rid of all backslashes
-    parseDate = parseDate.replace(/\\/g, "");
-
-    let dateList = parseDate.split(",");
+    let dateList = JSON.parse(listingPickupDate).flat();
     console.log("pickup date list:" + dateList);
 
+    console.log(JSON.stringify(dateList), JSON.stringify(timeList), dateList.length, timeList.length);
 
     //mutable element
     let pickupDateElement = document.getElementById('pickupDate');
@@ -82,6 +70,8 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
 
     /* Dynamically populate pickup date time */
     for (let i = 0; i < dateList.length; i++){
+        console.log("DATE IN DATELIST: " + dateList[i]);
+
         //Div to display the date and time
         const createDivRow = document.createElement('div');
         createDivRow.className = "rowDateTime";
@@ -108,8 +98,8 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         const date = dateList[i];
         const time = timeList[i];
 
-        createDateInput.value=String(date);
-        createTimeInput.value=String(time);
+        createDateInput.value=String(date).trim();
+        createTimeInput.value=String(time).trim();
 
         createDivRow.appendChild(createDateInput);
         createDivRow.appendChild(createTimeInput);
@@ -122,8 +112,8 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
                 //cannot delete if only one pickup time
                 if (dateList.length === 1 && timeList.length === 1){
                     alert("Must have at least one pickup date and time")
-
                 }
+
                 else {
                     //get parent element of the delete btn
                     const currDiv = e.target.parentElement;
@@ -164,7 +154,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     const dateInput = document.getElementById("pickupDateInput");
     const timeInput = document.getElementById("pickupTimeInput");
 
-    //retrict min date, if the month is over 2 digits then dont add 0, otherwise add it
+    //restrict min date, if the month is over 2 digits then don't add 0, otherwise add it
     //as months start at 0, we have to add a +1
     const currMonth = parseInt(new Date().getMonth() + 1);
     if (currMonth > 9){
@@ -287,19 +277,9 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
 
     try {
         //parses from json to string
-        const parse = JSON.parse(listingDietary);
-        const newParse = String.fromCharCode(...parse);
-        //console.log("listing parse:" + newParse);
-        //get it into a normal format and remove []
-        const parseAgain = JSON.parse(newParse).slice(1, -1);
-        const removeQuotes = parseAgain.replace(/"/g, "");
-        const removeExtraSpaces = removeQuotes.replace(/ /g, "");
-        //console.log("remove: " + removeExtraSpaces);
-
-        //split into array
-        const dietaryTypeList = removeExtraSpaces.split(",");
-
-        modalDietary.textContent=removeExtraSpaces;
+        const dietaryTypeList = JSON.parse(listingDietary).flat();
+        console.log("dietary type list: " + JSON.stringify(dietaryTypeList), dietaryTypeList.length);
+        modalDietary.textContent=JSON.stringify(dietaryTypeList);
 
         //set all false
         modalChecklistNutFree.checked=false;
@@ -334,6 +314,58 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     } catch (e){
         console.log("error: ",e);
     }
+
+
+    //Dietary preferences
+
+    const modalChecklistVegetarian = document.getElementById("VEGETARIAN");
+    const modalChecklistVegan = document.getElementById("VEGAN");
+    const modalChecklistKosher = document.getElementById("KOSHER");
+    const modalChecklistHalal = document.getElementById("HALAL");
+    const modalChecklistKeto = document.getElementById("KETO");
+    const modalChecklistPaleo = document.getElementById("PALEO");
+
+    try {
+        //parses from json to string
+        const dietaryPreferenceList = JSON.parse(listingDietaryPreference).flat();
+        console.log("modal dietary pref: " + JSON.stringify(dietaryPreferenceList), dietaryPreferenceList.length);
+        modalDietaryPreference.textContent=JSON.stringify(dietaryPreferenceList);
+
+        //set all false
+        modalChecklistVegetarian.checked=false;
+        modalChecklistVegan.checked=false;
+        modalChecklistKosher.checked=false;
+        modalChecklistHalal.checked=false;
+        modalChecklistKeto.checked=false;
+        modalChecklistPaleo.checked=false;
+
+        for (let i = 0; i < dietaryPreferenceList.length; i++) {
+            const currDietaryPreference = dietaryPreferenceList[i];
+            if (currDietaryPreference === "VEGETARIAN") {
+                modalChecklistVegetarian.checked = true;
+            }
+            if (currDietaryPreference === "VEGAN") {
+                modalChecklistVegan.checked = true;
+            }
+            if (currDietaryPreference === "KOSHER") {
+                modalChecklistKosher.checked = true;
+            }
+            if (currDietaryPreference === "HALAL") {
+                modalChecklistHalal.checked = true;
+            }
+            if (currDietaryPreference === "KETO") {
+                modalChecklistKeto.checked = true;
+            }
+            if (currDietaryPreference === "PALEO"){
+                modalChecklistPaleo.checked = true;
+            }
+        }
+
+    } catch (e){
+        console.log("error: ",e);
+    }
+
+
 
     //IMAGE UPDATING
     //update image in api
@@ -374,6 +406,7 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
         display.appendChild(createTag);
     }
 
+
     //Dynamically create tags (UI) and retrieve from the database
     const addIngredientsBtn = document.getElementById("addIngredientsBtn");
     const ingredientsInput = document.getElementById("ingredientsInput");
@@ -408,16 +441,21 @@ cookMealModal.addEventListener('show.bs.modal', function (event) {
     //look into the display div for each item, remove if clicked on
     displayTagElements.forEach((item) => {
         item.addEventListener('click', (e) => {
-            const currTag = e.target.textContent.trim();
-            const index = ingredientsList.includes(currTag);
-            //console.log("index of ignredient: " + index);
-            ingredientsList = ingredientsList.filter(ingredient => ingredient !== currTag);
-            ingredients.value = ingredientsList.join(', ');
-            modalIngredients.value = ingredientsList.join(', ');
-            //console.log("updatedIngredients: " + ingredientsList);
-            //console.log("val removed: " + currTag);
-            ingredients = ingredientsList;
-            e.target.remove();
+            if (ingredientsList.length > 1){
+                const currTag = e.target.textContent.trim();
+                const index = ingredientsList.includes(currTag);
+                //console.log("index of ignredient: " + index);
+                ingredientsList = ingredientsList.filter(ingredient => ingredient !== currTag);
+                ingredients.value = ingredientsList.join(', ');
+                modalIngredients.value = ingredientsList.join(', ');
+                //console.log("updatedIngredients: " + ingredientsList);
+                //console.log("val removed: " + currTag);
+                ingredients = ingredientsList;
+                e.target.remove();
+            } else {
+                //so that it won't have no ingredients
+                alert("Must have at least one ingredient");
+            }
         })
     });
 

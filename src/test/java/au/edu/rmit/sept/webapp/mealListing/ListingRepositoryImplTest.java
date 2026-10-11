@@ -1,17 +1,16 @@
 package au.edu.rmit.sept.webapp.mealListing;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import java.util.Optional;
-import javax.sql.DataSource;
- 
-import org.flywaydb.core.Flyway;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-import au.edu.rmit.sept.webapp.mealListing.internal.*;
-import au.edu.rmit.sept.webapp.mealListing.internal.listingRepositoryImpl;
-import org.springframework.jdbc.core.JdbcTemplate;
+import au.edu.rmit.sept.webapp.mealListing.models.*;
+import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepositoryImpl;
+
+import au.edu.rmit.sept.webapp.userManagement.models.*; //get a user
+import au.edu.rmit.sept.webapp.orderPickup.models.*;
+import au.edu.rmit.sept.webapp.orderPickup.models.OrderItem; //get all the order items attached to that user, joining on listings
+
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -22,7 +21,7 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.mockito.ArgumentMatchers.any;
-import java.util.ArrayList;
+
 import java.util.List;
 
 @SpringBootTest
@@ -84,7 +83,7 @@ public class ListingRepositoryImplTest {
         List<Listing> op = this.repo.getListingsByCookId(10000);
         assertEquals(op.size(), 0);
     }
-    
+
     @Test
     void getListingSuburbsShouldReturnListings() throws Exception {
         List<String> result = this.repo.getListingSuburbs();
@@ -236,6 +235,99 @@ public class ListingRepositoryImplTest {
             assertEquals(result.get(i).getCuisineType(), CuisineType.FILIPINO);
         }
 
+    }
+
+    //extension task: dietary filters
+    @Test
+    void shouldReturnVegetarianListings() {
+        SearchFilterSort dummy = new SearchFilterSort();
+
+        List<String> preferences = List.of("VEGETARIAN");
+
+        dummy.setSearch("Pad Thai"); //get the one listing that is only vegetarian to check test works
+        dummy.setDietaryPreferences(preferences);
+        List<ListingWithCook> result = this.repo.getListingsAndCooks(dummy);
+
+        for (int i = 1 ; i < result.size() ; i++) { //this should only loop once as we got the one listing thta only has vegetarian dietary pref
+            assertEquals(preferences, result.get(i).getDietaryPreferences());
+        }
+
+    }
+
+    @Test
+    void shouldReturnStandardListingsIfNoPreviousOrders() {
+        //make a user. then populate no orders for that user.
+        //then getRecommendedListings should return standard set of recs.
+
+        User user = new User();
+        user.setId(1);
+        List<ListingWithCook> result = this.repo.getRecommendedListings(user.getId());
+
+        SearchFilterSort dummy = new SearchFilterSort();
+        List<ListingWithCook> standardListings = this.repo.getListingsAndCooks(dummy);
+
+        for (int i = 0 ; i < result.size() ; i++ ) {
+            assertEquals(standardListings.get(i).getName(), result.get(i).getName());
+        }
+
+    }
+
+    @Test
+    void shouldReturnPersonalisedListingsIfOnePreviousOrder() {
+        //make a user. then populate user with 1 order type.
+        //then getRecommendedListings should return top 4 listings with that cuisine (including previously ordered).
+
+        User user = new User();
+        user.setId(1);
+
+        //set past order data
+        Order order = new Order();
+        order.setBuyerID(1);
+        order.setId(2);
+
+        OrderItem item = new OrderItem();
+        item.setOrderID(2);
+        item.setListingID(3); //pancit bihon - filo
+
+        List<ListingWithCook> result = this.repo.getRecommendedListings(user.getId());
+
+        //check that cuisine type is same as the past order
+        for (int i = 0 ; i < result.size() ; i++) {
+            assertEquals(result.get(i).getCuisineType(), CuisineType.FILIPINO);
+        }
+    }
+
+    @Test
+    void shouldReturnPersonalisedListingsIfMoreThanOnePreviousOrder() {
+        //make user. populate user with 2 orders from 1 cuisine, 1 order from another.
+        //should pick cuisine with more orders and display
+
+        User user = new User();
+        user.setId(3);
+
+        //set past order data
+        Order order = new Order();
+        order.setBuyerID(6);
+        order.setId(9); //thai
+
+        OrderItem item4 = new OrderItem();
+        item4.setOrderID(2);
+        item4.setListingID(1); //filo
+
+        OrderItem item5 = new OrderItem();
+        item5.setOrderID(2);
+        item4.setListingID(2); //filo
+
+        OrderItem item = new OrderItem();
+        item.setOrderID(2);
+        item.setListingID(3); //pancit bihon - filo
+
+        List<ListingWithCook> result = this.repo.getRecommendedListings(user.getId());
+
+        //check that cuisine type is same as the past order
+        for (int i = 0 ; i < 4 ; i++) {
+            assertEquals(CuisineType.FILIPINO, result.get(i).getCuisineType());
+        }
     }
 
 }

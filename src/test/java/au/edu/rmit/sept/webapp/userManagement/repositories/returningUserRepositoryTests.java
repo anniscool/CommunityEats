@@ -1,7 +1,7 @@
 package au.edu.rmit.sept.webapp.userManagement.repositories;
 
-import au.edu.rmit.sept.webapp.userManagement.logIn.ReturningUserRepository;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.repositories.ReturningUserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,7 +23,10 @@ public class returningUserRepositoryTests {
     private JdbcTemplate jdbcTemplate;
 
     @Autowired
-    ReturningUserRepository repo;
+    private ReturningUserRepository repo;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @BeforeEach
     void setUp() {
@@ -53,6 +56,26 @@ public class returningUserRepositoryTests {
                 () -> assertEquals("Jones", updated.getLastName()),
                 () -> assertEquals("0412345678", updated.getPhoneNum())
         );
+    }
+
+    @Test
+    void shouldDeactivateUser() {
+        User user = new User();
+
+        user.setFirstName("Test2");
+        user.setLastName("User2");
+        user.setEmail("test@email.com");
+        user.setPassword("hashedPassword2");
+        user.setUserType("buyer");
+        user.setPhoneNum("0487654321");
+
+        userRepository.insertUser(user);
+
+        User buyer = repo.findUserByEmail(user.getEmail());
+
+        repo.deactivateUser(buyer.getId());
+
+        assertFalse(userRepository.searchUserByEmail(user.getEmail()));
     }
 
 }

@@ -15,9 +15,6 @@ Screenshots of the test pass/fail log are present below. Any failing tests will 
 These are all test results from all the below subcategories, run via the command 'mvn clean test'.
 [insert image here]
 
-### TEMPLATE: insert test file name here
-!(alt text)[../image/image_name_here.png]
-
 <br>
 
 ###  Meal Listings: ApiController Tests (Create, Update, Delete Meal Listings)

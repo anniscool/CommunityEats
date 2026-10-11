@@ -41,6 +41,27 @@
         .total {
             background-color: var(--primary-bg);
         }
+        .reviewBtn {
+            margin-top: 12px;
+            margin-bottom: 12px;
+            background-color: var(--mandarin);
+            width: 80px;
+            height: 50px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            font-family: 'Raleway', Arial, sans-serif;
+            border: #975820;
+        }
+
+        .reviewBtn:hover{
+            background-color: #975820;
+        }
+
+        .end {
+            justify-content: end;
+            display: flex;
+        }
     </style>
 </head>
 <body>
@@ -55,10 +76,39 @@
 
         <nav>
             <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#currentOrders"
-                        type="button" role="tab" aria-controls="nav-home" aria-selected="true">Current Orders</button>
-                <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#orderHistory"
-                        type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Order History</button>
+                <button class="nav-link active"
+                        id="nav-home-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#currentOrders"
+                        type="button"
+                        role="tab"
+                        aria-controls="nav-home"
+                        aria-selected="true">
+                    Current Orders
+                </button>
+
+                <button class="nav-link"
+                        id="nav-profile-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#orderHistory"
+                        type="button"
+                        role="tab"
+                        aria-controls="nav-profile"
+                        aria-selected="false">
+                    Order History
+                </button>
+
+                <button class="nav-link"
+                        id="review-tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#reviewRating"
+                        type="button"
+                        role="tab"
+                        aria-controls="reviewRating"
+                        aria-selected="false">
+                    My Reviews
+                </button>
+
             </div>
         </nav>
 
@@ -67,36 +117,35 @@
 <!--            For the Current Orders Display-->
             <div class="tab-pane fade show active" id="currentOrders" role="tabpanel" aria-labelledby="nav-home-tab">
 
-                <h5 th:if="${orders == null or orders.empty}">No Current Orders</h5>
+                <h5 th:if="${orders == null or #lists.isEmpty(orders)}">No Current Orders</h5>
 
                 <div class="card mb-3" th:each="order : ${orders}">
                     <div class="card-header align-items-center">
                         <div class="hstack gap-3 justify-content-between">
                             <p>ORD-<span th:text="${order.id}">ID</span></p>
                             <div class="status px-3 py-2 rounded-4"
-                                 th:classappend="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
-                                  ? 'bg-success-subtle' : 'bg-danger-subtle'">
+                                 th:classappend="${order.orderStatus.toString() == 'accepted'} ? 'bg-success-subtle' :'bg-danger-subtle'">
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
+                                     th:classappend="${order.orderStatus.toString() == 'accepted'}
                                       ? 'bg-success' : 'bg-danger'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${#strings.capitalize(order.orderStatus)}">Confirmed</p>
                             </div>
-                            <div th:if="${order.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}"
+                            <div th:if="${order.orderStatus.toString() == 'accepted'}"
                                  class="status px-3 py-2 rounded-4 me-auto"
-                                 th:classappend="${order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
-                                 || order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                 th:classappend="${order.cookStatus.getDatabaseValue() == 'ready'
+                                 || order.cookStatus.getDatabaseValue() == 'pickedUp'}
                                   ? 'bg-success-subtle' : 'bg-warning-subtle'">
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
-                                 || order.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                     th:classappend="${order.cookStatus.getDatabaseValue() == 'ready'
+                                 || order.cookStatus.getDatabaseValue() == 'pickedUp'}
                                   ? 'bg-success' : 'bg-warning'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${order.cookStatus.getDatabaseValue().toUpperCase()}">Confirmed</p>
                             </div>
-                            <p>Placed at <span th:text="${order.timePlaced}">9:14 AM</span></p>
+                            <p>Placed at <span th:text="${#dates.format(order.timePlaced, 'hh:mm a')}">9:14 AM</span></p>
                         </div>
                     </div>
                     <div class="card-body">
@@ -107,17 +156,17 @@
                             </div>
                             <div class="vstack">
                                 <p>PICKUP TIME</p>
-                                <h5 th:text="${order.pickupTime}">12:30 PM</h5>
+                                <h5 th:text="${#dates.format(order.pickupDate, 'dd/MM/yyyy')} + ', ' + ${#dates.format(order.pickupTime, 'hh:mm a')}">12:30 PM</h5>
 
-                                <button type="button" class="btn bg-danger-subtle" data-bs-toggle="modal" data-bs-target="#cancelOrder">
+                                <button type="button" class="btn bg-danger-subtle" data-bs-toggle="modal" th:attr="data-bs-target='#cancelOrder-' + ${order.id}">
                                     Cancel
                                 </button>
 
-                                <div class="modal fade" id="cancelOrder" tabindex="-1" aria-labelledby="cancelOrderLabel" aria-hidden="true">
+                                <div class="modal fade" th:id="'cancelOrder-' + ${order.id}" tabindex="-1" aria-labelledby="cancelOrderLabel" aria-hidden="true">
                                     <div class="modal-dialog">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h1 class="modal-title fs-5" id="cancelOrderLabel">Cancel Order</h1>
+                                                <h1 class="modal-title fs-5" th:id="'cancelOrderLabel-' + ${order.id}">Cancel Order</h1>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">
@@ -149,7 +198,7 @@
                                 <li class="list-group-item total">
                                     <div class="hstack justify-content-between">
                                         <h6>TOTAL</h6>
-                                        <h6 th:text="'$' + ${order.total}">$40.00</h6>
+                                        <h6 th:text="'$' + ${#numbers.formatDecimal(order.total, 1, 2)}">$40.00</h6>
                                     </div>
                                 </li>
                             </ul>
@@ -163,36 +212,36 @@
 <!--            For the Order History-->
             <div class="tab-pane fade" id="orderHistory" role="tabpanel" aria-labelledby="nav-profile-tab">
 
-                <h5 th:if="${pastOrders == null or pastOrders.empty}">No Previous Orders</h5>
+                <h5 th:if="${pastOrders == null or #lists.isEmpty(pastOrders)}">No Previous Orders</h5>
 
                 <div class="card mb-3" th:each="past : ${pastOrders}">
                     <div class="card-header align-items-center">
                         <div class="hstack gap-3 justify-content-between">
                             <p th:text="'ORD-' + ${past.id}">ORDER ID</p>
                             <div class="status px-3 py-2 rounded-4"
-                                 th:classappend="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
-                                  ? 'bg-success-subtle' : 'bg-danger-subtle'">
+                                 th:classappend="${past.orderStatus.toString() == 'accepted'}? 'bg-success-subtle' : 'bg-danger-subtle'">
+
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}
+                                     th:classappend="${past.orderStatus.toString() == 'accepted'}
                                       ? 'bg-success' : 'bg-danger'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${#strings.capitalize(past.orderStatus)}">Confirmed</p>
                             </div>
-                            <div th:if="${past.orderStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.OrderStatus).accepted}"
+                            <div th:if="${past.orderStatus.toString() == 'accepted'}"
                                  class="status px-3 py-2 rounded-4 me-auto"
-                                 th:classappend="${past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
-                                 || past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                 th:classappend="${past.cookStatus.getDatabaseValue() == 'ready'
+                                 || past.cookStatus.getDatabaseValue() == 'pickedUp'}
                                   ? 'bg-success-subtle' : 'bg-warning-subtle'">
                                 <div class="spinner-grow spinner-grow-sm text-success"
-                                     th:classappend="${past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).READY
-                                 || past.cookStatus == T(au.edu.rmit.sept.webapp.orderPickup.models.CookStatus).PICKED_UP}
+                                     th:classappend="${past.cookStatus.getDatabaseValue() == 'ready'
+                                 || past.cookStatus.getDatabaseValue() == 'pickedUp'}
                                   ? 'bg-success' : 'bg-warning'" role="status">
                                     <span class="visually-hidden">Loading...</span>
                                 </div>
                                 <p class="d-inline" th:text="${past.cookStatus.getDatabaseValue().toUpperCase()}">Confirmed</p>
                             </div>
-                            <p th:text="${past.pickupDate} + ', ' + ${past.pickupTime}">3/12/2025, 12:00 PM</p>
+                            <p th:text="'Picked up: ' + ${#dates.format(past.pickupDate, 'dd/MM/yyyy')} + ', ' + ${#dates.format(past.pickupTime, 'hh:mm a')}">3/12/2025, 12:00 PM</p>
                         </div>
                     </div>
                     <div class="card-body">
@@ -207,27 +256,241 @@
                                                 <p><span th:text="${item.quantity} + ' x ' + ${item.itemName}">2 x Jerk Chicken Plate</span></p>
                                                 <p th:text="${item.quantity} + ' x $' + ${item.unitPrice}">2</p>
                                                 <p th:text="'$' + ${item.getSubtotal()}">$20.00</p>
+
+                                                <div class="end">
+                                                    <button class="reviewBtn justify-content-end ml-5" id="reviewBtn" name="reviewBtn"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#reviewRatingModal"
+                                                            th:data-bs-listingId="${item.listingID}"
+                                                            th:data-bs-orderId="${item.orderID}"
+                                                    >Review</button>
+                                                </div>
                                             </div>
                                         </li>
                                         <li class="list-group-item total">
                                             <div class="hstack justify-content-between">
                                                 <h6>TOTAL</h6>
-                                                <h6 th:text="'$' + ${past.total}">$40.00</h6>
+                                                <h6 th:text="'$' + ${#numbers.formatDecimal(past.total, 1, 2)}">$40.00</h6>
                                             </div>
                                         </li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
 
             </div>
-        </div>
+
+
+            <!--review tab: shows the reviews that the buyer has made-->
+            <!--in every card, the user is able to edit or delete their own reviews-->
+
+            <div class="tab-pane fade" id="reviewRating"
+                 role="tabpanel" aria-labelledby="review-tab">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h3>My Reviews</h3>
+                        <p>View and manage your previous reviews.</p>
+                    </div>
+                </div>
+
+                <!-- display when there are no reviews -->
+                <div th:if="${buyerReviews == null or #lists.isEmpty(buyerReviews)}"
+                     class="card p-4 text-center">
+                    <h5>You have not placed a review yet.</h5>
+                    <p>Go to your order history to review a completed order.</p>
+                </div>
+
+                <!-- display buyer reviews -->
+                <div class="card reviewCard mb-3"
+                     th:each="entry : ${buyerReviews}">
+
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                Order #<span th:text="${entry.orderId}">1001</span>
+                            </h5>
+                            <span th:text="'Cook #' + ${entry.cookId}">Cook</span>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        <!-- Rating -->
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="reviewStars">
+                        <span th:each="star : ${#numbers.sequence(1, 5)}"
+                              th:text="${star <= entry.rating} ? '★' : '☆'">
+                            ★
+                        </span>
+                                </div>
+
+                                <strong th:text="${entry.rating} + '/5'">5/5</strong>
+                            </div>
+                        </div>
+
+                        <!-- review text -->
+                        <div class="mb-3">
+                            <p th:if="${entry.review != null and !#strings.isEmpty(entry.review)}"
+                               th:text="${entry.review}">
+                                Delicious food and great service!
+                            </p>
+
+                            <p th:if="${entry.review == null or #strings.isEmpty(entry.review)}"
+                               class="text-muted">
+                                No written review provided.
+                            </p>
+                        </div>
+
+                        <!-- edit and delete buttons -->
+                        <div class="d-flex justify-content-end gap-2">
+                            <!--
+                            <button type="button"
+                                    class="reviewEditBtn"
+                                    data-bs-toggle="modal"
+                                    th:attr="data-bs-target='#editReviewModal-' + ${entry.id}">
+                                Edit
+                            </button>
+                            -->
+                            <style>
+                                .reviewBtn {
+                                    margin-top: 12px;
+                                    margin-bottom: 12px;
+                                    background-color: var(--mandarin);
+                                    width: auto;
+                                    height: 50px;
+                                    border-radius: 12px;
+                                    color: white;
+                                    font-weight: bold;
+                                    font-family: 'Raleway', Arial, sans-serif;
+                                    border: #975820;
+                                }
+
+                                .reviewBtn:hover{
+                                    background-color: #975820;
+                                }
+                            </style>
+
+                            <button class="reviewBtn justify-content-end ml-5" id="editReview" name="editReview"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#reviewRatingModal"
+                                    th:data-bs-listingId="${entry.listingId}"
+                                    th:data-bs-orderId="${entry.orderId}"
+                            >Review</button>
+
+                            <button type="button"
+                                    title="Deletes the review entirely (including the rating)"
+                                    class="reviewBtn"
+                                    data-bs-toggle="modal"
+                                    th:attr="data-bs-target='#deleteRatingModal-' + ${entry.id}">
+                                Delete️ Rating
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- edit review modal -->
+                    <div class="modal fade"
+                         th:id="'editReviewModal-' + ${entry.id}"
+                         tabindex="-1"
+                         aria-hidden="true">
+
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+
+                                <form th:action="@{/buyerDashboard/reviews/{id}/edit(id=${entry.id})}"
+                                      method="post">
+
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Edit Review</h5>
+                                        <button type="button" class="btn-close"
+                                                data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                    </div>
+
+                                    <div class="modal-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">Rating</label>
+                                            <input type="number"
+                                                   name="rating"
+                                                   class="form-control"
+                                                   min="1" max="5" step="0.5"
+                                                   th:value="${entry.rating}"
+                                                   required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">Review (optional)</label>
+                                            <textarea name="review"
+                                                      class="form-control"
+                                                      rows="4"
+                                                      th:text="${entry.review}"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="modal-footer">
+                                        <button type="button"
+                                                class="btn btn-secondary"
+                                                data-bs-dismiss="modal">
+                                            Cancel
+                                        </button>
+                                        <button type="submit" class="reviewEditBtn">
+                                            Save Changes
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- delete rating modal -->
+                    <div class="modal fade"
+                         th:id="'deleteRatingModal-' + ${entry.id}"
+                         tabindex="-1"
+                         aria-hidden="true">
+
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Delete Rating</h5>
+                                    <button type="button" class="btn-close"
+                                            data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Are you sure you want to delete this review?</p>
+                                    <p><i>This will delete your entire review permanently. It will no longer count towards a cook's rating.</i></p>
+                                    <p><strong>This cannot be reversed!</strong></p>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="button"
+                                            class="btn btn-secondary"
+                                            data-bs-dismiss="modal">
+                                        Cancel
+                                    </button>
+
+                                    <form th:action="@{/reviewApi/delete/rating/{id}(id=${entry.id})}"
+                                          method="post">
+                                        <button type="submit" class="ratingDeleteBtn">
+                                            Delete Rating
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
 
     </div>
-
+        <div th:replace="~{fragments/reviewRatingModal :: reviewRatingModal}"></div>
+    </div>
 </main>
 
 </body>

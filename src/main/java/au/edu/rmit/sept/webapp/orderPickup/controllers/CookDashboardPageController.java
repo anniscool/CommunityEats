@@ -47,11 +47,11 @@ public class CookDashboardPageController {
         }
 
         // loads the order items for every displayed order
-        loadOrderItems(orders);
+        loadOrderItems(orders, cookID);
 
         // gets the last ten completed or historical orders
-        List<Order> historyOrders = cookDashboardService.getLastTenHistoryOrders(cookID);
-        loadOrderItems(historyOrders);
+        List<Order> historyOrders = cookDashboardService.getAllHistoryOrders(cookID);
+        loadOrderItems(historyOrders, cookID);
 
         // gets today's date range for dashboard statistics
         LocalDateTime startOfToday = LocalDate.now().atStartOfDay();
@@ -90,9 +90,11 @@ public class CookDashboardPageController {
     }
 
     // loads the items belonging to each order
-    private void loadOrderItems(List<Order> orders) {
+    private void loadOrderItems(List<Order> orders, int cookID) {
         for (Order order : orders) {
-            order.setOrderItems(cookDashboardService.getItemsByOrderID(order.getId()));
+            order.setOrderItems(
+                    cookDashboardService.getItemsByOrderID(order.getId(), cookID)
+            );
         }
     }
 }

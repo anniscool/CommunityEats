@@ -19,8 +19,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
-import au.edu.rmit.sept.webapp.userManagement.signUp.UserRepository;
-import au.edu.rmit.sept.webapp.userManagement.signUp.User;
+import au.edu.rmit.sept.webapp.userManagement.repositories.UserRepository;
+import au.edu.rmit.sept.webapp.userManagement.models.User;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf; //to bypass spring security
 
 import org.mockito.ArgumentCaptor;
@@ -349,15 +349,15 @@ public class signUpControllerTest {
                         .param("phoneNum", phone)
                         .param("agreeTerms", "true"))
                 .andExpect(status().isOk()) //no redirect occurs
-                .andExpect(content().string(containsString("Enter a valid 10-digit Australian phone number.")));
+                .andExpect(content().string(containsString("Enter a valid phone number (8-10 digits).")));
 
         verify(userRepository, never()).insertUser(any(User.class));
     }
 
-    //boundary test; 9 digits is 1 digit too short
+    //boundary test; 7 digits is 1 digit too short
     @Test
-    void signupPhone9DigitsRejected() throws Exception {
-        assertSignupPhoneRejected("045689978");
+    void signupPhone7DigitsRejected() throws Exception {
+        assertSignupPhoneRejected("0456899");
     }
 
     //boundary test; 11 digits is 1 digit too long

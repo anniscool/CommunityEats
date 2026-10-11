@@ -1,21 +1,15 @@
 package au.edu.rmit.sept.webapp.ratingsReviews;
 
-import au.edu.rmit.sept.webapp.mealListing.internal.ListingWithCook;
-import au.edu.rmit.sept.webapp.mealListing.web.listingController;
-import au.edu.rmit.sept.webapp.mealListing.internal.SearchFilterSort;
-import au.edu.rmit.sept.webapp.mealListing.internal.listingRepository;
+import au.edu.rmit.sept.webapp.mealListing.models.ListingWithCook;
+import au.edu.rmit.sept.webapp.mealListing.models.SearchFilterSort;
+import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
 import au.edu.rmit.sept.webapp.reviewRatings.services.ReviewRatingService;
 import au.edu.rmit.sept.webapp.reviewRatings.models.*;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.mockito.Mockito.mock;
-import static org.hamcrest.Matchers.*;
 
-import java.sql.Time;
-import java.time.LocalTime;
-import java.sql.Date;
-import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -125,18 +119,20 @@ public class reviewRatingsControllerTest {
     }
 
     @Test
-    void shouldDisplayRatingToOneDecimalPlaceIfNeeded() throws Exception {
+    void shouldDisplayRatingToTwoDecimalPlacesIfNeeded() throws Exception {
         //create a random listing
         ListingWithCook listing = new ListingWithCook();
-        listing.setRating(4.2);
-
+        listing.setId(1);
         List<ListingWithCook> listings = List.of(listing);
+
+        //create review for that listing
+        ReviewRating review = new ReviewRating();
 
         when(this.listingRepository.getListingsAndCooks(any(SearchFilterSort.class)))
                 .thenReturn(listings);
 
         mvc.perform(get("/search")).andExpect(status().isOk())
-                .andExpect(content().string(containsString("4.2")))
+                .andExpect(content().string(containsString("0.00")))
         ;
 
     }

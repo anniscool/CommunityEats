@@ -7,6 +7,7 @@ import au.edu.rmit.sept.webapp.orderPickup.repositories.BuyerDashRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Optional;
 
@@ -36,18 +37,13 @@ public class BuyerDashServiceImpl implements BuyerDashService {
     }
 
     @Override
-    public void placeOrder(Order order) {
-        repository.create(order);
+    public void placeOrder(Order order, ArrayList<OrderItem> orderItems) {
+        repository.create(order, orderItems);
     }
 
     @Override
     public void placeOrderItem(OrderItem orderItem) {
         repository.createOrderItem(orderItem);
-    }
-
-    @Override
-    public void checkoutOrder(Order order) {
-        repository.create(order);
     }
 
     @Override
@@ -60,18 +56,23 @@ public class BuyerDashServiceImpl implements BuyerDashService {
         return repository.getAllOrderDetails(buyerID, isCurrent);
     }
 
-//    @Override
-//    public Collection<OrderWithMealCook> getAllOrderDetailsByBuyerID(long buyerID) {
-//        return repository.getAllOrderData(buyerID);
-//    }
-//
-//    @Override
-//    public Collection<OrderWithMealCook> getAllPastOrderDetailsByBuyerID(long buyerID) {
-//        return repository.getAllPastOrderData(buyerID);
-//    }
-//
-//    @Override
-//    public Collection<OrderWithMealCook> getAllCurrentOrderDetailsByBuyerID(long buyerID) {
-//        return repository.getAllCurrentOrderData(buyerID);
-//    }
+    @Override
+    public Collection<OrderItem> getCartItems(int buyerID) {
+        return repository.getAllCartItemsByBuyerID(buyerID);
+    }
+
+    @Override
+    public void removeFromCart(long itemID) {
+        repository.deleteOrderItem(itemID);
+    }
+
+    @Override
+    public OrderItem getOrderItemById(int id){
+        return repository.getOrderItemById(id);
+    }
+
+    @Override
+    public Optional<OrderItem> getOrderItemById(long id) {
+        return repository.getOrderItemById(id);
+    }
 }

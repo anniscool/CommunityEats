@@ -41,14 +41,17 @@
 
             <h5 th:if="${orderItems == null or orderItems.empty}">No orders in the cart.</h5>
 
+            <div class="alert alert-danger" th:if="${error}">
+                <h6 th:text="${error}"></h6>
+            </div>
             <ul class="list-group my-2">
                 <li th:each="item : ${orderItems}" class="list-group-item">
                     <div class="hstack justify-content-between">
                         <p><span th:text="${item.quantity} + ' x ' + ${item.itemName}">2 x Jerk Chicken Plate</span></p>
-                        <p th:text="${item.quantity} + ' x $' + ${item.unitPrice}">2</p>
-                        <p th:text="'$' + ${item.getSubtotal()}">$20.00</p>
-                        <form th:action="@{/buyerDashboard/cart/{id}(id=${order.id})}" method="post">
-                            <button type="submit" class="bg-danger">Remove</button>
+                        <p th:text="${item.quantity} + ' x $' + ${#numbers.formatDecimal(item.unitPrice, 1, 2)}">2</p>
+                        <p th:text="'$' + ${#numbers.formatDecimal(item.getSubtotal(), 1, 2)}">$20.00</p>
+                        <form th:action="@{/buyerDashboard/cart/delete/{id}(id=${item.id})}" method="post">
+                            <button type="submit" class="bg-danger-subtle">Remove</button>
                         </form>
                     </div>
                 </li>
@@ -56,9 +59,10 @@
         </div>
 
         <div class="hstack gap-5 ms-auto">
-<!--            the total for all the orders - probably going to need JavaScript -->
-            <h5>Total: $0.00</h5>
-            <button class="bg-success">Checkout All Orders</button>
+            <h5 th:text="'Total: $' + ${#numbers.formatDecimal(totalPrice, 1, 2)}">Total: $0.00</h5>
+            <form th:action="@{/buyerDashboard/order/new}" method="post">
+                <button type="submit" class="bg-success-subtle">Checkout All Items</button>
+            </form>
         </div>
 
 

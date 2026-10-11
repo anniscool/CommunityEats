@@ -5,6 +5,7 @@ import au.edu.rmit.sept.webapp.orderPickup.models.OrderItem;
 import au.edu.rmit.sept.webapp.orderPickup.models.OrderWithMealCook;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,15 +13,27 @@ import java.util.Optional;
 public interface BuyerDashRepository {
     List<Order> findAll();              // get all the order
     List<Order> findAllByBuyerID(long orderId);
-    public Optional<Order> findById(long orderId);
-    public void createOrderItem(OrderItem item);
-    public void create(Order order);
-    public void delete(long orderID);
+    Optional<Order> findById(long orderId);
 
-    public List<OrderWithMealCook> getAllOrderDetails(int buyerID, boolean isCurrent);
+    // add to cart
+    void createOrderItem(OrderItem item);
 
-//    public List<OrderWithMealCook> getAllOrderData(long buyerID);
-//    public List<OrderWithMealCook> getAllPastOrderData(long buyerID);
-//    public List<OrderWithMealCook> getAllCurrentOrderData(long buyerID);
+    // place order
+    void create(Order order, ArrayList<OrderItem> set);
 
+    // delete order
+    void delete(long orderID);
+
+    // get current / historical orders
+    List<OrderWithMealCook> getAllOrderDetails(int buyerID, boolean isCurrent);
+
+    // get cart items
+    List<OrderItem> getAllCartItemsByBuyerID(int buyerID);
+
+    // remove from cart
+    void deleteOrderItem(long orderItemID);
+
+    OrderItem getOrderItemById(int id);
+
+    Optional<OrderItem> getOrderItemById(long id);
 }

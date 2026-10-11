@@ -19,7 +19,7 @@
                     <label class="mealLabel">Meal name <span style="color:darkred">
                         *
                     </span></label>
-                    <input name="name" id="name" placeholder="e.g Pasta" class="inputShortText" type="text" pattern="^[A-Za-z ]{1,25}$" required>
+                    <input name="name" id="name" placeholder="e.g Pasta" class="inputShortText" type="text"  pattern="^[A-Za-z \-]{1,25}$" required>
                 </div>
                 <label class="mealLabel">Images <span style="color:darkred">
                         *
@@ -67,8 +67,49 @@
                     </select>
 
                 </div>
+                <label class="mt-2">Dietary information</label>
                 <div>
-                    <label class="mealLabel">Dietary</label>
+                    <label class="mealLabel">Dietary Preference</label>
+                    <p class="p2">Select all that apply</p>
+                    <input class="dietaryPreference" type="hidden">
+
+                    <fieldset name = "dietaryPreference" id = "dietaryPreference" >
+                        <ul class="row">
+                            <li>
+                                <label class="p2"  for="VEGETARIAN"><input type="checkbox" id="VEGETARIAN" name="dietaryPreference" value="VEGETARIAN">
+                                    Vegetarian
+                                </label>
+                            </li>
+                            <li>
+                                <label class="p2"  for="VEGAN"><input type="checkbox" id="VEGAN" name="dietaryPreference" value="VEGAN">
+                                    Vegan
+                                </label>
+                            </li>
+                            <li>
+                                <label class="p2"  for="KOSHER"><input type="checkbox" id="KOSHER" name="dietaryPreference" value="KOSHER">
+                                    Kosher
+                                </label>
+                            </li>
+                            <li>
+                                <label class="p2"  for="HALAL"><input type="checkbox" id="HALAL" name="dietaryPreference" value="HALAL">
+                                    Halal
+                                </label>
+
+                            </li>
+                            <li>
+                                <label class="p2"  for="KETO"><input type="checkbox" id="KETO" name="dietaryPreference" value="KETO">
+                                    Keto
+                                </label>
+                            </li>
+                            <li>
+                                <label class="p2"  for="PALEO"><input type="checkbox" id="PALEO" name="dietaryPreference" value="PALEO">
+                                    Paleo
+                                </label>
+                            </li>
+                        </ul>
+                    </fieldset>
+
+                    <label class="mealLabel">Dietary Type</label>
                     <p class="p2">Select all that apply</p>
                     <input class="dietaryType" type="hidden">
 
@@ -110,10 +151,9 @@
 
                 </div>
                 <div>
-                    <label class="mealLabel">Ingredients <span style="color:darkred" >
+                    <label class="mealLabel">Ingredients (Click to remove) <span style="color:darkred" >
                         *
                     </span></label>
-
                     <div id="display" name="display" class="tagDisplay display">
 
                     </div>
@@ -132,17 +172,17 @@
                         <label class="mealLabel">Pricing per serve ($) <span style="color:darkred" >
                         *
                     </span></label>
-                        <input name="price" id="price" placeholder="0.00" class="inputShortText" type="number" step="0.01" required>
+                        <input min="0" name="price" id="price" placeholder="$10.00" class="inputShortText" type="number" required>
                     </div>
                     <div>
                         <label class="mealLabel">Portions <span style="color:darkred">
                         *
                         </span></label>
-                        <input name="portions" id="portions"  placeholder="e.g 4" class="inputShortText" type="number" required>
+                        <input name="portions" id="portions"  placeholder="e.g 4" class="inputShortText" type="number" min="1" required>
                     </div>
                 </div>
 
-                <div>
+                <div class="mt-2">
                     <label>Address information</label>
                 </div>
                 <fieldset>
@@ -156,7 +196,7 @@
                         </div>
                         <div>
                             <label class="mealLabel">City/Suburb<span style="color:darkred" >*</span></label>
-                            <input name = "cityAddress" id = "cityAddress" type="text" class="cityAddress inputShortText" pattern="^[A-Za-z ]{1,100}$" required>
+                            <input placeholder="eg Melbourne" name = "cityAddress" id = "cityAddress" type="text" class="cityAddress inputShortText" pattern="^[A-Za-z ]{1,100}$" required>
                         </div>
                     </div>
 
@@ -165,7 +205,7 @@
                             <label class="mealLabel">
                                 Postcode <span style="color:darkred" >*</span>
                             </label>
-                            <input name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText postcodeAddress" pattern="\d{4}" required>
+                            <input placeholder="eg 3000" name="postcodeAddress" id="postcodeAddress" type="number" class="inputShortText postcodeAddress" pattern="\d{4}" required>
                         </div>
                         <div>
                             <label class="mealLabel">
@@ -186,8 +226,7 @@
 
                     </div>
                 </fieldset>
-                <!-- CHANGE IN SPRINT 2 pickup times, should be multiple -->
-                <label>Pick up date time</label>
+                <label class="mt-2">Pick up date time</label>
                 <fieldset>
                     <div class="center displayPickup" id="displayPickup" name="displayPickup">
                         <!-- hidden inputs -->
@@ -217,7 +256,7 @@
                 <!-- hidden list to post -->
                 <input type="hidden" class="ingredients" name="ingredients" id = ingredients>
 
-                <div class="rightAlign">
+                <div class="rightAlign mt-5">
                     <button id="submitBtn" name="submitBtn" class="submitBtn" type="submit">Publish</button>
                 </div>
             </form>
@@ -225,6 +264,7 @@
         <script>
             const addIngredientsBtn = document.getElementById("addIngredientsBtn");
             const ingredientsInput = document.getElementById("ingredientsInput");
+            const ingredientsDeleteMsg = document.getElementById("ingredientsDeleteMsg")
             const display = document.getElementById("display");
             let ingredients = document.getElementById("ingredients");
             let ingredientsList = [];
@@ -249,6 +289,11 @@
                     ingredientsInput.value ="";
                 }
             )
+
+            //display message if there are items in the list
+            if (ingredients.value !== ""){
+                ingredientsDeleteMsg.textContent = "Click on ingredient tags to remove them";
+            }
 
             //delete items by clicking on them
 
@@ -382,6 +427,7 @@
                         }
                     })
 
+                //console.log("clicked: " + timeList + " " + dateList);
                 }
             )
 
@@ -389,13 +435,12 @@
             const form = document.getElementById("listingForm");
             //console.log("submitBtn:" + submitBtn);
 
-            //trim as white space could go under the radar as empty
-            let dateElementInput = pickupDateElement.value.trim();
-            let timeElementInput = pickupTimeElement.value.trim();
-            //console.log("date input date time input: " + dateElementInput + "," + timeElementInput);
-
             form.addEventListener('submit', (e) => {
-                if (dateElementInput === "" || timeElementInput === ""){
+                //trim as white space could go under the radar as empty
+                const pickupDateString = document.getElementById("pickupDate").value.trim();
+                const pickupTimeString = document.getElementById("pickupTime").value.trim();
+                console.log("pds: " + pickupDateString + " pts: " + pickupTimeString);
+                if (pickupDateString === ""|| pickupTimeString === ""){
                     //stop form from posting
                     e.preventDefault();
                     alert("Pickup date times have not been added");
