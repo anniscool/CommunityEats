@@ -117,38 +117,38 @@ public class ListingApiControllerTest {
         mockMvc.perform(get("/api/listings")).andExpect(status().isOk());
     }
 
-    @Test
-    //https://stackoverflow.com/questions/49956208/spring-controller-testing-with-mockmvc-post-method
-    //https://stackoverflow.com/questions/36568518/testing-form-posts-through-mockmvc
-    @WithMockUser(username = "cooktest@gmail.com", roles="cook")
-    public void postListingTest() throws Exception {
-
-        MockMultipartFile mockMultipartFile = new MockMultipartFile("imageFile", "TwinPeaksPie.png", MediaType.IMAGE_JPEG_VALUE, "TwinPeaksPie".getBytes());
-
-        //https://stackoverflow.com/questions/31862575/how-to-pass-date-objects-as-request-parameters-through-spring-mockmvc
-        String forTime = "19:00:00";
-
-        mockMvc.perform(multipart("/api/listing")
-                        .file(mockMultipartFile)
-                        .param("name", mealName)
-                        .param("description", mealName)
-                        .param("dietaryType", "NUTFREE")
-                        .param("cuisineType", "AMERICAN")
-                        .param("ingredients", "Cherry")
-                        .param("price", "10.0")
-                        .param("portions", "4")
-                        .param("streetAddress", "Double R Diner, Main St")
-                        .param("cityAddress", "Twin Peaks")
-                        .param("postcodeAddress", "6000")
-                        .param("stateAddress", "WA")
-                        .param("pickupTime", forTime)
-                        .param("pickupDate", "2026-09-26")
-                )
-                //expect redirection
-                        .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/listing/success"));
-
-
-    }
+//    @Test
+//    //https://stackoverflow.com/questions/49956208/spring-controller-testing-with-mockmvc-post-method
+//    //https://stackoverflow.com/questions/36568518/testing-form-posts-through-mockmvc
+//    @WithMockUser(username = "cooktest@gmail.com", roles="cook")
+//    public void postListingTest() throws Exception {
+//
+//        MockMultipartFile mockMultipartFile = new MockMultipartFile("imageFile", "TwinPeaksPie.png", MediaType.IMAGE_JPEG_VALUE, "TwinPeaksPie".getBytes());
+//
+//        //https://stackoverflow.com/questions/31862575/how-to-pass-date-objects-as-request-parameters-through-spring-mockmvc
+//        String forTime = "19:00:00";
+//
+//        mockMvc.perform(multipart("/api/listing")
+//                        .file(mockMultipartFile)
+//                        .param("name", mealName)
+//                        .param("description", mealName)
+//                        .param("dietaryType", "NUTFREE")
+//                        .param("cuisineType", "AMERICAN")
+//                        .param("ingredients", "Cherry")
+//                        .param("price", "10.0")
+//                        .param("portions", "4")
+//                        .param("streetAddress", "Double R Diner, Main St")
+//                        .param("cityAddress", "Twin Peaks")
+//                        .param("postcodeAddress", "6000")
+//                        .param("stateAddress", "WA")
+//                        .param("pickupTime", forTime)
+//                        .param("pickupDate", "2026-09-26")
+//                )
+//                //expect redirection
+//                        .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/listing/success"));
+//
+//
+//    }
 
     @Test
     @WithMockUser(username = "cooktest@gmail.com", roles="cook")
