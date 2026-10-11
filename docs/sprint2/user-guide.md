@@ -1,4 +1,4 @@
-a concise guide covering:
+A Concise Guide Covering:
 - how to run the application
 - overview of all features & how to use them
 - any known limitations
@@ -6,9 +6,19 @@ a concise guide covering:
 
 ## Run Using
 ```bash
-mvn clean spring-boot:run     # run the application
+mvn clean spring-boot:run     # run the application locally
+
+docker-compose build          # to build the docker images
+docker-compose up             # starts the website and adminer
 ```
-You can access the H2 Database at: http://localhost:8080/h2-console
+You can access Adminer to see the MySQL Database at: http://localhost:9000
+```bash
+System: MySQL / MariaDB
+Server: mysql-db
+Username: root
+Password: whatever
+Database: community_eats
+```
 
 ## All features & how to use them
 ## User Management
@@ -73,19 +83,19 @@ To delete a buyer profile:
 
 
 ## Ordering and Pickup
-### View Current Orders
+### View Current Orders (As a Buyer)
 1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
 2. You should land on the Buyer Dashboard page.
 3. Ensure that the Current Orders tab is selected (should be selected by default).
 4. You can see the status of your current orders displayed in the tab.
 
-### View Past Orders
+### View Past Orders (As a Buyer)
 1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
 2. You should land on the Buyer Dashboard page.
 3. Ensure that the Order History tab is selected by clicking the tab.
 4. You can view the past 10 orders you have placed and their status.
 
-### Cancel an Order
+### Cancel an Order (As a Buyer)
 1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
 2. You should land on the Buyer Dashboard page.
 3. Ensure that the Current Orders tab is selected (should be selected by default).
@@ -93,7 +103,7 @@ To delete a buyer profile:
 5. Click the 'Cancel Order' button.
 6. Upon cancellation, the order should disappear from your 'Current Orders' tab.
 
-### Add a Meal To Cart
+### Add a Meal To Cart (Buyers only)
 1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
 2. You should land on the Buyer Dashboard page.
 3. From the navigation bar, select 'Search Meals'.
@@ -105,7 +115,7 @@ To delete a buyer profile:
 9. Select 'My Cart' from the navigation bar.
 10. Verify if the order has been added to the list.
 
-### Checkout an Order (Place an Order)
+### Checkout an Order (Place an Order → Buyers only)
 1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
 2. You should land on the Buyer Dashboard page.
 3. Select 'My Cart' from the navigation bar.
@@ -113,7 +123,7 @@ To delete a buyer profile:
 5. Provided that the meals are still available, you should land on the Buyer Dashboard page.
 6. Verify that your order is in your 'Current Orders' tab.
 
-### Remove an Item from your Cart
+### Remove an Item from your Cart (Buyers only)
 1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
 2. You should land on the Buyer Dashboard page.
 3. Click on the 'My Cart' link in the navigation bar.
@@ -122,7 +132,7 @@ To delete a buyer profile:
 
 
 ## Reviews and Ratings
-### Delete Rating
+### Delete Rating (For Buyers)
 1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
 2. You should land on the Buyer Dashboard page.
 3. Click on the 'My Reviews' tab.
@@ -130,7 +140,7 @@ To delete a buyer profile:
 5. In the popup, again press the 'Delete Rating' button.
 6. The rating should disappear, provided it was posted within the past week.
 
-### Delete Review
+### Delete Review (For Buyers)
 1. Navigate to the 'Log in' page via the navigation bar and enter details: username = "buyer@test.com" and password = "password"
 2. You should land on the Buyer Dashboard page.
 3. Click on the 'My Reviews' tab.
@@ -153,10 +163,10 @@ To delete a buyer profile:
 1. Navigate to the "Log in" page via navigation bar and enter details: username = "admin@test.com" and password = "password"
 2. Click "Meal Listings" tab
 3. All meal listings are viewable.
-4. To delete a particular meal listing, e.g."Chicken Adobo" meal listing: 
+4. To delete a particular meal listing, e.g. "Chicken Adobo" meal listing: 
 5. Click "Delete Listing" button on the meal listing
 6. Confirm "Ok" in popup
-7. Meal listing is now deleted and under "Maria Santos" user, "Strikes" is updated to 1. [because "Chicken Adobo" meal listing belonged to Maria Santos, upon deletion, cook is striked for making an inappropriate listing].
+7. Meal listing is now deleted and under "Maria Santos" user, "Strikes" is updated to 1. (Because "Chicken Adobo" meal listing belonged to Maria Santos, upon deletion, a strike is applied to the cook for making an inappropriate listing)
 
 ### View and Delete Reviews
 1. Navigate to the "Log in" page via navigation bar and enter details: username = "admin@test.com" and password = "password"

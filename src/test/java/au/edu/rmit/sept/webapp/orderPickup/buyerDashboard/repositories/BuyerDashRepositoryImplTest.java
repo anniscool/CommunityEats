@@ -34,28 +34,24 @@ public class BuyerDashRepositoryImplTest {
 //    @Autowired
 //    JdbcTemplate jdbcTemplate;
 
-    @Autowired
-    Flyway flyway;
+//    @Autowired
+//    Flyway flyway;
 
     @Autowired
     private BuyerDashRepositoryImpl repo;
 
 
-    /**
-     * The default values are based on the items in the insert.sql file
-     */
-
-    @BeforeEach
-    public void setUp() {
-        flyway.migrate();
-        //jdbcTemplate.update("DELETE FROM Orders WHERE id=1001");
-        //repo = new BuyerDashRepositoryImpl(source);
-    }
-
-    @AfterEach
-    public void tearDown() {
-        //flyway.clean();
-    }
+//    @BeforeEach
+//    public void setUp() {
+//        //flyway.migrate();
+//        //jdbcTemplate.update("DELETE FROM Orders WHERE id=1001");
+//        //repo = new BuyerDashRepositoryImpl(source);
+//    }
+//
+//    @AfterEach
+//    public void tearDown() {
+//        //flyway.clean();
+//    }
 
     @Test
     void findAllShouldGetAllDefaultOrders() {
@@ -175,7 +171,7 @@ public class BuyerDashRepositoryImplTest {
     @Test
     void shouldNotDeleteInvalidOrder() {
         assertEquals(20, repo.findAll().size());
-        repo.delete(1000L);
+        assertThrows(RuntimeException.class, () -> repo.delete(1000L));
         assertEquals(20, repo.findAll().size());
     }
 
