@@ -158,15 +158,15 @@
                                 <p>PICKUP TIME</p>
                                 <h5 th:text="${#dates.format(order.pickupDate, 'dd/MM/yyyy')} + ', ' + ${#dates.format(order.pickupTime, 'hh:mm a')}">12:30 PM</h5>
 
-                                <button type="button" class="btn bg-danger-subtle" data-bs-toggle="modal" data-bs-target="#cancelOrder">
+                                <button type="button" class="btn bg-danger-subtle" data-bs-toggle="modal" th:attr="data-bs-target='#cancelOrder-' + ${order.id}">
                                     Cancel
                                 </button>
 
-                                <div class="modal fade" id="cancelOrder" tabindex="-1" aria-labelledby="cancelOrderLabel" aria-hidden="true">
+                                <div class="modal fade" th:id="'cancelOrder-' + ${order.id}" tabindex="-1" aria-labelledby="cancelOrderLabel" aria-hidden="true">
                                     <div class="modal-dialog">
                                         <div class="modal-content">
                                             <div class="modal-header">
-                                                <h1 class="modal-title fs-5" id="cancelOrderLabel">Cancel Order</h1>
+                                                <h1 class="modal-title fs-5" th:id="'cancelOrderLabel-' + ${order.id}">Cancel Order</h1>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                             </div>
                                             <div class="modal-body">

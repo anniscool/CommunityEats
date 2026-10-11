@@ -83,7 +83,7 @@ public class ListingRepositoryImplTest {
         List<Listing> op = this.repo.getListingsByCookId(10000);
         assertEquals(op.size(), 0);
     }
-    
+
     @Test
     void getListingSuburbsShouldReturnListings() throws Exception {
         List<String> result = this.repo.getListingSuburbs();

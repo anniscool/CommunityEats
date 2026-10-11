@@ -6,6 +6,7 @@ import au.edu.rmit.sept.webapp.userManagement.models.User;
 import au.edu.rmit.sept.webapp.mealListing.controllers.ListingApiController;
 import au.edu.rmit.sept.webapp.mealListing.models.*;
 import au.edu.rmit.sept.webapp.mealListing.repositories.listingRepository;
+import au.edu.rmit.sept.webapp.mealListing.services.listingService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -40,6 +41,9 @@ public class ListingApiControllerTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+
+//    @MockBean
+//    private listingRepository listingRepository;
 
     @MockBean
     private listingService service;

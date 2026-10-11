@@ -322,4 +322,41 @@ public class buyerProfileControllerTests {
         verify(returningUserRepository).deactivateUser(3);
     }
 
+    @Test
+    @WithMockUser(username = "alice@test.com", roles = "buyer")
+    void shouldShowZeroStrikes() throws Exception {
+        User buyer = new User();
+        buyer.setId(1);
+        buyer.setEmail("alice@test.com");
+        buyer.setStrikes(0);
+
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
+
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("0")))
+                .andExpect(content().string(containsString("Private account information — only visible to you.")))
+        ;
+
+    }
+
+    @Test
+    @WithMockUser(username = "alice@test.com", roles = "buyer")
+    void shouldShow1Strike() throws Exception {
+        User buyer = new User();
+        buyer.setId(1);
+        buyer.setEmail("alice@test.com");
+        buyer.setStrikes(1);
+
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(buyer);
+
+        mvc.perform(get(URL))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("1")))
+                .andExpect(content().string(containsString("Private account information — only visible to you.")))
+                .andExpect(content().string(containsString("You have strikes recorded on your account.")))
+        ;
+
+    }
+
 }

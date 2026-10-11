@@ -19,7 +19,7 @@ public class ReturningUserRepositoryImpl implements ReturningUserRepository{
 
     @Override
     public User findUserByEmail(String email) {
-        String findUser = "SELECT * FROM users WHERE email = ?";
+        String findUser = "SELECT * FROM Users WHERE email = ?";
         return jdbcTemplate.queryForObject(findUser, new BeanPropertyRowMapper<>(User.class), email);
     }
 

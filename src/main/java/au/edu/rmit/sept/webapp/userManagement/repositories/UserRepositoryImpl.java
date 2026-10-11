@@ -29,7 +29,7 @@ public class UserRepositoryImpl implements UserRepository {
         //treat blank postcode as null
         Integer postcode = (user.getPostcode() == null || user.getPostcode().isBlank()) ? null : Integer.parseInt(user.getPostcode());
 
-        String insertQuery = "insert into users(email, password, firstName, lastName, phoneNum, userType, street, postcode, state) values (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String insertQuery = "insert into Users(email, password, firstName, lastName, phoneNum, userType, street, postcode, state) values (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         return jdbcTemplate.update(insertQuery,
                 user.getEmail(),
                 user.getPassword(),
@@ -44,7 +44,7 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public boolean searchUserByEmail(String email) {
-        String query = "select count(*) from users where email = ?";
+        String query = "select count(*) from Users where email = ?";
         Integer count = jdbcTemplate.queryForObject(query, Integer.class, email);
 
         if (count != null && count > 0) {
@@ -57,23 +57,25 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public User findByEmail(String email) {
-        String query = "select * from users where email = ?";
+        String query = "select * from Users where email = ?";
         User user = jdbcTemplate.queryForObject(query, new BeanPropertyRowMapper<>(User.class){
             @Override
             public User mapRow(ResultSet rs, int rowNum) throws SQLException {
                 User cook = super.mapRow(rs, rowNum);
 
                 String cuisinesJSON = rs.getString("cuisines");
-                if (cuisinesJSON != null) {
+                String nullString = "\"" + null + "\"";
+                if (cuisinesJSON != null && !cuisinesJSON.equals(nullString)) {
                     ObjectMapper objectMapper = new ObjectMapper();
 
 
                     //strip quotation marks before and after []
-                    cuisinesJSON = cuisinesJSON.substring(1, cuisinesJSON.length() - 1);
+//                    cuisinesJSON = cuisinesJSON.substring(1, cuisinesJSON.length() - 1);
                     cuisinesJSON = cuisinesJSON.replace("\\", "");
                     System.out.println("cuisinesJSON " + cuisinesJSON);
 
                     try {
+                        System.out.println("trying to parse");
                         List<String> cuisinesParse = objectMapper.readValue(cuisinesJSON, new TypeReference<List<String>>() {
                         });
                         System.out.println("List string cuisines parse: " + cuisinesParse);

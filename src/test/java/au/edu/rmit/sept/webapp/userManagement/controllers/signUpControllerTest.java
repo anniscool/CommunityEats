@@ -349,7 +349,7 @@ public class signUpControllerTest {
                         .param("phoneNum", phone)
                         .param("agreeTerms", "true"))
                 .andExpect(status().isOk()) //no redirect occurs
-                .andExpect(content().string(containsString("Enter a valid phone number (8 to 10 digits).")));
+                .andExpect(content().string(containsString("Enter a valid phone number (8-10 digits).")));
 
         verify(userRepository, never()).insertUser(any(User.class));
     }

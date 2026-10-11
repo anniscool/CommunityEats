@@ -119,7 +119,7 @@ public class listingRepositoryImpl implements listingRepository {
                 String ingredientsJSON = rs.getString("ingredients");
                 ObjectMapper objectMapper = new ObjectMapper();
                 //strip quotation marks before and after []
-                ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
+                //ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
                 ingredientsJSON = ingredientsJSON.replace("\\", "");
                 //System.out.println("ingredientsJSON: " + ingredientsJSON);
 
@@ -213,25 +213,25 @@ public class listingRepositoryImpl implements listingRepository {
                 String ingredientsJSON = rs.getString("ingredients");
                 ObjectMapper objectMapper = new ObjectMapper();
                 //strip quotation marks before and after []
-                ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
+                //ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
                 ingredientsJSON = ingredientsJSON.replace("\\", "");
 
                 //get pickup times
                 String pickupTimesJSON = rs.getString("pickupTimes");
                 //strip quotation marks before and after []
-                pickupTimesJSON = pickupTimesJSON.substring(1, pickupTimesJSON.length() - 1);
+                //pickupTimesJSON = pickupTimesJSON.substring(1, pickupTimesJSON.length() - 1);
                 pickupTimesJSON = pickupTimesJSON.replace("\\", "");
 
                 //get dietary restrictions
                 String dietaryJSON = rs.getString("dietaryType");
                 //strip quotation marks before and after []
-                dietaryJSON = dietaryJSON.substring(1, dietaryJSON.length() - 1);
+               // dietaryJSON = dietaryJSON.substring(1, dietaryJSON.length() - 1);
                 dietaryJSON = dietaryJSON.replace("\\", "");
 
                 //get dietary preferences
                 String dietaryPrefJSON = rs.getString("dietaryPreferences");
                 //strip quotation marks before and after []
-                dietaryPrefJSON = dietaryPrefJSON.substring(1, dietaryPrefJSON.length() - 1);
+                //dietaryPrefJSON = dietaryPrefJSON.substring(1, dietaryPrefJSON.length() - 1);
                 dietaryPrefJSON = dietaryPrefJSON.replace("\\", "");
 
                 try {
@@ -331,7 +331,7 @@ public class listingRepositoryImpl implements listingRepository {
                 String ingredientsJSON = rs.getString("ingredients");
                 ObjectMapper objectMapper = new ObjectMapper();
                 //strip quotation marks before and after []
-                ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
+                //ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
                 ingredientsJSON = ingredientsJSON.replace("\\", "");
                 //System.out.println("ingredientsJSON: " + ingredientsJSON);
 
@@ -386,25 +386,25 @@ public class listingRepositoryImpl implements listingRepository {
                     String ingredientsJSON = rs.getString("ingredients");
                     ObjectMapper objectMapper = new ObjectMapper();
                     //strip quotation marks before and after []
-                    ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
+//                    ingredientsJSON = ingredientsJSON.substring(1, ingredientsJSON.length() - 1);
                     ingredientsJSON = ingredientsJSON.replace("\\", "");
 
                     //get pickup times
                     String pickupTimesJSON = rs.getString("pickupTimes");
                     //strip quotation marks before and after []
-                    pickupTimesJSON = pickupTimesJSON.substring(1, pickupTimesJSON.length() - 1);
+//                    pickupTimesJSON = pickupTimesJSON.substring(1, pickupTimesJSON.length() - 1);
                     pickupTimesJSON = pickupTimesJSON.replace("\\", "");
 
                     //get dietary restrictions
                     String dietaryJSON = rs.getString("dietaryType");
                     //strip quotation marks before and after []
-                    dietaryJSON = dietaryJSON.substring(1, dietaryJSON.length() - 1);
+//                    dietaryJSON = dietaryJSON.substring(1, dietaryJSON.length() - 1);
                     dietaryJSON = dietaryJSON.replace("\\", "");
 
                     //get dietary preferences
                     String dietaryPrefJSON = rs.getString("dietaryPreferences");
                     //strip quotation marks before and after []
-                    dietaryPrefJSON = dietaryPrefJSON.substring(1, dietaryPrefJSON.length() - 1);
+//                    dietaryPrefJSON = dietaryPrefJSON.substring(1, dietaryPrefJSON.length() - 1);
                     dietaryPrefJSON = dietaryPrefJSON.replace("\\", "");
 
                     try {

@@ -133,14 +133,37 @@ public class BuyerDashRepositoryImpl implements BuyerDashRepository {
                 throw new RuntimeException("Failed to set orderID on item: " + item.getId());
             }
 
-            jdbcTemplate.update("UPDATE Listings SET portions = portions - ?" +
-                    " WHERE id = ?", item.getQuantity(), item.getListingID());
+            updatePortions(item);
+
+//            jdbcTemplate.update("UPDATE Listings SET portions = portions - ?" +
+//                    " WHERE id = ?", item.getQuantity(), item.getListingID());
         //}
+    }
+
+
+    // used for both create and delete orders to ensure meal listings have the correct portion left
+    public void updatePortions(OrderItem item) {
+        String query = "UPDATE Listings SET portions = portions - ? WHERE id = ?;";
+        jdbcTemplate.update(query, item.getQuantity(), item.getListingID());
     }
 
 
     @Override
     public void delete(long orderID) {
+        Optional<Order> order = findById(orderID);
+
+        if (order.isEmpty()) {
+            throw new RuntimeException("Failed to find order with id: " + orderID);
+        }
+
+        List<OrderItem> orderItems = order.get().getOrderItems();
+
+        for (OrderItem orderItem : orderItems) {
+            orderItem.setQuantity(orderItem.getQuantity() * -1);                    // e.g. if 3 were ordered --> 3 should be added back
+            updatePortions(orderItem);
+        }
+
+        // the order items should cascade upon deletion
         String query = "DELETE FROM Orders WHERE id = ?;";
         jdbcTemplate.update(query, orderID);
     }
