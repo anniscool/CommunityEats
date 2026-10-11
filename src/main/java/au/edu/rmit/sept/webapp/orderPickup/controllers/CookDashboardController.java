@@ -49,7 +49,7 @@ public class CookDashboardController {
 
     // get all items belonging to an order
     @GetMapping("/{orderID}/items")
-    public ResponseEntity<List<OrderItem>> getOrderItems(@PathVariable long orderID, @PathVariable int cookID) {
+    public ResponseEntity<List<OrderItem>> getOrderItems(@PathVariable long orderID, @RequestParam int cookID) {
         List<OrderItem> items = cookDashboardService.getItemsByOrderID(orderID, cookID);
         return ResponseEntity.ok(items);
     }

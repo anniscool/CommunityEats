@@ -185,7 +185,7 @@ public class reviewRatingsApiControllerTest {
                 .andExpect(redirectedUrl("/buyerDashboard"));
 
         verify(service).createReviewRating(
-                3, 14L, 4.5, "Delicious meal!"
+                1, 14L, 4.5, "Delicious meal!"
         );
     }
 
@@ -200,7 +200,7 @@ public class reviewRatingsApiControllerTest {
                 .andExpect(redirectedUrl("/buyerDashboard"));
 
         verify(service).createReviewRating(
-                3, 14L, 4.0, null
+                1, 14L, 4.0, null
         );
     }
 
@@ -219,7 +219,7 @@ public class reviewRatingsApiControllerTest {
                 .andExpect(redirectedUrl("/buyerDashboard"));
 
         verify(service).createReviewRating(
-                3, 14L, rating, "Good food"
+                1, 14L, rating, "Good food"
         );
     }
 
@@ -315,7 +315,7 @@ public class reviewRatingsApiControllerTest {
                 .andExpect(redirectedUrl("/buyerDashboard"));
 
         verify(service).createReviewRating(
-                3, 14L, 5.0, "Amazing!"
+                1, 14L, 5.0, "Amazing!"
         );
     }
 
