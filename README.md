@@ -44,6 +44,9 @@ Please find the Official User Guide [here](docs/sprint2/user-guide.md) for a sum
 ## AWS ECR
 - s4169487@student.rmit.edu.au
 
+## Java version
+- 17.0.2
+
 ## CI/CD and Containerisation 
 - Evidence that Github Actions CI runs successfully (please note that due to credits running out, we are unable to provide a more current screenshot)
 ![Github Actions](docs/images/github-actions.png)
