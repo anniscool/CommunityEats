@@ -59,13 +59,6 @@
 - https://spring.io/guides/gs/validating-form-input
 - https://medium.com/@gauravshah97/crud-operations-using-spring-boot-jdbctemplate-and-mysql-aa9cc7855025
 
-# shravani's sprint 2 references:
-- https://dev.mysql.com/doc/refman/8.0/en/identifier-case-sensitivity.html?ref=blog.haposoft.com
-- https://dev.mysql.com/doc/refman/8.4/en/date-and-time-functions.html
-- https://www.geeksforgeeks.org/sql/sql-date-functions/
-- https://docs.spring.io/spring-security/reference/servlet/test/method.html
-- https://www.baeldung.com/mockito-argumentcaptor
-
 # Ananya's References
 - https://www.baeldung.com/spring-mvc-thymeleaf-conditional-css-classes
 - https://www.baeldung.com/thymeleaf-enums
@@ -111,3 +104,32 @@ Anna’s references:
 - https://rieckpil.de/spring-boot-testing-from-unit-to-end-to-end-testing/
 - https://www.wimdeblauwe.com/blog/2025/07/30/how-i-test-production-ready-spring-boot-applications/
 - https://www.geeksforgeeks.org/software-engineering/acceptance-testing-software-testing/
+
+
+---------------------------------------------------------------------------------------------------------------------
+
+# SPRINT 2 REFERENCES
+
+# Shravani's references:
+- https://dev.mysql.com/doc/refman/8.0/en/identifier-case-sensitivity.html?ref=blog.haposoft.com
+- https://dev.mysql.com/doc/refman/8.4/en/date-and-time-functions.html
+- https://www.geeksforgeeks.org/sql/sql-date-functions/
+- https://docs.spring.io/spring-security/reference/servlet/test/method.html
+- https://www.baeldung.com/mockito-argumentcaptor
+
+# Anna's references:
+- https://stackoverflow.com/questions/73163500/how-to-add-and-remove-elements-dynamically-javascript
+- https://stackoverflow.com/questions/33407130/how-can-i-disable-the-previous-dates-in-html-code
+- https://medium.com/@harithabeysinghe/securing-a-spring-boot-crud-api-with-basic-authentication-using-postman-3be4883e59c0
+- https://getbootstrap.com/docs/5.3/components/modal/#how-it-works
+- https://www.geeksforgeeks.org/javascript/javascript-fetch-method/
+- https://www.youtube.com/watch?v=_gToDN-aoyI&t=336s
+- https://stackoverflow.com/questions/78642546/spring-boot-in-docker-doesnot-work-uploading-images
+
+# Ananya's references:
+- Sebastian’s WebApp Coding Notes
+- https://www.jetbrains.com/help/idea/configuring-line-endings-and-line-separators.html
+- https://vijayasimhabr.medium.com/running-mysql-database-server-with-docker-ad10533473c7
+- https://www.baeldung.com/java-date-to-localdate-and-localdatetime
+- https://steelcityamir.com/blog/sort-list-of-objects-by-field-java/
+- https://medium.com/@paulkunda/setting-up-h2-for-testing-in-spring-boot-245d3a98e405
