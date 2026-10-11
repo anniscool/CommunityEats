@@ -41,6 +41,9 @@ Please find the Official User Guide [here](docs/sprint2/user-guide.md) for a sum
 * GitHub Project Board: https://github.com/orgs/rmit-cosc2299/projects/105
 * Notion Board (for calendar, misc links, notes, and things that aren't able to be done on Project Board): https://app.notion.com/p/SEPT-Group-Project-P06-07-3ad281c6814b80bca646e8ffc4e78f31?source=copy_link
 
+## AWS ECR
+- s4169487@student.rmit.edu.au
+
 ## CI/CD and Containerisation 
 - Evidence that Github Actions CI runs successfully (please note that due to credits running out, we are unable to provide a more current screenshot)
 ![Github Actions](docs/images/github-actions.png)
